@@ -273,6 +273,20 @@ svg.ri{vertical-align:-3px;stroke-width:1.3;margin:0 1px}
 .rci svg{font-size:30px;color:color-mix(in srgb,var(--c) 70%,#fff);filter:drop-shadow(0 0 5px var(--c))}
 .rcb{min-width:0;display:flex;flex-direction:column;gap:3px}.rcb b{font:600 13.5px var(--display)}.rcb small{font-size:11.5px;color:var(--ash)}
 .rbtns{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+.tip ul{margin:3px 0 0;padding-left:16px;display:flex;flex-direction:column;gap:2px}.tip li::marker{color:var(--gold)}.tip span{display:block}
+.banner.burst{flex-direction:column;align-items:stretch;gap:6px}
+.bhead{display:flex;align-items:center;gap:10px}.bhead>svg{font-size:20px;animation:spin 6s linear infinite;flex:none}.bhead .btn{margin-left:auto}
+.bopts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media (max-width:520px){.bopts{grid-template-columns:1fr}}
+.bopt{--e:#fff;display:flex;align-items:center;gap:9px;text-align:left;background:rgba(0,0,0,.25);border:1.5px solid color-mix(in srgb,var(--e) 55%,var(--line));border-radius:11px;padding:7px 10px;transition:all .18s}
+.bopt:hover{border-color:var(--e);box-shadow:0 0 18px color-mix(in srgb,var(--e) 40%,transparent);transform:translateY(-2px)}
+.bopt .bi{flex:none;width:36px;height:36px;display:grid;place-items:center}.bopt .bi svg{font-size:34px}
+.bopt b{display:block;font:600 13px var(--display);color:var(--bone)}.bopt small{display:block;font-size:11.5px;color:#d2c5c2;line-height:1.3}
+@media (max-width:640px){.castrow{flex-direction:column;align-items:stretch}.castrow .acts{margin-left:0}.castrow .acts .btn.big{width:100%;justify-content:center}.upcast .ol{width:100%;margin-bottom:1px}.slotc.mini{flex:1}}
+#feats{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#feats .frow{border:1px solid var(--line);border-radius:9px;padding:4px 5px;gap:6px;min-height:36px}#feats .frow+.frow{border-top:1px solid var(--line)}
+#feats .fn{white-space:normal;flex-direction:column;align-items:flex-start;gap:0}#feats .fn b{font-size:12px;line-height:1.15}#feats .fn small{display:none}
+#feats .eye{width:18px;height:18px;font-size:12px}
 .optinfo{font-size:11.5px;color:#e8d6a8;display:flex;flex-wrap:wrap;gap:1px 14px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{padding:5px 8px;font-size:11.5px;font-weight:600;color:var(--ash)}
@@ -312,13 +326,13 @@ svg.ri{vertical-align:-3px;stroke-width:1.3;margin:0 1px}
 .ab .chk .abh{display:flex;align-items:center;gap:5px;width:100%;font:600 11px var(--display);letter-spacing:.8px;color:var(--ash)}.ab .chk .abh svg{font-size:15px;color:var(--c);filter:drop-shadow(0 0 4px var(--c))}
 .ab .chk b{font:700 20px/1.05 var(--display)}
 .ab .chk small{margin-left:auto;font:600 10px var(--display);color:var(--bone);background:var(--stone);border-radius:99px;padding:0 6px}
-.ab .sv{padding:2px 6px;font-size:11px;display:flex;justify-content:center;gap:4px;align-items:center;color:var(--ash)}.ab .sv svg{font-size:11px}
+.ab .sv{padding:5px 6px;min-height:28px;font-size:11px;display:flex;justify-content:center;gap:4px;align-items:center;color:var(--ash)}.ab .sv svg{font-size:11px}
 .ab .sv b{font-family:var(--display);color:var(--bone);font-size:12.5px}
 .ab .sv.p{border-color:color-mix(in srgb,var(--c) 60%,var(--line));color:var(--c)}
 .ab .sv.p::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--c);box-shadow:0 0 5px var(--c)}
 .mini-h{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ash);margin:6px 0 3px;display:flex;align-items:center;gap:6px}
-.skl{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.rowb{display:flex;align-items:center;gap:5px;background:var(--basalt);border:1px solid var(--line);border-radius:7px;padding:2px 7px;font-size:12px;text-align:left;transition:all .15s;min-width:0}
+.skl{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.rowb{display:flex;align-items:center;gap:6px;background:var(--basalt);border:1px solid var(--line);border-radius:8px;padding:5px 8px;min-height:30px;font-size:12.5px;text-align:left;transition:all .15s;min-width:0}
 .rowb svg{font-size:12px;opacity:.85}
 .rowb span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rowb b{margin-left:auto;font-family:var(--display)}
@@ -486,16 +500,16 @@ var SPELLS=[
 ];
 var GROUPS=[[-1,"Weapons"],[0,"Cantrips"],[1,"Level 1"],[2,"Level 2"]];
 var FEATS=[
-{n:"Innate Sorcery",src:"Sorcerer",i:"innate",t:"arcane",an:"a-spin",d:"Bonus action, twice per long rest {inn}, lasts 1 minute (10 rounds). Your Sorcerer spells get +1 to their save DC and advantage on their attack rolls. Turn it on from a spell's options or the Innate box."},
-{n:"Font of Magic",src:"Sorcerer",i:"font",t:"radiant",an:"a-bob",d:"Your well of Sorcery Points {sp}, 3 per long rest. Turn 2 {sp} into a level 1 slot {l1}, or 3 {sp} into a level 2 slot {l2}, as a bonus action. Or burn a slot for {sp} equal to its level with no action."},
-{n:"Empowered Spell",src:"Metamagic",i:"empower",t:"arcane",an:"a-zap",d:"Costs 1 {sp}. When you roll spell damage, reroll up to 4 of the dice and keep the new rolls. Turn it on in a spell's options before casting, or press Empower on a damage result."},
-{n:"Transmuted Spell",src:"Metamagic",i:"transmute",t:"arcane",an:"a-pulse",d:"Costs 1 {sp}. Change a spell's damage type to acid, cold, fire, lightning, poison or thunder. Great when an enemy resists fire. Pick it in a spell's options."},
-{n:"Spellfire Burst",src:"Spellfire Sorcery",i:"sburst",t:"fire",an:"a-spin",d:"Once per turn, when you spend at least 1 {sp} as part of a Magic action or bonus action on your turn, you get a free bonus: Bolstering Flames (you or an ally within 30 ft gains 1d4 + 4 temp HP) or Radiant Fire (one creature within 30 ft takes 1d4 fire or radiant damage, no roll to hit)."},
-{n:"Spellfire Spells",src:"Spellfire Sorcery",i:"book",t:"fire",an:"a-bob",d:"Always prepared and never count against your spell list: Cure Wounds, Guiding Bolt, Lesser Restoration and Scorching Ray."},
-{n:"Infernal Legacy",src:"Tiefling",i:"rebuke",t:"fire",an:"a-flick",d:"You resist fire damage, so it is halved. You know Fire Bolt, and can cast Hellish Rebuke once per long rest without a slot. Both use Charisma."},
-{n:"Darkvision",src:"Tiefling",i:"darkv",t:"ward",an:"a-pulse",d:"Within 60 ft you see dim light as if it were bright, and darkness as if it were dim, in shades of gray."},
-{n:"Otherworldly Presence",src:"Tiefling",i:"thaum",t:"arcane",an:"a-pulse",d:"You know Thaumaturgy and cast it with Charisma."},
-{n:"Magic Initiate (Cleric)",src:"Acolyte feat",i:"sun",t:"radiant",an:"a-spin",d:"Guidance and Sacred Flame at will. Cure Wounds once per long rest without a slot, or with any slot {l1}. All use Charisma."}
+{n:"Innate Sorcery",src:"Sorcerer",i:"innate",t:"arcane",an:"a-spin",d:"* Bonus action, 2 per long rest {inn}\n* Lasts 10 rounds\n* +1 spell save DC\n* Advantage on Sorcerer spell attacks"},
+{n:"Font of Magic",src:"Sorcerer",i:"font",t:"radiant",an:"a-bob",d:"* 3 Sorcery Points {sp} per long rest\n* 2 {sp} makes a level 1 slot {l1} (bonus action)\n* 3 {sp} makes a level 2 slot {l2} (bonus action)\n* Burn a slot for {sp} equal to its level (free)"},
+{n:"Empowered Spell",src:"Metamagic",i:"empower",t:"arcane",an:"a-zap",d:"* Costs 1 {sp}\n* Reroll up to 4 damage dice\n* Turn it on before casting, or tap Empower after a damage roll"},
+{n:"Transmuted Spell",src:"Metamagic",i:"transmute",t:"arcane",an:"a-pulse",d:"* Costs 1 {sp}\n* Swap damage to acid, cold, fire, lightning, poison or thunder\n* Great when an enemy resists fire"},
+{n:"Spellfire Burst",src:"Spellfire Sorcery",i:"sburst",t:"fire",an:"a-spin",d:"* Free, once per turn, when you spend {sp} on your turn\n* Bolstering Flames: you or an ally gains 1d4 + 4 temp HP\n* Radiant Fire: one creature takes 1d4 fire or radiant"},
+{n:"Spellfire Spells",src:"Spellfire Sorcery",i:"book",t:"fire",an:"a-bob",d:"Always prepared:\n* Cure Wounds\n* Guiding Bolt\n* Lesser Restoration\n* Scorching Ray"},
+{n:"Infernal Legacy",src:"Tiefling",i:"rebuke",t:"fire",an:"a-flick",d:"* Fire damage to you is halved\n* Fire Bolt at will\n* Hellish Rebuke free once per long rest"},
+{n:"Darkvision",src:"Tiefling",i:"darkv",t:"ward",an:"a-pulse",d:"* See in darkness out to 60 ft\n* Darkness looks like dim light, in shades of gray"},
+{n:"Otherworldly Presence",src:"Tiefling",i:"thaum",t:"arcane",an:"a-pulse",d:"* You know Thaumaturgy\n* It uses Charisma"},
+{n:"Magic Initiate (Cleric)",src:"Acolyte feat",i:"sun",t:"radiant",an:"a-spin",d:"* Guidance and Sacred Flame at will\n* Cure Wounds free once per long rest\n* All use Charisma"}
 ];
 
 /* ---------- spell art (48x48, tiered) ---------- */
@@ -576,18 +590,22 @@ gbolt:function(T){var cx=33,cy=14,R=6+2*T,s="";
   s+=star(cx,cy,R,R*.38,4,"url(#aGold)")+star(cx,cy,R*.6,R*.25,4,"#ffffff",Math.PI/4);
   if(T>=4)s+=ring(cx,cy,R+9,"#ffd35a",1,"2 2",.8);
   return s},
-cure:function(T){var s="";if(T>=2)s+=glow(24,24,18+T*2,"#3fd0a2",.25);
-  if(T>=3){for(var i=0;i<6;i++){var a=i/6*6.283-1.57;s+='<ellipse cx="'+n(24+Math.cos(a)*18)+'" cy="'+n(25+Math.sin(a)*18)+'" rx="4" ry="1.8" fill="#4fc98f" transform="rotate('+n(a*57.3)+' '+n(24+Math.cos(a)*18)+' '+n(25+Math.sin(a)*18)+')"/>'}}
-  s+='<path d="'+heart(24,25,11+T)+'" fill="url(#aHeal)" stroke="#0b4a37" stroke-width=".8"/>';
-  s+='<path d="M24,'+(19-T*.5)+'v'+(12+T)+'M'+(18-T*.5)+',25h'+(12+T)+'" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>';
-  s+='<ellipse cx="17" cy="18" rx="3" ry="2" fill="#ffffff" opacity=".45"/>';
-  if(T>=2)s+=star(40,8,3,1,4,"#d8fff0")+star(8,38,2.4,.8,4,"#d8fff0");
+cure:function(T){var s="",hs=8+2.6*T;
+  if(T>=2){s+=glow(24,25,14+T*3,"#3fd0a2",.22+T*.04);var k=T*4;for(var i=0;i<k;i++){var a=i/k*6.283;s+='<line x1="'+n(24+Math.cos(a)*(hs+1))+'" y1="'+n(25+Math.sin(a)*(hs+1))+'" x2="'+n(24+Math.cos(a)*(hs+4+T*1.5))+'" y2="'+n(25+Math.sin(a)*(hs+4+T*1.5))+'" stroke="#bfffe6" stroke-width="'+(i%2?1:1.6)+'" stroke-linecap="round" opacity=".8"/>'}}
+  if(T>=3){for(var j=0;j<8;j++){var b=j/8*6.283-1.57,lx=24+Math.cos(b)*(hs+9),ly=25+Math.sin(b)*(hs+9);s+='<ellipse cx="'+n(lx)+'" cy="'+n(ly)+'" rx="4.2" ry="1.9" fill="#4fc98f" stroke="#1d7a52" stroke-width=".5" transform="rotate('+n(b*57.3+90)+' '+n(lx)+' '+n(ly)+')"/>'}}
+  if(T>=4)s+=ring(24,25,hs+14,"#ffd35a",1.4,"3 2",.9);
+  s+='<path d="'+heart(24,25,hs)+'" fill="url(#aHeal)" stroke="#0b4a37" stroke-width=".8"/>';
+  var pw=hs*.5;s+='<path d="M24,'+n(25-pw*.55)+'v'+n(pw*1.1)+'M'+n(24-pw*.55)+',25h'+n(pw*1.1)+'" stroke="#ffffff" stroke-width="'+n(2+T*.6)+'" stroke-linecap="round"/>';
+  s+='<ellipse cx="'+n(24-hs*.6)+'" cy="'+n(25-hs*.55)+'" rx="'+n(hs*.22)+'" ry="'+n(hs*.14)+'" fill="#ffffff" opacity=".5"/>';
+  if(T>=2){var pp=[[6,10],[42,12],[40,40],[8,40],[24,2]].slice(0,T+1);pp.forEach(function(q){s+='<path d="M'+q[0]+','+(q[1]-2.5)+'v5M'+(q[0]-2.5)+','+q[1]+'h5" stroke="#d8fff0" stroke-width="1.6" stroke-linecap="round"/>'})}
   return s},
-flife:function(T){var s="";if(T>=2)s+=glow(24,24,20,"#a08af0",.25);
-  s+='<path d="'+heart(27,23,12)+'" fill="#a08af0" opacity=".35"/>';
-  s+='<path d="'+heart(23,26,11+T)+'" fill="url(#aGhost)" opacity=".92" stroke="#e2d8ff" stroke-width="1" stroke-dasharray="2.5 1.8"/>';
-  s+='<path d="M18,26 l4,4 l8,-9" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
-  if(T>=3)s+=ring(23,26,20,"#c9bcff",1,"1.5 2.5",.8);
+flife:function(T){var s="",hs=8+2.4*T;
+  if(T>=2){s+=glow(24,25,16+T*2.5,"#a08af0",.28);s+='<path d="M24,'+n(25-hs-8)+' L'+n(24+hs+7)+','+n(25-hs-3)+' L'+n(24+hs+7)+','+n(25+2)+' C'+n(24+hs+7)+','+n(25+hs+2)+' '+n(24+6)+','+n(25+hs+7)+' 24,'+n(25+hs+10)+' C'+n(24-6)+','+n(25+hs+7)+' '+n(24-hs-7)+','+n(25+hs+2)+' '+n(24-hs-7)+','+n(25+2)+' L'+n(24-hs-7)+','+n(25-hs-3)+' Z" fill="#a08af0" fill-opacity="'+(T>=3?.28:.12)+'" stroke="#d9ccff" stroke-width="1.3" stroke-dasharray="'+(T>=3?"0":"3 2")+'"/>'}
+  if(T>=3){s+='<path d="M8,40 C4,32 10,28 6,20 M40,40 C44,32 38,28 42,20 M24,4 C20,8 28,10 24,14" stroke="#e2d8ff" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".75"/>'}
+  if(T>=4)s+=ring(24,25,hs+17,"#c9bcff",1.2,"1.5 2.5",.9);
+  s+='<path d="'+heart(27,23,hs*.85)+'" fill="#a08af0" opacity=".3"/>';
+  s+='<path d="'+heart(24,26,hs)+'" fill="url(#aGhost)" opacity=".95" stroke="#e2d8ff" stroke-width="1" stroke-dasharray="'+(T>=2?"0":"2.5 1.8")+'"/>';
+  s+='<path d="M'+n(24-hs*.45)+','+n(26)+' l'+n(hs*.32)+','+n(hs*.32)+' l'+n(hs*.62)+','+n(-hs*.68)+'" stroke="#ffffff" stroke-width="'+n(2+T*.5)+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
   return s},
 sray:function(T){var k=2+T,s="";if(T>=2)s+=glow(14,34,10,"#ff6a2b",.3);
   for(var i=0;i<k;i++){var a=-1.25+i*(1.0/(k-1||1)),ex=n(16+Math.cos(a)*34),ey=n(32+Math.sin(a)*34);
@@ -829,7 +847,7 @@ function empower(){var L=ui.lastDmg;
   var note="Rerolled the "+rr.n+" lowest "+(rr.n>1?"dice":"die")+". It was "+old+". Spent 1 {sp}, so Spellfire Burst is ready.";
   if(L.sp.save)note+=" "+L.sp.save+" save DC "+dcFor(L.sp)+".";
   show({title:L.ttl+" · Empowered",total:o.total,brk:o.brk,note:note,col:"#ffc24a",dcol:ELEM[L.el],el:L.el},dice)}
-function cast(sp){var v=sp.lvl>0?selLvl(sp):null,m=mmOf(sp.id),tm=canMM(sp)&&m.tm&&S.sp>=1?m.tm:null,emp=canMM(sp)&&m.emp;
+function cast(sp,force){if(sp.conc&&S.conc&&S.conc!==sp.name&&!force){concWarn(sp);return}var v=sp.lvl>0?selLvl(sp):null,m=mmOf(sp.id),tm=canMM(sp)&&m.tm&&S.sp>=1?m.tm:null,emp=canMM(sp)&&m.emp;
   if(sp.lvl>0&&v!=="free"&&left(v)<=0){show({title:"No level "+v+" slots left",total:"0",brk:"Spend Sorcery Points to make a slot, or pick another level.",cls:"fumble"});return}
   ui.mm[sp.id]={emp:false,tm:null};ui.pend=canMM(sp)?{id:sp.id,emp:emp,tm:tm}:null;
   mut(function(){if(sp.lvl>0){if(v==="free")S.free[sp.free]--;else{S.used[v]++;ui.flash["slot"+v]=1}}if(tm){S.sp--;S.burst=true;ui.flash.sp=1}afterCast(sp)},
@@ -838,6 +856,7 @@ function cast(sp){var v=sp.lvl>0?selLvl(sp):null,m=mmOf(sp.id),tm=canMM(sp)&&m.t
   castFX(sp,sp.dmg?elOf(sp,{tm:tm}):null);
   if(sp.atk!=null)attack(sp,{tm:tm});else if(sp.dmg)damage(sp);
   else show({title:sp.name,total:"✦",brk:sp.conc?"Concentrating now.":"Cast.",note:TL[sp.id],col:COL[sp.t],actions:sp.util?[{label:"Roll "+sp.util,cls:"hot",keep:1,fn:function(){var o=rollExpr(sp.util);show({title:sp.name+" bonus",total:o.total,brk:o.brk,dcol:COL[sp.t],el:"radiant"},o.dice)}}]:null})}
+function concWarn(sp){modal('<h2>Already concentrating</h2><p>You are concentrating on <b>'+S.conc+'</b>. You can only hold one concentration spell, so casting <b>'+sp.name+'</b> will end '+S.conc+'.</p><div class="row"><button class="btn" data-close>Keep '+S.conc+'</button><button class="btn hot" id="concGo">Cast '+sp.name+' and drop '+S.conc+'</button></div>');$("#concGo").onclick=function(){closeModal();cast(sp,true)}}
 function afterCast(sp){useTok(sp.time);if(sp.conc)S.conc=sp.name}
 function hurt(n,half){if(!n||n<0)return;if(half)n=Math.floor(n/2);var conc=S.conc;
   mut(function(){var t=Math.min(S.temp,n);S.temp-=t;S.hp=Math.max(0,S.hp-(n-t));if(S.hp===0)S.conc=null},"Took "+n+" damage"+(half?" (fire, halved)":""));
@@ -859,21 +878,21 @@ function tweenHP(){var el=$("#hpCur"),from=shownHP,to=S.hp;shownHP=to;if(from===
 function pips(key,res,total,used,extra){var h="",f=ui.flash[key];for(var i=0;i<total;i++){var u=i>=total-used;h+='<button class="pip '+res+(u?" used":"")+(extra&&i<extra?" extra":"")+(f&&(i===total-used||i===total-used-1)?" just":"")+'" data-pip="'+key+'" data-u="'+(u?1:0)+'" aria-label="'+(u?"Restore one":"Spend one")+'">'+rico(res)+'</button>'}return '<div class="pips">'+h+'</div>'}
 function tipAttr(t,tip){return ' data-tt="'+esc(t)+'" data-tip="'+esc(tip)+'"'}
 var TIPS={
-slot1:["Level 1 spell slots {l1}","Spend one {l1} to cast a level 1 spell. Tap a gem to spend or restore it by hand. All slots come back on a long rest."],
-slot2:["Level 2 spell slots {l2}","Spend one {l2} on Scorching Ray or Lesser Restoration, or upcast a level 1 spell for a bigger effect. Back on a long rest."],
-sp:["Sorcery Points {sp}","Your magic fuel, 3 per long rest. Spend {sp} on Metamagic (Empower, Transmute) or turn them into spell slots. Any {sp} you spend on your turn also unlocks a free Spellfire Burst."],
-inn:["Innate Sorcery {inn}","Bonus action, twice per long rest. For 10 rounds your Sorcerer spells get +1 save DC (15) and advantage on attack rolls. The sheet counts the rounds down as you end turns."],
-hd:["Hit Dice {hd}","Spend {hd} on a short rest to heal 1d6 + 2 each. They come back on a long rest."],
-insp:["Heroic Inspiration","The DM hands this out. Spend it to reroll any one die right after you roll it, and keep the new roll."],
-emp:["Empower · 1 {sp}","Reroll up to 4 damage dice. Press it after a damage roll and it rerolls your 4 lowest. You can also turn it on in a spell's options before casting."],
-trans:["Transmute · 1 {sp}","Change a spell's damage type to acid, cold, fire, lightning, poison or thunder. This turns it on for the selected spell, where you pick the element."],
-mk1:["+L1 slot · 2 {sp}","Bonus action. Spend 2 {sp} to make a level 1 slot {l1}. It disappears on a long rest if unused."],
-mk2:["+L2 slot · 3 {sp}","Bonus action. Spend 3 {sp} to make a level 2 slot {l2}. It disappears on a long rest if unused."],
-burn1:["Burn {l1} for 1 {sp}","No action. Trade an unused level 1 slot for 1 Sorcery Point."],
-burn2:["Burn {l2} for 2 {sp}","No action. Trade an unused level 2 slot for 2 Sorcery Points."],
-A:["Action","Your main move each turn: cast a spell, attack, Dash, Dodge, Help, Hide and so on. Casting lights this out automatically."],
-BA:["Bonus action","Only for things that say bonus action: Retrieve, Lesser Restoration, Innate Sorcery or making a spell slot."],
-R:["Reaction","One per round, even on someone else's turn. Tap to open your reactions: Hellish Rebuke and opportunity attacks."]};
+slot1:["Level 1 slots {l1}","* Spend one to cast a level 1 spell\n* Tap a gem to spend or restore it\n* Refills on a long rest"],
+slot2:["Level 2 slots {l2}","* Spend one on a level 2 spell\n* Or upcast a level 1 spell for more power\n* Refills on a long rest"],
+sp:["Sorcery Points {sp}","* Your magic fuel, 3 per long rest\n* Spend on Empower, Transmute or new slots\n* Spending one on your turn unlocks Spellfire Burst"],
+inn:["Innate Sorcery {inn}","* Bonus action, 2 per long rest\n* Lasts 10 rounds\n* +1 spell save DC\n* Advantage on Sorcerer spell attacks"],
+hd:["Hit Dice {hd}","* Spend on a short rest\n* Each heals 1d6 + 2\n* Refills on a long rest"],
+insp:["Heroic Inspiration","* The DM gives this out\n* Spend it to reroll any one die"],
+emp:["Empower · 1 {sp}","* Reroll up to 4 damage dice\n* Tap after a damage roll to reroll your 4 lowest"],
+trans:["Transmute · 1 {sp}","* Swap damage to acid, cold, fire, lightning, poison or thunder\n* Turns it on for the selected spell"],
+mk1:["New level 1 slot","* Bonus action\n* Costs 2 {sp}, gives 1 {l1}\n* Gone after a long rest"],
+mk2:["New level 2 slot","* Bonus action\n* Costs 3 {sp}, gives 1 {l2}\n* Gone after a long rest"],
+burn1:["Burn a level 1 slot","* Free, no action\n* Trade 1 {l1} for 1 {sp}"],
+burn2:["Burn a level 2 slot","* Free, no action\n* Trade 1 {l2} for 2 {sp}"],
+A:["Action","* Cast a spell, attack, Dash, Dodge, Help or Hide\n* Casting uses it automatically"],
+BA:["Bonus action","* Only for things that say bonus action\n* Retrieve, Lesser Restoration, Innate Sorcery, making a slot"],
+R:["Reaction","* One per round, even on other turns\n* Tap to open Hellish Rebuke and opportunity attacks"]};
 function tp(k){return tipAttr(TIPS[k][0],TIPS[k][1])}
 function rhead(k,res,label,count){return '<h2'+tp(k)+'>'+rico(res)+label+' '+eye()+'<em class="num">'+count+'</em></h2>'}
 function render(){
@@ -902,10 +921,10 @@ function render(){
     '<button class="btn ghost" data-act="burn2"'+(left(2)<=0||S.sp>=MAXSP?" disabled":"")+tp("burn2")+'>'+rico("l2")+'→'+rico("sp")+rico("sp")+'</button></div></div>';
   $("#res").innerHTML=h;
   var b="";
-  if(S.conc)b+='<div class="banner conc"'+tipAttr("Concentration","You can hold one concentration spell at a time. Taking damage asks for a CON save (DC 10 or half the damage, whichever is higher). Casting another concentration spell ends this one.")+'>'+ic("ring")+'<span>Concentrating on <b>'+S.conc+'</b></span><div class="sp">'+eye()+'<button class="btn" data-act="concEnd">End</button></div></div>';
-  if(S.burst)b+='<div class="banner burst"'+tipAttr("Spellfire Burst","You spent a Sorcery Point {sp} as part of a spell or bonus action, so your spellfire spills over. Once per turn, pick one free effect. It goes away when you end your turn.")+'>'+ic("sburst")+'<span><b>Spellfire Burst ready</b><small>You spent a Sorcery Point. Pick one free bonus this turn.</small></span><div class="sp">'+eye()+
-    '<button class="btn hot" data-act="bolster"'+tipAttr("Bolstering Flames","You or a creature you can see within 30 ft gains 1d4 + 4 temporary hit points.")+'>Bolstering Flames</button>'+
-    '<button class="btn hot" data-act="radiant"'+tipAttr("Radiant Fire","One creature you can see within 30 ft takes 1d4 fire or radiant damage. No attack roll and no save.")+'>Radiant Fire</button><button class="btn ghost" data-act="burstSkip">Skip</button></div></div>';
+  if(S.conc)b+='<div class="banner conc"'+tipAttr("Concentration","* Only one concentration spell at a time\n* Taking damage asks for a CON save\n* Casting another one ends this one")+'>'+ic("ring")+'<span>Concentrating on <b>'+S.conc+'</b></span><div class="sp">'+eye()+'<button class="btn" data-act="concEnd">End</button></div></div>';
+  if(S.burst)b+='<div class="banner burst"><div class="bhead">'+ic("sburst")+'<span><b>Spellfire Burst ready</b><small>You spent a Sorcery Point '+rico("sp")+', so you get one free bonus this turn. Pick one:</small></span><button class="btn ghost" data-act="burstSkip">Skip</button></div><div class="bopts">'+
+    '<button class="bopt" data-act="bolster" style="--e:#3fd0a2"><span class="bi">'+ART.art("flife",2)+'</span><span><b>Bolstering Flames</b><small>You or an ally within 30 ft gains 1d4 + 4 temp HP.</small></span></button>'+
+    '<button class="bopt" data-act="radiant" style="--e:#ffd35a"><span class="bi">'+ART.art("sflame",2)+'</span><span><b>Radiant Fire</b><small>One creature within 30 ft takes 1d4 fire or radiant damage. No roll to hit.</small></span></button></div></div>';
   $("#banners").innerHTML=b;
   renderHot();renderDetail();ui.flash={}}
 function renderHot(anim){var h="",i=0;GROUPS.forEach(function(G){var list=SPELLS.filter(function(s){return s.lvl===G[0]});if(!list.length)return;
@@ -951,7 +970,7 @@ function renderDetail(swap){var sp=byId(ui.cur)||SPELLS[0],l=sp.lvl>0?castLvl(sp
   var c=sp.dmg&&ELEM[el]?ELEM[el]:COL[sp.t],v=sp.lvl>0?selLvl(sp):null,tier=sp.lvl>0?l-sp.lvl+1:1,up="";
   if(sp.lvl>0){var cc="";
     if(sp.free){var fo=S.free[sp.free]>0;cc+='<button class="slotc mini'+(v==="free"?" on":"")+'" data-sel="free"'+(fo?"":" disabled")+tipAttr("Free use","Once per long rest without a slot. Casts at level "+sp.lvl+".")+'><b>'+ic("star5")+'Free</b><small>'+(fo?(sp.dmg?sp.dmg(sp.lvl):"1 left"):"used")+'</small></button>'}
-    for(var x=sp.lvl;x<=2;x++){var lf=left(x);cc+='<button class="slotc mini'+(v===x?" on":"")+(x>sp.lvl?" upc":"")+'" data-sel="'+x+'"'+(lf>0?"":" disabled")+tipAttr("Level "+x+(x>sp.lvl?" · upcast":""),lf+" slot"+(lf===1?"":"s")+" left."+(x>sp.lvl&&sp.dmg?" Stronger: "+sp.dmg(x).replace(/\+/g," + ")+" instead of "+sp.dmg(sp.lvl).replace(/\+/g," + ")+".":""))+'><b>'+rico("l"+x)+'Level '+x+'</b><small>'+(sp.dmg?sp.dmg(x).replace(/\+/g," + "):lf+" left")+'</small></button>'}
+    for(var x=sp.lvl;x<=2;x++){var lf=left(x);if(!sp.up&&x>sp.lvl&&left(sp.lvl)>0)continue;cc+='<button class="slotc mini'+(v===x?" on":"")+(x>sp.lvl?" upc":"")+'" data-sel="'+x+'"'+(lf>0?"":" disabled")+tipAttr("Level "+x+(x>sp.lvl?" · upcast":""),lf+" slot"+(lf===1?"":"s")+" left."+(x>sp.lvl&&sp.dmg?" Stronger: "+sp.dmg(x).replace(/\+/g," + ")+" instead of "+sp.dmg(sp.lvl).replace(/\+/g," + ")+".":""))+'><b>'+rico("l"+x)+'Level '+x+'</b><small>'+(sp.dmg?sp.dmg(x).replace(/\+/g," + "):lf+" left")+'</small></button>'}
     up='<div class="upcast"><span class="ol">Cast at</span>'+cc+'</div>'}
   $("#detail").innerHTML='<article class="detail card'+(swap?" swap":"")+'" data-id="'+sp.id+'" style="--c:'+c+'"><div class="dico t'+tier+'">'+artFor(sp,sp.lvl===0?cdice():tier,sp.an)+(tier>1?'<span class="tierb">'+(tier===2?"II":tier===3?"III":"IV")+'</span>':'')+'</div><div class="cbody"><h3>'+sp.name+' <span class="tag l">'+tags+'</span>'+(tier>1?' <span class="tag up">Upcast to level '+l+'</span>':'')+(sp.sorc&&S.innateOn&&(sp.atk!=null||sp.save)?' <span class="tag s">Innate boosted</span>':'')+'</h3><div class="dchips">'+ch.join("")+'</div><p class="sum"'+tipAttr(sp.name,sp.sum)+'>'+TL[sp.id]+' '+eye()+'</p>'+(up&&!open?'<div class="castrow">'+up+a+'</div>':up+a)+'</div></article>'}
 
@@ -974,8 +993,9 @@ function closeReact(){$("#rpop").hidden=true}
 document.addEventListener("mousedown",function(e){var p=$("#rpop");if(!p.hidden&&!e.target.closest("#rpop")&&!e.target.closest("#rtok"))closeReact()});
 
 /* ---------- tooltips ---------- */
+function fmtTip(t){var lines=String(t).split("\n"),h="",inList=false;lines.forEach(function(l){if(l.indexOf("* ")===0){if(!inList){h+="<ul>";inList=true}h+="<li>"+rt(l.slice(2))+"</li>"}else{if(inList){h+="</ul>";inList=false}h+="<span>"+rt(l)+"</span>"}});if(inList)h+="</ul>";return h}
 var tipEl=$("#tip"),tipCur=null,tipTimer=0,tipPin=null;
-function tipShow(el){tipEl.innerHTML='<b></b><p></p>';tipEl.querySelector("b").innerHTML=rt(el.getAttribute("data-tt")||"");tipEl.querySelector("p").innerHTML=rt(el.getAttribute("data-tip"));tipEl.hidden=false;
+function tipShow(el){tipEl.innerHTML='<b></b><p></p>';tipEl.querySelector("b").innerHTML=rt(el.getAttribute("data-tt")||"");tipEl.querySelector("p").innerHTML=fmtTip(el.getAttribute("data-tip"));tipEl.hidden=false;
   var b=el.getBoundingClientRect(),tw=tipEl.offsetWidth,th=tipEl.offsetHeight,x=Math.min(innerWidth-tw-8,Math.max(8,b.left+b.width/2-tw/2)),y=b.top-th-8;if(y<8)y=b.bottom+8;
   tipEl.style.left=x+"px";tipEl.style.top=y+"px";tipEl.classList.remove("in");void tipEl.offsetWidth;tipEl.classList.add("in")}
 function tipHide(){tipEl.hidden=true;tipCur=null;if(tipPin){tipPin.classList.remove("on");tipPin=null}}

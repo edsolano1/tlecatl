@@ -825,11 +825,11 @@ function attack(sp,mm){var adv=!!(S.innateOn&&sp.sorc),el=elOf(sp,mm);var p=d20(
 function chaosNote(g){var a=g[0].rolls[0],b=g[0].rolls[1];return a===b?cap(CHAOS[a-1])+" damage. Doubles, so the bolt leaps to a new target within 30 ft.":"Choose "+cap(CHAOS[a-1])+" or "+cap(CHAOS[b-1])+" damage."}
 function damage(sp,alt){if(ui.pendAtk===sp.id){ui.pendAtk=null;setTimeout(renderDetail,0)}var l=sp.lvl>0?castLvl(sp):1,crit=ui.crit===sp.id;ui.crit=null;var o,g=null,note="",acts=[];
   var mm=(ui.pend&&ui.pend.id===sp.id)?ui.pend:null;ui.pend=null;
-  if(!mm&&canMM(sp)){var m0=mmOf(sp.id);if(m0.emp||m0.tm){mm={emp:m0.emp,tm:m0.tm&&S.sp>=1?m0.tm:null};if(mm.tm)spendSP(1,"Transmuted "+sp.name);ui.mm[sp.id]={emp:false,tm:null}}}
+  if(!mm&&canMM(sp)){var m0=mmOf(sp.id);if(m0.emp||m0.tm){mm={emp:m0.emp,tm:m0.tm&&S.sp>=1?m0.tm:null};if(mm.tm)spendSP(1,"Transmuted "+sp.name,sp.time==="R");ui.mm[sp.id]={emp:false,tm:null}}}
   if(sp.special==="chaos"){var r8=[r(8),r(8)];if(crit)r8.push(r(8),r(8));var r6=[];for(var i=0;i<(crit?2*l:l);i++)r6.push(r(6));g=[{s:8,rolls:r8},{s:6,rolls:r6}]}
   else if(sp.special==="burst"){var rs=[],extra=0;for(var k2=0;k2<cdice()*(crit?2:1);k2++)rs.push(r(8));for(var j=0;j<rs.length;j++){if(rs[j]===8&&extra<CHA){extra++;rs.push(r(8))}}g=[{s:8,rolls:rs}];note=extra?"Burst! "+extra+" extra "+(extra>1?"dice":"die")+" from rolling 8s.":""}
   o=g?calc(g,0):rollExpr(alt||sp.dmg(l),crit);
-  var emped=false;if(mm&&mm.emp&&S.sp>=1&&o.dice.length){var old=o.total,rr=rerollLow(o);o=rr.o;emped=true;spendSP(1,"Empowered "+sp.name);note=(note?note+" ":"")+"Empowered: rerolled the "+rr.n+" lowest "+(rr.n>1?"dice":"die")+" (was "+old+") for 1 {sp}."}
+  var emped=false;if(mm&&mm.emp&&S.sp>=1&&o.dice.length){var old=o.total,rr=rerollLow(o);o=rr.o;emped=true;spendSP(1,"Empowered "+sp.name,sp.time==="R");note=(note?note+" ":"")+"Empowered: rerolled the "+rr.n+" lowest "+(rr.n>1?"dice":"die")+" (was "+old+") for 1 {sp}."}
   var el=mm&&mm.tm?mm.tm:sp.special==="chaos"?CHAOS[o.g[0].rolls[0]-1]:elOf(sp,null);
   if(sp.special==="chaos")note=(mm&&mm.tm?"Transmuted to "+mm.tm+". Doubles still leap.":chaosNote(o.g))+(note?" "+note:"");
   else if(mm&&mm.tm)note=(note?note+" ":"")+"Transmuted to "+mm.tm+".";
@@ -843,14 +843,14 @@ function damage(sp,alt){if(ui.pendAtk===sp.id){ui.pendAtk=null;setTimeout(render
   show({title:ttl,total:o.total,brk:o.brk,note:note,cls:crit?"crit":"",actions:acts,col:ELEM[el]||COL[sp.t],dcol:ELEM[el]||COL[sp.t],el:el},o.dice);log(ttl+": "+o.total);save()}
 function empower(){var L=ui.lastDmg;
   if(!L||L.emp){show({title:"Empowered Spell",total:"✦",brk:"Turn on Empower in a spell's options before casting, or press Empower on a damage result.",note:"Costs 1 {sp}. Rerolls your 4 lowest damage dice.",col:"#ffc24a"});return}
-  if(S.sp<1)return;var old=L.o.total,rr=rerollLow(L.o),o=rr.o,dice=[];L.o=o;L.emp=1;o.dice.forEach(function(d){dice.push(d)});spendSP(1,"Empowered "+L.sp.name);
-  var note="Rerolled the "+rr.n+" lowest "+(rr.n>1?"dice":"die")+". It was "+old+". Spent 1 {sp}, so Spellfire Burst is ready.";
+  if(S.sp<1)return;var old=L.o.total,rr=rerollLow(L.o),o=rr.o,dice=[];L.o=o;L.emp=1;o.dice.forEach(function(d){dice.push(d)});spendSP(1,"Empowered "+L.sp.name,L.sp.time==="R");
+  var note="Rerolled the "+rr.n+" lowest "+(rr.n>1?"dice":"die")+". It was "+old+". Spent 1 {sp}"+(L.sp.time==="R"?" (reactions don't trigger Spellfire Burst).":", so Spellfire Burst is ready.");
   if(L.sp.save)note+=" "+L.sp.save+" save DC "+dcFor(L.sp)+".";
   show({title:L.ttl+" · Empowered",total:o.total,brk:o.brk,note:note,col:"#ffc24a",dcol:ELEM[L.el],el:L.el},dice)}
 function cast(sp,force){if(sp.conc&&S.conc&&S.conc!==sp.name&&!force){concWarn(sp);return}var v=sp.lvl>0?selLvl(sp):null,m=mmOf(sp.id),tm=canMM(sp)&&m.tm&&S.sp>=1?m.tm:null,emp=canMM(sp)&&m.emp;
   if(sp.lvl>0&&v!=="free"&&left(v)<=0){show({title:"No level "+v+" slots left",total:"0",brk:"Spend Sorcery Points to make a slot, or pick another level.",cls:"fumble"});return}
   ui.mm[sp.id]={emp:false,tm:null};ui.pend=canMM(sp)?{id:sp.id,emp:emp,tm:tm}:null;
-  mut(function(){if(sp.lvl>0){if(v==="free")S.free[sp.free]--;else{S.used[v]++;ui.flash["slot"+v]=1}}if(tm){S.sp--;S.burst=true;ui.flash.sp=1}afterCast(sp)},
+  mut(function(){if(sp.lvl>0){if(v==="free")S.free[sp.free]--;else{S.used[v]++;ui.flash["slot"+v]=1}}if(tm){S.sp--;if(sp.time!=="R")S.burst=true;ui.flash.sp=1}afterCast(sp)},
     sp.lvl<0?null:"Cast "+sp.name+(v==="free"?" (free use)":v?" with a level "+v+" slot":"")+(tm?", transmuted to "+tm:""));
   if(sp.lvl>0)ui.sel[sp.id]=v==="free"?null:v;
   castFX(sp,sp.dmg?elOf(sp,{tm:tm}):null);
@@ -865,7 +865,7 @@ function hurt(n,half){if(!n||n<0)return;if(half)n=Math.floor(n/2);var conc=S.con
   else if(conc){var dc=Math.max(10,Math.floor(n/2));show({title:"Concentration check",total:"DC "+dc,brk:"Constitution save to hold "+conc+".",actions:[{label:"Roll CON save +4",cls:"hot",keep:1,fn:function(){d20("Concentration save vs DC "+dc,4,{col:ABC.CON[6],actions:[{label:"Failed, drop "+conc,cls:"dmg",fn:function(){mut(function(){S.conc=null},"Lost concentration on "+conc)}}]})}}]})}}
 function heal(n){if(!n||n<0)return;mut(function(){S.hp=Math.min(MAXHP,S.hp+n);S.death={s:0,f:0}},"Healed "+n);bump("mend");vig(1);floatTxt($("#orb"),"+"+n,"#6ff0c6");FX.rise($("#orb"),"#3fd0a2",30)}
 function setTemp(n){if(n==null||n<0)return;mut(function(){S.temp=n},"Temp HP set to "+n);bump("mend");FX.rise($("#orb"),"#3fd0a2",18)}
-function spendSP(n,msg){if(S.sp<n)return false;mut(function(){S.sp-=n;S.burst=true;ui.flash.sp=1},msg);FX.burst($("#res"),"#ffc24a",24,5);return true}
+function spendSP(n,msg,noBurst){if(S.sp<n)return false;mut(function(){S.sp-=n;if(!noBurst)S.burst=true;ui.flash.sp=1},msg);FX.burst($("#res"),"#ffc24a",24,5);return true}
 function deathSave(){var p=r(20);mut(function(){if(p===20){S.hp=1;S.death={s:0,f:0}}else if(p===1)S.death.f=Math.min(3,S.death.f+2);else if(p>=10)S.death.s++;else S.death.f++},"Death save: "+p);
   show({title:"Death save",total:p,brk:p===20?"Back on your feet with 1 HP.":p===1?"Two failures.":p>=10?"Success.":"Failure.",cls:p===20?"crit":p<10?"fumble":"",dcol:"#6b6670"},[{s:20,v:p}])}
 function endTurn(){mut(function(){S.turn={A:1,BA:1,R:1};S.burst=false;S.round++;ui.flash={tokA:1,tokBA:1,tokR:1};if(S.innateOn){S.innRounds--;if(S.innRounds<=0){S.innateOn=false;log("Innate Sorcery faded")}}});FX.burst($("#turn"),"#ffc24a",22,5)}

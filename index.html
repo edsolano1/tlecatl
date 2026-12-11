@@ -6,11 +6,11 @@
 <title>Tlecatl character sheet</title>
 <meta name="claude:search" content="A game style play companion for one D&D character, Tlecatl, a level 3 Tiefling Spellfire Sorcerer, with a game menu for Battle, Magic, Abilities and Traits screens or everything at once. Health orb, turn tokens, unique gem and orb icons for spell slots and sorcery points, metamagic options before casting, elemental particle effects, a hotbar of animated spell icons, ability scores, saves, skills and features with hover tips, and 3D dice that tumble and land on the result. Dark volcanic look like a video game RPG HUD. A streamlined alternative to a D&D Beyond character sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: a one screen game HUD. Main column for vitals, turn, resources and the spell hotbar. Side column for ability scores, skills and features. 3D dice fly over everything. */
 :root{color-scheme:dark;--obsidian:#141016;--basalt:#1f1920;--stone:#2b232b;--line:#43363f;--ash:#a8989c;--bone:#f3e9df;--ember:#ff6a2b;--gold:#ffc24a;--jade:#3fd0a2;--blood:#ff4f5e;--violet:#a48cff;
---display:"Chakra Petch","Trebuchet MS",sans-serif;--body:"Figtree",system-ui,sans-serif}
+--display:"Cinzel","Trajan Pro",Georgia,serif;--body:"Alegreya Sans","Trebuchet MS",system-ui,sans-serif}
 *{box-sizing:border-box}html,body{height:100%}
 body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#2a1a1c 0%,var(--obsidian) 60%) fixed,var(--obsidian);color:var(--bone);font:14px/1.4 var(--body);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
@@ -160,9 +160,8 @@ svg.ri{vertical-align:-3px;stroke-width:1.3;margin:0 1px}
 .banner b{font-family:var(--display)}.banner .sp{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 </style>
 <nav class="gmenu" id="gmenu" aria-label="Sections"></nav>
-<section class="pan" data-v="combat magic all"><div class="turn" id="turn"></div><div id="banners"></div></section>
-<section class="pan minires" id="minires" data-v="combat"></section>
-<section class="pan" data-v="magic all"><h2 class="sh mtitle"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2l8 7-8 13L4 9z"/><path d="M4 9h16"/></svg>Magic and resources</h2><div class="res" id="res"></div></section>
+<section class="pan" data-v="combat all"><div class="turn" id="turn"></div><div id="banners"></div></section>
+<section class="pan" data-v="combat all"><h2 class="sh mtitle"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2l8 7-8 13L4 9z"/><path d="M4 9h16"/></svg>Magic and resources</h2><div class="res" id="res"></div></section>
 
 <style>
 .filters{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
@@ -415,6 +414,86 @@ body:not([data-view="all"]) .mtitle{display:flex}.mtitle{display:none}
 .float{position:fixed;z-index:61;pointer-events:none;font:700 30px var(--display);text-shadow:0 2px 8px #000;animation:floatup 1.1s ease-out forwards}
 @keyframes floatup{0%{transform:translate(-50%,0) scale(.6);opacity:0}15%{transform:translate(-50%,-10px) scale(1.3);opacity:1}100%{transform:translate(-50%,-80px) scale(1);opacity:0}}
 </style>
+<style id="theme">
+/* Game skin: obsidian panels in forged gold frames, filigree corners, angled molten buttons, inventory-slot tiles. */
+:root{--gold2:#c9a24a;--gold3:#7a5a2a;--goldhi:#ffd27a;--panel:linear-gradient(180deg,rgba(34,24,27,.96),rgba(16,11,14,.97));--frame:linear-gradient(135deg,#d9b35a,#5a3d1c 22%,#a07a36 50%,#5a3d1c 78%,#d9b35a)}
+body{background:radial-gradient(1000px 520px at 50% -18%,rgba(255,96,32,.2),transparent 62%),radial-gradient(700px 420px at 100% 105%,rgba(150,24,12,.2),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(90,20,60,.14),transparent 60%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.9%20%200%200%200%200%20.6%20%200%200%200%200%20.5%20%200%200%200%20.07%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E"),#0c090b;font-family:var(--body);font-size:14.5px}
+.pan,.hud,.detail,.result,.sheet,.rpop,.gmenu{position:relative;border:1.5px solid transparent!important;border-radius:4px!important;background:var(--panel) padding-box,var(--frame) border-box!important;box-shadow:0 0 0 1px #000,inset 0 0 0 1px rgba(255,214,140,.07),inset 0 0 40px rgba(0,0,0,.55),0 10px 30px rgba(0,0,0,.45)!important}
+.pan::before,.hud::before,.detail::before,.result::before,.sheet::before,.rpop::before{content:"";position:absolute;inset:-4px;pointer-events:none;z-index:3;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2718%27%20height%3D%2718%27%20viewBox%3D%270%200%2018%2018%27%3E%3Cg%20transform%3D%27%27%3E%3Cpath%20d%3D%27M1.5%2017V6.5L6.5%201.5H17%27%20fill%3D%27none%27%20stroke%3D%27%23d9b35a%27%20stroke-width%3D%271.3%27%2F%3E%3Cpath%20d%3D%27M3.6%2010V6.9l3.3-3.3H10%27%20fill%3D%27none%27%20stroke%3D%27%237a5a2a%27%20stroke-width%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M5%202.4L7.6%205%205%207.6%202.4%205z%27%20fill%3D%27%23ffd27a%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") top left no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2718%27%20height%3D%2718%27%20viewBox%3D%270%200%2018%2018%27%3E%3Cg%20transform%3D%27translate%2818%200%29%20scale%28-1%201%29%27%3E%3Cpath%20d%3D%27M1.5%2017V6.5L6.5%201.5H17%27%20fill%3D%27none%27%20stroke%3D%27%23d9b35a%27%20stroke-width%3D%271.3%27%2F%3E%3Cpath%20d%3D%27M3.6%2010V6.9l3.3-3.3H10%27%20fill%3D%27none%27%20stroke%3D%27%237a5a2a%27%20stroke-width%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M5%202.4L7.6%205%205%207.6%202.4%205z%27%20fill%3D%27%23ffd27a%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") top right no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2718%27%20height%3D%2718%27%20viewBox%3D%270%200%2018%2018%27%3E%3Cg%20transform%3D%27translate%280%2018%29%20scale%281%20-1%29%27%3E%3Cpath%20d%3D%27M1.5%2017V6.5L6.5%201.5H17%27%20fill%3D%27none%27%20stroke%3D%27%23d9b35a%27%20stroke-width%3D%271.3%27%2F%3E%3Cpath%20d%3D%27M3.6%2010V6.9l3.3-3.3H10%27%20fill%3D%27none%27%20stroke%3D%27%237a5a2a%27%20stroke-width%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M5%202.4L7.6%205%205%207.6%202.4%205z%27%20fill%3D%27%23ffd27a%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") bottom left no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2718%27%20height%3D%2718%27%20viewBox%3D%270%200%2018%2018%27%3E%3Cg%20transform%3D%27translate%2818%2018%29%20scale%28-1%20-1%29%27%3E%3Cpath%20d%3D%27M1.5%2017V6.5L6.5%201.5H17%27%20fill%3D%27none%27%20stroke%3D%27%23d9b35a%27%20stroke-width%3D%271.3%27%2F%3E%3Cpath%20d%3D%27M3.6%2010V6.9l3.3-3.3H10%27%20fill%3D%27none%27%20stroke%3D%27%237a5a2a%27%20stroke-width%3D%27.9%27%2F%3E%3Cpath%20d%3D%27M5%202.4L7.6%205%205%207.6%202.4%205z%27%20fill%3D%27%23ffd27a%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") bottom right no-repeat}
+.hud{background:linear-gradient(180deg,rgba(48,28,28,.96),rgba(18,12,14,.97)) padding-box,var(--frame) border-box!important}
+.hud::after{height:3px;opacity:.7}
+.detail{background:linear-gradient(120deg,color-mix(in srgb,var(--c) 16%,#1c1316),#120d10 60%) padding-box,var(--frame) border-box!important}
+.result:not(.idle){background:linear-gradient(120deg,rgba(255,106,43,.12),#120d10 60%) padding-box,var(--frame) border-box!important}
+.result.crit{box-shadow:0 0 0 1px #000,0 0 40px rgba(255,194,74,.55)!important}
+.sh{font:700 12.5px var(--display);letter-spacing:2.2px;color:#e2c27a;text-shadow:0 1px 0 #000}
+.sh svg{color:var(--goldhi)}
+.sh::after{content:"";order:1;flex:1;height:1px;min-width:20px;background:linear-gradient(90deg,var(--gold3),transparent);margin-left:4px}
+.sh .filters,.sh .eye{order:2}
+.idrow h1{font:800 27px var(--display);letter-spacing:1.5px;background:linear-gradient(180deg,#fff0c4,#ffb347 45%,#c4561c);-webkit-background-clip:text;background-clip:text;color:transparent;animation:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
+.idrow .sub{font-family:var(--body);font-size:13px;color:#b8a59c}
+.orb{border:3px solid #24160b;box-shadow:0 0 0 2px #d9b35a,0 0 0 5px #2a1a0c,0 0 0 6px #7a5a2a,0 0 26px rgba(255,79,94,.4),inset 0 0 18px #000}
+.orb.temp{box-shadow:0 0 0 2px #3fd0a2,0 0 0 5px #0c2a22,0 0 0 6px #2a7a62,0 0 26px rgba(63,208,162,.55),inset 0 0 18px #000}
+.btn,.stat,.dchip,.chip,.tok,.slotc,.opt,.elc,.rowb,.ab button,.frow,.seg,.cond,.mr,.bopt,.rcard,.rbox,.hpctl input,.die{border-radius:3px!important}
+.btn{background:linear-gradient(180deg,#30232a,#191216);border:1px solid #5a4128;box-shadow:inset 0 1px 0 rgba(255,220,160,.12),inset 0 -2px 0 rgba(0,0,0,.45);font-family:var(--body);font-weight:700;font-size:13px;letter-spacing:.2px}
+.btn:hover{border-color:var(--gold2);background:linear-gradient(180deg,#3a2a30,#1f161a);box-shadow:inset 0 1px 0 rgba(255,220,160,.16),0 0 14px rgba(201,162,74,.3)}
+.btn.hot{background:linear-gradient(180deg,#ffc27a,#f0662a 45%,#a8300f);border:0;color:#2a0b03;text-shadow:0 1px 0 rgba(255,225,190,.45);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);padding-left:16px;padding-right:16px}
+.btn.hot:hover{background:linear-gradient(180deg,#ffd49a,#ff7a3a 45%,#c0380f)}
+.btn.big{font:700 14px var(--display);letter-spacing:1px;padding:9px 24px}
+.btn.dmg{border-color:#7a2a35}.btn.heal{border-color:#1f6b55}
+.stat{background:linear-gradient(180deg,#221719,#140e10);border-color:#4a3526;font-family:var(--body)}
+.stat b{font-family:var(--display);font-size:16px}
+.gmenu{padding:5px!important}
+.gm{font:700 12.5px var(--display);letter-spacing:1.8px;color:#a8958c;border-radius:2px}
+.gm.on{color:#fff6e0;text-shadow:0 0 10px rgba(255,150,60,.8)}
+.gmink{border-radius:2px;background:linear-gradient(180deg,rgba(255,120,40,.35),rgba(120,30,10,.25));box-shadow:inset 0 0 0 1px var(--goldhi),inset 0 -2px 0 rgba(255,140,60,.8),0 0 22px rgba(255,106,43,.45)}
+.gm kbd{border-color:var(--gold3);color:#b89a6a;border-radius:2px}
+.tok{font-family:var(--display);letter-spacing:1px;background:linear-gradient(180deg,#231819,#130d0f);border-color:#4a3526}
+.rbox{background:linear-gradient(180deg,#1f1618,#120d0f);border-color:#4a3526;box-shadow:inset 0 0 18px rgba(0,0,0,.5)}
+.rbox h2{font-family:var(--display);letter-spacing:1.4px;color:#cdb07a}
+.tile{border-radius:3px;border:1px solid #6a4c2c;background:#0e0a0c;box-shadow:inset 0 0 0 1px #000,inset 0 0 12px rgba(0,0,0,.9)}
+.tile::after{inset:2px;border-radius:2px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c) 26%,#1c1316),#0d090b 78%);box-shadow:inset 0 0 0 1px rgba(255,214,140,.08)}
+.tile{width:57px!important;height:56px!important}.tile .tl{font-family:var(--body);font-weight:700;font-size:9.6px;letter-spacing:-.1px;hyphens:manual;overflow-wrap:normal;word-break:normal}
+.tile:hover{border-color:var(--goldhi)}
+.tile.sel{border-color:var(--goldhi);box-shadow:0 0 0 1px var(--goldhi),0 0 22px color-mix(in srgb,var(--c) 60%,transparent)}
+.hg{border-top-color:rgba(122,90,42,.35)}
+.hgl{font-family:var(--display);letter-spacing:1.6px;color:#b89a6a}.hgl b{color:#e2c27a}
+.detail h3{font:700 19px var(--display);letter-spacing:.8px;color:#fff0d6}
+.dchip{font:700 12.5px var(--body);background:rgba(0,0,0,.35);border-color:#4a3526}
+.tag{border-radius:2px;font-family:var(--display);letter-spacing:1px}
+.sum{font-size:13.5px;font-style:italic;color:#d6c4bb}
+.ol,.mini-h{font-family:var(--display)!important;letter-spacing:1.6px;color:#b89a6a!important}
+.slotc{background:linear-gradient(180deg,#221719,#120d0f)}.slotc b{font-family:var(--display);letter-spacing:.6px}
+.slotc.on{background:linear-gradient(180deg,rgba(255,194,74,.28),rgba(120,60,10,.15))}
+.dico{border-radius:4px!important;border:1.5px solid var(--goldhi)!important;background:radial-gradient(circle,color-mix(in srgb,var(--c) 40%,#1a1114),#0c080a 75%)!important;box-shadow:0 0 0 1px #000,0 0 22px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 12px rgba(0,0,0,.8)!important}
+.dx{position:absolute;top:7px;right:8px;z-index:4;width:26px;height:26px;display:grid;place-items:center;border:1px solid #5a4128;border-radius:3px;background:linear-gradient(180deg,#30232a,#191216);color:#cdb07a;font-size:14px;transition:all .15s}
+.dx:hover{border-color:var(--goldhi);color:#fff;box-shadow:0 0 12px rgba(255,194,74,.4)}
+.detail.closing{animation:dclose .18s ease-in forwards}
+@keyframes dclose{to{opacity:0;transform:translateY(8px) scale(.98)}}
+.detail h3{padding-right:30px}
+.result .ttl{font-family:var(--display);letter-spacing:.6px}
+.result.idle{display:none!important}
+.ab .chk{background:radial-gradient(circle at 50% 20%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),linear-gradient(180deg,#221719,#120d0f)!important;border-color:#4a3526!important}
+.ab .chk b{font-family:var(--display)}
+.ab .sv{background:linear-gradient(180deg,#1d1517,#110c0e)!important}
+.rowb{background:linear-gradient(180deg,#1f1618,#130e10);border-color:#3e2c22;font-family:var(--body);font-weight:500;font-size:13.5px}
+.rowb b{font-family:var(--display)}
+.rowb.p{border-color:#7a5a2a}
+.frow{background:linear-gradient(180deg,#1f1618,#130e10)}
+.fn b{font-family:var(--display)!important;letter-spacing:.4px}
+.tip{border-radius:3px;border:1px solid var(--gold2);background:linear-gradient(180deg,#2a1d20,#150f12);font-family:var(--body);font-size:13.5px;box-shadow:0 0 0 1px #000,0 12px 30px rgba(0,0,0,.7),0 0 18px rgba(201,162,74,.2)}
+.tip b{font-family:var(--display);letter-spacing:.8px;color:var(--goldhi)}
+.tray{background:linear-gradient(180deg,#1e1517,#0b0809);border-top:1px solid var(--gold3);box-shadow:0 -1px 0 #000,0 -12px 30px rgba(0,0,0,.6)}
+.die svg{fill:#1e1518;color:#6a4c2c}
+.banner.burst{background:linear-gradient(180deg,rgba(80,40,10,.55),rgba(30,18,8,.7));border:1px solid var(--gold2);border-radius:3px}
+.banner.conc{border-radius:3px}
+.bopt{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.45))}.bopt b{font-family:var(--display);letter-spacing:.6px}
+.sheet h2{font-family:var(--display);letter-spacing:1px;color:#ffe0a8}
+.rph b,.rcb b{font-family:var(--display);letter-spacing:.6px}
+.chip.on{background:linear-gradient(180deg,#ffe2a8,#d9a24a);color:#2a1505;border-color:#ffe2a8}
+.lvlb{font-family:var(--display)}
+.mtitle{margin-bottom:8px}
+@media (max-width:640px){.gm{font-size:8.6px!important;letter-spacing:.6px!important;padding:6px 0!important}.gmenu{grid-template-columns:repeat(4,1fr)!important}}
+</style>
 <footer class="tray"><div class="in" id="tray"></div></footer>
 <div class="tip" id="tip" hidden></div>
 <div class="rpop" id="rpop" hidden role="dialog" aria-label="Reactions"></div>
@@ -463,6 +542,7 @@ die:'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 8l-5 8h10z" fill="none" op
 star5:'<path d="M12 2.5l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.9z" fill="currentColor"/>',
 star:'<path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z" fill="currentColor"/>',
 ring:'<circle cx="12" cy="12" r="8" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
 eye:'<path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/>',
 shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',
 bolt:'<path d="M13 2L5 13h5l-2 9 9-12h-5z"/>',feet:'<path d="M5 6l6 6-6 6M13 6l6 6-6 6"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
@@ -506,7 +586,7 @@ var SPELLS=[
 {id:"firebolt",name:"Fire Bolt",lvl:0,time:"A",range:"120 ft",atk:HIT,dmg:function(){return cdice()+"d10"},dtype:"fire",el:"fire",t:"fire",an:"a-flick",sum:"Tiefling legacy cantrip. Lights unattended flammable objects."},
 {id:"sflame",name:"Sacred Flame",lvl:0,time:"A",range:"60 ft",save:"DEX",dmg:function(){return cdice()+"d8"},dtype:"radiant",el:"radiant",t:"radiant",an:"a-flick",sum:"Dexterity save or take the damage. Cover does not help the target. From Magic Initiate."},
 {id:"bward",name:"Blade Ward",lvl:0,time:"A",range:"Self",sorc:1,conc:1,t:"ward",an:"a-pulse",sum:"For 1 minute, any creature that attacks you subtracts 1d4 from its attack roll."},
-{id:"guidance",name:"Guidance",lvl:0,time:"A",range:"Touch",conc:1,el:"radiant",t:"radiant",an:"a-bob",sum:"Pick a skill. For 1 minute the target adds 1d4 to checks with that skill. From Magic Initiate.",util:"1d4"},
+{id:"guidance",name:"Guidance",short:"Guid&shy;ance",lvl:0,time:"A",range:"Touch",conc:1,el:"radiant",t:"radiant",an:"a-bob",sum:"Pick a skill. For 1 minute the target adds 1d4 to checks with that skill. From Magic Initiate.",util:"1d4"},
 {id:"cflames",name:"Control Flames",lvl:0,time:"A",range:"60 ft",sorc:1,t:"fire",an:"a-spin",sum:"Shape a nonmagical fire that fits in a 5 foot cube. Spread it, snuff it, change its brightness or color, or make simple shapes for up to an hour."},
 {id:"thaum",name:"Thaumaturgy",short:"Thauma&shy;turgy",lvl:0,time:"A",range:"30 ft",t:"arcane",an:"a-pulse",sum:"A minor wonder for up to 1 minute. Booming voice, flickering flames, tremors, strange sounds, doors flying open or changed eyes."},
 {id:"retrieve",name:"Retrieve",lvl:0,time:"BA",range:"15 ft",sorc:1,t:"arcane",an:"a-bob",sum:"An object of 10 pounds or less that nobody is wearing or carrying flies to your open hand."},
@@ -517,7 +597,7 @@ var SPELLS=[
 {id:"flife",name:"False Life",lvl:1,time:"A",range:"Self",sorc:1,tmp:1,dmg:function(l){return "2d4+"+(4+5*(l-1))},dtype:"temp HP",el:"heal",up:1,t:"heal",an:"a-bob",sum:"Gain temporary hit points. They do not stack with other temp HP."},
 {id:"dmagic",name:"Detect Magic",lvl:1,time:"A",range:"Self, 30 ft",sorc:1,conc:1,ritual:1,t:"arcane",an:"a-bob",sum:"For 10 minutes you sense magic within 30 ft and can use an action to see its aura and school. Cast it as a ritual in 10 extra minutes to keep the slot."},
 {id:"rebuke",name:"Hellish Rebuke",lvl:1,time:"R",range:"60 ft",save:"DEX",half:1,dmg:function(l){return (2+l-1)+"d10"},dtype:"fire",el:"fire",up:1,free:"rebuke",t:"fire",an:"a-flick",sum:"When a creature you can see within 60 ft damages you. Dexterity save, half damage on a success. One free casting per long rest from your infernal legacy."},
-{id:"sray",name:"Scorching Ray",lvl:2,time:"A",range:"120 ft",sorc:1,atk:HIT,dmg:function(){return "2d6"},dtype:"fire per ray",el:"fire",t:"fire",an:"a-pulse",sum:"Three rays. Roll a separate attack for each and aim them at one target or several."},
+{id:"sray",name:"Scorching Ray",short:"Scorch&shy;ing Ray",lvl:2,time:"A",range:"120 ft",sorc:1,atk:HIT,dmg:function(){return "2d6"},dtype:"fire per ray",el:"fire",t:"fire",an:"a-pulse",sum:"Three rays. Roll a separate attack for each and aim them at one target or several."},
 {id:"lresto",name:"Lesser Restoration",short:"Lesser Restore",lvl:2,time:"BA",range:"Touch",sorc:1,t:"heal",an:"a-bob",sum:"End one condition on a creature: Blinded, Deafened, Paralyzed or Poisoned."}
 ];
 var GROUPS=[[-1,"Weapons"],[0,"Cantrips"],[1,"Level 1"],[2,"Level 2"]];
@@ -673,7 +753,7 @@ function baseTier(sp){return sp.lvl===0?cdice():1}
 (function(){var d=document.querySelector("svg defs");if(d)d.insertAdjacentHTML("beforeend",ART.defs)})();
 /* ---------- state ---------- */
 function fresh(){return {charLvl:3,hp:20,temp:1,used:{1:0,2:0},extra:{1:0,2:0},sp:3,innate:2,innateOn:false,innRounds:0,free:{rebuke:1,cure:0},hd:3,insp:false,conc:null,burst:false,conds:[],death:{s:0,f:0},turn:{A:1,BA:1,R:1},round:1,log:[]}}
-var S=fresh(), hist=[], ui={casting:null,pendAtk:null,grip:"one",f:"all",cur:"sburst",sel:{},mode:"n",crit:null,flash:{},lastDmg:null,d3:true,mm:{},pend:null,bel:"fire"};
+var S=fresh(), hist=[], ui={casting:null,pendAtk:null,grip:"one",f:"all",cur:null,sel:{},mode:"n",crit:null,flash:{},lastDmg:null,d3:true,mm:{},pend:null,bel:"fire"};
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw),d=fresh();for(var k in d)if(o[k]===undefined)o[k]=d[k];S=o}}catch(e){}
 try{ui.d3=localStorage.getItem("tlecatl-d3")!=="off";ui.bel=localStorage.getItem("tlecatl-bel")||"fire"}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -820,7 +900,7 @@ function d20(label,mod,opt){opt=opt||{};var mode=ui.mode,why="";
   show({title:label,total:pick+mod,brk:brk,note:note.filter(Boolean).join(" · "),cls:cls,actions:opt.actions,col:opt.col,dcol:opt.col,el:opt.el},mode==="n"?[{s:20,v:a}]:[{s:20,v:a},{s:20,v:b}]);
   log(label+": "+(pick+mod)+" ("+brk+")");save();return pick}
 var rollTok=0;
-function idle(){rollTok++;var el=$("#result");el.className="result idle";el.innerHTML='<div class="dwrap">'+ic("die")+'<div class="tot">20</div></div><div class="txt"><div class="ttl">Ready to roll <span style=\"font:500 11.5px var(--body);color:var(--ash)\">· results land here</span></div><div class="brk">Cast from the hotbar, tap an ability or skill, or throw a die from the tray. Results land here.</div></div>'}
+function idle(){rollTok++;var el=$("#result");el.className="result idle";if(false)el.innerHTML='<div class="dwrap">'+ic("die")+'<div class="tot">20</div></div><div class="txt"><div class="ttl">Ready to roll <span style=\"font:500 11.5px var(--body);color:var(--ash)\">· results land here</span></div><div class="brk">Cast from the hotbar, tap an ability or skill, or throw a die from the tray. Results land here.</div></div>'}
 function show(o,dice){var my=++rollTok,el=$("#result"),use3d=!!(dice&&dice.length&&ui.d3&&Dice);
   el.innerHTML='<div class="dwrap">'+ic("die")+'<div class="tot" id="tot"></div></div><div class="txt"><div class="ttl"></div><div class="brk"></div><div class="note"></div><div class="acts" id="ract"></div></div><button class="x" aria-label="Close result" id="rx">×</button>';
   el.querySelector(".ttl").textContent=o.title;$("#rx").onclick=idle;
@@ -976,7 +1056,7 @@ function castPanel(sp){var v=sp.lvl>0?selLvl(sp):null,mm=mmOf(sp.id),cost=(mm.em
   var ok=sp.lvl<=0||canCast(sp);
   h+='</div><div class="pfoot"><button class="btn ghost" data-cast="cancel">Cancel</button><button class="btn hot big" data-cast="go"'+(ok?"":" disabled")+'>'+ic(sp.id)+(sp.lvl<0?"Attack":"Cast")+(castCost(sp)?' <span class="costv">'+castCost(sp)+'</span>':"")+'</button></div>';
   return '<div class="cpanel">'+h+'</div>'}
-function renderDetail(swap){var sp=byId(ui.cur)||SPELLS[0],l=sp.lvl>0?castLvl(sp):1,mm=mmOf(sp.id),el=elOf(sp,mm),open=ui.casting===sp.id,ch=[];
+function renderDetail(swap){if(!ui.cur||!byId(ui.cur)){$("#detail").innerHTML="";return}var sp=byId(ui.cur)||SPELLS[0],l=sp.lvl>0?castLvl(sp):1,mm=mmOf(sp.id),el=elOf(sp,mm),open=ui.casting===sp.id,ch=[];
   ch.push('<span class="dchip">'+ic(sp.time,sp.time)+TSHORT[sp.time]+'</span>');
   ch.push('<span class="dchip">'+ic("feet")+sp.range.replace("Melee or thrown ","")+'</span>');
   if(sp.atk!=null)ch.push('<span class="dchip">'+ic("target")+sign(sp.atk)+(S.innateOn&&sp.sorc?" adv":"")+'</span>');
@@ -994,7 +1074,7 @@ function renderDetail(swap){var sp=byId(ui.cur)||SPELLS[0],l=sp.lvl>0?castLvl(sp
     if(sp.free){var fo=S.free[sp.free]>0;cc+='<button class="slotc mini'+(v==="free"?" on":"")+'" data-sel="free"'+(fo?"":" disabled")+tipAttr("Free use","Once per long rest without a slot. Casts at level "+sp.lvl+".")+'><b>'+ic("star5")+'Free</b><small>'+(fo?(sp.dmg?sp.dmg(sp.lvl):"1 left"):"used")+'</small></button>'}
     for(var x=sp.lvl;x<=2;x++){var lf=left(x);if(!sp.up&&x>sp.lvl&&left(sp.lvl)>0)continue;cc+='<button class="slotc mini'+(v===x?" on":"")+(x>sp.lvl?" upc":"")+'" data-sel="'+x+'"'+(lf>0?"":" disabled")+tipAttr("Level "+x+(x>sp.lvl?" · upcast":""),lf+" slot"+(lf===1?"":"s")+" left."+(x>sp.lvl&&sp.dmg?" Stronger: "+sp.dmg(x).replace(/\+/g," + ")+" instead of "+sp.dmg(sp.lvl).replace(/\+/g," + ")+".":""))+'><b>'+rico("l"+x)+'Level '+x+'</b><small>'+(sp.dmg?sp.dmg(x).replace(/\+/g," + "):lf+" left")+'</small></button>'}
     up='<div class="upcast"><span class="ol">Cast at</span>'+cc+'</div>'}
-  $("#detail").innerHTML='<article class="detail card'+(swap?" swap":"")+'" data-id="'+sp.id+'" style="--c:'+c+'"><div class="dico t'+tier+'">'+artFor(sp,sp.lvl===0?cdice():tier,sp.an)+(tier>1?'<span class="tierb">'+(tier===2?"II":tier===3?"III":"IV")+'</span>':'')+'</div><div class="cbody"><h3>'+sp.name+' <span class="tag l">'+tags+'</span>'+(tier>1?' <span class="tag up">Upcast to level '+l+'</span>':'')+(sp.sorc&&S.innateOn&&(sp.atk!=null||sp.save)?' <span class="tag s">Innate boosted</span>':'')+'</h3><div class="dchips">'+ch.join("")+'</div><p class="sum"'+tipAttr(sp.name,sp.sum)+'>'+TL[sp.id]+' '+eye()+'</p>'+(up&&!open?'<div class="castrow">'+up+a+'</div>':up+a)+'</div></article>'}
+  $("#detail").innerHTML='<article class="detail card'+(swap?" swap":"")+'" data-id="'+sp.id+'" style="--c:'+c+'"><button class="dx" data-act="closeDetail" aria-label="Close spell">'+ic("x")+'</button><div class="dico t'+tier+'">'+artFor(sp,sp.lvl===0?cdice():tier,sp.an)+(tier>1?'<span class="tierb">'+(tier===2?"II":tier===3?"III":"IV")+'</span>':'')+'</div><div class="cbody"><h3>'+sp.name+' <span class="tag l">'+tags+'</span>'+(tier>1?' <span class="tag up">Upcast to level '+l+'</span>':'')+(sp.sorc&&S.innateOn&&(sp.atk!=null||sp.save)?' <span class="tag s">Innate boosted</span>':'')+'</h3><div class="dchips">'+ch.join("")+'</div><p class="sum"'+tipAttr(sp.name,sp.sum)+'>'+TL[sp.id]+' '+eye()+'</p>'+(up&&!open?'<div class="castrow">'+up+a+'</div>':up+a)+'</div></article>'}
 
 function renderStatic(){
   $("#filters").innerHTML='<button class="chip on" data-f="all">All</button><button class="chip" data-f="A">'+ic("A","A")+'Action</button><button class="chip" data-f="BA">'+ic("BA","BA")+'Bonus</button><button class="chip" data-f="R">'+ic("R","R")+'Reaction</button>';
@@ -1014,8 +1094,11 @@ function openReact(){var p=$("#rpop"),rb=byId("rebuke"),h='<div class="rph"><b>'
 function closeReact(){$("#rpop").hidden=true}
 document.addEventListener("mousedown",function(e){var p=$("#rpop");if(!p.hidden&&!e.target.closest("#rpop")&&!e.target.closest("#rtok"))closeReact()});
 
+function closeDetail(){if(!ui.cur)return;var c=document.querySelector(".detail");ui.cur=null;ui.casting=null;Array.prototype.forEach.call(document.querySelectorAll(".tile.sel"),function(x){x.classList.remove("sel")});
+  if(c&&!RM){c.classList.add("closing");setTimeout(renderDetail,180)}else renderDetail()}
+document.addEventListener("mousedown",function(e){if(!ui.cur)return;if(e.target.closest(".detail,.tile,#result,#res,#rpop,.tip,#overlay,.tray,#gmenu,.banner"))return;closeDetail()});
 /* ---------- game menu ---------- */
-var VIEWS=[["combat","Battle",function(){return ic("sburst")}],["magic","Magic",function(){return rico("sp")}],["checks","Abilities",function(){return ic("cha")}],["traits","Traits",function(){return ic("book")}],["all","Show all",function(){return '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'}]];
+var VIEWS=[["combat","Battle",function(){return ic("sburst")}],["checks","Abilities",function(){return ic("cha")}],["traits","Traits",function(){return ic("book")}],["all","Show all",function(){return '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'}]];
 function vIdx(v){for(var i=0;i<VIEWS.length;i++)if(VIEWS[i][0]===v)return i;return 0}
 function renderMenu(){var m=$("#gmenu");m.innerHTML='<span class="gmink" id="gmink"></span>'+VIEWS.map(function(V,i){return '<button class="gm'+(ui.view===V[0]?" on":"")+'" data-view="'+V[0]+'">'+V[2]()+V[1]+'<kbd>'+(i+1)+'</kbd></button>'}).join("");placeInk()}
 function placeInk(){var on=document.querySelector(".gm.on"),k=$("#gmink");if(on&&k){k.style.left=on.offsetLeft+"px";k.style.width=on.offsetWidth+"px"}}
@@ -1052,7 +1135,7 @@ document.addEventListener("click",function(e){
   if(tipPin)tipHide();
   var t=e.target.closest("button");if(!t)return;var d=t.dataset;tipEl.hidden=true;clearTimeout(tipTimer);
   if(d.view){setView(d.view);return}
-  if(d.tile){if(ui.cur!==d.tile)ui.casting=null;ui.cur=d.tile;Array.prototype.forEach.call(document.querySelectorAll(".tile"),function(x){x.classList.toggle("sel",x===t)});renderDetail(1);FX.burst(t,COL[byId(d.tile).t],8,3);return}
+  if(d.tile){if(ui.cur===d.tile){closeDetail();return}ui.casting=null;ui.cur=d.tile;Array.prototype.forEach.call(document.querySelectorAll(".tile"),function(x){x.classList.toggle("sel",x===t)});renderDetail(1);FX.burst(t,COL[byId(d.tile).t],8,3);return}
   if(d.roll){var p=d.roll.split("|");d20(p[0],+p[1],{col:p[2]});return}
   if(d.die){var n=+d.die,v,dice;if(n===100){var a=r(10),c=r(10);v=((a%10)*10+(c%10))||100;dice=[{s:10,v:a},{s:10,v:c}]}else{v=r(n);dice=[{s:n,v:v}]}
     show({title:"d"+n,total:v,brk:n===100?"Tens and ones":"",cls:n===20?(v===20?"crit":v===1?"fumble":""):""},dice);log("d"+n+": "+v);save();return}
@@ -1079,11 +1162,12 @@ document.addEventListener("click",function(e){
     else if(d.cast==="util"){var o=rollExpr(sp.util);show({title:sp.name,total:o.total,brk:o.brk,col:COL[sp.t],dcol:COL[sp.t],el:"radiant"},o.dice)}return}
   if(d.grip){ui.grip=d.grip;renderDetail();return}
   var a2=d.act;if(!a2)return;
+  if(a2==="closeDetail"){closeDetail();return}
   if(a2==="endTurn")endTurn();
   else if(a2==="round1"){mut(function(){S.round=1;S.turn={A:1,BA:1,R:1}})}
   else if(a2==="burn1"||a2==="burn2"){var l2=+a2.slice(4);mut(function(){S.used[l2]++;S.sp=Math.min(MAXSP,S.sp+l2);ui.flash.sp=1;ui.flash["slot"+l2]=1},"Burned a level "+l2+" slot for Sorcery Points");FX.burst(t,"#ff6a2b",24,5)}
   else if(a2==="emp")empower();
-  else if(a2==="trans"){var cs=byId(ui.cur);if(canTM(cs)){var mt=mmOf(cs.id);if(!mt.tm)mt.tm=TMEL.filter(function(x){return x!==cs.el})[1];renderDetail(1)}
+  else if(a2==="trans"){var cs=byId(ui.cur);if(cs&&canTM(cs)){var mt=mmOf(cs.id);if(!mt.tm)mt.tm=TMEL.filter(function(x){return x!==cs.el})[1];renderDetail(1)}
     else show({title:"Transmuted Spell",total:"✦",brk:"Select a spell that deals acid, cold, fire, lightning, poison or thunder damage, then turn on Transmute in its options.",note:"Costs 1 {sp} when you cast.",col:"#ffc24a"})}
   else if(a2==="mk1"||a2==="mk2"){var lv=+a2.slice(2),cost=lv+1;if(S.sp>=cost){mut(function(){S.sp-=cost;S.extra[lv]++;S.burst=true;useTok("BA");ui.flash.sp=1;ui.flash["slot"+lv]=1},"Made a level "+lv+" slot (bonus action)");FX.burst(t,"#ffc24a",30,6)}}
   else if(a2==="innOn")innOn();
@@ -1098,7 +1182,7 @@ $("#amt").addEventListener("keydown",function(e){if(e.key==="Enter")document.que
 function modal(html){$("#sheet").innerHTML=html;$("#overlay").hidden=false}
 function closeModal(){$("#overlay").hidden=true}
 $("#overlay").addEventListener("click",function(e){if(e.target.id==="overlay"||e.target.dataset.close!=null)closeModal()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeModal();tipHide();closeReact()}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(!$("#overlay").hidden||!$("#rpop").hidden){closeModal();closeReact()}else closeDetail();tipHide()}});
 renderStatic();
 $("#undo").onclick=function(){if(!hist.length)return;S=JSON.parse(hist.pop());save();render()};
 $("#d3Btn").onclick=function(){ui.d3=!ui.d3;try{localStorage.setItem("tlecatl-d3",ui.d3?"on":"off")}catch(e){}this.textContent="3D dice "+(ui.d3?"on":"off")};
@@ -1115,7 +1199,7 @@ $("#lvlBtn").onclick=lvlModal;lvlUI();
 $("#longRest").onclick=function(){modal('<h2>Long rest</h2><p>Back to full HP with all spell slots, Sorcery Points, Innate Sorcery, free castings and Hit Dice. Temp HP, made slots and concentration end.</p><div class="row"><button class="btn hot" id="lrGo">Take the long rest</button><button class="btn" data-close>Cancel</button></div>');
   $("#lrGo").onclick=function(){closeModal();mut(function(){var keep={log:S.log,insp:S.insp,conds:S.conds,charLvl:S.charLvl};S=fresh();S.charLvl=keep.charLvl;S.temp=0;S.free.cure=1;S.log=keep.log;S.insp=keep.insp;S.conds=keep.conds;ui.flash={slot1:1,slot2:1,sp:1,innate:1,hd:1}},"Long rest");var d=document.createElement("div");d.className="dawn";document.body.appendChild(d);setTimeout(function(){d.remove()},1600);FX.rain("#ffc24a");renderHot(1)}};
 
-var sv="combat";try{sv=localStorage.getItem("tlecatl-view")||"combat"}catch(e){}ui.view=sv;renderMenu();setView(sv,true);
+var sv="combat";try{sv=localStorage.getItem("tlecatl-view")||"combat"}catch(e){}if(["combat","checks","traits","all"].indexOf(sv)<0)sv="combat";ui.view=sv;renderMenu();setView(sv,true);
 $("#hpCur").textContent=S.hp;idle();render();renderHot(1);setTimeout(placeInk,300);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeInk);
 })();
 </script>

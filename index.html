@@ -492,6 +492,8 @@ body{background:radial-gradient(1000px 520px at 50% -18%,rgba(255,96,32,.2),tran
 .chip.on{background:linear-gradient(180deg,#ffe2a8,#d9a24a);color:#2a1505;border-color:#ffe2a8}
 .lvlb{font-family:var(--display)}
 .mtitle{margin-bottom:8px}
+.zoomc button{min-width:34px;font-family:var(--display);font-weight:700}
+.rpop{position:fixed!important}
 @media (max-width:640px){.gm{font-size:8.6px!important;letter-spacing:.6px!important;padding:6px 0!important}.gmenu{grid-template-columns:repeat(4,1fr)!important}}
 </style>
 <footer class="tray"><div class="in" id="tray"></div></footer>
@@ -1081,7 +1083,7 @@ function renderStatic(){
   $("#abil").innerHTML=AB.map(function(a){return '<div class="ab" style="--c:'+a[6]+'"><button class="chk" data-roll="'+a[1]+' check|'+a[3]+'|'+a[6]+'"'+tipAttr(a[1]+" "+a[2],"Tap to roll a "+a[1]+" check.")+'><span class="abh">'+ic(a[7])+a[0]+'<small>'+a[2]+'</small></span><b>'+sign(a[3])+'</b></button><button class="sv'+(a[5]?" p":"")+'" data-roll="'+a[1]+' save|'+a[4]+'|'+a[6]+'"'+tipAttr(a[1]+" save","Tap to roll a "+a[1]+" saving throw."+(a[5]?" You are proficient.":""))+'>'+ic("shield")+'Save <b>'+sign(a[4])+'</b></button></div>'}).join("");
   $("#skl").innerHTML=SKILLS.map(function(s){var a=ABC[s[1]];return '<button class="rowb'+(s[3]?" p":"")+'" data-roll="'+s[0]+'|'+s[2]+'|'+a[6]+'" title="'+s[0]+' ('+a[1]+')"><svg class="ic" viewBox="0 0 24 24" style="color:'+a[6]+'">'+ICO[a[7]]+'</svg><span>'+s[0]+'</span><b>'+sign(s[2])+'</b></button>'}).join("");
   $("#feats").innerHTML=FEATS.map(function(f){return '<div class="frow" style="--c:'+COL[f.t]+'"'+tipAttr(f.n,f.d)+'><span class="fic">'+ic(f.i,f.an)+'</span><span class="fn"><b>'+f.n+'</b><small>'+f.src+'</small></span>'+eye()+'</div>'}).join("");
-  $("#tray").innerHTML=[4,6,8,10,12,20,100].map(function(n){return '<button class="die" data-die="'+n+'" aria-label="Roll d'+n+'">'+ic("die")+'<span>'+n+'</span></button>'}).join("")+'<div class="sp"><div class="seg" id="mode"'+tipAttr("Advantage","Applies to every d20 roll until you switch back. Advantage rolls two and keeps the higher, disadvantage keeps the lower.")+'><button data-m="n" class="on">Normal</button><button data-m="a">Adv</button><button data-m="d">Dis</button></div><button class="btn ghost" id="d3Btn"'+tipAttr("3D dice","Turn the tumbling dice on or off. Off shows results instantly.")+'>3D dice '+(ui.d3?"on":"off")+'</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="logBtn">Log</button></div>'}
+  $("#tray").innerHTML=[4,6,8,10,12,20,100].map(function(n){return '<button class="die" data-die="'+n+'" aria-label="Roll d'+n+'">'+ic("die")+'<span>'+n+'</span></button>'}).join("")+'<div class="sp"><div class="seg" id="mode"'+tipAttr("Advantage","Applies to every d20 roll until you switch back. Advantage rolls two and keeps the higher, disadvantage keeps the lower.")+'><button data-m="n" class="on">Normal</button><button data-m="a">Adv</button><button data-m="d">Dis</button></div><button class="btn ghost" id="d3Btn"'+tipAttr("3D dice","Turn the tumbling dice on or off. Off shows results instantly.")+'>3D dice '+(ui.d3?"on":"off")+'</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="logBtn">Log</button><div class="seg zoomc"'+tipAttr("Size","Make everything bigger or smaller. Keyboard: + and −")+'><button id="zDn" aria-label="Smaller">A−</button><button id="zV" aria-label="Reset size">100%</button><button id="zUp" aria-label="Bigger">A+</button></div></div>'}
 
 /* ---------- reaction panel ---------- */
 function openReact(){var p=$("#rpop"),rb=byId("rebuke"),h='<div class="rph"><b>'+ic("R","R")+'Reaction</b><span class="rst'+(S.turn.R?" ok":"")+'">'+(S.turn.R?"Ready":"Used this round")+'</span><button class="btn ghost" data-react="toggle">'+(S.turn.R?"Mark used":"Mark ready")+'</button></div>';
@@ -1090,7 +1092,7 @@ function openReact(){var p=$("#rpop"),rb=byId("rebuke"),h='<div class="rph"><b>'
   for(var x=1;x<=2;x++)h+='<button class="slotc mini'+(x>1?" upc":"")+'" data-rb="'+x+'"'+(left(x)>0?"":" disabled")+'><b>'+rico("l"+x)+'Level '+x+'</b><small>'+rb.dmg(x)+' fire</small></button>';
   h+='</div></div></div>';
   h+='<div class="rcard" style="--c:#9fb2c4"><div class="rci">'+ART.art("spear",1,null,"a-swing")+'</div><div class="rcb"><b>Opportunity attack</b><small>When an enemy you can see leaves your reach.</small><div class="rbtns"><button class="btn" data-oa="spear">'+ic("spear")+'Spear +3</button><button class="btn" data-oa="unarmed">'+ic("unarmed")+'Unarmed +3</button></div></div></div>';
-  p.innerHTML=h;p.hidden=false;var b=$("#rtok").getBoundingClientRect(),w=p.offsetWidth;p.style.left=Math.max(8,Math.min(innerWidth-w-8,b.left))+"px";p.style.top=(b.bottom+8)+"px";p.classList.remove("in");void p.offsetWidth;p.classList.add("in");FX.burst($("#rtok"),"#a48cff",14,3)}
+  p.innerHTML=h;p.hidden=false;var b=$("#rtok").getBoundingClientRect(),w=p.getBoundingClientRect().width;p.style.left=(Math.max(8,Math.min(innerWidth-w-8,b.left))/Z())+"px";p.style.top=((b.bottom+8)/Z())+"px";p.classList.remove("in");void p.offsetWidth;p.classList.add("in");FX.burst($("#rtok"),"#a48cff",14,3)}
 function closeReact(){$("#rpop").hidden=true}
 document.addEventListener("mousedown",function(e){var p=$("#rpop");if(!p.hidden&&!e.target.closest("#rpop")&&!e.target.closest("#rtok"))closeReact()});
 
@@ -1121,9 +1123,10 @@ addEventListener("resize",placeInk);
 /* ---------- tooltips ---------- */
 function fmtTip(t){var lines=String(t).split("\n"),h="",inList=false;lines.forEach(function(l){if(l.indexOf("* ")===0){if(!inList){h+="<ul>";inList=true}h+="<li>"+rt(l.slice(2))+"</li>"}else{if(inList){h+="</ul>";inList=false}h+="<span>"+rt(l)+"</span>"}});if(inList)h+="</ul>";return h}
 var tipEl=$("#tip"),tipCur=null,tipTimer=0,tipPin=null;
+function Z(){return ui.zoom||1}
 function tipShow(el){tipEl.innerHTML='<b></b><p></p>';tipEl.querySelector("b").innerHTML=rt(el.getAttribute("data-tt")||"");tipEl.querySelector("p").innerHTML=fmtTip(el.getAttribute("data-tip"));tipEl.hidden=false;
-  var b=el.getBoundingClientRect(),tw=tipEl.offsetWidth,th=tipEl.offsetHeight,x=Math.min(innerWidth-tw-8,Math.max(8,b.left+b.width/2-tw/2)),y=b.top-th-8;if(y<8)y=b.bottom+8;
-  tipEl.style.left=x+"px";tipEl.style.top=y+"px";tipEl.classList.remove("in");void tipEl.offsetWidth;tipEl.classList.add("in")}
+  var b=el.getBoundingClientRect(),tr=tipEl.getBoundingClientRect(),tw=tr.width,th=tr.height,x=Math.min(innerWidth-tw-8,Math.max(8,b.left+b.width/2-tw/2)),y=b.top-th-8;if(y<8)y=b.bottom+8;
+  tipEl.style.left=(x/Z())+"px";tipEl.style.top=(y/Z())+"px";tipEl.classList.remove("in");void tipEl.offsetWidth;tipEl.classList.add("in")}
 function tipHide(){tipEl.hidden=true;tipCur=null;if(tipPin){tipPin.classList.remove("on");tipPin=null}}
 document.addEventListener("mouseover",function(e){if(tipPin)return;var el=e.target.closest("[data-tip]");if(el===tipCur)return;tipCur=el;clearTimeout(tipTimer);if(!el){tipEl.hidden=true;return}tipTimer=setTimeout(function(){if(tipCur===el)tipShow(el)},220)});
 document.addEventListener("focusin",function(e){var el=e.target.closest&&e.target.closest("[data-tip]");if(el&&e.target.classList.contains("eye"))tipShow(el)});
@@ -1185,6 +1188,12 @@ $("#overlay").addEventListener("click",function(e){if(e.target.id==="overlay"||e
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(!$("#overlay").hidden||!$("#rpop").hidden){closeModal();closeReact()}else closeDetail();tipHide()}});
 renderStatic();
 $("#undo").onclick=function(){if(!hist.length)return;S=JSON.parse(hist.pop());save();render()};
+function applyZoom(){var z=ui.zoom;Array.prototype.forEach.call(document.querySelectorAll(".layout,.tray,.sheet,.tip,.rpop"),function(e){e.style.zoom=z});$("#zV").textContent=Math.round(z*100)+"%";try{localStorage.setItem("tlecatl-zoom",String(z))}catch(e){}setTimeout(placeInk,50)}
+function setZoom(z){ui.zoom=Math.round(Math.max(.8,Math.min(1.8,z))*10)/10;applyZoom()}
+(function(){var z=0;try{z=parseFloat(localStorage.getItem("tlecatl-zoom"))}catch(e){}if(!z){var w=screen.width*(devicePixelRatio>1.5?1:1),vw=innerWidth;z=vw>=2400?1.4:vw>=1900?1.2:1}ui.zoom=z})();
+$("#zDn").onclick=function(){setZoom(ui.zoom-.1)};$("#zUp").onclick=function(){setZoom(ui.zoom+.1)};$("#zV").onclick=function(){setZoom(1)};
+document.addEventListener("keydown",function(e){var tg=e.target;if(tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA")||e.ctrlKey||e.metaKey)return;if(e.key==="+"||e.key==="=")setZoom(ui.zoom+.1);else if(e.key==="-"||e.key==="_")setZoom(ui.zoom-.1)});
+applyZoom();
 $("#d3Btn").onclick=function(){ui.d3=!ui.d3;try{localStorage.setItem("tlecatl-d3",ui.d3?"on":"off")}catch(e){}this.textContent="3D dice "+(ui.d3?"on":"off")};
 $("#logBtn").onclick=function(){modal('<h2>Roll and action log</h2><div class="log" id="logList"></div><div class="row"><button class="btn" data-close>Close</button></div>');var L=$("#logList");if(!S.log.length)L.textContent="Nothing yet. Roll something.";S.log.forEach(function(m){var d=document.createElement("div");d.textContent=m;L.appendChild(d)})};
 $("#condBtn").onclick=function(){modal('<h2>Conditions</h2><p>Tap to toggle. Active ones show next to your health.</p><div class="row">'+CONDS.map(function(c){return '<button class="cond'+(S.conds.indexOf(c)>=0?" on":"")+'" data-cond="'+c+'">'+c+'</button>'}).join("")+'</div><div class="row"><button class="btn" data-close>Done</button></div>')};

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tlecatl character sheet</title>
-<meta name="claude:search" content="A game style play companion for one D&D character, Tlecatl, a level 3 Tiefling Spellfire Sorcerer, all on one screen. Health orb, turn tokens, unique gem and orb icons for spell slots and sorcery points, metamagic options before casting, elemental particle effects, a hotbar of animated spell icons, ability scores, saves, skills and features with hover tips, and 3D dice that tumble and land on the result. Dark volcanic look like a video game RPG HUD. A streamlined alternative to a D&D Beyond character sheet.">
+<meta name="claude:search" content="A game style play companion for one D&D character, Tlecatl, a level 3 Tiefling Spellfire Sorcerer, with a game menu for Battle, Magic, Abilities and Traits screens or everything at once. Health orb, turn tokens, unique gem and orb icons for spell slots and sorcery points, metamagic options before casting, elemental particle effects, a hotbar of animated spell icons, ability scores, saves, skills and features with hover tips, and 3D dice that tumble and land on the result. Dark volcanic look like a video game RPG HUD. A streamlined alternative to a D&D Beyond character sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -85,7 +85,7 @@ button.stat:hover{border-color:var(--ember);transform:translateY(-2px)}
 .death{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--ash)}.death[hidden]{display:none}
 .cchips{display:flex;gap:5px;flex-wrap:wrap}.cchips span{font-size:11px;font-weight:700;background:var(--blood);color:#1d0a0d;border-radius:99px;padding:2px 8px;animation:popin .3s}
 @keyframes popin{from{transform:scale(.3);opacity:0}}
-@media (max-width:520px){.hud{grid-template-columns:1fr;justify-items:center}.idrow .rests{margin-left:0}}
+@media (max-width:520px){.hud{grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px}.orb{width:72px;height:72px}.orb .v b{font-size:24px}.orb .v span,.orb .v em{font-size:9.5px}.idrow h1{font-size:20px}.idrow .sub{font-size:11px}.idrow .rests{margin-left:0}.idrow .rests .btn{padding:4px 8px;font-size:11.5px}.hpctl .btn{padding:5px 8px;font-size:12px}.hpctl input{width:50px}}
 </style>
 <section class="hud">
   <div class="orb" id="orb" aria-label="Hit points"><div class="liq"></div><div class="v"><b id="hpCur">20</b><span>/ 20 HP</span><em id="tempTxt"></em></div></div>
@@ -159,11 +159,10 @@ svg.ri{vertical-align:-3px;stroke-width:1.3;margin:0 1px}
 .banner.burst{background:#2e2110;border:1px solid var(--gold);box-shadow:0 0 24px rgba(255,194,74,.25)}
 .banner b{font-family:var(--display)}.banner .sp{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 </style>
-<section class="pan">
-  <div class="turn" id="turn"></div>
-  <div class="res" id="res"></div>
-  <div id="banners" style="margin-top:8px"></div>
-</section>
+<nav class="gmenu" id="gmenu" aria-label="Sections"></nav>
+<section class="pan" data-v="combat magic all"><div class="turn" id="turn"></div><div id="banners"></div></section>
+<section class="pan minires" id="minires" data-v="combat"></section>
+<section class="pan" data-v="magic all"><h2 class="sh mtitle"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2l8 7-8 13L4 9z"/><path d="M4 9h16"/></svg>Magic and resources</h2><div class="res" id="res"></div></section>
 
 <style>
 .filters{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
@@ -287,6 +286,29 @@ svg.ri{vertical-align:-3px;stroke-width:1.3;margin:0 1px}
 #feats .frow{border:1px solid var(--line);border-radius:9px;padding:4px 5px;gap:6px;min-height:36px}#feats .frow+.frow{border-top:1px solid var(--line)}
 #feats .fn{white-space:normal;flex-direction:column;align-items:flex-start;gap:0}#feats .fn b{font-size:12px;line-height:1.15}#feats .fn small{display:none}
 #feats .eye{width:18px;height:18px;font-size:12px}
+.gmenu{position:relative;display:flex;gap:4px;padding:5px;background:linear-gradient(180deg,#241a22,#16111a);border:1px solid var(--line);border-radius:14px;overflow-x:auto;scrollbar-width:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.gmenu::-webkit-scrollbar{display:none}
+.gmink{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:10px;background:linear-gradient(180deg,rgba(255,106,43,.3),rgba(255,106,43,.08));box-shadow:inset 0 0 0 1px rgba(255,138,58,.65),0 0 20px rgba(255,106,43,.35);transition:left .34s cubic-bezier(.2,1.25,.4,1),width .34s cubic-bezier(.2,1.25,.4,1);pointer-events:none}
+.gm{position:relative;z-index:1;flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 14px;border-radius:10px;font:600 12.5px var(--display);letter-spacing:.9px;text-transform:uppercase;color:var(--ash);white-space:nowrap;transition:color .2s,transform .15s}
+.gm:hover{color:var(--bone)}.gm:active{transform:scale(.95)}
+.gm svg{font-size:17px;transition:transform .3s}.gm.on{color:#fff}.gm.on svg{transform:scale(1.18);filter:drop-shadow(0 0 6px rgba(255,160,80,.9))}
+.gm kbd{font:600 9px var(--display);border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--ash);letter-spacing:0}
+@media (max-width:640px){.gmenu{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible}.gm kbd{display:none}.gm{flex-direction:column;padding:6px 2px;gap:3px;font-size:9.5px;letter-spacing:.5px}.gm svg{font-size:18px}}
+body:not([data-view="all"]) .layout{grid-template-columns:minmax(0,1fr)!important;max-width:900px}
+body:not([data-view="all"]) .side{display:flex!important}
+body:not([data-view="all"]) [data-v]:not(.von){display:none}
+body[data-view="all"] [data-v]:not(.von){display:none}
+.vin{animation:vin .45s cubic-bezier(.2,1,.3,1) both}
+.vin+.vin{animation-delay:.06s}
+@keyframes vin{from{opacity:0;transform:translateX(calc(var(--dir,1) * 26px)) scale(.985)}}
+#banners:not(:empty){margin-top:8px}
+body:not([data-view="all"]) .mtitle{display:flex}.mtitle{display:none}
+.minires{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mr{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--basalt);border-radius:10px;padding:5px 10px;font:600 12px var(--display);color:var(--ash);transition:all .18s}
+.mr:hover{border-color:var(--gold);color:var(--bone);transform:translateY(-2px)}
+.mr .mg{display:inline-flex;gap:1px}.mr .mg svg{font-size:14px}.mr .mg svg.dim{opacity:.25;filter:grayscale(1)}
+.mr b{color:var(--bone);font-variant-numeric:tabular-nums}
+.mr.go{margin-left:auto;color:var(--gold);border-color:rgba(255,194,74,.45)}
 .optinfo{font-size:11.5px;color:#e8d6a8;display:flex;flex-wrap:wrap;gap:1px 14px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{padding:5px 8px;font-size:11.5px;font-weight:600;color:var(--ash)}
@@ -308,7 +330,7 @@ svg.ri{vertical-align:-3px;stroke-width:1.3;margin:0 1px}
 .result .ttl{font:600 14px var(--display)}.result .brk{font-size:12px;color:var(--ash);overflow-wrap:anywhere}.result .note{font-size:12px;color:var(--gold)}
 .result .x{align-self:flex-start;color:var(--ash);font-size:18px;line-height:1;padding:2px 4px}
 </style>
-<section class="pan">
+<section class="pan" data-v="combat all">
   <h2 class="sh"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5L19 19M19 5l-3.5 3.5M8.5 15.5L5 19"/></svg>Spells and attacks
     <span class="filters" id="filters"></span></h2>
   <div class="hotbar" id="hot"></div>
@@ -347,7 +369,7 @@ svg.ri{vertical-align:-3px;stroke-width:1.3;margin:0 1px}
 .fn{min-width:0;flex:1;display:flex;align-items:baseline;gap:6px;line-height:1.15;white-space:nowrap;overflow:hidden}
 .fn b{font:600 13px var(--display)}.fn small{color:var(--ash);font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
 </style>
-<section class="pan">
+<section class="pan" data-v="checks all">
   <h2 class="sh"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 8l-5 8h10z"/></svg>Abilities and saves <span class="eye" tabindex="0" style="margin-left:auto" data-tt="How to read this" data-tip="Tap the big number for an ability check. Tap the row under it for a saving throw. A glowing dot means you are proficient. Charisma powers all your spells.">
     <svg class="ic" viewBox="0 0 24 24"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg></span></h2>
   <div class="abil" id="abil"></div>
@@ -355,7 +377,7 @@ svg.ri{vertical-align:-3px;stroke-width:1.3;margin:0 1px}
   <div class="skl" id="skl"></div>
   <div class="facts"><span><b>Passive</b> Perception 12 · Investigation 11 · Insight 14</span><span><b>Darkvision</b> 60 ft</span><span><b>Resist</b> Fire</span><span><b>Speaks</b> Common, Common Sign, Dwarvish</span><span><b>Tools</b> Calligrapher's Supplies</span></div>
 </section>
-<section class="pan">
+<section class="pan" data-v="traits all">
   <h2 class="sh"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M12 7c.4 1.6 3 2.5 3 5a3 3 0 0 1-6 0c0-1.8 2-3 3-5z" fill="currentColor"/></svg>Features and traits</h2>
   <div id="feats"></div>
 </section>
@@ -926,7 +948,7 @@ function render(){
     '<button class="bopt" data-act="bolster" style="--e:#3fd0a2"><span class="bi">'+ART.art("flife",2)+'</span><span><b>Bolstering Flames</b><small>You or an ally within 30 ft gains 1d4 + 4 temp HP.</small></span></button>'+
     '<button class="bopt" data-act="radiant" style="--e:#ffd35a"><span class="bi">'+ART.art("sflame",2)+'</span><span><b>Radiant Fire</b><small>One creature within 30 ft takes 1d4 fire or radiant damage. No roll to hit.</small></span></button></div></div>';
   $("#banners").innerHTML=b;
-  renderHot();renderDetail();ui.flash={}}
+  renderMini();renderHot();renderDetail();ui.flash={}}
 function renderHot(anim){var h="",i=0;GROUPS.forEach(function(G){var list=SPELLS.filter(function(s){return s.lvl===G[0]});if(!list.length)return;
     var lab='<b>'+G[1]+'</b>';if(G[0]>0)lab+='<span class="hgc">'+rico("l"+G[0])+left(G[0])+' left</span>';
     h+='<div class="hg"><div class="hgl">'+lab+'</div><div class="hgt">';
@@ -992,6 +1014,27 @@ function openReact(){var p=$("#rpop"),rb=byId("rebuke"),h='<div class="rph"><b>'
 function closeReact(){$("#rpop").hidden=true}
 document.addEventListener("mousedown",function(e){var p=$("#rpop");if(!p.hidden&&!e.target.closest("#rpop")&&!e.target.closest("#rtok"))closeReact()});
 
+/* ---------- game menu ---------- */
+var VIEWS=[["combat","Battle",function(){return ic("sburst")}],["magic","Magic",function(){return rico("sp")}],["checks","Abilities",function(){return ic("cha")}],["traits","Traits",function(){return ic("book")}],["all","Show all",function(){return '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'}]];
+function vIdx(v){for(var i=0;i<VIEWS.length;i++)if(VIEWS[i][0]===v)return i;return 0}
+function renderMenu(){var m=$("#gmenu");m.innerHTML='<span class="gmink" id="gmink"></span>'+VIEWS.map(function(V,i){return '<button class="gm'+(ui.view===V[0]?" on":"")+'" data-view="'+V[0]+'">'+V[2]()+V[1]+'<kbd>'+(i+1)+'</kbd></button>'}).join("");placeInk()}
+function placeInk(){var on=document.querySelector(".gm.on"),k=$("#gmink");if(on&&k){k.style.left=on.offsetLeft+"px";k.style.width=on.offsetWidth+"px"}}
+function setView(v,first){var pi=vIdx(ui.view),ni=vIdx(v);ui.view=v;document.body.dataset.view=v;try{localStorage.setItem("tlecatl-view",v)}catch(e){}
+  document.documentElement.style.setProperty("--dir",ni>=pi?1:-1);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-v]"),function(sec){var on=sec.dataset.v.split(" ").indexOf(v)>=0;sec.classList.toggle("von",on);sec.classList.remove("vin");if(on&&!first){void sec.offsetWidth;sec.classList.add("vin")}});
+  Array.prototype.forEach.call(document.querySelectorAll(".gm"),function(b){b.classList.toggle("on",b.dataset.view===v)});placeInk();
+  if(!first){var ob=document.querySelector(".gm.on");if(ob)FX.burst(ob,"#ff8a3a",12,3)}}
+function renderMini(){var m=$("#minires");if(!m)return;function g(res,tot,have){var s="";for(var i=0;i<tot;i++)s+=rico(res,i<have?"":"dim");return '<span class="mg">'+s+'</span>'}
+  m.innerHTML='<button class="mr" data-view="magic"'+tp("slot1")+'>'+g("l1",SLOTS[1]+S.extra[1],left(1))+'<b>'+left(1)+'</b></button>'+
+  '<button class="mr" data-view="magic"'+tp("slot2")+'>'+g("l2",SLOTS[2]+S.extra[2],left(2))+'<b>'+left(2)+'</b></button>'+
+  '<button class="mr" data-view="magic"'+tp("sp")+'>'+g("sp",MAXSP,S.sp)+'<b>'+S.sp+'</b></button>'+
+  '<button class="mr" data-view="magic"'+tp("inn")+'>'+g("inn",2,S.innate)+'<b>'+(S.innateOn?S.innRounds+" rds":S.innate)+'</b></button>'+
+  '<button class="mr" data-view="magic"'+tp("hd")+'>'+g("hd",3,S.hd)+'<b>'+S.hd+'</b></button>'+
+  '<button class="mr go" data-view="magic">Open Magic ›</button>'}
+document.addEventListener("keydown",function(e){var tg=e.target;if(tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"))return;if(!$("#overlay").hidden)return;var n=+e.key;if(n>=1&&n<=VIEWS.length){setView(VIEWS[n-1][0]);return}
+  if(e.key==="q"||e.key==="e"){var i=vIdx(ui.view)+(e.key==="e"?1:-1);i=(i+VIEWS.length)%VIEWS.length;setView(VIEWS[i][0])}});
+addEventListener("resize",placeInk);
+
 /* ---------- tooltips ---------- */
 function fmtTip(t){var lines=String(t).split("\n"),h="",inList=false;lines.forEach(function(l){if(l.indexOf("* ")===0){if(!inList){h+="<ul>";inList=true}h+="<li>"+rt(l.slice(2))+"</li>"}else{if(inList){h+="</ul>";inList=false}h+="<span>"+rt(l)+"</span>"}});if(inList)h+="</ul>";return h}
 var tipEl=$("#tip"),tipCur=null,tipTimer=0,tipPin=null;
@@ -1008,6 +1051,7 @@ document.addEventListener("click",function(e){
   var ey=e.target.closest(".eye");if(ey){e.stopPropagation();var host=ey.closest("[data-tip]");if(tipPin===ey){tipHide();return}tipHide();if(host){tipShow(host);tipPin=ey;ey.classList.add("on")}return}
   if(tipPin)tipHide();
   var t=e.target.closest("button");if(!t)return;var d=t.dataset;tipEl.hidden=true;clearTimeout(tipTimer);
+  if(d.view){setView(d.view);return}
   if(d.tile){if(ui.cur!==d.tile)ui.casting=null;ui.cur=d.tile;Array.prototype.forEach.call(document.querySelectorAll(".tile"),function(x){x.classList.toggle("sel",x===t)});renderDetail(1);FX.burst(t,COL[byId(d.tile).t],8,3);return}
   if(d.roll){var p=d.roll.split("|");d20(p[0],+p[1],{col:p[2]});return}
   if(d.die){var n=+d.die,v,dice;if(n===100){var a=r(10),c=r(10);v=((a%10)*10+(c%10))||100;dice=[{s:10,v:a},{s:10,v:c}]}else{v=r(n);dice=[{s:n,v:v}]}
@@ -1071,7 +1115,8 @@ $("#lvlBtn").onclick=lvlModal;lvlUI();
 $("#longRest").onclick=function(){modal('<h2>Long rest</h2><p>Back to full HP with all spell slots, Sorcery Points, Innate Sorcery, free castings and Hit Dice. Temp HP, made slots and concentration end.</p><div class="row"><button class="btn hot" id="lrGo">Take the long rest</button><button class="btn" data-close>Cancel</button></div>');
   $("#lrGo").onclick=function(){closeModal();mut(function(){var keep={log:S.log,insp:S.insp,conds:S.conds,charLvl:S.charLvl};S=fresh();S.charLvl=keep.charLvl;S.temp=0;S.free.cure=1;S.log=keep.log;S.insp=keep.insp;S.conds=keep.conds;ui.flash={slot1:1,slot2:1,sp:1,innate:1,hd:1}},"Long rest");var d=document.createElement("div");d.className="dawn";document.body.appendChild(d);setTimeout(function(){d.remove()},1600);FX.rain("#ffc24a");renderHot(1)}};
 
-$("#hpCur").textContent=S.hp;idle();render();renderHot(1);
+var sv="combat";try{sv=localStorage.getItem("tlecatl-view")||"combat"}catch(e){}ui.view=sv;renderMenu();setView(sv,true);
+$("#hpCur").textContent=S.hp;idle();render();renderHot(1);setTimeout(placeInk,300);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeInk);
 })();
 </script>
 </body>

@@ -70,7 +70,7 @@ svg.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;strok
 .idrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .idrow h1{font-size:24px;line-height:1;letter-spacing:.5px;background:linear-gradient(90deg,#ffe08a,#ff7d3d 60%,#ff4f5e);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 5s ease-in-out infinite}
 @keyframes shine{50%{background-position:100% 0}}
-.idrow .sub{color:var(--ash);font-size:12.5px}
+.idrow .sub{color:var(--ash);font-size:12.5px}.lvlb{font:700 12.5px var(--display);color:var(--gold);border-bottom:1px dashed var(--gold);padding:0 1px}.lvlb:hover{color:#fff}
 .idrow .rests{margin-left:auto;display:flex;gap:6px}
 .hpctl{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 .hpctl input{width:60px;background:#120d13;border:1px solid var(--line);border-radius:8px;color:var(--bone);padding:5px;font:600 16px var(--display);text-align:center}
@@ -90,7 +90,7 @@ button.stat:hover{border-color:var(--ember);transform:translateY(-2px)}
   <div class="orb" id="orb" aria-label="Hit points"><div class="liq"></div><div class="v"><b id="hpCur">20</b><span>/ 20 HP</span><em id="tempTxt"></em></div></div>
   <div class="hudR">
     <div class="idrow">
-      <div><h1>Tlecatl</h1><div class="sub">Tiefling · Spellfire Sorcerer 3 · Acolyte of the Twin Gods</div></div>
+      <div><h1>Tlecatl</h1><div class="sub">Tiefling · Spellfire Sorcerer <button class="lvlb" id="lvlBtn" data-tt="Character level" data-tip="Tap to change your level when Tlecatl levels up. Cantrip damage updates on its own."><span id="lvlNum">3</span></button> · Acolyte of the Twin Gods</div></div>
       <div class="rests"><button class="btn" id="shortRest" data-tt="Short rest" data-tip="About an hour of downtime. Spend Hit Dice to heal. Nothing else refills for you at level 3."><svg class="ic" viewBox="0 0 24 24"><path d="M12 4c1 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1.5-3 2-5 1 1 1.5 1.5 2 1.5.5-2 .5-3.5 1-5.5z"/><path d="M5 21h14"/></svg>Short rest</button><button class="btn" id="longRest" data-tt="Long rest" data-tip="8 hours. Refills HP, spell slots, Sorcery Points, Innate Sorcery, free castings and Hit Dice."><svg class="ic" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></svg>Long rest</button></div>
     </div>
     <div class="hpctl">
@@ -399,6 +399,7 @@ var CHAOS=["acid","cold","fire","force","lightning","poison","psychic","thunder"
 var TMEL=["acid","cold","fire","lightning","poison","thunder"], BEL=["acid","cold","fire","lightning","poison","psychic","thunder"];
 var COL={fire:"#ff6a2b",radiant:"#ffd35a",heal:"#3fd0a2",arcane:"#a48cff",weapon:"#9fb2c4",chaos:"#ee5ad8",ward:"#5aa8ff"};
 var ELEM={fire:"#ff6a2b",cold:"#9fe3ff",lightning:"#b9c6ff",acid:"#8ee04a",poison:"#5fd08a",thunder:"#7fa8ff",psychic:"#ff7ad9",force:"#c08cff",radiant:"#ffd35a",arcane:"#a48cff",heal:"#3fd0a2",phys:"#c9d3dc",chaos:"#ee5ad8"};
+function cdice(){var L=(typeof S!=="undefined"&&S.charLvl)||3;return 1+(L>=5)+(L>=11)+(L>=17)}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 var ICO={
 spear:'<path d="M4 20L16 8"/><path d="M14 4h6v6l-3.5 1-3.5-3.5z" fill="currentColor"/>',
@@ -464,9 +465,9 @@ function eye(){return '<span class="eye" tabindex="0" role="button" aria-label="
 var SPELLS=[
 {id:"spear",name:"Spear",lvl:-1,time:"A",range:"Melee or thrown 20/60 ft",atk:3,dmg:function(){return "1d6+1"},alt:"1d8+1",dtype:"piercing",el:"phys",t:"weapon",an:"a-swing",sum:"Simple weapon. Use the two handed button when you grip it with both hands."},
 {id:"unarmed",name:"Unarmed Strike",short:"Unarmed",lvl:-1,time:"A",range:"5 ft",atk:3,dmg:function(){return "2"},dtype:"bludgeoning",el:"phys",t:"weapon",an:"a-swing",sum:"Deal damage, or grapple or shove instead. The target saves with Strength or Dexterity against DC 11."},
-{id:"sburst",name:"Sorcerous Burst",lvl:0,time:"A",range:"120 ft",sorc:1,atk:HIT,special:"burst",dmg:function(){return "1d8"},dtype:"your choice",el:"arcane",t:"arcane",an:"a-spin",sum:"Pick the element below for free. Every 8 you roll adds another d8, up to 4 extra dice. The roller handles that for you."},
-{id:"firebolt",name:"Fire Bolt",lvl:0,time:"A",range:"120 ft",atk:HIT,dmg:function(){return "1d10"},dtype:"fire",el:"fire",t:"fire",an:"a-flick",sum:"Tiefling legacy cantrip. Lights unattended flammable objects."},
-{id:"sflame",name:"Sacred Flame",lvl:0,time:"A",range:"60 ft",save:"DEX",dmg:function(){return "1d8"},dtype:"radiant",el:"radiant",t:"radiant",an:"a-flick",sum:"Dexterity save or take the damage. Cover does not help the target. From Magic Initiate."},
+{id:"sburst",name:"Sorcerous Burst",lvl:0,time:"A",range:"120 ft",sorc:1,atk:HIT,special:"burst",dmg:function(){return cdice()+"d8"},dtype:"your choice",el:"arcane",t:"arcane",an:"a-spin",sum:"Pick the element below for free. Every 8 you roll adds another d8, up to 4 extra dice. The roller handles that for you."},
+{id:"firebolt",name:"Fire Bolt",lvl:0,time:"A",range:"120 ft",atk:HIT,dmg:function(){return cdice()+"d10"},dtype:"fire",el:"fire",t:"fire",an:"a-flick",sum:"Tiefling legacy cantrip. Lights unattended flammable objects."},
+{id:"sflame",name:"Sacred Flame",lvl:0,time:"A",range:"60 ft",save:"DEX",dmg:function(){return cdice()+"d8"},dtype:"radiant",el:"radiant",t:"radiant",an:"a-flick",sum:"Dexterity save or take the damage. Cover does not help the target. From Magic Initiate."},
 {id:"bward",name:"Blade Ward",lvl:0,time:"A",range:"Self",sorc:1,conc:1,t:"ward",an:"a-pulse",sum:"For 1 minute, any creature that attacks you subtracts 1d4 from its attack roll."},
 {id:"guidance",name:"Guidance",lvl:0,time:"A",range:"Touch",conc:1,el:"radiant",t:"radiant",an:"a-bob",sum:"Pick a skill. For 1 minute the target adds 1d4 to checks with that skill. From Magic Initiate.",util:"1d4"},
 {id:"cflames",name:"Control Flames",lvl:0,time:"A",range:"60 ft",sorc:1,t:"fire",an:"a-spin",sum:"Shape a nonmagical fire that fits in a 5 foot cube. Spread it, snuff it, change its brightness or color, or make simple shapes for up to an hour."},
@@ -497,7 +498,7 @@ var FEATS=[
 ];
 
 /* ---------- state ---------- */
-function fresh(){return {hp:20,temp:1,used:{1:0,2:0},extra:{1:0,2:0},sp:3,innate:2,innateOn:false,innRounds:0,free:{rebuke:1,cure:0},hd:3,insp:false,conc:null,burst:false,conds:[],death:{s:0,f:0},turn:{A:1,BA:1,R:1},round:1,log:[]}}
+function fresh(){return {charLvl:3,hp:20,temp:1,used:{1:0,2:0},extra:{1:0,2:0},sp:3,innate:2,innateOn:false,innRounds:0,free:{rebuke:1,cure:0},hd:3,insp:false,conc:null,burst:false,conds:[],death:{s:0,f:0},turn:{A:1,BA:1,R:1},round:1,log:[]}}
 var S=fresh(), hist=[], ui={casting:null,pendAtk:null,grip:"one",f:"all",cur:"sburst",sel:{},mode:"n",crit:null,flash:{},lastDmg:null,d3:true,mm:{},pend:null,bel:"fire"};
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw),d=fresh();for(var k in d)if(o[k]===undefined)o[k]=d[k];S=o}}catch(e){}
 try{ui.d3=localStorage.getItem("tlecatl-d3")!=="off";ui.bel=localStorage.getItem("tlecatl-bel")||"fire"}catch(e){}
@@ -674,7 +675,7 @@ function damage(sp,alt){if(ui.pendAtk===sp.id){ui.pendAtk=null;setTimeout(render
   var mm=(ui.pend&&ui.pend.id===sp.id)?ui.pend:null;ui.pend=null;
   if(!mm&&canMM(sp)){var m0=mmOf(sp.id);if(m0.emp||m0.tm){mm={emp:m0.emp,tm:m0.tm&&S.sp>=1?m0.tm:null};if(mm.tm)spendSP(1,"Transmuted "+sp.name);ui.mm[sp.id]={emp:false,tm:null}}}
   if(sp.special==="chaos"){var r8=[r(8),r(8)];if(crit)r8.push(r(8),r(8));var r6=[];for(var i=0;i<(crit?2*l:l);i++)r6.push(r(6));g=[{s:8,rolls:r8},{s:6,rolls:r6}]}
-  else if(sp.special==="burst"){var rs=[],extra=0;for(var k2=0;k2<(crit?2:1);k2++)rs.push(r(8));for(var j=0;j<rs.length;j++){if(rs[j]===8&&extra<CHA){extra++;rs.push(r(8))}}g=[{s:8,rolls:rs}];note=extra?"Burst! "+extra+" extra "+(extra>1?"dice":"die")+" from rolling 8s.":""}
+  else if(sp.special==="burst"){var rs=[],extra=0;for(var k2=0;k2<cdice()*(crit?2:1);k2++)rs.push(r(8));for(var j=0;j<rs.length;j++){if(rs[j]===8&&extra<CHA){extra++;rs.push(r(8))}}g=[{s:8,rolls:rs}];note=extra?"Burst! "+extra+" extra "+(extra>1?"dice":"die")+" from rolling 8s.":""}
   o=g?calc(g,0):rollExpr(alt||sp.dmg(l),crit);
   var emped=false;if(mm&&mm.emp&&S.sp>=1&&o.dice.length){var old=o.total,rr=rerollLow(o);o=rr.o;emped=true;spendSP(1,"Empowered "+sp.name);note=(note?note+" ":"")+"Empowered: rerolled the "+rr.n+" lowest "+(rr.n>1?"dice":"die")+" (was "+old+") for 1 {sp}."}
   var el=mm&&mm.tm?mm.tm:sp.special==="chaos"?CHAOS[o.g[0].rolls[0]-1]:elOf(sp,null);
@@ -908,8 +909,13 @@ $("#condBtn").onclick=function(){modal('<h2>Conditions</h2><p>Tap to toggle. Act
 function shortRest(){modal('<h2>Short rest</h2><p>Spend Hit Dice '+rico("hd")+' to heal. Each one is 1d6 + 2. You have <b>'+S.hd+'</b> left and <b>'+S.hp+' / '+MAXHP+'</b> HP. Nothing else comes back on a short rest at level 3.</p><div class="row"><button class="btn hot" id="hdRoll"'+(S.hd<1||S.hp>=MAXHP?" disabled":"")+'>Spend a Hit Die</button><button class="btn" data-close>Done</button></div><p id="hdOut"></p>');
   var b=$("#hdRoll");if(b)b.onclick=function(){var o=rollExpr("1d6+2");mut(function(){S.hd--;S.hp=Math.min(MAXHP,S.hp+Math.max(0,o.total));ui.flash.hd=1},"Hit Die: healed "+o.total);bump("mend");FX.rise($("#orb"),"#3fd0a2",26);shortRest();$("#hdOut").textContent="Rolled "+o.brk+" and healed "+o.total+"."}}
 $("#shortRest").onclick=shortRest;
+function lvlUI(){$("#lvlNum").textContent=S.charLvl}
+function lvlModal(){modal('<h2>Character level</h2><p>Set this when Tlecatl levels up. Damage cantrips (Fire Bolt, Sorcerous Burst, Sacred Flame) grow on their own at levels 5, 11 and 17.</p><div class="row" style="align-items:center"><button class="btn" id="lvDn">−</button><b class="num" style="font-size:28px;min-width:44px;text-align:center" id="lvV">'+S.charLvl+'</b><button class="btn" id="lvUp">+</button><button class="btn hot" data-close style="margin-left:auto">Done</button></div>');
+  function set(n){n=Math.max(1,Math.min(20,n));mut(function(){S.charLvl=n},"Character level "+n);$("#lvV").textContent=n;lvlUI()}
+  $("#lvDn").onclick=function(){set(S.charLvl-1)};$("#lvUp").onclick=function(){set(S.charLvl+1)}}
+$("#lvlBtn").onclick=lvlModal;lvlUI();
 $("#longRest").onclick=function(){modal('<h2>Long rest</h2><p>Back to full HP with all spell slots, Sorcery Points, Innate Sorcery, free castings and Hit Dice. Temp HP, made slots and concentration end.</p><div class="row"><button class="btn hot" id="lrGo">Take the long rest</button><button class="btn" data-close>Cancel</button></div>');
-  $("#lrGo").onclick=function(){closeModal();mut(function(){var keep={log:S.log,insp:S.insp,conds:S.conds};S=fresh();S.temp=0;S.free.cure=1;S.log=keep.log;S.insp=keep.insp;S.conds=keep.conds;ui.flash={slot1:1,slot2:1,sp:1,innate:1,hd:1}},"Long rest");var d=document.createElement("div");d.className="dawn";document.body.appendChild(d);setTimeout(function(){d.remove()},1600);FX.rain("#ffc24a");renderHot(1)}};
+  $("#lrGo").onclick=function(){closeModal();mut(function(){var keep={log:S.log,insp:S.insp,conds:S.conds,charLvl:S.charLvl};S=fresh();S.charLvl=keep.charLvl;S.temp=0;S.free.cure=1;S.log=keep.log;S.insp=keep.insp;S.conds=keep.conds;ui.flash={slot1:1,slot2:1,sp:1,innate:1,hd:1}},"Long rest");var d=document.createElement("div");d.className="dawn";document.body.appendChild(d);setTimeout(function(){d.remove()},1600);FX.rain("#ffc24a");renderHot(1)}};
 
 $("#hpCur").textContent=S.hp;idle();render();renderHot(1);
 })();

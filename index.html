@@ -624,7 +624,7 @@ var SPELLS=[
 {id:"flife",name:"False Life",lvl:1,time:"A",range:"Self",sorc:1,tmp:1,dmg:function(l){return "2d4+"+(4+5*(l-1))},dtype:"temp HP",el:"heal",up:1,t:"heal",an:"a-bob",sum:"Gain temporary hit points. They do not stack with other temp HP."},
 {id:"dmagic",name:"Detect Magic",lvl:1,time:"A",range:"Self, 30 ft",sorc:1,conc:1,ritual:1,t:"arcane",an:"a-bob",sum:"For 10 minutes you sense magic within 30 ft and can use an action to see its aura and school. Cast it as a ritual in 10 extra minutes to keep the slot."},
 {id:"rebuke",name:"Hellish Rebuke",lvl:1,time:"R",range:"60 ft",save:"DEX",half:1,dmg:function(l){return (2+l-1)+"d10"},dtype:"fire",el:"fire",up:1,free:"rebuke",t:"fire",an:"a-flick",sum:"When a creature you can see within 60 ft damages you. Dexterity save, half damage on a success. One free casting per long rest from your infernal legacy."},
-{id:"sray",name:"Scorching Ray",short:"Scorch&shy;ing Ray",lvl:2,time:"A",range:"120 ft",sorc:1,atk:HIT,dmg:function(){return "2d6"},dtype:"fire per ray",el:"fire",t:"fire",an:"a-pulse",sum:"Three rays. Roll a separate attack for each and aim them at one target or several."},
+{id:"sray",rays:function(l){return 3+(l-2)},name:"Scorching Ray",short:"Scorch&shy;ing Ray",lvl:2,time:"A",range:"120 ft",sorc:1,atk:HIT,dmg:function(){return "2d6"},dtype:"fire",el:"fire",t:"fire",an:"a-pulse",sum:"Three rays. Roll a separate attack for each and aim them at one target or several."},
 {id:"lresto",name:"Lesser Restoration",short:"Lesser Restore",lvl:2,time:"BA",range:"Touch",sorc:1,t:"heal",an:"a-bob",sum:"End one condition on a creature: Blinded, Deafened, Paralyzed or Poisoned."}
 ];
 var GROUPS=[[-1,"Weapons"],[0,"Cantrips"],[1,"Level 1"],[2,"Level 2"]];
@@ -950,21 +950,33 @@ function canTM(sp){return canMM(sp)&&sp.special!=="burst"&&(sp.special==="chaos"
 function elOf(sp,mm){if(mm&&mm.tm)return mm.tm;if(sp.special==="burst")return ui.bel;return sp.el}
 function dtypeOf(sp,mm){if(mm&&mm.tm)return mm.tm;if(sp.special==="burst")return ui.bel;return sp.dtype}
 function castFX(sp,el){var t=document.querySelector('[data-tile="'+sp.id+'"]');if(t){t.classList.remove("cast");void t.offsetWidth;t.classList.add("cast");var c=center(t);if(el)FX.elem(el,c[0],c[1],.6);else FX.burst(t,COL[sp.t],sp.lvl>0?46:26,sp.lvl>0?8:5)}}
-function attack(sp,mm){var adv=!!(S.innateOn&&sp.sorc),el=elOf(sp,mm);var p=d20(sp.name+" attack",sp.atk,{icon:sp.id,attack:1,adv:adv,advWhy:"Advantage from Innate Sorcery",col:ELEM[el]||COL[sp.t],el:el,actions:[{label:"Roll damage",cls:"hot",keep:1,fn:function(){damage(sp,sp.alt&&ui.grip==="two"?sp.alt:null)}}]});ui.crit=p===20?sp.id:null;ui.pendAtk=sp.id;renderDetail()}
+function rayAttack(sp,mm){var l=castLvl(sp),n=sp.rays(l),adv=!!(S.innateOn&&sp.sorc),mode=ui.mode,why="",el=elOf(sp,mm),dice=[],lines=[],crits=[],anyCrit=false;
+  if(adv){if(mode==="d"){mode="n";why="Advantage and disadvantage cancel out. "}else{mode="a";why="Advantage from Innate Sorcery. "}}
+  for(var i=0;i<n;i++){var a=r(20),b=r(20),pick=mode==="a"?Math.max(a,b):mode==="d"?Math.min(a,b):a;dice.push({s:20,v:a});if(mode!=="n")dice.push({s:20,v:b});
+    crits.push(pick===20);if(pick===20)anyCrit=true;lines.push("Ray "+(i+1)+": "+(pick+sp.atk)+(pick===20?" CRIT":pick===1?" miss (nat 1)":"")+" ["+(mode==="n"?a:a+", "+b)+"]")}
+  ui.rayCrits=crits;ui.crit=null;
+  var tot=lines.map(function(x){return x.split(": ")[1].split(" ")[0]}).join(" / ");
+  show({icon:sp.id,title:sp.name+" · "+n+" ray attacks",total:"×"+n,brk:lines.join(" · "),note:why+"Compare each ray to the target's AC. Then roll damage for all "+n+" rays and apply the ones that hit.",cls:anyCrit?"crit":"",col:ELEM[el],dcol:ELEM[el],el:el,actions:[{label:"Roll damage for "+n+" rays",cls:"hot",keep:1,fn:function(){damage(sp)}}]},dice);
+  log({k:"atk",icon:sp.id,title:sp.name+" · "+n+" ray attacks",brk:lines.join(" · "),col:ELEM[el],el:el,cls:anyCrit?"crit":""});
+  ui.pendAtk=sp.id;renderDetail()}
+function attack(sp,mm){if(sp.rays)return rayAttack(sp,mm);var adv=!!(S.innateOn&&sp.sorc),el=elOf(sp,mm);var p=d20(sp.name+" attack",sp.atk,{icon:sp.id,attack:1,adv:adv,advWhy:"Advantage from Innate Sorcery",col:ELEM[el]||COL[sp.t],el:el,actions:[{label:"Roll damage",cls:"hot",keep:1,fn:function(){damage(sp,sp.alt&&ui.grip==="two"?sp.alt:null)}}]});ui.crit=p===20?sp.id:null;ui.pendAtk=sp.id;renderDetail()}
 function chaosNote(g){var a=g[0].rolls[0],b=g[0].rolls[1];return a===b?cap(CHAOS[a-1])+" damage. Doubles, so the bolt leaps to a new target within 30 ft.":"Choose "+cap(CHAOS[a-1])+" or "+cap(CHAOS[b-1])+" damage."}
 function damage(sp,alt){if(ui.pendAtk===sp.id){ui.pendAtk=null;setTimeout(renderDetail,0)}var l=sp.lvl>0?castLvl(sp):1,crit=ui.crit===sp.id;ui.crit=null;var o,g=null,note="",acts=[];
   var mm=(ui.pend&&ui.pend.id===sp.id)?ui.pend:null;ui.pend=null;
   if(!mm&&canMM(sp)){var m0=mmOf(sp.id);if(m0.emp||m0.tm){mm={emp:m0.emp,tm:m0.tm&&S.sp>=1?m0.tm:null};if(mm.tm)spendSP(1,"Transmuted "+sp.name,sp.time==="R");ui.mm[sp.id]={emp:false,tm:null}}}
   if(sp.special==="chaos"){var r8=[r(8),r(8)];if(crit)r8.push(r(8),r(8));var r6=[];for(var i=0;i<(crit?2*l:l);i++)r6.push(r(6));g=[{s:8,rolls:r8},{s:6,rolls:r6}]}
   else if(sp.special==="burst"){var rs=[],extra=0;for(var k2=0;k2<cdice()*(crit?2:1);k2++)rs.push(r(8));for(var j=0;j<rs.length;j++){if(rs[j]===8&&extra<CHA){extra++;rs.push(r(8))}}g=[{s:8,rolls:rs}];note=extra?"Burst! "+extra+" extra "+(extra>1?"dice":"die")+" from rolling 8s.":""}
+  if(sp.rays){var nr=sp.rays(l),rc=ui.rayCrits||[];g=[];for(var ri=0;ri<nr;ri++){var rr2=[],nd=rc[ri]?4:2;for(var q=0;q<nd;q++)rr2.push(r(6));g.push({s:6,rolls:rr2})}ui.rayCrits=null}
   o=g?calc(g,0):rollExpr(alt||sp.dmg(l),crit);
+  function rayBrk(o2){return o2.g.map(function(x,i){return "Ray "+(i+1)+": "+x.rolls.reduce(function(a,b){return a+b},0)+" ["+x.rolls.join(", ")+"]"+(x.rolls.length>2?" crit":"")}).join(" · ")}
   var emped=false;if(mm&&mm.emp&&S.sp>=1&&o.dice.length){var old=o.total,rr=rerollLow(o);o=rr.o;emped=true;spendSP(1,"Empowered "+sp.name,sp.time==="R");note=(note?note+" ":"")+"Empowered: rerolled the "+rr.n+" lowest "+(rr.n>1?"dice":"die")+" (was "+old+") for 1 {sp}."}
+  if(sp.rays){o.brk=rayBrk(o);note=(note?note+" ":"")+"Total if every ray hits. Add up only the rays that hit."}
   var el=mm&&mm.tm?mm.tm:sp.special==="chaos"?CHAOS[o.g[0].rolls[0]-1]:elOf(sp,null);
   if(sp.special==="chaos")note=(mm&&mm.tm?"Transmuted to "+mm.tm+". Doubles still leap.":chaosNote(o.g))+(note?" "+note:"");
   else if(mm&&mm.tm)note=(note?note+" ":"")+"Transmuted to "+mm.tm+".";
   if(sp.save)note=sp.save+" save DC "+dcFor(sp)+(sp.half?", half on a success. ":", nothing on a success. ")+note;
   if(crit)note="Critical hit. "+note;
-  var ttl=sp.name+(sp.lvl>0&&sp.up?" (level "+l+")":"")+(sp.heal?" healing":sp.tmp?" temp HP":" "+(sp.special==="chaos"&&!(mm&&mm.tm)?el:dtypeOf(sp,mm))+" damage");
+  var ttl=sp.name+(sp.lvl>0&&sp.up?" (level "+l+")":"")+(sp.rays?" · "+sp.rays(l)+" rays":"")+(sp.heal?" healing":sp.tmp?" temp HP":" "+(sp.special==="chaos"&&!(mm&&mm.tm)?el:dtypeOf(sp,mm))+" damage");
   if(sp.heal)acts.push({label:"Heal me",cls:"heal",fn:function(){heal(o.total)}});
   if(sp.tmp)acts.push({label:"Set my temp HP",cls:"heal",fn:function(){setTemp(o.total)}});
   ui.lastDmg=null;
@@ -972,7 +984,7 @@ function damage(sp,alt){if(ui.pendAtk===sp.id){ui.pendAtk=null;setTimeout(render
   show({icon:sp.id,kind:sp.heal?"heal":"dmg",title:ttl,total:o.total,brk:o.brk,note:note,cls:crit?"crit":"",actions:acts,col:ELEM[el]||COL[sp.t],dcol:ELEM[el]||COL[sp.t],el:el},o.dice);save()}
 function empower(){var L=ui.lastDmg;
   if(!L||L.emp){show({title:"Empowered Spell",total:"✦",brk:"Turn on Empower in a spell's options before casting, or press Empower on a damage result.",note:"Costs 1 {sp}. Rerolls your 4 lowest damage dice.",col:"#ffc24a"});return}
-  if(S.sp<1)return;var old=L.o.total,rr=rerollLow(L.o),o=rr.o,dice=[];L.o=o;L.emp=1;o.dice.forEach(function(d){dice.push(d)});spendSP(1,"Empowered "+L.sp.name,L.sp.time==="R");
+  if(S.sp<1)return;var old=L.o.total,rr=rerollLow(L.o),o=rr.o,dice=[];if(L.sp.rays)o.brk=o.g.map(function(x,i){return "Ray "+(i+1)+": "+x.rolls.reduce(function(a,b){return a+b},0)+" ["+x.rolls.join(", ")+"]"}).join(" · ");L.o=o;L.emp=1;o.dice.forEach(function(d){dice.push(d)});spendSP(1,"Empowered "+L.sp.name,L.sp.time==="R");
   var note="Rerolled the "+rr.n+" lowest "+(rr.n>1?"dice":"die")+". It was "+old+". Spent 1 {sp}"+(L.sp.time==="R"?" (reactions don't trigger Spellfire Burst).":", so Spellfire Burst is ready.");
   if(L.sp.save)note+=" "+L.sp.save+" save DC "+dcFor(L.sp)+".";
   show({icon:L.sp.id,kind:"dmg",title:L.ttl+" · Empowered",total:o.total,brk:o.brk,note:note,col:"#ffc24a",dcol:ELEM[L.el],el:L.el},dice)}
@@ -1064,7 +1076,7 @@ function renderHot(anim){var h="",i=0;GROUPS.forEach(function(G){var list=SPELLS
   $("#hot").innerHTML=h}
 var TIME={A:"Action",BA:"Bonus action",R:"Reaction"};
 function opt(key,on,ok,inner,cost,tt,tip){return '<button class="opt'+(on?" on":"")+'" data-mm="'+key+'"'+(ok?"":" disabled")+tipAttr(tt,tip)+'>'+inner+(cost?'<span class="cost">'+cost+'</span>':'')+'</button>'}
-var TL={spear:"Melee or thrown. Hits harder with two hands.",unarmed:"Punch for 2, or grapple or shove instead.",sburst:"Pick an element. Every 8 rolled adds another die.",firebolt:"Hurl fire. Ignites loose flammable objects.",sflame:"DEX save or take radiant damage. Ignores cover.",bward:"Attackers subtract 1d4 from rolls against you.",guidance:"An ally adds 1d4 to checks with one skill.",cflames:"Shape, spread or snuff a small fire.",thaum:"A minor wonder: booming voice, tremors, flickering light.",retrieve:"Pull a light object (10 lb or less) to your hand.",bhands:"15 ft cone. DEX save, half on a success.",cbolt:"The d8s pick the element. Doubles leap to a new target.",gbolt:"On a hit, the next attack on the target has advantage.",cure:"Heal a creature you touch.",flife:"Gain temporary hit points.",dmagic:"Sense magic within 30 ft for 10 minutes.",rebuke:"Reaction when hurt. DEX save, half on a success.",sray:"Three rays. Roll an attack for each.",lresto:"End blinded, deafened, paralyzed or poisoned."};
+var TL={spear:"Melee or thrown. Hits harder with two hands.",unarmed:"Punch for 2, or grapple or shove instead.",sburst:"Pick an element. Every 8 rolled adds another die.",firebolt:"Hurl fire. Ignites loose flammable objects.",sflame:"DEX save or take radiant damage. Ignores cover.",bward:"Attackers subtract 1d4 from rolls against you.",guidance:"An ally adds 1d4 to checks with one skill.",cflames:"Shape, spread or snuff a small fire.",thaum:"A minor wonder: booming voice, tremors, flickering light.",retrieve:"Pull a light object (10 lb or less) to your hand.",bhands:"15 ft cone. DEX save, half on a success.",cbolt:"The d8s pick the element. Doubles leap to a new target.",gbolt:"On a hit, the next attack on the target has advantage.",cure:"Heal a creature you touch.",flife:"Gain temporary hit points.",dmagic:"Sense magic within 30 ft for 10 minutes.",rebuke:"Reaction when hurt. DEX save, half on a success.",sray:"Three rays, plus one per level above 2. Each ray rolls its own attack and 2d6.",lresto:"End blinded, deafened, paralyzed or poisoned."};
 var TSHORT={A:"Action",BA:"Bonus",R:"Reaction"};
 function hasChoices(sp){return canMM(sp)||sp.special==="burst"||!!sp.alt}
 function castCost(sp){var v=sp.lvl>0?selLvl(sp):null,mm=mmOf(sp.id),c=(canMM(sp)&&mm.emp?1:0)+(canMM(sp)&&mm.tm?1:0),s="";
@@ -1087,7 +1099,7 @@ function renderDetail(swap){if(!ui.cur||!byId(ui.cur)){$("#detail").innerHTML=""
   ch.push('<span class="dchip">'+ic("feet")+sp.range.replace("Melee or thrown ","")+'</span>');
   if(sp.atk!=null)ch.push('<span class="dchip">'+ic("target")+sign(sp.atk)+(S.innateOn&&sp.sorc?" adv":"")+'</span>');
   if(sp.save)ch.push('<span class="dchip">'+ic("shield")+sp.save+' DC '+dcFor(sp)+'</span>');
-  if(sp.dmg){var d1=(sp.alt&&ui.grip==="two"?sp.alt:sp.dmg(l)).replace(/\+/g," + ");ch.push('<span class="dchip dmg" style="--e:'+(ELEM[el]||"#fff")+'">'+(el&&ICO["e_"+el]?eico(el):sp.heal||sp.tmp?ic("cure"):ic("sburst"))+d1+' '+(sp.heal?"heal":sp.tmp?"temp HP":dtypeOf(sp,mm))+'</span>')}
+  if(sp.dmg){var d1=(sp.rays?sp.rays(l)+" rays × ":"")+(sp.alt&&ui.grip==="two"?sp.alt:sp.dmg(l)).replace(/\+/g," + ");ch.push('<span class="dchip dmg" style="--e:'+(ELEM[el]||"#fff")+'">'+(el&&ICO["e_"+el]?eico(el):sp.heal||sp.tmp?ic("cure"):ic("sburst"))+d1+' '+(sp.heal?"heal":sp.tmp?"temp HP":dtypeOf(sp,mm))+'</span>')}
   var tags=(sp.lvl<0?"Weapon":sp.lvl===0?"Cantrip":"Level "+sp.lvl)+(sp.conc?" · Concentration":"")+(sp.ritual?" · Ritual":"");
   var a="";
   if(open)a=castPanel(sp);

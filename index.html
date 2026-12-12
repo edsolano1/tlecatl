@@ -155,7 +155,7 @@ svg.ri{vertical-align:-3px;stroke-width:1.3;margin:0 1px}
 .banner .btn{padding:4px 9px;font-size:11.5px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes drop{from{transform:translateY(-8px);opacity:0}}
-.banner.conc{background:#1d2430;border:1px solid #4d7dc4;color:#cfe2ff}
+.banner.conc{background:#1d2430;border:1px solid #4d7dc4;color:#cfe2ff;flex-wrap:nowrap}.banner.conc>span{flex:1;min-width:0}
 .banner.burst{background:#2e2110;border:1px solid var(--gold);box-shadow:0 0 24px rgba(255,194,74,.25)}
 .banner b{font-family:var(--display)}.banner .sp{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 </style>
@@ -334,6 +334,7 @@ body:not([data-view="all"]) .mtitle{display:flex}.mtitle{display:none}
   <div class="hotbar" id="hot"></div>
   <div class="stage"><div id="detail"></div><div class="result idle" id="result" aria-live="polite"></div></div>
 </section>
+<section class="pan" id="invsec" data-v="inv all"><h2 class="sh"><svg class="ic" viewBox="0 0 24 24"><path d="M8 8a4 4 0 0 1 8 0"/><rect x="4" y="8" width="16" height="13" rx="3"/><path d="M4 13h16M10 13v3h4v-3"/></svg>Inventory</h2><div id="inv"></div></section>
 </div>
 
 <div class="col side">
@@ -379,7 +380,7 @@ body:not([data-view="all"]) .mtitle{display:flex}.mtitle{display:none}
   <h2 class="sh"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M12 7c.4 1.6 3 2.5 3 5a3 3 0 0 1-6 0c0-1.8 2-3 3-5z" fill="currentColor"/></svg>Features and traits</h2>
   <div id="feats"></div>
 </section>
-<section class="pan" data-v="inv all"><h2 class="sh"><svg class="ic" viewBox="0 0 24 24"><path d="M8 8a4 4 0 0 1 8 0"/><rect x="4" y="8" width="16" height="13" rx="3"/><path d="M4 13h16M10 13v3h4v-3"/></svg>Inventory</h2><div id="inv"></div></section>
+
 </div>
 </div>
 
@@ -529,7 +530,11 @@ body{background:radial-gradient(1000px 520px at 50% -18%,rgba(255,96,32,.2),tran
 .ibody{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}.ibody h3{font:700 18px var(--display);margin:0;color:#fff0d6;padding-right:30px}
 .ibody .dchip svg.coin{width:13px;height:13px}
 .seg.qty{align-items:center}.seg.qty span{padding:0 10px;font-weight:700}.seg.qty button{font-size:15px;padding:4px 10px}
-@media (max-width:640px){#inv{--cell:min(calc((100vw - 64px) / 8),40px)}.wbar{margin-left:0;width:100%}}
+#invsec{container-type:inline-size}
+#inv{--cell:max(min(48px,calc((100cqw - 22px) / 15)),min(42px,calc((100cqw - 6px) / 8)))}
+@media (max-width:640px){.wbar{margin-left:0;width:100%}}
+.cname{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:underline dotted rgba(255,214,140,.5);text-underline-offset:3px}.cname b{color:#fff0d6}.cname svg{width:26px;height:26px}.cname:hover b{color:var(--goldhi)}
+.csum{display:block;font-size:12px;color:#cbbdba;margin-top:2px}
 .res{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr) minmax(0,1fr)!important;margin-bottom:8px}
 .res .rbox.wide{grid-column:auto!important;flex-direction:column;align-items:stretch;gap:5px}
 .res .rbox.wide .mini{margin-left:0!important}
@@ -1187,7 +1192,7 @@ function render(){
     '<button class="btn ghost" data-act="burn2"'+(left(2)<=0||S.sp>=MAXSP?" disabled":"")+tp("burn2")+'>'+rico("l2")+'→'+rico("sp")+rico("sp")+'</button></div></div>'+h;
   $("#res").innerHTML=h;
   var b="";
-  if(S.conc)b+='<div class="banner conc"'+tipAttr("Concentration","* Only one concentration spell at a time\n* Taking damage asks for a CON save\n* Casting another one ends this one")+'>'+ic("ring")+'<span>Concentrating on <b>'+S.conc+'</b></span><div class="sp">'+eye()+'<button class="btn" data-act="concEnd">End</button></div></div>';
+  if(S.conc){var csp=SPELLS.filter(function(x){return x.name===S.conc})[0];b+='<div class="banner conc"'+tipAttr(S.conc,(csp?csp.sum+"\n":"")+"* Only one concentration spell at a time\n* Taking damage asks for a CON save\n* Casting another one ends this one")+'>'+ic("ring")+'<span>Concentrating on '+(csp?'<button class="cname" data-act="concInfo" aria-label="Open '+S.conc+'">'+artFor(csp,baseTier(csp),"")+'<b>'+S.conc+'</b></button><em class="csum">'+(TL[csp.id]||csp.sum)+'</em>':'<b>'+S.conc+'</b>')+'</span><div class="sp">'+eye()+'<button class="btn" data-act="concEnd">End</button></div></div>';}
   if(S.burst)b+='<div class="banner burst"><div class="bhead">'+ic("sburst")+'<span><b>Spellfire Burst ready</b><small>You spent a Sorcery Point '+rico("sp")+', so you get one free bonus this turn. Pick one:</small></span><button class="btn ghost" data-act="burstSkip">Skip</button></div><div class="bopts">'+
     '<button class="bopt" data-act="bolster" style="--e:#3fd0a2"><span class="bi">'+ART.art("flife",2)+'</span><span><b>Bolstering Flames</b><small>You or an ally within 30 ft gains 1d4 + 4 temp HP.</small></span></button>'+
     '<button class="bopt" data-act="radiant" style="--e:#ffd35a"><span class="bi">'+ART.art("sflame",2)+'</span><span><b>Radiant Fire</b><small>One creature within 30 ft takes 1d4 fire or radiant damage. No roll to hit.</small></span></button></div></div>';
@@ -1346,6 +1351,7 @@ document.addEventListener("click",function(e){
   else if(a2==="innOn")innOn();
   else if(a2==="innOff"){mut(function(){S.innateOn=false},"Innate Sorcery ended")}
   else if(a2==="insp"){mut(function(){S.insp=!S.insp});if(S.insp)FX.burst(t,"#ffc24a",26,5)}
+  else if(a2==="concInfo"){var cs=SPELLS.filter(function(x){return x.name===S.conc})[0];if(cs){ui.casting=null;ui.cur=cs.id;renderHot();renderDetail(1);var dd=$("#detail");if(dd)dd.scrollIntoView({behavior:"smooth",block:"center"})}}
   else if(a2==="concEnd"){mut(function(){S.conc=null},"Dropped concentration")}
   else if(a2==="burstSkip"){mut(function(){S.burst=false})}
   else if(a2==="bolster"){mut(function(){S.burst=false});var o1=rollExpr("1d4+4");show({icon:"sburst",kind:"heal",title:"Bolstering Flames temp HP",total:o1.total,brk:o1.brk,note:"For you or a creature within 30 ft.",col:"#3fd0a2",dcol:"#3fd0a2",el:"heal",actions:[{label:"Give it to me",cls:"heal",fn:function(){setTemp(Math.max(S.temp,o1.total))}}]},o1.dice)}

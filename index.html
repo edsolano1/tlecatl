@@ -533,7 +533,7 @@ body{background:radial-gradient(1000px 520px at 50% -18%,rgba(255,96,32,.2),tran
 .skinfo p{margin:6px 0;font-size:13.5px;color:#ded2cf;line-height:1.45}
 .skmath{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;margin-bottom:6px}.skmath span{border:1px solid #4a3526;border-radius:3px;padding:2px 8px;background:#140e10}.skmath .pb{color:var(--gold);border-color:#8a6a2a}.skmath .np{color:var(--ash)}.skmath .eq{border:0;background:none}.skmath .eq b{font:700 16px var(--display);color:#fff}
 #floatres{position:fixed;left:50%;transform:translateX(-50%);bottom:70px;width:min(640px,94vw);z-index:60;pointer-events:none}
-#floatres>*{pointer-events:auto}body.floating .layout{padding-bottom:240px!important}#invslot{margin-top:8px}#floatres .result{box-shadow:0 18px 40px rgba(0,0,0,.7),0 0 30px rgba(255,106,43,.3);background:linear-gradient(180deg,#2a1d22,#160f12)}
+#floatres>*{pointer-events:auto}body.floating .layout{padding-bottom:200px!important}#floatres.hold .result{box-shadow:0 18px 40px rgba(0,0,0,.7),0 0 0 1px var(--gold2),0 0 30px rgba(255,194,74,.35)}#invslot{margin-top:8px}#floatres .result{box-shadow:0 18px 40px rgba(0,0,0,.7),0 0 30px rgba(255,106,43,.3);background:linear-gradient(180deg,#2a1d22,#160f12)}
 #floatres .fx{position:absolute;top:-10px;right:-8px;z-index:2;width:26px;height:26px;border-radius:50%;border:1px solid var(--gold2);background:#1a1214;color:var(--bone);display:grid;place-items:center;cursor:pointer}
 #floatres:not(:has(.result:not(.idle))) .fx{display:none}
 .uses{display:flex;flex-direction:column;gap:6px;margin-top:4px}
@@ -1308,10 +1308,11 @@ function d20(label,mod,opt){opt=opt||{};var mode=ui.mode,why="";
   save();return pick}
 var rollTok=0;
 function idle(){rollTok++;var el=$("#result");el.className="result idle";if(false)el.innerHTML='<div class="dwrap">'+ic("die")+'<div class="tot">20</div></div><div class="txt"><div class="ttl">Ready to roll <span style=\"font:500 11.5px var(--body);color:var(--ash)\">· results land here</span></div><div class="brk">Cast from the hotbar, tap an ability or skill, or throw a die from the tray. Results land here.</div></div>'}
-function placeResult(){var el=$("#result"),fl=$("#floatres");if(!el||!fl)return;var st=document.querySelector(".stage");if(!st||!st.offsetParent)st=null;var vis=!!st;if(vis&&el.parentNode!==st)st.appendChild(el);else if(!vis&&el.parentNode!==fl){fl.appendChild(el)}document.body.classList.toggle("floating",!vis);var tr=document.querySelector(".tray");if(tr)fl.style.bottom=(tr.getBoundingClientRect().height+10)+"px"}
+function placeResult(){var el=$("#result"),fl=$("#floatres");if(!el||!fl)return;var st=null;var vis=!!st;if(vis&&el.parentNode!==st)st.appendChild(el);else if(!vis&&el.parentNode!==fl){fl.appendChild(el)}document.body.classList.toggle("floating",!vis);var tr=document.querySelector(".tray");if(tr)fl.style.bottom=(tr.getBoundingClientRect().height+10)+"px"}
 var RT={t:null,left:10000,start:0,on:false};
-function resTimer(){var fl=$("#floatres"),el=$("#result");clearTimeout(RT.t);RT.on=false;if(!fl)return;fl.classList.remove("timing","paused");if(!el||el.parentNode!==fl||el.classList.contains("idle"))return;
+function resTimer(){var fl=$("#floatres"),el=$("#result");clearTimeout(RT.t);RT.on=false;if(!fl)return;fl.classList.remove("timing","paused","hold");if(!el||el.parentNode!==fl||el.classList.contains("idle"))return;
   if(el.classList.contains("rolling")){RT.t=setTimeout(resTimer,150);return}
+  if(Array.prototype.some.call(el.querySelectorAll(".acts button"),function(b){return !/^Empower/.test(b.textContent.trim())})){fl.classList.add("hold");return}fl.classList.remove("hold");
   void fl.offsetWidth;fl.classList.add("timing");RT.on=true;RT.left=10000;RT.start=Date.now();RT.t=setTimeout(resDone,10000)}
 function resDone(){var fl=$("#floatres");RT.on=false;if(fl)fl.classList.remove("timing","paused");idle()}
 function show(o,dice){placeResult();setTimeout(resTimer,30);if(typeof o.total==="number"&&!o.nolog)log({k:o.kind||"roll",icon:o.icon,title:o.title,total:o.total,brk:o.brk,note:o.note,cls:o.cls,col:o.col||o.dcol,el:o.el});var my=++rollTok,el=$("#result"),use3d=!!(dice&&dice.length&&ui.d3&&Dice);

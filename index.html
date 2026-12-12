@@ -1360,7 +1360,7 @@ function placeResult(){var el=$("#result"),fl=$("#floatres");if(!el||!fl)return;
 var RT={t:null,left:10000,start:0,on:false};
 function resTimer(){var fl=$("#floatres"),el=$("#result");clearTimeout(RT.t);RT.on=false;if(!fl)return;fl.classList.remove("timing","paused","hold");if(!el||el.parentNode!==fl||el.classList.contains("idle"))return;
   if(el.classList.contains("rolling")){RT.t=setTimeout(resTimer,150);return}
-  if(Array.prototype.some.call(el.querySelectorAll(".acts button"),function(b){return !/^Empower/.test(b.textContent.trim())})){fl.classList.add("hold");return}fl.classList.remove("hold");
+  if(el.querySelector(".acts button")){fl.classList.add("hold");return}fl.classList.remove("hold");
   void fl.offsetWidth;fl.classList.add("timing");RT.on=true;RT.left=10000;RT.start=Date.now();RT.t=setTimeout(resDone,10000)}
 function resDone(){var fl=$("#floatres");RT.on=false;if(fl)fl.classList.remove("timing","paused");idle()}
 function show(o,dice){placeResult();setTimeout(resTimer,30);if(typeof o.total==="number"&&!o.nolog)log({k:o.kind||"roll",icon:o.icon,title:o.title,total:o.total,brk:o.brk,note:o.note,cls:o.cls,col:o.col||o.dcol,el:o.el});var my=++rollTok,el=$("#result"),use3d=!!(dice&&dice.length&&ui.d3&&Dice);
@@ -1415,7 +1415,7 @@ function damage(sp,alt){if(ui.pendAtk===sp.id){ui.pendAtk=null;setTimeout(render
   if(sp.heal)acts.push({label:"Heal me",cls:"heal",fn:function(){heal(o.total)}});
   if(sp.tmp)acts.push({label:"Set my temp HP",cls:"heal",fn:function(){setTemp(o.total)}});
   ui.lastDmg=null;
-  if(canMM(sp)&&o.dice.length){ui.lastDmg={sp:sp,o:o,ttl:ttl,emp:emped,el:el};if(!emped&&S.sp>=1)acts.push({label:"Empower · 1 {sp}",cls:"hot",keep:1,fn:empower})}
+  if(canMM(sp)&&o.dice.length){ui.lastDmg={sp:sp,o:o,ttl:ttl,emp:emped,el:el};if(!emped&&S.sp>=1)acts.push({label:"Empower · 1 {sp}",cls:"hot",keep:1,fn:empower});acts.push({label:"Keep this roll",cls:"ghost",fn:function(){idle()}})}
   show({icon:sp.id,kind:sp.heal?"heal":"dmg",title:ttl,total:o.total,brk:o.brk,note:note,cls:crit?"crit":"",actions:acts,col:ELEM[el]||COL[sp.t],dcol:ELEM[el]||COL[sp.t],el:el},o.dice);save()}
 function empower(){var L=ui.lastDmg;
   if(!L||L.emp){show({title:"Empowered Spell",total:"✦",brk:"Turn on Empower in a spell's options before casting, or press Empower on a damage result.",note:"Costs 1 {sp}. Rerolls your 4 lowest damage dice.",col:"#ffc24a"});return}

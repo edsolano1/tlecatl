@@ -3414,6 +3414,63 @@ html body .tile.out .aura,html body .tile.dim .aura{opacity:.25;animation:none}
 @keyframes auraPulse{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
 @media (prefers-reduced-motion:reduce){html body .tile .aura,html body .tile .aura::after{animation:none!important}}
 </style>
+<style id="round3">
+/* ---- round 3: redrawn icon motion ---- */
+.n2 .n2-fl{transform-box:fill-box;transform-origin:50% 100%;animation:n2fl 1.05s ease-in-out infinite alternate}
+@keyframes n2fl{from{transform:scale(1,1) skewX(0deg)}to{transform:scale(.93,1.08) skewX(-2deg)}}
+.n2 .n2-pu{animation:n2pu 2.2s ease-in-out infinite}@keyframes n2pu{0%,100%{opacity:.78}50%{opacity:1}}
+.n2 .n2-sp{transform-box:view-box;transform-origin:32px 32px;animation:spin 16s linear infinite}
+.n2 .n2-ri{transform-box:fill-box;animation:n2ri 3.2s linear infinite}@keyframes n2ri{0%{transform:translateY(5px);opacity:0}25%{opacity:1}100%{transform:translateY(-14px);opacity:0}}
+.n2 .n2-fa{transform-box:fill-box;animation:n2fa 2.6s linear infinite}@keyframes n2fa{0%{transform:translateY(-8px);opacity:0}30%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+.n2 .n2-tw{transform-box:fill-box;transform-origin:50% 50%;animation:n2tw 1.8s ease-in-out infinite}@keyframes n2tw{0%,100%{transform:scale(.55);opacity:.45}50%{transform:scale(1.15);opacity:1}}
+.n2 .n2-zap{animation:n2zap 2.4s steps(1) infinite}@keyframes n2zap{0%,86%,100%{filter:none}88%,92%{filter:brightness(1.8) drop-shadow(0 0 3px #fff)}}
+.n2 .n2-sh{animation:n2sh 3.6s ease-in-out infinite}@keyframes n2sh{0%,55%{transform:skewX(-20deg) translateX(0)}100%{transform:skewX(-20deg) translateX(110px)}}
+.n2 .n2-flow{animation:n2flow 1s linear infinite}@keyframes n2flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.n2 *{animation:none!important}}
+/* the new art is drawn with its own padding, so it stays inside the tile */
+html body .tile .art3d svg.n2{overflow:hidden}
+/* drag: light up every slot the item fits, dim the rest */
+html body.dragging-item .eslot:not(.can){opacity:.32;filter:grayscale(.7);transition:opacity .2s,filter .2s}
+html body.dragging-item .eslot.can{opacity:1;z-index:3;animation:slotCan 1.1s ease-in-out infinite}
+@keyframes slotCan{0%,100%{box-shadow:0 0 0 2px rgba(79,214,170,.75),0 0 10px rgba(79,214,170,.45)}50%{box-shadow:0 0 0 3px rgba(140,255,215,1),0 0 22px rgba(79,214,170,.85)}}
+html body.dragging-item .eslot.can small{color:#bfffe8!important}
+@media (prefers-reduced-motion:reduce){html body.dragging-item .eslot.can{animation:none;box-shadow:0 0 0 3px rgba(79,214,170,.9)}}
+
+/* calmer forge: quiet the lava veins behind content so text reads */
+html body::after{opacity:.05!important}
+html body #hot{background:linear-gradient(180deg,rgba(16,11,10,.95),rgba(9,6,6,.97)),var(--iron)!important}
+html body .pan,html body #res,html body .dock,html body #dock{background-color:rgba(10,7,6,.9)!important}
+/* strong separation between Weapons, Cantrips, Level 1, Level 2 */
+html body #hot .hg:not(.hhead){position:relative;padding-top:16px!important;padding-bottom:14px!important;border-top:0!important}
+html body #hot .hg:not(.hhead)+.hg:not(.hhead)::before{content:"";position:absolute;left:-4px;right:-4px;top:-2px;height:6px;border-radius:2px;
+  background:linear-gradient(180deg,#e8c27a,#9a6a28 45%,#4a2e10);box-shadow:0 1px 0 #000,0 -1px 0 rgba(255,220,150,.25),0 0 12px rgba(255,120,30,.25)}
+html body #hot .hg:not(.hhead)+.hg:not(.hhead)::after{content:"";position:absolute;left:8px;right:8px;top:0;height:2px;background:repeating-linear-gradient(90deg,transparent 0 46px,#2a1a08 46px 50px,#ffe0a0 50px 52px,transparent 52px 98px);opacity:.9}
+html body #hot .hgl b{font-size:21px!important;color:#ffd98e!important;text-shadow:0 0 10px rgba(255,140,40,.35)}
+/* bigger Sorcery Points */
+html body #res{min-height:0}
+
+/* bigger Sorcery Points section */
+html body #res .rbox.wide{padding:14px 16px!important}
+html body #res .rbox.wide h2{font-size:19px!important;align-items:center}
+html body #res .rbox.wide h2 .num{font-size:28px!important;line-height:1}
+html body #res .rbox.wide .pips{gap:12px!important;margin:6px 0 10px!important}
+html body #res .rbox.wide .pip.sp{width:38px!important;height:38px!important;min-width:38px!important}
+html body #res .rbox.wide .pip.sp svg{width:100%!important;height:100%!important}
+html body #res .rbox.wide .mini{gap:8px!important}
+html body #res .rbox.wide .mini .btn{min-height:42px!important;font-size:14.5px!important}
+html body #res .rbox.wide .mini .btn svg{width:18px!important;height:18px!important}
+
+html body #hot .hg:not(.hhead){padding-top:9px!important;padding-bottom:7px!important}
+html body #hot .hg:not(.hhead)+.hg:not(.hhead)::before{height:4px;top:-2px}
+html body #cockpit::before{opacity:.35!important}
+html body #cockpit{background-color:#0c0807!important}
+
+html body #hot::before,html body #hot::after{opacity:.18!important}
+html body #cockpit::after{opacity:.3!important}
+html body .hotwrap::before,html body .hotwrap::after,html body #hotwrap::before,html body #hotwrap::after{opacity:.2!important}
+
+html body .pan::before{opacity:.12!important}
+</style>
 <script>
 (function(){
 "use strict";
@@ -3660,7 +3717,7 @@ unarmed:function(){return star(30,18,16,7,8,"#ffd36b")+star(30,18,9,4,8,"#ffffff
   '<path d="M13,17 v7 M18,17 v7 M23,17 v7 M8,26 Q13,24 21,28" stroke="#0f0809" stroke-width=".9" fill="none"/><path d="M11,31 l2,-1 M16,34 l2,-1" stroke="#c0263c" stroke-width=".8" stroke-linecap="round"/>'}
 };
 var TIERED={bhands:1,firebolt:1,rebuke:1,cbolt:1,gbolt:1,cure:1,flife:1,sray:1,lresto:1,sburst:1,sflame:1};
-function art(id,T,col,cls){T=Math.max(1,Math.min(4,T||1));var f=A[id];if(!f)return null;
+function art(id,T,col,cls){T=Math.max(1,Math.min(4,T||1));if(typeof ART2!=="undefined"&&ART2.has(id))return ART2.art(id,T,col,cls);var f=A[id];if(!f)return null;
   return '<svg class="art '+(cls||"")+'" viewBox="0 0 48 48" aria-hidden="true">'+f(TIERED[id]?T:1,col)+'</svg>'}
 return {art:art,defs:DEFS,has:function(id){return !!A[id]},tiered:TIERED,h:{flames:flames,star:star,glow:glow,emb:emb}}})();
 
@@ -3748,7 +3805,7 @@ document.addEventListener("pointerdown",function(e){var el=e.target.closest(".it
     drag={i:i,el:el,sx:e.clientX,sy:e.clientY,ox:cl/2,oy:cl/2,co:[0,0],moved:false,w:DD.w*cl,h:DD.h*cl,tgt:null,worn:1};e.preventDefault();return}
   var g=el.parentElement,gr=g.getBoundingClientRect(),cell=gr.width/+g.dataset.cols;
   drag={i:i,el:el,sx:e.clientX,sy:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,co:[Math.floor((e.clientX-r.left)/cell),Math.floor((e.clientY-r.top)/cell)],moved:false,w:r.width,h:r.height,tgt:null};el.setPointerCapture&&el.setPointerCapture(e.pointerId)});
-document.addEventListener("pointermove",function(e){if(!drag)return;if(!drag.moved){if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)<6)return;drag.moved=true;tipEl.hidden=true;document.body.classList.add("dragging");try{getSelection().removeAllRanges()}catch(x){}
+document.addEventListener("pointermove",function(e){if(!drag)return;if(!drag.moved){if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)<6)return;drag.moved=true;(function(){var k=S.inv[drag.i]&&S.inv[drag.i].k;document.body.classList.add("dragging-item");Array.prototype.forEach.call(document.querySelectorAll(".eslot"),function(x){x.classList.toggle("can",!!(k&&accepts(x.dataset.slot,k)))})})();tipEl.hidden=true;document.body.classList.add("dragging");try{getSelection().removeAllRanges()}catch(x){}
     var gh=drag.el.cloneNode(true);gh.className="it ghost";gh.removeAttribute("style");gh.style.width=(drag.w/Z())+"px";gh.style.height=(drag.h/Z())+"px";document.body.appendChild(gh);drag.gh=gh;drag.el.classList.add("dragging")}
   drag.gh.style.left=((e.clientX-drag.ox)/Z())+"px";drag.gh.style.top=((e.clientY-drag.oy)/Z())+"px";
   var g=null,es=null;Array.prototype.forEach.call(document.querySelectorAll(".igrid"),function(x){var b=x.getBoundingClientRect();if(e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom)g=x});
@@ -3758,7 +3815,7 @@ document.addEventListener("pointermove",function(e){if(!drag)return;if(!drag.mov
   if(!g)return;
   var gr=g.getBoundingClientRect(),cell=gr.width/+g.dataset.cols,D=ITEMDEF[S.inv[drag.i].k],cx=Math.floor((e.clientX-gr.left)/cell)-drag.co[0],cy=Math.floor((e.clientY-gr.top)/cell)-drag.co[1],ok=fits(g.dataset.grid,cx,cy,D.w,D.h,drag.i);
   fp=document.createElement("div");fp.className="ifp "+(ok?"ok":"bad");fp.style.gridColumn=(Math.max(0,cx)+1)+" / span "+D.w;fp.style.gridRow=(Math.max(0,cy)+1)+" / span "+D.h;g.appendChild(fp);if(ok)drag.tgt={g:g.dataset.grid,x:cx,y:cy}});
-document.addEventListener("pointerup",function(e){if(!drag)return;var d=drag;drag=null;document.body.classList.remove("dragging");var fp=document.querySelector(".ifp");if(fp)fp.remove();
+document.addEventListener("pointerup",function(e){if(!drag)return;document.body.classList.remove("dragging-item");Array.prototype.forEach.call(document.querySelectorAll(".eslot.can"),function(x){x.classList.remove("can")});var d=drag;drag=null;document.body.classList.remove("dragging");var fp=document.querySelector(".ifp");if(fp)fp.remove();
   Array.prototype.forEach.call(document.querySelectorAll(".eslot"),function(x){x.classList.remove("dok","dbad")});
   if(!d.moved){if(ui.invSel!==d.i)ui.invUse=null;ui.invSel=d.i;ui.slotSel=null;if(d.worn){renderInv();return}Array.prototype.forEach.call(document.querySelectorAll(".it.sel"),function(x){x.classList.remove("sel")});d.el.classList.add("sel");renderInvDetail();return}
   if(d.gh)d.gh.remove();d.el.classList.remove("dragging");
@@ -3984,6 +4041,138 @@ function dieIco(n){return '<svg class="ic dieico d'+n+'" viewBox="0 0 40 40" ari
     if(!t)return;var r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;cur=t;t.classList.add("tilt");t.style.setProperty("--rx",(-py*26).toFixed(1)+"deg");t.style.setProperty("--ry",(px*30).toFixed(1)+"deg");
     var L=document.getElementById("ic3dLight");if(L){L.setAttribute("x",(-18+px*70).toFixed(0));L.setAttribute("y",(-26+py*70).toFixed(0))}},{passive:true});
   document.addEventListener("pointerleave",function(){if(cur){cur.style.removeProperty("--rx");cur.style.removeProperty("--ry");cur.classList.remove("tilt");cur=null}},true)})();
+
+/* ---------- ART2: redrawn spell and weapon icons (64 unit artboards) ---------- */
+var ART2=(function(){
+var D='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+
+'<filter id="n2B3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>'+
+'<filter id="n2B6" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>'+
+'<linearGradient id="n2Steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7fafd"/><stop offset=".42" stop-color="#b3bfcf"/><stop offset=".58" stop-color="#7a8698"/><stop offset="1" stop-color="#363f4c"/></linearGradient>'+
+'<linearGradient id="n2Gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c8"/><stop offset=".45" stop-color="#f0bf4a"/><stop offset="1" stop-color="#8a5610"/></linearGradient>'+
+'<linearGradient id="n2Wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3214"/><stop offset=".45" stop-color="#b07a42"/><stop offset="1" stop-color="#4a2a10"/></linearGradient>'+
+'<linearGradient id="n2Skin" x1="0" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="#ec8a76"/><stop offset=".5" stop-color="#b03c30"/><stop offset="1" stop-color="#5a1410"/></linearGradient>'+
+'<linearGradient id="n2SkinL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a592"/><stop offset="1" stop-color="#b8463a"/></linearGradient>'+
+'<radialGradient id="n2FireCore" cx=".42" cy=".38" r=".62"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#fff3b0"/><stop offset=".48" stop-color="#ffb43c"/><stop offset=".76" stop-color="#ff5a14"/><stop offset="1" stop-color="#a81c08"/></radialGradient>'+
+'<linearGradient id="n2Tongue" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff6c8"/><stop offset=".28" stop-color="#ffc448"/><stop offset=".62" stop-color="#ff6a1a"/><stop offset="1" stop-color="#c0200a"/></linearGradient>'+
+'<linearGradient id="n2Hell" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd27a"/><stop offset=".3" stop-color="#ff6a1a"/><stop offset=".7" stop-color="#c0160a"/><stop offset="1" stop-color="#4a0404"/></linearGradient>'+
+'<linearGradient id="n2HolyT" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#fff0a8"/><stop offset=".7" stop-color="#ffc83a"/><stop offset="1" stop-color="#d88a0e"/></linearGradient>'+
+'<linearGradient id="n2Beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe0" stop-opacity="0"/><stop offset=".35" stop-color="#fff2b8" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".95"/></linearGradient>'+
+'<linearGradient id="n2Tail" gradientUnits="userSpaceOnUse" x1="40" y1="24" x2="6" y2="58"><stop offset="0" stop-color="#fff2b8"/><stop offset=".3" stop-color="#ff9a30"/><stop offset=".7" stop-color="#e0400e" stop-opacity=".6"/><stop offset="1" stop-color="#a01808" stop-opacity="0"/></linearGradient>'+
+'<linearGradient id="n2HolyTail" gradientUnits="userSpaceOnUse" x1="46" y1="18" x2="6" y2="58"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#ffe48a"/><stop offset=".75" stop-color="#ffb428" stop-opacity=".4"/><stop offset="1" stop-color="#ffb428" stop-opacity="0"/></linearGradient>'+
+'<radialGradient id="n2Heal" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#f4fffb"/><stop offset=".3" stop-color="#8ff5d2"/><stop offset=".66" stop-color="#1fbf90"/><stop offset="1" stop-color="#095a48"/></radialGradient>'+
+'<radialGradient id="n2Arc" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#faf6ff"/><stop offset=".3" stop-color="#cbb6ff"/><stop offset=".66" stop-color="#7a5cf0"/><stop offset="1" stop-color="#2a1872"/></radialGradient>'+
+'<radialGradient id="n2Holy" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#fff2b8"/><stop offset=".65" stop-color="#ffcf4a"/><stop offset="1" stop-color="#c8860c"/></radialGradient>'+
+'<linearGradient id="n2Shield" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#eaf6ff"/><stop offset=".3" stop-color="#8fc6f6"/><stop offset=".72" stop-color="#2d6cc0"/><stop offset="1" stop-color="#142f66"/></linearGradient>'+
+'<radialGradient id="n2Iris" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#fff3b0"/><stop offset=".32" stop-color="#ffb030"/><stop offset=".7" stop-color="#e2500e"/><stop offset="1" stop-color="#6a1200"/></radialGradient>'+
+'<linearGradient id="n2Sclera" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e2c9a8"/></linearGradient>'+
+'<radialGradient id="n2Necro" cx=".4" cy=".34" r=".75"><stop offset="0" stop-color="#f0e8ff"/><stop offset=".32" stop-color="#b394f2"/><stop offset=".68" stop-color="#5e34b8"/><stop offset="1" stop-color="#1c0e40"/></radialGradient>'+
+'<linearGradient id="n2Water" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ecfffc"/><stop offset=".35" stop-color="#86f2e2"/><stop offset=".72" stop-color="#1eaeb0"/><stop offset="1" stop-color="#08505e"/></linearGradient>'+
+'<linearGradient id="n2Prism" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5ad8"/><stop offset=".35" stop-color="#a874ff"/><stop offset=".7" stop-color="#4fbcff"/><stop offset="1" stop-color="#7affc0"/></linearGradient>'+
+'<linearGradient id="n2Horn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a4a"/><stop offset=".45" stop-color="#3a1c14"/><stop offset="1" stop-color="#120604"/></linearGradient>'+
+'<linearGradient id="n2Cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ead2"/><stop offset="1" stop-color="#b49a6a"/></linearGradient>'+
+'<clipPath id="n2ShieldClip"><path d="M32 7 52 13C52 30 47 46 32 57 17 46 12 30 12 13z"/></clipPath>'+
+'</defs></svg>';
+function H(cx,cy,r,c,o){return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+c+'" opacity="'+o+'" filter="url(#n2B6)"/>'}
+function SP(x,y,r,c,cls,dl){return '<path'+(cls?' class="'+cls+'"':'')+(dl?' style="animation-delay:'+dl+'s"':'')+' d="M'+x+' '+(y-r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+r)+'Q'+x+' '+y+' '+(x-r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-r)+'Z" fill="'+c+'"/>'}
+function FL(cx,b,w,h,fill,cls){var p='M'+cx+' '+(b-h)+'C'+(cx+w*.12)+' '+(b-h*.7)+' '+(cx+w*.6)+' '+(b-h*.58)+' '+(cx+w*.52)+' '+(b-h*.26)+'C'+(cx+w*.46)+' '+(b+h*.02)+' '+(cx-w*.46)+' '+(b+h*.02)+' '+(cx-w*.52)+' '+(b-h*.26)+'C'+(cx-w*.58)+' '+(b-h*.5)+' '+(cx-w*.2)+' '+(b-h*.52)+' '+(cx-w*.06)+' '+(b-h*.74)+'C'+(cx-w*.02)+' '+(b-h*.86)+' '+cx+' '+(b-h*.93)+' '+cx+' '+(b-h)+'Z';return '<path'+(cls?' class="'+cls+'"':'')+' d="'+p+'" fill="'+fill+'"/>'}
+function HEART(s,tx,ty){return 'M32 52C18 42 10 34 10 24C10 16 16 11 22.5 11C27 11 30 13.5 32 17C34 13.5 37 11 41.5 11C48 11 54 16 54 24C54 34 46 42 32 52Z'}
+function dots(a,c,cls){return a.map(function(p,i){return '<circle class="'+(cls||"")+'" style="animation-delay:-'+(i*0.7).toFixed(1)+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="'+p[2]+'" fill="'+c+'"/>'}).join("")}
+function tierFx(T,c){if(T<2)return ["",""];var back=H(32,32,24+T*2,c,.18+T*.07),front="",n=T*2;
+  for(var i=0;i<n;i++){var a=i/n*6.283+.4,R=26+(i%2)*2;front+=SP((32+Math.cos(a)*R).toFixed(1),(32+Math.sin(a)*R).toFixed(1),(T>=3?3:2.4),"#fff6d8","n2-tw",(-i*.35).toFixed(2))}
+  if(T>=3)front='<circle cx="32" cy="32" r="29" fill="none" stroke="'+c+'" stroke-width="1.2" stroke-dasharray="1.5 4" opacity=".75" class="n2-sp"/>'+front;
+  return [back,front]}
+var A={};
+A.firebolt=function(T){return H(38,26,17,"#ff6a1a",.6)+
+  '<g class="n2-pu"><path d="M33 31 5 59 13 50 31 27Z" fill="url(#n2Tail)"/><path d="M41 31 17 60 21 54 38 28Z" fill="url(#n2Tail)" opacity=".75"/><path d="M31 23 4 45 10 42 30 20Z" fill="url(#n2Tail)" opacity=".65"/></g>'+
+  '<g class="n2-fl" style="transform-origin:40px 24px">'+'<path d="M40 11C46 13 51 18 52 24C53 31 48 37 40 37C32 37 27 31 28 24C28.5 20 31 16 34 14C33 18 34 20 36 21C35 17 37 13 40 11Z" fill="#ff5a14"/>'+
+  '<circle cx="40" cy="25" r="10" fill="url(#n2FireCore)"/></g><ellipse cx="37" cy="21" rx="3.6" ry="2.4" fill="#fff" opacity=".85"/>'+dots([[22,44,1.5],[15,38,1.1],[27,52,1.3],[11,50,1],[33,46,.9]],"#ffc04a","n2-ri")};
+A.unarmed=function(){return H(36,24,16,"#ffb43c",.55)+
+  '<path d="M36 4 39.5 15 49 8 45 19 57 19 47 26 56 34 44 32 46 44 37 35 31 46 30 33 20 38 25 28 15 23 27 21 22 10 31 16Z" fill="#ffd24a" opacity=".95" class="n2-pu"/><path d="M36 11 38 18 44 15 42 21 49 22 43 26 48 31 41 29 41 36 36 31 33 37 32 30 27 32 30 27 24 24 31 23 29 17 33 19Z" fill="#fff8d8"/>'+
+  '<path d="M4 30H13M2 37H12M5 44H13" stroke="#ffd9a0" stroke-width="2" stroke-linecap="round" opacity=".7"/>'+
+  '<path d="M21 62 23 47H44L46 62Z" fill="url(#n2Skin)"/><path d="M21.6 50H45.4L45.9 55.5H21Z" fill="url(#n2Cloth)" stroke="#6a5030" stroke-width=".7"/><path d="M26 50 24 55.5M33 50 32 55.5M40 50 40 55.5" stroke="#8a6a3e" stroke-width=".8"/>'+
+  '<rect x="17" y="27" width="32" height="22" rx="8" fill="url(#n2Skin)" stroke="#2a0806" stroke-width="1.3"/>'+
+  [[17,21,15],[25,19,16],[33,19.5,15.5],[41,22,13.5]].map(function(f){return '<rect x="'+f[0]+'" y="'+f[1]+'" width="8.4" height="'+f[2]+'" rx="4.2" fill="url(#n2SkinL)" stroke="#2a0806" stroke-width="1.2"/><ellipse cx="'+(f[0]+4.2)+'" cy="'+(f[1]+3)+'" rx="2.6" ry="1.4" fill="#ffd2c4" opacity=".75"/><path d="M'+(f[0]+1.6)+' '+(f[1]+f[2]-5)+'q2.6 1.6 5.2 0" stroke="#5a1410" stroke-width=".8" fill="none"/>'}).join("")+
+  '<path d="M15 37C15 31 21 30 27 32L35 35C37.5 36 37 40.5 34 40.5H21C17.5 40.5 15 40 15 37Z" fill="url(#n2SkinL)" stroke="#2a0806" stroke-width="1.2"/><ellipse cx="22" cy="34" rx="3.5" ry="1.5" fill="#ffd2c4" opacity=".6"/>'+
+  '<path d="M19.5 21.5l-1.6-2.4M27.5 19.5l-1.4-2.6M35.5 20l-1.2-2.6M43.5 22.5l-1-2.4" stroke="#1a0604" stroke-width="1.6" stroke-linecap="round"/>'};
+A.cure=function(T){var t=tierFx(T,"#4ff0c0");return t[0]+H(32,31,20,"#2fe0a6",.5)+'<circle cx="32" cy="31" r="25" fill="none" stroke="#9cf6d8" stroke-width="1.3" stroke-dasharray="2 5" opacity=".6" class="n2-sp"/>'+
+  '<path d="'+HEART()+'" fill="url(#n2Heal)" stroke="#064a3a" stroke-width="1.4"/><path d="M16.5 20C17.5 15 22.5 13.5 26 15.5C22 17 19 20.5 18.2 25C16.8 23.6 16.2 22 16.5 20Z" fill="#fff" opacity=".8"/>'+
+  '<g filter="url(#n2B3)" opacity=".9"><rect x="28" y="20" width="8" height="21" rx="2" fill="#d8fff2"/><rect x="21.5" y="26.5" width="21" height="8" rx="2" fill="#d8fff2"/></g><rect x="29" y="21" width="6" height="19" rx="1.6" fill="#fff"/><rect x="22.5" y="27.5" width="19" height="6" rx="1.6" fill="#fff"/>'+
+  dots([[14,46,1.4],[50,44,1.2],[44,54,1],[20,55,1.1]],"#c8fff0","n2-ri")+t[1]};
+A.thaum=function(){return H(32,32,18,"#ff8a2a",.45)+
+  '<g stroke="#ffcf6b" stroke-width="2.2" fill="none" stroke-linecap="round" class="n2-pu"><path d="M10.5 23Q6 32 10.5 41"/><path d="M53.5 23Q58 32 53.5 41"/><path d="M5.5 19Q-.5 32 5.5 45" opacity=".55"/><path d="M58.5 19Q64.5 32 58.5 45" opacity=".55"/></g>'+
+  '<path d="M13 32C20 20 44 20 51 32C44 44 20 44 13 32Z" fill="url(#n2Sclera)" stroke="url(#n2Gold)" stroke-width="2.4"/>'+
+  '<circle cx="32" cy="32" r="9.6" fill="url(#n2Iris)" stroke="#5a1000" stroke-width="1"/><g class="n2-pu"><ellipse cx="32" cy="32" rx="2.3" ry="7.6" fill="#1a0400"/></g><circle cx="28.8" cy="28.6" r="2.1" fill="#fff"/><circle cx="35" cy="35.4" r=".9" fill="#fff" opacity=".7"/>'+
+  '<path d="M15 31C21 23.5 43 23.5 49 31" stroke="#7a4a20" stroke-width="1" fill="none" opacity=".5"/>'+
+  FL(24,19,5,8,"url(#n2Tongue)","n2-fl")+FL(32,16,6,10,"url(#n2Tongue)","n2-fl")+FL(40,19,5,8,"url(#n2Tongue)","n2-fl")+
+  '<path d="M22 49l2 2.5M32 50v3M42 49l-2 2.5" stroke="#ffcf6b" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>'};
+A.bward=function(){return H(32,32,20,"#4fa8ff",.5)+
+  '<path d="M32 7 52 13C52 30 47 46 32 57 17 46 12 30 12 13Z" fill="url(#n2Shield)"/>'+
+  '<g clip-path="url(#n2ShieldClip)"><rect class="n2-sh" x="-20" y="0" width="12" height="70" fill="#fff" opacity=".35" transform="skewX(-20)"/><path d="M32 7V57" stroke="#ffffff" stroke-width="1" opacity=".25"/></g>'+
+  '<path d="M32 7 52 13C52 30 47 46 32 57 17 46 12 30 12 13Z" fill="none" stroke="url(#n2Gold)" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 11.5 48 16.5C47.6 30.5 43.4 43 32 52 20.6 43 16.4 30.5 16 16.5Z" fill="none" stroke="#e6f4ff" stroke-width="1" opacity=".45"/>'+
+  '<g filter="url(#n2B3)">'+SP(32,30,10,"#bfe4ff")+'</g>'+SP(32,30,9,"#ffffff")+SP(32,30,4.5,"#bfe4ff")+
+  '<circle cx="32" cy="30" r="13" fill="none" stroke="#dff1ff" stroke-width="1" stroke-dasharray="2 3" opacity=".7" class="n2-sp"/>'+
+  SP(49,15,4,"#fff4c0","n2-tw")+'<path d="M45 18 52 11" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>'};
+A.guidance=function(){return H(32,28,19,"#ffd15a",.6)+
+  '<g stroke="#fff2b8" stroke-width="1.3" stroke-linecap="round" opacity=".6" class="n2-pu"><path d="M32 3V9M32 47V53M7 28H13M51 28H57M14 10l4.5 4.5M50 10l-4.5 4.5M14 46l4.5-4.5M50 46l-4.5-4.5"/></g>'+
+  '<g class="n2-sp" style="transform-origin:32px 28px;animation-duration:18s">'+'<g transform="rotate(45 32 28)">'+SP(32,28,11,"#ffe48a")+'</g></g>'+SP(32,28,17,"url(#n2Holy)")+'<circle cx="32" cy="28" r="3.4" fill="#fff"/>'+
+  '<ellipse cx="32" cy="55" rx="15" ry="4" fill="none" stroke="url(#n2Gold)" stroke-width="2.6"/><ellipse cx="32" cy="55" rx="15" ry="4" fill="none" stroke="#fff6d0" stroke-width=".8" opacity=".8"/>'+
+  '<path d="M27 45 32 52 37 45" stroke="#ffe48a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" class="n2-pu"/>'+
+  dots([[20,40,1.1],[44,38,1],[25,47,.9],[40,48,1]],"#fff2b8","n2-fa")};
+A.cflames=function(){return H(32,34,18,"#ff6a1a",.55)+
+  '<g class="n2-sp" style="animation-duration:6s"><path d="M10 38A22 22 0 0 1 40 11" stroke="#ffb03a" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M41 6 46 12 38 14Z" fill="#ffb03a"/><path d="M54 26A22 22 0 0 1 24 53" stroke="#ff7a2a" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M23 58 18 52 26 50Z" fill="#ff7a2a"/></g>'+
+  FL(32,50,24,36,"url(#n2Tongue)","n2-fl")+FL(32,50,13,22,"#ffe48a","n2-fl")+'<ellipse cx="32" cy="45" rx="4" ry="3" fill="#fff"/>'};
+A.retrieve=function(){return H(36,38,18,"#9a7aff",.55)+
+  '<path d="M30 58C26 52 25 46 26 40L26 26C26 23.5 30 23.5 30 26L30 36 31 20C31 17.5 35 17.5 35 20L35 35 36 18C36 15.5 40 15.5 40 18L40 35 41 21C41 18.5 45 18.5 45 21L45 40 48 34C49.5 31.5 53 33 52 36L47 50C45 55 42 58 38 58Z" fill="url(#n2Arc)" opacity=".9" stroke="#e2d6ff" stroke-width="1.2"/>'+
+  '<path d="M30 44C33 41 39 41 42 44" stroke="#efe6ff" stroke-width="1" fill="none" opacity=".6"/>'+
+  '<circle cx="13" cy="15" r="6.5" fill="url(#n2Gold)" stroke="#5a3a0a" stroke-width="1"/><circle cx="11" cy="13" r="2" fill="#fff" opacity=".8"/>'+
+  '<g stroke="#cbb6ff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.5 3" class="n2-flow"><path d="M19 19 27 26"/><path d="M17 23 24 30"/><path d="M21 15 30 21"/></g>'};
+A.sburst=function(T,col){col=col||"#ff7a2a";var t=tierFx(T,col);return t[0]+H(32,32,20,col,.6)+
+  '<g class="n2-sp" style="animation-duration:20s"><path d="M32 4 36 22 50 10 42 26 60 28 43 34 54 49 38 40 36 58 30 41 16 52 24 36 5 34 23 28 12 13 28 22Z" fill="'+col+'" opacity=".95"/></g>'+
+  '<path d="M32 13 35 25 44 18 39 28 51 30 39 34 46 44 35 38 33 50 30 38 20 45 26 34 14 32 26 29 19 19 29 25Z" fill="#fff" opacity=".85"/><circle cx="32" cy="31" r="5" fill="#fff"/>'+
+  '<path d="M8 10l4 3-1 2zM57 13l-4 3 1 1.8zM9 55l4-3 .8 2zM56 54l-4-3-.6 2.2z" fill="'+col+'"/>'+t[1]};
+A.sflame=function(T){var t=tierFx(T,"#ffd15a");return t[0]+'<rect x="23" y="2" width="18" height="48" rx="9" fill="url(#n2Beam)" class="n2-pu"/>'+H(32,46,14,"#ffd15a",.6)+
+  FL(32,58,22,28,"url(#n2HolyT)","n2-fl")+FL(32,58,11,16,"#ffffff","n2-fl")+
+  '<ellipse cx="32" cy="57" rx="17" ry="3.6" fill="none" stroke="#ffe08a" stroke-width="1.4" opacity=".7"/>'+dots([[27,14,1.1],[37,22,1],[30,30,.9],[35,9,.8]],"#fffbe0","n2-fa")+t[1]};
+A.bhands=function(T){var t=tierFx(T,"#ff7a2a");var hand='<path d="M6 62 12 46C13 42 18 40.5 21 42.5L30 49 31 54 26 62Z" fill="url(#n2Skin)" stroke="#2a0806" stroke-width="1.2"/><path d="M12 46 9 38C8.4 36 11 35 12 37L15 43M15 43 14 34C14 32 17 32 17.4 34L19 42M19 42 19 33C19 31 22 31 22 33L22.5 43M22.5 43 24 36C24.6 34 27 34.6 26.6 36.6L25 45" fill="url(#n2SkinL)" stroke="#2a0806" stroke-width="1.1"/>';
+  return t[0]+H(32,26,20,"#ff6a1a",.6)+
+  '<g class="n2-fl" style="transform-origin:32px 44px">'+'<g transform="rotate(-32 32 46)">'+FL(32,46,15,32,"url(#n2Tongue)")+'</g><g transform="rotate(32 32 46)">'+FL(32,46,15,32,"url(#n2Tongue)")+'</g>'+FL(32,46,18,40,"url(#n2Tongue)")+FL(32,46,9,22,"#ffe8a0")+'</g>'+
+  hand+'<g transform="translate(64 0) scale(-1 1)">'+hand+'</g>'+t[1]};
+A.cbolt=function(T){var t=tierFx(T,"#b48cff");return t[0]+H(32,32,20,"#a874ff",.55)+
+  '<path d="M38 3 17 34H30L22 61 47 25H34L43 3Z" fill="url(#n2Prism)" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" class="n2-zap"/><path d="M37 8 23 31H33L27 51 42 28H31.5L38.5 8Z" fill="#fff" opacity=".55"/>'+
+  '<path d="M10 14 13 18 10 22 7 18Z" fill="#ff5ad8" class="n2-tw"/><path d="M54 38 57 42 54 46 51 42Z" fill="#7affc0" class="n2-tw" style="animation-delay:-.6s"/><path d="M52 8 55 12 52 16 49 12Z" fill="#4fbcff" class="n2-tw" style="animation-delay:-1.1s"/>'+t[1]};
+A.gbolt=function(T){var t=tierFx(T,"#ffd15a");return t[0]+'<path d="M5 59 43 17 49 23Z" fill="url(#n2HolyTail)"/><path d="M8 58 45 19" stroke="#fff" stroke-width="1.2" opacity=".7"/>'+H(46,19,13,"#ffd15a",.7)+
+  '<g class="n2-sp" style="transform-origin:46px 19px;animation-duration:10s">'+'<g transform="rotate(45 46 19)">'+SP(46,19,8,"#fff2b8")+'</g></g>'+SP(46,19,14,"url(#n2Holy)")+'<circle cx="46" cy="19" r="3" fill="#fff"/>'+
+  SP(24,40,2.6,"#fff4c8","n2-tw")+SP(16,50,2,"#fff4c8","n2-tw",-.5)+SP(32,31,2.2,"#fff4c8","n2-tw",-.9)+t[1]};
+A.flife=function(T){var t=tierFx(T,"#b18cf0");return t[0]+H(32,32,20,"#8a5ce0",.55)+
+  '<circle cx="32" cy="31" r="25" fill="none" stroke="#c9b3ff" stroke-width="1.6" stroke-dasharray="6 3" opacity=".55" class="n2-sp"/>'+
+  '<path d="'+HEART()+'" fill="url(#n2Necro)" stroke="#1a0a3a" stroke-width="1.4"/><path d="M16.5 20C17.5 15 22.5 13.5 26 15.5C22 17 19 20.5 18.2 25C16.8 23.6 16.2 22 16.5 20Z" fill="#fff" opacity=".7"/>'+
+  '<path d="M32 18 29 26 35 31 30 39 33 46" stroke="#b6ffcf" stroke-width="1.6" fill="none" stroke-linejoin="round" class="n2-pu"/><path d="M35 31 42 28M29 26 22 25" stroke="#b6ffcf" stroke-width="1.1" opacity=".8"/>'+
+  '<path d="M18 9C16 5 20 3 18 0M46 9C48 5 44 3 46 0" stroke="#d8c8ff" stroke-width="1.4" fill="none" opacity=".5" class="n2-ri"/>'+t[1]};
+A.dmagic=function(){return H(28,28,18,"#9a7aff",.55)+
+  '<rect x="40" y="38" width="7" height="22" rx="3" transform="rotate(-45 43.5 49)" fill="url(#n2Wood)" stroke="#2a1404" stroke-width="1"/><rect x="38" y="36" width="8" height="5" rx="1.5" transform="rotate(-45 42 38.5)" fill="url(#n2Gold)"/>'+
+  '<circle cx="27" cy="27" r="15.5" fill="url(#n2Arc)" opacity=".55"/>'+
+  '<g class="n2-sp" style="transform-origin:27px 27px;animation-duration:12s" stroke="#f2ecff" stroke-width="1.1" fill="none" opacity=".9"><circle cx="27" cy="27" r="9"/><path d="M27 18.5 34.4 31.3H19.6Z"/><path d="M27 35.5 19.6 22.7H34.4Z" opacity=".55"/><circle cx="27" cy="27" r="2.2" fill="#f2ecff"/></g>'+
+  '<circle cx="27" cy="27" r="15.5" fill="none" stroke="url(#n2Gold)" stroke-width="3.6"/><path d="M17 20A12 12 0 0 1 25 14.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>'+
+  SP(50,12,3.4,"#e8dcff","n2-tw")+SP(9,48,2.6,"#e8dcff","n2-tw",-.7)};
+A.rebuke=function(T){var t=tierFx(T,"#ff4a1a");return t[0]+H(32,40,20,"#ff3a10",.6)+
+  '<path d="M17 8C7 20 9 36 25 45C18 36 16.5 25 22 13Z" fill="url(#n2Horn)" stroke="#0a0302" stroke-width="1"/><path d="M47 8C57 20 55 36 39 45C46 36 47.5 25 42 13Z" fill="url(#n2Horn)" stroke="#0a0302" stroke-width="1"/>'+
+  '<path d="M16 11C10 20 11 31 19 39" stroke="#c88a6a" stroke-width="1" fill="none" opacity=".6"/><path d="M48 11C54 20 53 31 45 39" stroke="#c88a6a" stroke-width="1" fill="none" opacity=".6"/>'+
+  FL(32,60,28,42,"url(#n2Hell)","n2-fl")+FL(32,60,16,28,"url(#n2Tongue)","n2-fl")+FL(32,60,7,13,"#fff0c0","n2-fl")+dots([[20,30,1.3],[44,26,1.1],[27,20,1],[40,16,.9]],"#ffb43c","n2-ri")+t[1]};
+A.sray=function(T){var t=tierFx(T,"#ff7a2a");var ray=function(x,y,dl){return '<g class="n2-pu" style="animation-delay:'+dl+'s"><path d="M12 53L'+x+' '+y+'" stroke="#ff6a1a" stroke-width="5" stroke-linecap="round" opacity=".55" filter="url(#n2B3)"/><path d="M12 53L'+x+' '+y+'" stroke="#ffb43c" stroke-width="2.6" stroke-linecap="round"/><path d="M12 53L'+x+' '+y+'" stroke="#fff" stroke-width="1" stroke-linecap="round"/><circle cx="'+x+'" cy="'+y+'" r="4.2" fill="url(#n2FireCore)"/></g>'};
+  return t[0]+H(14,50,12,"#ff6a1a",.7)+ray(34,8,0)+ray(52,13,-.3)+ray(56,33,-.6)+'<circle cx="12" cy="53" r="6.5" fill="url(#n2FireCore)"/>'+t[1]};
+A.lresto=function(T){var t=tierFx(T,"#5fe8e0");return t[0]+H(32,36,19,"#3ae0d0",.5)+
+  '<ellipse cx="32" cy="47" rx="23" ry="6" fill="none" stroke="#a8fff4" stroke-width="1.4" stroke-dasharray="3 4" opacity=".7" class="n2-sp" style="transform-origin:32px 47px"/>'+
+  '<path d="M32 5C40 19 48 29 48 39C48 49 40.5 56 32 56C23.5 56 16 49 16 39C16 29 24 19 32 5Z" fill="url(#n2Water)" stroke="#d2fffa" stroke-width="1.2"/><path d="M22 36C22 29 26 23 29 19" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75"/>'+
+  SP(35,40,8,"#ffffff")+SP(35,40,3.5,"#a8fff4")+SP(14,18,2.4,"#d2fffa","n2-tw")+SP(52,22,2,"#d2fffa","n2-tw",-.8)+t[1]};
+A.spear=function(){return H(40,22,14,"#c8d6e8",.25)+'<g transform="rotate(42 32 32)">'+
+  '<rect x="30.3" y="20" width="3.4" height="44" rx="1.6" fill="url(#n2Wood)" stroke="#2a1404" stroke-width=".8"/>'+
+  '<path d="M32 -2C37.5 7 38 15 32 23 26 15 26.5 7 32 -2Z" fill="url(#n2Steel)" stroke="#1e242c" stroke-width="1"/><path d="M32 1V20" stroke="#fff" stroke-width=".9" opacity=".75"/>'+
+  '<rect x="29.2" y="22" width="5.6" height="7" rx="1.4" fill="url(#n2Gold)" stroke="#5a3a0a" stroke-width=".6"/><path d="M29.4 24.5h5.2M29.4 26.8h5.2" stroke="#6a4410" stroke-width=".7"/>'+
+  '<path d="M33.7 31 40 35 33.7 39" fill="#b3263a" stroke="#4a0a12" stroke-width=".6" class="n2-pu"/><rect x="29.6" y="59" width="4.8" height="5" rx="1.2" fill="url(#n2Gold)"/></g>'};
+function has(id){return !!A[id]}
+function art(id,T,col,cls){if(!A[id])return null;return '<svg class="art n2 '+(cls||"")+'" viewBox="0 0 64 64" aria-hidden="true">'+A[id](Math.max(1,Math.min(4,T||1)),col)+'</svg>'}
+(function(){var w=document.createElement("div");w.innerHTML=D;document.body.appendChild(w.firstChild)})();
+return {art:art,has:has}})();
 
 /* ---------- state ---------- */
 function fresh(){var f=freshBase();applyDefaultEquip(f);return f}
@@ -4408,7 +4597,7 @@ document.addEventListener("mousedown",function(e){var m=$("#more");if(m&&!m.hidd
     if(c.classList.contains("detail"))closeDetail();else if(c.classList.contains("idc")){ui.invSel=null;ui.slotSel=null;renderInv()}else idle()}
   document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end)})();
 /* ---------- game menu ---------- */
-var VIEWS=[["combat","Battle",function(){return ic("sburst")}],["checks","Abilities",function(){return ic("cha")}],["traits","Traits",function(){return ic("book")}],["inv","Inventory",function(){return bagIcon()}],["all","Show all",function(){return '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'}]];
+var VIEWS=[["combat","Battle",function(){return ic("sburst")}],["checks","Abilities",function(){return ic("cha")}],["inv","Inventory",function(){return bagIcon()}],["traits","Traits",function(){return ic("book")}],["all","Show all",function(){return '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'}]];
 function vIdx(v){for(var i=0;i<VIEWS.length;i++)if(VIEWS[i][0]===v)return i;return 0}
 function renderMenu(){var m=$("#gmenu"),tabs=VIEWS.map(function(V,i){return '<button class="gm'+(ui.view===V[0]?" on":"")+(V[0]==="all"?" gall":"")+'" data-view="'+V[0]+'">'+V[2]()+'<span class="gl">'+V[1]+'</span><kbd>'+(i+1)+'</kbd></button>'});
   tabs.splice(3,0,'<button class="gm get" data-act="endTurn" aria-label="End turn"><span class="etd">'+ic("sburst")+'</span><span class="gl">End Turn</span></button>');

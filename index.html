@@ -493,6 +493,8 @@ body{background:radial-gradient(1000px 520px at 50% -18%,rgba(255,96,32,.2),tran
 .chip.on{background:linear-gradient(180deg,#ffe2a8,#d9a24a);color:#2a1505;border-color:#ffe2a8}
 .lvlb{font-family:var(--display)}
 .mtitle{margin-bottom:8px}
+@media (max-width:640px){.layout{padding-bottom:calc(var(--trayh,130px) + 16px)!important}}
+.cturns{display:inline-flex;align-items:center;gap:6px;padding:2px 8px 2px 2px;border:1px solid #4d7dc4;border-radius:20px;background:#121a26}.cturns svg{width:30px;height:30px;transform:rotate(-90deg)}.cturns .tr{fill:none;stroke:#2a3a52;stroke-width:4}.cturns .tf{fill:none;stroke:#8fc7ff;stroke-width:4;stroke-linecap:round;transition:stroke-dasharray .5s;filter:drop-shadow(0 0 3px #8fc7ff)}.cturns b{font:700 17px var(--display);color:#fff;margin-left:-32px;width:30px;text-align:center}.cturns b.big{font-size:10.5px;letter-spacing:-.6px}.cturns small{font-size:11.5px;color:#a9c8f0}
 .facts{font-size:13px!important;gap:6px!important;margin:10px 0 4px!important}.facts span{background:linear-gradient(180deg,#221719,#120d0f);border:1px solid #4a3526;border-radius:3px;padding:5px 9px}.facts b{color:#e2c27a!important;font-family:var(--display);letter-spacing:.6px;margin-right:3px}
 .hg{display:grid!important;grid-template-columns:104px minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:10px}
 .hgt.def{padding-right:10px;border-right:1px solid rgba(122,90,42,.35);min-height:58px;align-content:center}
@@ -1129,7 +1131,8 @@ function cast(sp,force){if(sp.conc&&S.conc&&S.conc!==sp.name&&!force){concWarn(s
   if(sp.atk!=null)attack(sp,{tm:tm});else if(sp.dmg)damage(sp);
   else show({title:sp.name,total:"✦",brk:sp.conc?"Concentrating now.":"Cast.",note:TL[sp.id],col:COL[sp.t],actions:sp.util?[{label:"Roll "+sp.util,cls:"hot",keep:1,fn:function(){var o=rollExpr(sp.util);show({title:sp.name+" bonus",total:o.total,brk:o.brk,dcol:COL[sp.t],el:"radiant"},o.dice)}}]:null})}
 function concWarn(sp){modal('<h2>Already concentrating</h2><p>You are concentrating on <b>'+S.conc+'</b>. You can only hold one concentration spell, so casting <b>'+sp.name+'</b> will end '+S.conc+'.</p><div class="row"><button class="btn" data-close>Keep '+S.conc+'</button><button class="btn hot" id="concGo">Cast '+sp.name+' and drop '+S.conc+'</button></div>');$("#concGo").onclick=function(){closeModal();cast(sp,true)}}
-function afterCast(sp){useTok(sp.time);if(sp.conc)S.conc=sp.name}
+var CDUR={bward:10,guidance:10,dmagic:100};
+function afterCast(sp){useTok(sp.time);if(sp.conc){S.conc=sp.name;S.concMax=CDUR[sp.id]||10;S.concLeft=S.concMax}}
 function hurt(n,half){if(!n||n<0)return;if(half)n=Math.floor(n/2);var conc=S.conc;
   mut(function(){var t=Math.min(S.temp,n);S.temp-=t;S.hp=Math.max(0,S.hp-(n-t));if(S.hp===0)S.conc=null},{k:"hurt",title:"Took damage"+(half?" (fire, halved)":""),total:-n,brk:"HP "+Math.max(0,S.hp-Math.max(0,n-S.temp))+" / "+MAXHP});
   bump("hit");vig();floatTxt($("#orb"),"−"+n,"#ff6b78");FX.burst($("#orb"),"#ff4f5e",30,7,.25);
@@ -1140,7 +1143,7 @@ function setTemp(n){if(n==null||n<0)return;mut(function(){S.temp=n},"Temp HP set
 function spendSP(n,msg,noBurst){if(S.sp<n)return false;mut(function(){S.sp-=n;if(!noBurst)S.burst=true;ui.flash.sp=1},msg);FX.burst($("#res"),"#ffc24a",24,5);return true}
 function deathSave(){var p=r(20);mut(function(){if(p===20){S.hp=1;S.death={s:0,f:0}}else if(p===1)S.death.f=Math.min(3,S.death.f+2);else if(p>=10)S.death.s++;else S.death.f++},"Death save: "+p);
   show({title:"Death save",total:p,brk:p===20?"Back on your feet with 1 HP.":p===1?"Two failures.":p>=10?"Success.":"Failure.",cls:p===20?"crit":p<10?"fumble":"",dcol:"#6b6670"},[{s:20,v:p}])}
-function endTurn(){mut(function(){S.turn={A:1,BA:1,R:1};S.burst=false;S.round++;ui.flash={tokA:1,tokBA:1,tokR:1};if(S.innateOn){S.innRounds--;if(S.innRounds<=0){S.innateOn=false;log("Innate Sorcery faded")}}});FX.burst($("#turn"),"#ffc24a",22,5)}
+function endTurn(){mut(function(){S.turn={A:1,BA:1,R:1};S.burst=false;S.round++;ui.flash={tokA:1,tokBA:1,tokR:1};if(S.conc&&typeof S.concLeft==="number"){S.concLeft--;if(S.concLeft<=0){log(S.conc+" ended, its duration ran out");S.conc=null;S.concLeft=null}}if(S.innateOn){S.innRounds--;if(S.innRounds<=0){S.innateOn=false;log("Innate Sorcery faded")}}});FX.burst($("#turn"),"#ffc24a",22,5)}
 function innOn(){if(S.innate<1)return;mut(function(){S.innate--;S.innateOn=true;S.innRounds=10;useTok("BA");ui.flash.inn=1},"Innate Sorcery on");FX.rain("#a48cff");FX.burst($("#orb"),"#ffc24a",50,9)}
 
 /* ---------- render ---------- */
@@ -1192,7 +1195,7 @@ function render(){
     '<button class="btn ghost" data-act="burn2"'+(left(2)<=0||S.sp>=MAXSP?" disabled":"")+tp("burn2")+'>'+rico("l2")+'→'+rico("sp")+rico("sp")+'</button></div></div>'+h;
   $("#res").innerHTML=h;
   var b="";
-  if(S.conc){var csp=SPELLS.filter(function(x){return x.name===S.conc})[0];b+='<div class="banner conc"'+tipAttr(S.conc,(csp?csp.sum+"\n":"")+"* Only one concentration spell at a time\n* Taking damage asks for a CON save\n* Casting another one ends this one")+'>'+ic("ring")+'<span>Concentrating on '+(csp?'<button class="cname" data-act="concInfo" aria-label="Open '+S.conc+'">'+artFor(csp,baseTier(csp),"")+'<b>'+S.conc+'</b></button><em class="csum">'+(TL[csp.id]||csp.sum)+'</em>':'<b>'+S.conc+'</b>')+'</span><div class="sp">'+eye()+'<button class="btn" data-act="concEnd">End</button></div></div>';}
+  if(S.conc){var csp=SPELLS.filter(function(x){return x.name===S.conc})[0];b+='<div class="banner conc"'+tipAttr(S.conc,(csp?csp.sum+"\n":"")+"* Only one concentration spell at a time\n* Taking damage asks for a CON save\n* Casting another one ends this one")+'>'+ic("ring")+'<span>Concentrating on '+(csp?'<button class="cname" data-act="concInfo" aria-label="Open '+S.conc+'">'+artFor(csp,baseTier(csp),"")+'<b>'+S.conc+'</b></button><em class="csum">'+(TL[csp.id]||csp.sum)+'</em>':'<b>'+S.conc+'</b>')+'</span><div class="sp">'+(typeof S.concLeft==="number"?'<span class="cturns" style="--p:'+(S.concLeft/S.concMax*100)+'%"'+tipAttr("Turns left","* Counts down each time you press End turn\n* 1 turn is 6 seconds, 10 turns is 1 minute"+(S.concMax>10?"\n* About "+Math.ceil(S.concLeft/10)+" min left":""))+'><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="tr"/><circle cx="18" cy="18" r="15" class="tf" pathLength="100" style="stroke-dasharray:'+(S.concLeft/S.concMax*100)+' 100"/></svg><b class="num'+(S.concLeft>99?" big":"")+'">'+S.concLeft+'</b><small>'+(S.concLeft===1?"turn":"turns")+' left</small></span>':'')+eye()+'<button class="btn" data-act="concEnd">End</button></div></div>';}
   if(S.burst)b+='<div class="banner burst"><div class="bhead">'+ic("sburst")+'<span><b>Spellfire Burst ready</b><small>You spent a Sorcery Point '+rico("sp")+', so you get one free bonus this turn. Pick one:</small></span><button class="btn ghost" data-act="burstSkip">Skip</button></div><div class="bopts">'+
     '<button class="bopt" data-act="bolster" style="--e:#3fd0a2"><span class="bi">'+ART.art("flife",2)+'</span><span><b>Bolstering Flames</b><small>You or an ally within 30 ft gains 1d4 + 4 temp HP.</small></span></button>'+
     '<button class="bopt" data-act="radiant" style="--e:#ffd35a"><span class="bi">'+ART.art("sflame",2)+'</span><span><b>Radiant Fire</b><small>One creature within 30 ft takes 1d4 fire or radiant damage. No roll to hit.</small></span></button></div></div>';
@@ -1352,7 +1355,7 @@ document.addEventListener("click",function(e){
   else if(a2==="innOff"){mut(function(){S.innateOn=false},"Innate Sorcery ended")}
   else if(a2==="insp"){mut(function(){S.insp=!S.insp});if(S.insp)FX.burst(t,"#ffc24a",26,5)}
   else if(a2==="concInfo"){var cs=SPELLS.filter(function(x){return x.name===S.conc})[0];if(cs){ui.casting=null;ui.cur=cs.id;renderHot();renderDetail(1);var dd=$("#detail");if(dd)dd.scrollIntoView({behavior:"smooth",block:"center"})}}
-  else if(a2==="concEnd"){mut(function(){S.conc=null},"Dropped concentration")}
+  else if(a2==="concEnd"){mut(function(){S.conc=null;S.concLeft=null},"Dropped concentration")}
   else if(a2==="burstSkip"){mut(function(){S.burst=false})}
   else if(a2==="bolster"){mut(function(){S.burst=false});var o1=rollExpr("1d4+4");show({icon:"sburst",kind:"heal",title:"Bolstering Flames temp HP",total:o1.total,brk:o1.brk,note:"For you or a creature within 30 ft.",col:"#3fd0a2",dcol:"#3fd0a2",el:"heal",actions:[{label:"Give it to me",cls:"heal",fn:function(){setTemp(Math.max(S.temp,o1.total))}}]},o1.dice)}
   else if(a2==="radiant"){mut(function(){S.burst=false});var o2=rollExpr("1d4");show({icon:"sburst",kind:"dmg",title:"Radiant Fire",total:o2.total,brk:o2.brk,note:"Fire or radiant damage to a creature within 30 ft. No attack roll or save.",col:"#ffd35a",dcol:"#ffd35a",el:"radiant"},o2.dice)}

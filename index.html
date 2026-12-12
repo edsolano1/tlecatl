@@ -493,6 +493,22 @@ body{background:radial-gradient(1000px 520px at 50% -18%,rgba(255,96,32,.2),tran
 .chip.on{background:linear-gradient(180deg,#ffe2a8,#d9a24a);color:#2a1505;border-color:#ffe2a8}
 .lvlb{font-family:var(--display)}
 .mtitle{margin-bottom:8px}
+.btn.charge{position:relative;overflow:hidden;isolation:isolate;animation:chargeGlow 1.6s ease-in-out infinite}
+.btn.charge::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,235,.75) 48%,transparent 62%);background-size:250% 100%;animation:chargeSweep 1.9s linear infinite;mix-blend-mode:overlay}
+.btn.charge::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 22% 50%,color-mix(in srgb,var(--ec) 70%,#fff) 0,transparent 55%);opacity:.0;animation:chargeCore 1.6s ease-in-out infinite}
+.btn.charge>svg.ic{animation:chargeIcon 1.6s ease-in-out infinite;filter:drop-shadow(0 0 4px #fff6d0)}
+.btn.charge:hover>svg.ic{animation-duration:.6s}.btn.charge:hover{animation-duration:.7s}
+.btn.charge[disabled]{animation:none}.btn.charge[disabled]::before,.btn.charge[disabled]::after,.btn.charge[disabled]>svg.ic{animation:none}
+.btn.charge:active{transform:scale(.95)}
+@keyframes chargeGlow{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.22) saturate(1.25)}}
+@keyframes chargeSweep{0%{background-position:150% 0}100%{background-position:-100% 0}}
+@keyframes chargeCore{0%,100%{opacity:.1}50%{opacity:.75}}
+@keyframes chargeIcon{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-12deg) scale(1.12)}50%{transform:rotate(0) scale(1.22)}75%{transform:rotate(12deg) scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.btn.charge,.btn.charge::before,.btn.charge::after,.btn.charge>svg.ic{animation:none}}
+.btn.ritual{border-color:#8a74d6!important;color:#e2d8ff!important;background:linear-gradient(180deg,#2a2148,#17122a)!important}.btn.ritual:hover{box-shadow:0 0 14px rgba(164,140,255,.45)}.btn.ritual svg{animation:hgflip 3s ease-in-out infinite}.btn.ritual .costv{color:#c8b8ff}
+@keyframes hgflip{0%,80%{transform:rotate(0)}100%{transform:rotate(180deg)}}
+.ritnote{display:flex;gap:8px;align-items:flex-start;margin-top:6px;padding:6px 9px;border:1px solid #4a3c7a;border-radius:3px;background:rgba(80,60,150,.15);font-size:12.5px;color:#d8ceff}.ritnote svg{flex:none;font-size:16px;margin-top:1px;color:#a48cff}.ritnote b{color:#fff}
+.cturns{position:relative}.cturns .ring{position:relative;width:34px;height:34px;flex:none;display:grid;place-items:center}.cturns .ring svg{position:absolute;inset:0;width:34px!important;height:34px!important}.cturns b{margin-left:0!important;width:auto!important;position:relative;font-size:14px!important;letter-spacing:-.4px}.cturns b.big{font-size:10.5px!important;letter-spacing:-.7px}
 @media (max-width:640px){.layout{padding-bottom:calc(var(--trayh,130px) + 16px)!important}}
 .cturns{display:inline-flex;align-items:center;gap:6px;padding:2px 8px 2px 2px;border:1px solid #4d7dc4;border-radius:20px;background:#121a26}.cturns svg{width:30px;height:30px;transform:rotate(-90deg)}.cturns .tr{fill:none;stroke:#2a3a52;stroke-width:4}.cturns .tf{fill:none;stroke:#8fc7ff;stroke-width:4;stroke-linecap:round;transition:stroke-dasharray .5s;filter:drop-shadow(0 0 3px #8fc7ff)}.cturns b{font:700 17px var(--display);color:#fff;margin-left:-32px;width:30px;text-align:center}.cturns b.big{font-size:10.5px;letter-spacing:-.6px}.cturns small{font-size:11.5px;color:#a9c8f0}
 .facts{font-size:13px!important;gap:6px!important;margin:10px 0 4px!important}.facts span{background:linear-gradient(180deg,#221719,#120d0f);border:1px solid #4a3526;border-radius:3px;padding:5px 9px}.facts b{color:#e2c27a!important;font-family:var(--display);letter-spacing:.6px;margin-right:3px}
@@ -825,6 +841,8 @@ function artFor(sp,T,cls){var col=sp.special==="burst"?ELEM[ui.bel]:null;return 
 function baseTier(sp){return sp.lvl===0?cdice():1}
 (function(){var d=document.querySelector("svg defs");if(d)d.insertAdjacentHTML("beforeend",ART.defs)})();
 
+/* ---------- cast button charge sparks ---------- */
+setInterval(function(){if(RM||document.hidden)return;Array.prototype.forEach.call(document.querySelectorAll(".btn.charge:not([disabled])"),function(b){var r=b.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;FX.rise(b,getComputedStyle(b).getPropertyValue("--ec").trim()||"#ff8a3a",3)})},420);
 /* ---------- inventory ---------- */
 var ITEMDEF={
 spear:{n:"Spear",t:"Simple weapon",w:1,h:4,wt:3,c:"1 gp",d:"1d6 + 1 piercing, or 1d8 + 1 with two hands. Thrown 20/60 ft.",act:"spear"},
@@ -1121,18 +1139,18 @@ function empower(){var L=ui.lastDmg;
   var note="Rerolled the "+rr.n+" lowest "+(rr.n>1?"dice":"die")+". It was "+old+". Spent 1 {sp}"+(L.sp.time==="R"?" (reactions don't trigger Spellfire Burst).":", so Spellfire Burst is ready.");
   if(L.sp.save)note+=" "+L.sp.save+" save DC "+dcFor(L.sp)+".";
   show({icon:L.sp.id,kind:"dmg",title:L.ttl+" · Empowered",total:o.total,brk:o.brk,note:note,col:"#ffc24a",dcol:ELEM[L.el],el:L.el},dice)}
-function cast(sp,force){if(sp.conc&&S.conc&&S.conc!==sp.name&&!force){concWarn(sp);return}var v=sp.lvl>0?selLvl(sp):null,m=mmOf(sp.id),tm=canMM(sp)&&m.tm&&S.sp>=1?m.tm:null,emp=canMM(sp)&&m.emp;
-  if(sp.lvl>0&&v!=="free"&&left(v)<=0){show({title:"No level "+v+" slots left",total:"0",brk:"Spend Sorcery Points to make a slot, or pick another level.",cls:"fumble"});return}
+function cast(sp,force,rit){if(sp.conc&&S.conc&&S.conc!==sp.name&&!force){concWarn(sp,rit);return}var v=rit?"ritual":sp.lvl>0?selLvl(sp):null,m=mmOf(sp.id),tm=canMM(sp)&&m.tm&&S.sp>=1?m.tm:null,emp=canMM(sp)&&m.emp;
+  if(sp.lvl>0&&!rit&&v!=="free"&&left(v)<=0){show({title:"No level "+v+" slots left",total:"0",brk:"Spend Sorcery Points to make a slot, or pick another level.",cls:"fumble"});return}
   ui.mm[sp.id]={emp:false,tm:null};ui.pend=canMM(sp)?{id:sp.id,emp:emp,tm:tm}:null;
-  mut(function(){if(sp.lvl>0){if(v==="free")S.free[sp.free]--;else{S.used[v]++;ui.flash["slot"+v]=1}}if(tm){S.sp--;if(sp.time!=="R")S.burst=true;ui.flash.sp=1}afterCast(sp)},
-    sp.lvl<0?null:{k:"cast",icon:sp.id,title:"Cast "+sp.name,brk:(v==="free"?"Free use":v?"Level "+v+" slot {l"+v+"}":"Cantrip")+(tm?" · Transmuted to "+tm+" {sp}":""),el:tm||sp.el});
-  if(sp.lvl>0)ui.sel[sp.id]=v==="free"?null:v;
+  mut(function(){if(sp.lvl>0&&!rit){if(v==="free")S.free[sp.free]--;else{S.used[v]++;ui.flash["slot"+v]=1}}if(tm){S.sp--;if(sp.time!=="R")S.burst=true;ui.flash.sp=1}afterCast(sp,rit)},
+    sp.lvl<0?null:{k:"cast",icon:sp.id,title:"Cast "+sp.name,brk:(rit?"Ritual · 10 min, no slot":v==="free"?"Free use":v?"Level "+v+" slot {l"+v+"}":"Cantrip")+(tm?" · Transmuted to "+tm+" {sp}":""),el:tm||sp.el});
+  if(sp.lvl>0&&!rit)ui.sel[sp.id]=v==="free"?null:v;
   castFX(sp,sp.dmg?elOf(sp,{tm:tm}):null);
   if(sp.atk!=null)attack(sp,{tm:tm});else if(sp.dmg)damage(sp);
-  else show({title:sp.name,total:"✦",brk:sp.conc?"Concentrating now.":"Cast.",note:TL[sp.id],col:COL[sp.t],actions:sp.util?[{label:"Roll "+sp.util,cls:"hot",keep:1,fn:function(){var o=rollExpr(sp.util);show({title:sp.name+" bonus",total:o.total,brk:o.brk,dcol:COL[sp.t],el:"radiant"},o.dice)}}]:null})}
-function concWarn(sp){modal('<h2>Already concentrating</h2><p>You are concentrating on <b>'+S.conc+'</b>. You can only hold one concentration spell, so casting <b>'+sp.name+'</b> will end '+S.conc+'.</p><div class="row"><button class="btn" data-close>Keep '+S.conc+'</button><button class="btn hot" id="concGo">Cast '+sp.name+' and drop '+S.conc+'</button></div>');$("#concGo").onclick=function(){closeModal();cast(sp,true)}}
+  else show({title:sp.name,total:"✦",brk:(rit?"Ritual done, no slot used. ":"")+(sp.conc?"Concentrating now.":"Cast."),note:TL[sp.id],col:COL[sp.t],actions:sp.util?[{label:"Roll "+sp.util,cls:"hot",keep:1,fn:function(){var o=rollExpr(sp.util);show({title:sp.name+" bonus",total:o.total,brk:o.brk,dcol:COL[sp.t],el:"radiant"},o.dice)}}]:null})}
+function concWarn(sp,rit){modal('<h2>Already concentrating</h2><p>You are concentrating on <b>'+S.conc+'</b>. You can only hold one concentration spell, so casting <b>'+sp.name+'</b> will end '+S.conc+'.</p><div class="row"><button class="btn" data-close>Keep '+S.conc+'</button><button class="btn hot" id="concGo">Cast '+sp.name+' and drop '+S.conc+'</button></div>');$("#concGo").onclick=function(){closeModal();cast(sp,true,rit)}}
 var CDUR={bward:10,guidance:10,dmagic:100};
-function afterCast(sp){useTok(sp.time);if(sp.conc){S.conc=sp.name;S.concMax=CDUR[sp.id]||10;S.concLeft=S.concMax}}
+function afterCast(sp,rit){if(!rit)useTok(sp.time);if(sp.conc){S.conc=sp.name;S.concMax=CDUR[sp.id]||10;S.concLeft=S.concMax}}
 function hurt(n,half){if(!n||n<0)return;if(half)n=Math.floor(n/2);var conc=S.conc;
   mut(function(){var t=Math.min(S.temp,n);S.temp-=t;S.hp=Math.max(0,S.hp-(n-t));if(S.hp===0)S.conc=null},{k:"hurt",title:"Took damage"+(half?" (fire, halved)":""),total:-n,brk:"HP "+Math.max(0,S.hp-Math.max(0,n-S.temp))+" / "+MAXHP});
   bump("hit");vig();floatTxt($("#orb"),"−"+n,"#ff6b78");FX.burst($("#orb"),"#ff4f5e",30,7,.25);
@@ -1195,7 +1213,7 @@ function render(){
     '<button class="btn ghost" data-act="burn2"'+(left(2)<=0||S.sp>=MAXSP?" disabled":"")+tp("burn2")+'>'+rico("l2")+'→'+rico("sp")+rico("sp")+'</button></div></div>'+h;
   $("#res").innerHTML=h;
   var b="";
-  if(S.conc){var csp=SPELLS.filter(function(x){return x.name===S.conc})[0];b+='<div class="banner conc"'+tipAttr(S.conc,(csp?csp.sum+"\n":"")+"* Only one concentration spell at a time\n* Taking damage asks for a CON save\n* Casting another one ends this one")+'>'+ic("ring")+'<span>Concentrating on '+(csp?'<button class="cname" data-act="concInfo" aria-label="Open '+S.conc+'">'+artFor(csp,baseTier(csp),"")+'<b>'+S.conc+'</b></button><em class="csum">'+(TL[csp.id]||csp.sum)+'</em>':'<b>'+S.conc+'</b>')+'</span><div class="sp">'+(typeof S.concLeft==="number"?'<span class="cturns" style="--p:'+(S.concLeft/S.concMax*100)+'%"'+tipAttr("Turns left","* Counts down each time you press End turn\n* 1 turn is 6 seconds, 10 turns is 1 minute"+(S.concMax>10?"\n* About "+Math.ceil(S.concLeft/10)+" min left":""))+'><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="tr"/><circle cx="18" cy="18" r="15" class="tf" pathLength="100" style="stroke-dasharray:'+(S.concLeft/S.concMax*100)+' 100"/></svg><b class="num'+(S.concLeft>99?" big":"")+'">'+S.concLeft+'</b><small>'+(S.concLeft===1?"turn":"turns")+' left</small></span>':'')+eye()+'<button class="btn" data-act="concEnd">End</button></div></div>';}
+  if(S.conc){var csp=SPELLS.filter(function(x){return x.name===S.conc})[0];b+='<div class="banner conc"'+tipAttr(S.conc,(csp?csp.sum+"\n":"")+"* Only one concentration spell at a time\n* Taking damage asks for a CON save\n* Casting another one ends this one")+'>'+ic("ring")+'<span>Concentrating on '+(csp?'<button class="cname" data-act="concInfo" aria-label="Open '+S.conc+'">'+artFor(csp,baseTier(csp),"")+'<b>'+S.conc+'</b></button><em class="csum">'+(TL[csp.id]||csp.sum)+'</em>':'<b>'+S.conc+'</b>')+'</span><div class="sp">'+(typeof S.concLeft==="number"?'<span class="cturns" style="--p:'+(S.concLeft/S.concMax*100)+'%"'+tipAttr("Turns left","* Counts down each time you press End turn\n* 1 turn is 6 seconds, 10 turns is 1 minute"+(S.concMax>10?"\n* About "+Math.ceil(S.concLeft/10)+" min left":""))+'><span class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="tr"/><circle cx="18" cy="18" r="15" class="tf" pathLength="100" style="stroke-dasharray:'+(S.concLeft/S.concMax*100)+' 100"/></svg><b class="num'+(S.concLeft>99?" big":"")+'">'+S.concLeft+'</b></span><small>'+(S.concLeft===1?"turn":"turns")+' left</small></span>':'')+eye()+'<button class="btn" data-act="concEnd">End</button></div></div>';}
   if(S.burst)b+='<div class="banner burst"><div class="bhead">'+ic("sburst")+'<span><b>Spellfire Burst ready</b><small>You spent a Sorcery Point '+rico("sp")+', so you get one free bonus this turn. Pick one:</small></span><button class="btn ghost" data-act="burstSkip">Skip</button></div><div class="bopts">'+
     '<button class="bopt" data-act="bolster" style="--e:#3fd0a2"><span class="bi">'+ART.art("flife",2)+'</span><span><b>Bolstering Flames</b><small>You or an ally within 30 ft gains 1d4 + 4 temp HP.</small></span></button>'+
     '<button class="bopt" data-act="radiant" style="--e:#ffd35a"><span class="bi">'+ART.art("sflame",2)+'</span><span><b>Radiant Fire</b><small>One creature within 30 ft takes 1d4 fire or radiant damage. No roll to hit.</small></span></button></div></div>';
@@ -1227,7 +1245,7 @@ function castPanel(sp){var v=sp.lvl>0?selLvl(sp):null,mm=mmOf(sp.id),cost=(mm.em
   if(ex)h+=prow("Extras",ex);
   if(mm.tm)h+=prow("Element",TMEL.map(function(e){return '<button class="elc'+(e===mm.tm?" on":"")+'" data-el="'+e+'" style="--e:'+ELEM[e]+'">'+eico(e)+cap(e)+'</button>'}).join(""));
   var ok=sp.lvl<=0||canCast(sp);
-  h+='</div><div class="pfoot"><button class="btn ghost" data-cast="cancel">Cancel</button><button class="btn hot big" data-cast="go"'+(ok?"":" disabled")+'>'+ic(sp.id)+(sp.lvl<0?"Attack":"Cast")+(castCost(sp)?' <span class="costv">'+castCost(sp)+'</span>':"")+'</button></div>';
+  h+='</div><div class="pfoot"><button class="btn ghost" data-cast="cancel">Cancel</button><button class="btn hot big charge" style="--ec:'+(ELEM[elOf(sp,mmOf(sp.id))]||COL[sp.t])+'" data-cast="go"'+(ok?"":" disabled")+'>'+ic(sp.id)+(sp.lvl<0?"Attack":"Cast")+(castCost(sp)?' <span class="costv">'+castCost(sp)+'</span>':"")+'</button></div>';
   return '<div class="cpanel">'+h+'</div>'}
 function renderDetail(swap){if(!ui.cur||!byId(ui.cur)){$("#detail").innerHTML="";return}var sp=byId(ui.cur)||SPELLS[0],l=sp.lvl>0?castLvl(sp):1,mm=mmOf(sp.id),el=elOf(sp,mm),open=ui.casting===sp.id,ch=[];
   ch.push('<span class="dchip">'+ic(sp.time,sp.time)+TSHORT[sp.time]+'</span>');
@@ -1235,10 +1253,11 @@ function renderDetail(swap){if(!ui.cur||!byId(ui.cur)){$("#detail").innerHTML=""
   if(sp.atk!=null)ch.push('<span class="dchip">'+ic("target")+sign(sp.atk)+(S.innateOn&&sp.sorc?" adv":"")+'</span>');
   if(sp.save)ch.push('<span class="dchip">'+ic("shield")+sp.save+' DC '+dcFor(sp)+'</span>');
   if(sp.dmg){var d1=(sp.rays?sp.rays(l)+" rays × ":"")+(sp.alt&&ui.grip==="two"?sp.alt:sp.dmg(l)).replace(/\+/g," + ");ch.push('<span class="dchip dmg" style="--e:'+(ELEM[el]||"#fff")+'">'+(el&&ICO["e_"+el]?eico(el):sp.heal||sp.tmp?ic("cure"):ic("sburst"))+d1+' '+(sp.heal?"heal":sp.tmp?"temp HP":dtypeOf(sp,mm))+'</span>')}
-  var tags=(sp.lvl<0?"Weapon":sp.lvl===0?"Cantrip":"Level "+sp.lvl)+(sp.conc?" · Concentration":"")+(sp.ritual?" · Ritual":"");
+  var tags=(sp.lvl<0?"Weapon":sp.lvl===0?"Cantrip":"Level "+sp.lvl)+(sp.conc?" · Concentration":"")+(sp.ritual?" · Ritual":"");var ritNote=sp.ritual?'<div class="ritnote">'+'<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/><path d="M9.5 18.5h5l-2.5-2.5z" fill="currentColor"/></svg>'+'<span><b>Ritual option:</b> spend <b>10 minutes</b> plus '+(sp.time==="A"?"1 action":TIME[sp.time].toLowerCase())+' casting it and it costs <b>no spell slot</b>. Level '+sp.lvl+' only.</span></div>':"";
   var a="";
   if(open)a=castPanel(sp);
-  else{a='<div class="acts"><button class="btn hot big" data-cast="'+(hasChoices(sp)?"open":"go")+'"'+(canCast(sp)?"":" disabled")+'>'+ic(sp.id)+(sp.lvl<0?"Attack":"Cast")+(sp.lvl>0?' <span class="costv">'+(selLvl(sp)==="free"?"free":rico("l"+selLvl(sp)))+'</span>':'')+'</button>';
+  else{a='<div class="acts"><button class="btn hot big charge" style="--ec:'+(ELEM[sp.el]||COL[sp.t])+'" data-cast="'+(hasChoices(sp)?"open":"go")+'"'+(canCast(sp)?"":" disabled")+'>'+ic(sp.id)+(sp.lvl<0?"Attack":"Cast")+(sp.lvl>0?' <span class="costv">'+(selLvl(sp)==="free"?"free":rico("l"+selLvl(sp)))+'</span>':'')+'</button>';
+    if(sp.ritual)a+='<button class="btn ritual" data-cast="ritual"'+tipAttr("Cast as a ritual","* Takes 10 minutes plus the normal casting time ("+TIME[sp.time].toLowerCase()+")\n* Uses no spell slot\n* Always cast at level "+sp.lvl+", no upcasting\n* Too slow for combat, so it uses no action")+'>'+'<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/><path d="M9.5 18.5h5l-2.5-2.5z" fill="currentColor"/></svg>'+'Ritual <span class="costv">10 min · no slot</span></button>';
     if(ui.pendAtk===sp.id)a+='<button class="btn" data-cast="dmg">Roll damage</button>';
     if(sp.util)a+='<button class="btn ghost" data-cast="util">Roll '+sp.util+'</button>';
     a+='</div>'}
@@ -1247,7 +1266,7 @@ function renderDetail(swap){if(!ui.cur||!byId(ui.cur)){$("#detail").innerHTML=""
     if(sp.free){var fo=S.free[sp.free]>0;cc+='<button class="slotc mini'+(v==="free"?" on":"")+'" data-sel="free"'+(fo?"":" disabled")+tipAttr("Free use","Once per long rest without a slot. Casts at level "+sp.lvl+".")+'><b>'+ic("star5")+'Free</b><small>'+(fo?(sp.dmg?sp.dmg(sp.lvl):"1 left"):"used")+'</small></button>'}
     for(var x=sp.lvl;x<=2;x++){var lf=left(x);if(!sp.up&&x>sp.lvl&&left(sp.lvl)>0)continue;cc+='<button class="slotc mini'+(v===x?" on":"")+(x>sp.lvl?" upc":"")+'" data-sel="'+x+'"'+(lf>0?"":" disabled")+tipAttr("Level "+x+(x>sp.lvl?" · upcast":""),lf+" slot"+(lf===1?"":"s")+" left."+(x>sp.lvl&&sp.dmg?" Stronger: "+sp.dmg(x).replace(/\+/g," + ")+" instead of "+sp.dmg(sp.lvl).replace(/\+/g," + ")+".":""))+'><b>'+rico("l"+x)+'Level '+x+'</b><small>'+(sp.dmg?sp.dmg(x).replace(/\+/g," + "):lf+" left")+'</small></button>'}
     up='<div class="upcast"><span class="ol">Cast at</span>'+cc+'</div>'}
-  $("#detail").innerHTML='<article class="detail card'+(swap?" swap":"")+'" data-id="'+sp.id+'" style="--c:'+c+'"><button class="dx" data-act="closeDetail" aria-label="Close spell">'+ic("x")+'</button><div class="dico t'+tier+'">'+artFor(sp,sp.lvl===0?cdice():tier,sp.an)+(tier>1?'<span class="tierb">'+(tier===2?"II":tier===3?"III":"IV")+'</span>':'')+'</div><div class="cbody"><h3>'+sp.name+' <span class="tag l">'+tags+'</span>'+(tier>1?' <span class="tag up">Upcast to level '+l+'</span>':'')+(sp.sorc&&S.innateOn&&(sp.atk!=null||sp.save)?' <span class="tag s">Innate boosted</span>':'')+'</h3><div class="dchips">'+ch.join("")+'</div><p class="sum"'+tipAttr(sp.name,sp.sum)+'>'+TL[sp.id]+' '+eye()+'</p>'+(up&&!open?'<div class="castrow">'+up+a+'</div>':up+a)+'</div></article>'}
+  $("#detail").innerHTML='<article class="detail card'+(swap?" swap":"")+'" data-id="'+sp.id+'" style="--c:'+c+'"><button class="dx" data-act="closeDetail" aria-label="Close spell">'+ic("x")+'</button><div class="dico t'+tier+'">'+artFor(sp,sp.lvl===0?cdice():tier,sp.an)+(tier>1?'<span class="tierb">'+(tier===2?"II":tier===3?"III":"IV")+'</span>':'')+'</div><div class="cbody"><h3>'+sp.name+' <span class="tag l">'+tags+'</span>'+(tier>1?' <span class="tag up">Upcast to level '+l+'</span>':'')+(sp.sorc&&S.innateOn&&(sp.atk!=null||sp.save)?' <span class="tag s">Innate boosted</span>':'')+'</h3><div class="dchips">'+ch.join("")+'</div><p class="sum"'+tipAttr(sp.name,sp.sum)+'>'+TL[sp.id]+' '+eye()+'</p>'+(open?"":ritNote)+(up&&!open?'<div class="castrow">'+up+a+'</div>':up+a)+'</div></article>'}
 
 function renderStatic(){
   $("#filters").innerHTML='<button class="chip on" data-f="all">All</button><button class="chip" data-f="A">'+ic("A","A")+'Action</button><button class="chip" data-f="BA">'+ic("BA","BA")+'Bonus</button><button class="chip" data-f="R">'+ic("R","R")+'Reaction</button>';
@@ -1333,6 +1352,7 @@ document.addEventListener("click",function(e){
     if(d.cast==="open"){ui.casting=sp.id;renderDetail();var cp=document.querySelector(".cpanel");if(cp)FX.burst(cp,ELEM[elOf(sp,mmOf(sp.id))]||COL[sp.t],10,3)}
     else if(d.cast==="cancel"){ui.casting=null;ui.mm[sp.id]={emp:false,tm:null};renderDetail()}
     else if(d.cast==="go"){ui.casting=null;cast(sp)}
+    else if(d.cast==="ritual"){ui.casting=null;cast(sp,false,true)}
     else if(d.cast==="dmg")damage(sp,sp.alt&&ui.grip==="two"?sp.alt:null);
     else if(d.cast==="util"){var o=rollExpr(sp.util);show({title:sp.name,total:o.total,brk:o.brk,col:COL[sp.t],dcol:COL[sp.t],el:"radiant"},o.dice)}return}
   if(d.grip){ui.grip=d.grip;renderDetail();return}

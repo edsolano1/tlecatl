@@ -3210,6 +3210,43 @@ html body .tray.open .sp .seg button{flex:1 1 0;font-size:14px!important}
 html body .tray.open .sp .btn{font-size:14px!important}
 
 </style>
+<style id="icons3d">
+/* 3D spell art */
+html body .tile .art3d{display:block;line-height:0;transform-style:preserve-3d;transform:perspective(380px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0) scale(var(--artS,1.28));transition:transform .28s cubic-bezier(.2,.8,.3,1);filter:url(#ic3d) drop-shadow(0 0 7px color-mix(in srgb,var(--c) 55%,transparent));animation:art3dIdle 6.5s ease-in-out var(--sd,0s) infinite;will-change:transform}
+html body .tile.tilt .art3d{animation:none;transition:transform .08s linear;--artS:calc(var(--artS0,1) * 1.1);filter:url(#ic3d) drop-shadow(0 0 12px color-mix(in srgb,var(--c) 85%,transparent)) brightness(1.12)}
+html body .tile.sel .art3d{filter:url(#ic3d) drop-shadow(0 0 14px color-mix(in srgb,var(--c) 95%,transparent)) brightness(1.1)}
+html body .tile.out .art3d,html body .tile.dim .art3d{animation:none;filter:url(#ic3d) grayscale(.8) brightness(.7)}
+@keyframes art3dIdle{0%,100%{transform:perspective(380px) rotateX(0deg) rotateY(-9deg) scale(var(--artS,1.28))}50%{transform:perspective(380px) rotateX(5deg) rotateY(9deg) scale(var(--artS,1.28))}}
+html body .tile{overflow:visible}
+/* big art in cards and item sockets gets the same lighting */
+html body .dico svg,html body .ibig svg.iart,html body .it svg.iart{filter:url(#ic3d)}
+/* readable dice */
+html body .die{position:relative}
+html body .die svg.dieico{overflow:visible}
+html body .die svg.dieico .db{fill:var(--dieFill);stroke:var(--dieEdge,currentColor);stroke-width:2;stroke-linejoin:round}
+html body .die svg.dieico .fct{fill:none;stroke:var(--dieEdge,currentColor);stroke-width:1.1;opacity:.22;stroke-linejoin:round}
+html body .die span{position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;font-family:"Cinzel",serif!important;font-weight:800!important;letter-spacing:-.3px!important;pointer-events:none;z-index:2;
+  text-shadow:0 0 1px var(--dieHalo,#000),0 0 2px var(--dieHalo,#000),0 0 4px var(--dieHalo,#000),0 1px 0 var(--dieHalo,#000)!important}
+html body .die.d4 span,html body .die[data-die="4"] span{padding-top:22%}
+html body .die[data-die="100"] span{font-size:.82em!important;letter-spacing:-.6px!important}
+html body .die:hover svg.dieico{transform:rotate(-8deg) scale(1.06);transition:transform .2s}
+@media (prefers-reduced-motion:reduce){html body .tile .art3d{animation:none!important;transition:none!important}}
+
+html body .die{--dieFill:url(#dieBone);--dieEdge:#6a4a22;--dieHalo:#fbf1da}html body .die span{color:#2a1408!important;font-size:15px!important}
+
+html body .tile{--artS:1.62}
+html body .tile .artw{position:relative;display:inline-block;line-height:0;isolation:isolate}
+html body .tile .aura{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,color-mix(in srgb,var(--c) 42%,transparent) 0,color-mix(in srgb,var(--c) 14%,transparent) 42%,transparent 66%);animation:auraPulse 3.4s ease-in-out var(--sd,0s) infinite}
+html body .tile .aura::after{content:"";position:absolute;inset:6%;border-radius:50%;opacity:.55;
+  background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--c) 75%,#fff 10%) 0 5deg,transparent 5deg 15deg);
+  -webkit-mask:radial-gradient(circle,transparent 60%,#000 61.5%,#000 64%,transparent 65.5%);mask:radial-gradient(circle,transparent 60%,#000 61.5%,#000 64%,transparent 65.5%);animation:spin 22s linear infinite}
+html body .tile.tilt .aura,html body .tile.sel .aura{background:radial-gradient(circle,color-mix(in srgb,var(--c) 70%,transparent) 0,color-mix(in srgb,var(--c) 22%,transparent) 45%,transparent 68%)}
+html body .tile.tilt .aura::after,html body .tile.sel .aura::after{opacity:.95;animation-duration:7s}
+html body .tile.out .aura,html body .tile.dim .aura{opacity:.25;animation:none}
+@keyframes auraPulse{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){html body .tile .aura,html body .tile .aura::after{animation:none!important}}
+</style>
 <script>
 (function(){
 "use strict";
@@ -3765,6 +3802,27 @@ function renderSkills(){var el=$("#skl");if(!el)return;var h="",sel=ui.skSel,col
 (function(){var bg=$("#decideBg");if(!bg)return;bg.addEventListener("click",function(){var r=document.querySelector("#floatres .result");if(!r)return;r.classList.remove("nudge");void r.offsetWidth;r.classList.add("nudge")});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.body.classList.contains("decide")){e.stopPropagation();keepRoll()}},true)})();
 (function(){var RMx=matchMedia("(prefers-reduced-motion:reduce)").matches;if(RMx)return;var w=document.createElement("div");w.className="embers";w.setAttribute("aria-hidden","true");var hh="";for(var i=0;i<22;i++){var l=Math.random()*100,d=9+Math.random()*12,dl=-Math.random()*20,sz=1.5+Math.random()*2.8,dx=(Math.random()-.5)*120;hh+='<i style="left:'+l.toFixed(1)+'%;--d:'+d.toFixed(1)+'s;--dl:'+dl.toFixed(1)+'s;--sz:'+sz.toFixed(1)+'px;--dx:'+dx.toFixed(0)+'px"></i>'}w.innerHTML=hh;document.body.insertBefore(w,document.body.firstChild)})();
+
+/* ---------- 3D icon lighting + per-die icons ---------- */
+var DIEP={4:'<path class="db" d="M20 3 37 34H3z"/><path class="fct" d="M20 3v31"/>',
+ 6:'<path class="db" d="M5 11 20 4l15 7v18l-15 7-15-7z"/><path class="fct" d="M5 11l15 7 15-7M20 18v18"/>',
+ 8:'<path class="db" d="M20 2 37 20 20 38 3 20z"/><path class="fct" d="M3 20h34"/>',
+ 10:'<path class="db" d="M20 2 37 16 32 31 20 38 8 31 3 16z"/><path class="fct" d="M3 16 20 24 37 16M20 24v14"/>',
+ 12:'<path class="db" d="M20 2 37 14 31 35H9L3 14z"/><path class="fct" d="M20 9l9 7-3 10h-12l-3-10z"/>',
+ 20:'<path class="db" d="M20 2 36 11v18l-16 9-16-9V11z"/><path class="fct" d="M20 8 31 27H9z"/>',
+ 100:'<path class="db" d="M13 4 25 14 21 28 13 34 5 28 1 14z" opacity=".55"/><path class="db" d="M27 6 39 16 35 30 27 36 19 30 15 16z"/>'};
+function dieIco(n){return '<svg class="ic dieico d'+n+'" viewBox="0 0 40 40" aria-hidden="true">'+DIEP[n]+'</svg>'}
+(function(){var RMi=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var f=document.createElementNS("http://www.w3.org/2000/svg","svg");f.setAttribute("width","0");f.setAttribute("height","0");f.setAttribute("aria-hidden","true");f.style.position="absolute";
+  f.innerHTML='<defs><filter id="ic3d" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/><feSpecularLighting in="b" surfaceScale="2.6" specularConstant=".95" specularExponent="16" lighting-color="#fff2d2" result="s"><fePointLight id="ic3dLight" x="-18" y="-26" z="46"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".62" k4="0" result="lit"/><feDropShadow in="lit" dx="0" dy="2.4" stdDeviation="1.5" flood-color="#000" flood-opacity=".8"/></filter><linearGradient id="dieBone" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#fbf1da"/><stop offset=".55" stop-color="#e3cfa6"/><stop offset="1" stop-color="#b8996a"/></linearGradient><linearGradient id="dieIron" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#4a3a30"/><stop offset=".5" stop-color="#2a1f1a"/><stop offset="1" stop-color="#120c0a"/></linearGradient></defs>';
+  document.body.appendChild(f);
+  if(RMi)return;
+  var cur=null;
+  document.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var t=e.target.closest&&e.target.closest(".tile");if(cur&&cur!==t){cur.style.removeProperty("--rx");cur.style.removeProperty("--ry");cur.classList.remove("tilt");cur=null}
+    if(!t)return;var r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;cur=t;t.classList.add("tilt");t.style.setProperty("--rx",(-py*26).toFixed(1)+"deg");t.style.setProperty("--ry",(px*30).toFixed(1)+"deg");
+    var L=document.getElementById("ic3dLight");if(L){L.setAttribute("x",(-18+px*70).toFixed(0));L.setAttribute("y",(-26+py*70).toFixed(0))}},{passive:true});
+  document.addEventListener("pointerleave",function(){if(cur){cur.style.removeProperty("--rx");cur.style.removeProperty("--ry");cur.classList.remove("tilt");cur=null}},true)})();
+
 /* ---------- state ---------- */
 function fresh(){var f=freshBase();applyDefaultEquip(f);return f}
 function freshBase(){return {inv:defaultInv(),coins:{pp:0,gp:133,ep:0,sp:5,cp:0},charLvl:3,hp:20,temp:1,used:{1:0,2:0},extra:{1:0,2:0},sp:3,innate:2,innateOn:false,innRounds:0,free:{rebuke:1,cure:1},hd:3,insp:false,conc:null,burst:false,conds:[],death:{s:0,f:0},turn:{A:1,BA:1,R:1},round:1,log:[]}}
@@ -4102,7 +4160,7 @@ function renderHot(anim){var h="",i=0;GROUPS.forEach(function(G){var list=SPELLS
     var lab='<b>'+G[1]+'</b>';if(G[0]>0){var tot=SLOTS[G[0]]+S.extra[G[0]];lab='<b'+tp("slot"+G[0])+'>'+G[1]+' <em class="num">'+left(G[0])+'/'+tot+'</em></b>'+pips("slot"+G[0],"l"+G[0],tot,S.used[G[0]],S.extra[G[0]])}
     var sides={def:"",off:""};
     list.forEach(function(sp){var h="";var dim=ui.f!=="all"&&sp.time!==ui.f;
-      h+='<button class="tile'+(freeOK(sp)?" free":"")+(sp.id===ui.cur?" sel":"")+(dim?" dim":"")+(canCast(sp)?"":" out")+'" data-tile="'+sp.id+'" style="--c:'+COL[sp.t]+';'+(anim?"animation-delay:"+(i*28)+"ms":"animation:none")+'"'+tipAttr(sp.name,sp.sum+(freeOK(sp)?"\n* Free cast ready: "+FREESRC[sp.free]+", once per long rest, no slot":""))+'>'+(freeOK(sp)?'<span class="freet" aria-label="Free cast ready">Free</span>':'')+ic(sp.time,"tm "+sp.time)+(sp.lvl>0?'<i class="lv">'+(sp.lvl===1?"I":"II")+'</i>':"")+artFor(sp,baseTier(sp),"big "+sp.an).replace('<svg ','<svg style="animation-delay:-'+(i*0.37%2).toFixed(2)+'s" ')+'<span class="tl">'+(sp.short||sp.name)+'</span></button>';i++;
+      h+='<button class="tile'+(freeOK(sp)?" free":"")+(sp.id===ui.cur?" sel":"")+(dim?" dim":"")+(canCast(sp)?"":" out")+'" data-tile="'+sp.id+'" style="--c:'+COL[sp.t]+';'+(anim?"animation-delay:"+(i*28)+"ms":"animation:none")+'"'+tipAttr(sp.name,sp.sum+(freeOK(sp)?"\n* Free cast ready: "+FREESRC[sp.free]+", once per long rest, no slot":""))+'>'+(freeOK(sp)?'<span class="freet" aria-label="Free cast ready">Free</span>':'')+ic(sp.time,"tm "+sp.time)+(sp.lvl>0?'<i class="lv">'+(sp.lvl===1?"I":"II")+'</i>':"")+'<span class="artw"><span class="aura"></span><span class="art3d" style="--sd:-'+(i*0.53%6).toFixed(2)+'s">'+artFor(sp,baseTier(sp),"big "+sp.an).replace('<svg ','<svg style="animation-delay:-'+(i*0.37%2).toFixed(2)+'s" ')+'</span></span>'+'<span class="tl">'+(sp.short||sp.name)+'</span></button>';i++;
     sides[OFF[sp.id]?"off":"def"]+=h});
     h+='<div class="hg"><div class="hgl">'+lab+'</div><div class="hgt def">'+(sides.def||'<span class="hnone">·</span>')+'</div><div class="hgt off">'+(sides.off||'<span class="hnone">·</span>')+'</div></div>'});
   $("#hot").innerHTML='<div class="hg hhead"><div></div><div class="hside def">'+ic("shield")+'Defense and utility</div><div class="hside off">'+ic("sburst")+'Offense</div></div>'+h}
@@ -4158,7 +4216,7 @@ function renderStatic(){
   $("#abil").innerHTML=AB.map(function(a){return '<div class="ab" style="--c:'+a[6]+'"><button class="chk" data-roll="'+a[1]+' check|'+a[3]+'|'+a[6]+'|'+a[7]+'"'+tipAttr(a[1]+" "+a[2],"Tap to roll a "+a[1]+" check.")+'><span class="abh">'+ic(a[7])+a[0]+'<small>'+a[2]+'</small></span><b>'+sign(a[3])+'</b></button><button class="sv'+(a[5]?" p":"")+'" data-roll="'+a[1]+' save|'+a[4]+'|'+a[6]+'|shield"'+tipAttr(a[1]+" save","Tap to roll a "+a[1]+" saving throw."+(a[5]?" You are proficient.":""))+'>'+ic("shield")+'Save <b>'+sign(a[4])+'</b></button></div>'}).join("");
   renderSkills();
   $("#feats").innerHTML=FEATS.map(function(f){return '<div class="frow" style="--c:'+COL[f.t]+'"'+tipAttr(f.n,f.d)+'><span class="fic">'+ic(f.i,f.an)+'</span><span class="fn"><b>'+f.n+'</b><small>'+f.src+'</small></span>'+eye()+'</div>'}).join("");
-  $("#tray").innerHTML=[4,6,8,10,12,20,100].map(function(n){return '<button class="die" data-die="'+n+'" aria-label="Roll d'+n+'">'+ic("die")+'<span>'+n+'</span></button>'}).join("")+'<button class="tmore" id="tmore" aria-label="More dice options" aria-expanded="false" aria-controls="traysp"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg><span class="tmode" id="tmode"></span></button><div class="sp" id="traysp"><div class="seg" id="mode"'+tipAttr("Advantage","Applies to every d20 roll until you switch back. Advantage rolls two and keeps the higher, disadvantage keeps the lower.")+'><button data-m="n" class="on">Normal</button><button data-m="a">Adv</button><button data-m="d">Dis</button></div><button class="btn ghost" id="d3Btn"'+tipAttr("3D dice","Turn the tumbling dice on or off. Off shows results instantly.")+'>3D dice '+(ui.d3?"on":"off")+'</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="logBtn">Log</button><div class="seg zoomc"'+tipAttr("Size","Make everything bigger or smaller. Keyboard: + and −")+'><button id="zDn" aria-label="Smaller">A−</button><button id="zV" aria-label="Reset size">100%</button><button id="zUp" aria-label="Bigger">A+</button></div></div>'}
+  $("#tray").innerHTML=[4,6,8,10,12,20,100].map(function(n){return '<button class="die" data-die="'+n+'" aria-label="Roll d'+n+'">'+dieIco(n)+'<span>'+n+'</span></button>'}).join("")+'<button class="tmore" id="tmore" aria-label="More dice options" aria-expanded="false" aria-controls="traysp"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg><span class="tmode" id="tmode"></span></button><div class="sp" id="traysp"><div class="seg" id="mode"'+tipAttr("Advantage","Applies to every d20 roll until you switch back. Advantage rolls two and keeps the higher, disadvantage keeps the lower.")+'><button data-m="n" class="on">Normal</button><button data-m="a">Adv</button><button data-m="d">Dis</button></div><button class="btn ghost" id="d3Btn"'+tipAttr("3D dice","Turn the tumbling dice on or off. Off shows results instantly.")+'>3D dice '+(ui.d3?"on":"off")+'</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="logBtn">Log</button><div class="seg zoomc"'+tipAttr("Size","Make everything bigger or smaller. Keyboard: + and −")+'><button id="zDn" aria-label="Smaller">A−</button><button id="zV" aria-label="Reset size">100%</button><button id="zUp" aria-label="Bigger">A+</button></div></div>'}
 
 /* ---------- reaction panel ---------- */
 function openReact(){var p=$("#rpop"),rb=byId("rebuke"),h='<div class="rph"><b>'+ic("R","R")+'Reaction</b><span class="rst'+(S.turn.R?" ok":"")+'">'+(S.turn.R?"Ready":"Used this round")+'</span><button class="btn ghost" data-react="toggle">'+(S.turn.R?"Mark used":"Mark ready")+'</button></div>';

@@ -493,9 +493,12 @@ body{background:radial-gradient(1000px 520px at 50% -18%,rgba(255,96,32,.2),tran
 .chip.on{background:linear-gradient(180deg,#ffe2a8,#d9a24a);color:#2a1505;border-color:#ffe2a8}
 .lvlb{font-family:var(--display)}
 .mtitle{margin-bottom:8px}
-.freeb{position:absolute;right:-6px;bottom:-6px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffc24a 45%,#b87a10);border:1px solid #2a1a04;box-shadow:0 0 8px rgba(255,194,74,.8);z-index:2;animation:freeGlow 1.8s ease-in-out infinite}
-.freeb svg{font-size:11px;color:#3a2204;fill:#3a2204}
-@keyframes freeGlow{0%,100%{box-shadow:0 0 5px rgba(255,194,74,.6)}50%{box-shadow:0 0 14px rgba(255,214,120,1)}}
+.tile.free{border-color:#ffd36b!important;box-shadow:0 0 10px rgba(255,194,74,.45),0 0 0 1px #000}
+.tile.free::before{opacity:1!important;inset:-60%;background:conic-gradient(from 0deg,#fff3c4,#b87a10 18%,#3a2204 30%,#ffd36b 50%,#b87a10 68%,#3a2204 80%,#fff3c4);animation:freeSpin 3.2s linear infinite}
+.tile.free::after{inset:2.5px!important}
+@keyframes freeSpin{to{transform:rotate(360deg)}}
+.freet{position:absolute;top:-1px;left:50%;transform:translateX(-50%);z-index:3;padding:1px 4px 2px;border-radius:0 0 4px 4px;background:linear-gradient(180deg,#ffe9a8,#e0a228);color:#2a1604;font:800 7px/1 var(--display);letter-spacing:.8px;text-transform:uppercase;box-shadow:0 1px 4px rgba(0,0,0,.6)}
+
 #decideBg{position:fixed;inset:0;z-index:59;background:radial-gradient(ellipse at 50% 85%,rgba(40,20,6,.35),rgba(4,2,3,.72));backdrop-filter:blur(2.5px) saturate(.7);display:none;cursor:not-allowed}
 body.decide #decideBg{display:block;animation:fadeIn .25s}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 body.decide #floatres{z-index:61}
@@ -1522,7 +1525,7 @@ function renderHot(anim){var h="",i=0;GROUPS.forEach(function(G){var list=SPELLS
     var lab='<b>'+G[1]+'</b>';if(G[0]>0){var tot=SLOTS[G[0]]+S.extra[G[0]];lab='<b'+tp("slot"+G[0])+'>'+G[1]+' <em class="num">'+left(G[0])+'/'+tot+'</em></b>'+pips("slot"+G[0],"l"+G[0],tot,S.used[G[0]],S.extra[G[0]])}
     var sides={def:"",off:""};
     list.forEach(function(sp){var h="";var dim=ui.f!=="all"&&sp.time!==ui.f;
-      h+='<button class="tile'+(sp.id===ui.cur?" sel":"")+(dim?" dim":"")+(canCast(sp)?"":" out")+'" data-tile="'+sp.id+'" style="--c:'+COL[sp.t]+';'+(anim?"animation-delay:"+(i*28)+"ms":"animation:none")+'"'+tipAttr(sp.name,sp.sum+(freeOK(sp)?"\n* Free cast ready: "+FREESRC[sp.free]+", once per long rest, no slot":""))+'>'+(freeOK(sp)?'<span class="freeb" aria-label="Free cast ready">'+ic("star5")+'</span>':'')+ic(sp.time,"tm "+sp.time)+(sp.lvl>0?'<i class="lv">'+(sp.lvl===1?"I":"II")+'</i>':"")+artFor(sp,baseTier(sp),"big "+sp.an).replace('<svg ','<svg style="animation-delay:-'+(i*0.37%2).toFixed(2)+'s" ')+'<span class="tl">'+(sp.short||sp.name)+'</span></button>';i++;
+      h+='<button class="tile'+(freeOK(sp)?" free":"")+(sp.id===ui.cur?" sel":"")+(dim?" dim":"")+(canCast(sp)?"":" out")+'" data-tile="'+sp.id+'" style="--c:'+COL[sp.t]+';'+(anim?"animation-delay:"+(i*28)+"ms":"animation:none")+'"'+tipAttr(sp.name,sp.sum+(freeOK(sp)?"\n* Free cast ready: "+FREESRC[sp.free]+", once per long rest, no slot":""))+'>'+(freeOK(sp)?'<span class="freet" aria-label="Free cast ready">Free</span>':'')+ic(sp.time,"tm "+sp.time)+(sp.lvl>0?'<i class="lv">'+(sp.lvl===1?"I":"II")+'</i>':"")+artFor(sp,baseTier(sp),"big "+sp.an).replace('<svg ','<svg style="animation-delay:-'+(i*0.37%2).toFixed(2)+'s" ')+'<span class="tl">'+(sp.short||sp.name)+'</span></button>';i++;
     sides[OFF[sp.id]?"off":"def"]+=h});
     h+='<div class="hg"><div class="hgl">'+lab+'</div><div class="hgt def">'+(sides.def||'<span class="hnone">·</span>')+'</div><div class="hgt off">'+(sides.off||'<span class="hnone">·</span>')+'</div></div>'});
   $("#hot").innerHTML='<div class="hg hhead"><div></div><div class="hside def">'+ic("shield")+'Defense and utility</div><div class="hside off">'+ic("sburst")+'Offense</div></div>'+h}

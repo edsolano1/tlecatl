@@ -371,14 +371,15 @@ body:not([data-view="all"]) .mtitle{display:flex}.mtitle{display:none}
   <h2 class="sh"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 8l-5 8h10z"/></svg>Abilities and saves <span class="eye" tabindex="0" style="margin-left:auto" data-tt="How to read this" data-tip="Tap the big number for an ability check. Tap the row under it for a saving throw. A glowing dot means you are proficient. Charisma powers all your spells.">
     <svg class="ic" viewBox="0 0 24 24"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg></span></h2>
   <div class="abil" id="abil"></div>
+  <div class="facts"><span><b>Passive</b> Perception 12 · Investigation 11 · Insight 14</span><span><b>Darkvision</b> 60 ft</span><span><b>Resist</b> Fire</span><span><b>Speaks</b> Common, Common Sign, Dwarvish</span><span><b>Tools</b> Calligrapher's Supplies</span></div>
   <div class="mini-h">Skills <span style="color:var(--gold)">· gold = proficient</span></div>
   <div class="skl" id="skl"></div>
-  <div class="facts"><span><b>Passive</b> Perception 12 · Investigation 11 · Insight 14</span><span><b>Darkvision</b> 60 ft</span><span><b>Resist</b> Fire</span><span><b>Speaks</b> Common, Common Sign, Dwarvish</span><span><b>Tools</b> Calligrapher's Supplies</span></div>
 </section>
 <section class="pan" data-v="traits all">
   <h2 class="sh"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M12 7c.4 1.6 3 2.5 3 5a3 3 0 0 1-6 0c0-1.8 2-3 3-5z" fill="currentColor"/></svg>Features and traits</h2>
   <div id="feats"></div>
 </section>
+<section class="pan" data-v="inv all"><h2 class="sh"><svg class="ic" viewBox="0 0 24 24"><path d="M8 8a4 4 0 0 1 8 0"/><rect x="4" y="8" width="16" height="13" rx="3"/><path d="M4 13h16M10 13v3h4v-3"/></svg>Inventory</h2><div id="inv"></div></section>
 </div>
 </div>
 
@@ -491,6 +492,44 @@ body{background:radial-gradient(1000px 520px at 50% -18%,rgba(255,96,32,.2),tran
 .chip.on{background:linear-gradient(180deg,#ffe2a8,#d9a24a);color:#2a1505;border-color:#ffe2a8}
 .lvlb{font-family:var(--display)}
 .mtitle{margin-bottom:8px}
+.facts{font-size:13px!important;gap:6px!important;margin:10px 0 4px!important}.facts span{background:linear-gradient(180deg,#221719,#120d0f);border:1px solid #4a3526;border-radius:3px;padding:5px 9px}.facts b{color:#e2c27a!important;font-family:var(--display);letter-spacing:.6px;margin-right:3px}
+.hg{display:grid!important;grid-template-columns:104px minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:10px}
+.hgt.def{padding-right:10px;border-right:1px solid rgba(122,90,42,.35);min-height:58px;align-content:center}
+.hhead{border-top:0!important;padding:0 0 2px!important}
+.hside{display:flex;align-items:center;gap:6px;font:700 11px var(--display);letter-spacing:1.8px;text-transform:uppercase}
+.hside svg{font-size:14px}.hside.def{color:#8fc7ff}.hside.off{color:#ff9a6a}
+.hnone{color:#4a3a34;font-size:18px;padding-left:6px}
+@media (max-width:640px){.hg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hg .hgl{grid-column:1/-1;width:auto!important;flex-direction:row!important;align-items:center;gap:8px}.hhead>div:first-child{display:none}.hgt.def{min-height:0}}
+#inv{--cell:48px;display:flex;flex-direction:column;gap:10px}
+.invtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.coins{display:flex;gap:5px;flex-wrap:wrap}
+.cn{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(180deg,#221719,#120d0f);border:1px solid #4a3526;border-radius:3px;padding:3px 7px}
+.cn svg.coin{width:16px;height:16px}.cn input{width:46px;background:transparent;border:0;color:var(--bone);font:700 15px var(--display);text-align:right;-moz-appearance:textfield}.cn input::-webkit-inner-spin-button{display:none}
+.cn span{font:700 10px var(--display);color:var(--ash);text-transform:uppercase}
+.wbar{margin-left:auto;display:flex;flex-direction:column;gap:3px;min-width:180px}.wbar span{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ash)}.wbar b{font-family:var(--display);color:var(--bone);font-size:14px}
+.wbar .bar{height:7px;border-radius:2px;background:#1a1214;border:1px solid #3e2c22;overflow:hidden}.wbar .bar i{display:block;height:100%;background:linear-gradient(90deg,#3fd0a2,#ffc24a)}
+.bags{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.bag{display:flex;flex-direction:column;gap:5px}
+.bagh{display:flex;align-items:center;justify-content:space-between;gap:10px}.bagh b{display:flex;align-items:center;gap:6px;font:700 12px var(--display);letter-spacing:1.6px;text-transform:uppercase;color:#e2c27a}.bagh b svg{font-size:15px}
+.bagh em{font-style:normal;font-size:12px;color:var(--ash)}.bagh em.over{color:#ff6b78;font-weight:700}
+.igrid{position:relative;display:grid;grid-template-columns:repeat(var(--cols),var(--cell));grid-template-rows:repeat(var(--rows),var(--cell));border:1.5px solid #6a4c2c;border-radius:3px;box-shadow:0 0 0 1px #000,inset 0 0 20px rgba(0,0,0,.8);background:linear-gradient(rgba(255,214,140,.07) 1px,transparent 1px) 0 0/var(--cell) var(--cell),linear-gradient(90deg,rgba(255,214,140,.07) 1px,transparent 1px) 0 0/var(--cell) var(--cell),radial-gradient(circle at 50% 30%,#1e1518,#0a0708)}
+.it{position:relative;margin:2px;display:grid;place-items:center;border:1px solid #5a4128;border-radius:2px;background:radial-gradient(circle at 50% 40%,rgba(255,214,140,.1),rgba(0,0,0,.35));cursor:grab;touch-action:none;user-select:none;transition:transform .15s,box-shadow .15s,border-color .15s;animation:tilein .35s both}
+.it:hover{border-color:var(--goldhi);box-shadow:0 0 14px rgba(255,194,74,.35);z-index:2}
+.it.sel{border-color:var(--goldhi);box-shadow:0 0 0 1px var(--goldhi),0 0 18px rgba(255,194,74,.5);z-index:2}
+.it.usable::after{content:"";position:absolute;top:3px;left:3px;width:6px;height:6px;border-radius:50%;background:#3fd0a2;box-shadow:0 0 6px #3fd0a2}
+.it.dragging{opacity:.25}.it.drop{animation:tierpop .4s}
+.it.ghost{position:fixed;z-index:90;pointer-events:none;margin:0;cursor:grabbing;opacity:.92;box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 20px rgba(255,194,74,.4);transform:rotate(-3deg) scale(1.05)}
+.it svg.iart{width:90%;height:90%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.iq{position:absolute;right:3px;bottom:1px;font:800 12px var(--display);color:#fff;text-shadow:0 0 3px #000,0 1px 0 #000}
+.ifp{border-radius:2px;margin:2px;pointer-events:none;z-index:1}.ifp.ok{background:rgba(63,208,162,.22);box-shadow:inset 0 0 0 2px #3fd0a2}.ifp.bad{background:rgba(255,79,94,.2);box-shadow:inset 0 0 0 2px #ff4f5e}
+.invd .ihint{color:var(--ash);font-style:italic;margin:0;font-size:13px}
+.idc{position:relative;display:flex;gap:14px;align-items:flex-start;padding:10px 12px;border:1px solid #4a3526;border-radius:3px;background:linear-gradient(120deg,rgba(255,194,74,.08),#120d10 60%);animation:dswap .25s}
+.idc .dx{top:6px;right:6px}
+.ibig{flex:none;width:80px;height:80px;display:grid;place-items:center;border:1.5px solid var(--goldhi);border-radius:3px;background:radial-gradient(circle,#2a1d20,#0c080a 75%)}.ibig svg{width:72px;height:72px}
+.ibody{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}.ibody h3{font:700 18px var(--display);margin:0;color:#fff0d6;padding-right:30px}
+.ibody .dchip svg.coin{width:13px;height:13px}
+.seg.qty{align-items:center}.seg.qty span{padding:0 10px;font-weight:700}.seg.qty button{font-size:15px;padding:4px 10px}
+@media (max-width:640px){#inv{--cell:min(calc((100vw - 64px) / 8),40px)}.wbar{margin-left:0;width:100%}}
 .res{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr) minmax(0,1fr)!important;margin-bottom:8px}
 .res .rbox.wide{grid-column:auto!important;flex-direction:column;align-items:stretch;gap:5px}
 .res .rbox.wide .mini{margin-left:0!important}
@@ -518,7 +557,7 @@ body{background:radial-gradient(1000px 520px at 50% -18%,rgba(255,96,32,.2),tran
 .le.k-note,.le.k-rest{opacity:.85}
 .zoomc button{min-width:34px;font-family:var(--display);font-weight:700}
 .rpop{position:fixed!important}
-@media (max-width:640px){.gm{font-size:8.6px!important;letter-spacing:.6px!important;padding:6px 0!important}.gmenu{grid-template-columns:repeat(4,1fr)!important}}
+@media (max-width:640px){.gm{font-size:8.6px!important;letter-spacing:.6px!important;padding:6px 0!important}.gmenu{grid-template-columns:repeat(5,1fr)!important}}
 </style>
 <footer class="tray"><div class="in" id="tray"></div></footer>
 <div class="tip" id="tip" hidden></div>
@@ -773,13 +812,100 @@ unarmed:function(){return star(30,18,16,7,8,"#ffd36b")+star(30,18,9,4,8,"#ffffff
 var TIERED={bhands:1,firebolt:1,rebuke:1,cbolt:1,gbolt:1,cure:1,flife:1,sray:1,lresto:1,sburst:1,sflame:1};
 function art(id,T,col,cls){T=Math.max(1,Math.min(4,T||1));var f=A[id];if(!f)return null;
   return '<svg class="art '+(cls||"")+'" viewBox="0 0 48 48" aria-hidden="true">'+f(TIERED[id]?T:1,col)+'</svg>'}
-return {art:art,defs:DEFS,has:function(id){return !!A[id]},tiered:TIERED}})();
+return {art:art,defs:DEFS,has:function(id){return !!A[id]},tiered:TIERED,h:{flames:flames,star:star,glow:glow,emb:emb}}})();
 
 function artFor(sp,T,cls){var col=sp.special==="burst"?ELEM[ui.bel]:null;return ART.art(sp.id,T,col,cls)||'<svg class="ic '+(cls||"")+'" viewBox="0 0 24 24">'+ICO[sp.id]+'</svg>'}
 function baseTier(sp){return sp.lvl===0?cdice():1}
 (function(){var d=document.querySelector("svg defs");if(d)d.insertAdjacentHTML("beforeend",ART.defs)})();
+
+/* ---------- inventory ---------- */
+var ITEMDEF={
+spear:{n:"Spear",t:"Simple weapon",w:1,h:4,wt:3,c:"1 gp",d:"1d6 + 1 piercing, or 1d8 + 1 with two hands. Thrown 20/60 ft.",act:"spear"},
+dagger:{n:"Dagger",t:"Simple weapon",w:1,h:2,wt:1,c:"2 gp",d:"1d4 + 1 piercing. Finesse, light, thrown 20/60 ft.",act:"dagger"},
+robe:{n:"Robe",t:"Clothing",w:2,h:3,wt:4,c:"1 gp",d:"Acolyte vestments of the Twin Gods."},
+book:{n:"Book",t:"Adventuring gear",w:2,h:2,wt:5,c:"25 gp",d:"A book of lore or scripture."},
+callig:{n:"Calligrapher's Supplies",t:"Tools · proficient",w:2,h:2,wt:5,c:"10 gp",d:"Ink, quills and parchment for fine lettering."},
+crystal:{n:"Crystal",t:"Arcane focus",w:1,h:1,wt:1,c:"10 gp",d:"Your spellcasting focus. Hold it in place of material components."},
+holy:{n:"Holy Symbol",t:"Holy symbol",w:1,h:1,wt:0,c:"",d:"Emblem of the Twin Gods (Lovers)."},
+parch:{n:"Parchment",t:"Adventuring gear",w:1,h:1,wt:0,c:"0.1 gp each",d:"Sheets for writing.",stack:1},
+potion:{n:"Potion of Healing",t:"Potion",w:1,h:1,wt:.5,c:"",d:"Bonus action to drink. You regain 2d4 + 2 hit points.",stack:1,use:"potion"},
+pepper:{n:"Spicy Brother's Flame Thrower Pepper Powder",t:"Custom item",w:1,h:1,wt:0,c:"",d:"30 ft line of fire. DC 15 save for half, 2d6 fire. Fire tea in the belly. Deception.",stack:1,use:"pepper"},
+caltrops:{n:"Caltrops (bag)",t:"Adventuring gear",w:1,h:1,wt:.1,c:"1 gp",d:"Utilize action: cover a 5 ft square. A creature entering it makes a DC 15 DEX save or takes 1 piercing and its speed drops to 0.",stack:1},
+crowbar:{n:"Crowbar",t:"Adventuring gear",w:1,h:3,wt:5,c:"2 gp",d:"Advantage on Strength checks where leverage helps."},
+oil:{n:"Oil (flask)",t:"Adventuring gear",w:1,h:1,wt:1,c:"0.1 gp each",d:"Douse a target. If it takes fire damage before the oil dries, it takes 5 extra fire damage.",stack:1},
+rations:{n:"Rations",t:"Adventuring gear",w:2,h:1,wt:2,c:"0.5 gp each",d:"One day of food each.",stack:1},
+rope:{n:"Rope",t:"Adventuring gear",w:2,h:2,wt:5,c:"1 gp",d:"50 ft of hempen rope."},
+tinder:{n:"Tinderbox",t:"Adventuring gear",w:1,h:1,wt:1,c:"0.5 gp",d:"Light a fire. Lighting a torch takes a bonus action."},
+torch:{n:"Torch",t:"Adventuring gear",w:1,h:2,wt:1,c:"1 cp each",d:"Burns 1 hour. Bright light 20 ft, dim light 20 ft more.",stack:1},
+waterskin:{n:"Waterskin",t:"Adventuring gear",w:1,h:2,wt:5,c:"0.2 gp",d:"Holds 4 pints of water."}};
+var GRIDS={eq:{cols:7,rows:5,name:"On your person"},bp:{cols:8,rows:5,name:"Backpack",cap:30}};
+function defaultInv(){return [
+{k:"spear",g:"eq",x:0,y:0,q:1},{k:"dagger",g:"eq",x:1,y:0,q:1},{k:"dagger",g:"eq",x:1,y:2,q:1},{k:"robe",g:"eq",x:2,y:0,q:1},{k:"book",g:"eq",x:4,y:0,q:1},{k:"callig",g:"eq",x:4,y:2,q:1},
+{k:"crystal",g:"eq",x:6,y:0,q:1},{k:"holy",g:"eq",x:6,y:1,q:1},{k:"potion",g:"eq",x:6,y:2,q:2},{k:"pepper",g:"eq",x:6,y:3,q:1},{k:"parch",g:"eq",x:2,y:3,q:10},
+{k:"rope",g:"bp",x:0,y:0,q:1},{k:"crowbar",g:"bp",x:2,y:0,q:1},{k:"rations",g:"bp",x:3,y:0,q:10},{k:"torch",g:"bp",x:5,y:0,q:10},{k:"waterskin",g:"bp",x:6,y:0,q:1},{k:"caltrops",g:"bp",x:7,y:0,q:20},{k:"oil",g:"bp",x:7,y:1,q:2},{k:"tinder",g:"bp",x:3,y:1,q:1}]}
+var IART=(function(){var H=ART.h;
+function sv(W,Hh,inner){return '<svg class="iart" viewBox="0 0 '+W+' '+Hh+'" preserveAspectRatio="xMidYMid meet">'+inner+'</svg>'}
+var D={
+spear:function(){return sv(24,96,'<line x1="12" y1="93" x2="12" y2="22" stroke="#1a0c04" stroke-width="4.6" stroke-linecap="round"/><line x1="12" y1="93" x2="12" y2="22" stroke="url(#aWood)" stroke-width="3" stroke-linecap="round"/><path d="M12,2 C17,11 16.5,19 12,27 C7.5,19 7,11 12,2Z" fill="url(#aSteel)" stroke="#2c323c" stroke-width=".7"/><path d="M12,5 L12,24" stroke="#ffffff" stroke-width=".7" opacity=".7"/><rect x="9.4" y="26" width="5.2" height="7" rx="1.2" fill="#c9a46a" stroke="#5a3a1c" stroke-width=".5"/><path d="M9.6,28.5h4.8M9.6,31h4.8" stroke="#5a3a1c" stroke-width=".6"/>')},
+dagger:function(){return sv(24,48,'<path d="M12,2 L15.2,9 L15,29 L9,29 L8.8,9 Z" fill="url(#aSteel)" stroke="#2c323c" stroke-width=".6"/><path d="M12,5 V27" stroke="#ffffff" stroke-width=".7" opacity=".6"/><rect x="4.5" y="28.5" width="15" height="3.2" rx="1.4" fill="url(#aGold)" stroke="#5a3a1c" stroke-width=".5"/><rect x="10" y="31.5" width="4" height="11" rx="1.2" fill="#5a2a1a" stroke="#2a1008" stroke-width=".5"/><path d="M10,34h4M10,37h4M10,40h4" stroke="#2a1008" stroke-width=".6"/><circle cx="12" cy="44.3" r="2.6" fill="url(#aGold)" stroke="#5a3a1c" stroke-width=".5"/>')},
+robe:function(){return sv(48,72,'<defs><linearGradient id="iCloth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a2a36"/><stop offset="1" stop-color="#3a0a14"/></linearGradient></defs><path d="M24,3 C16,3 12,9 12,15 L7,23 L3,67 Q24,72 45,67 L41,23 L36,15 C36,9 32,3 24,3Z" fill="url(#iCloth)" stroke="#1a0408" stroke-width=".8"/><path d="M18,14 C18,8 30,8 30,14 C28,18 20,18 18,14Z" fill="#1a0408"/><path d="M24,18 V68" stroke="#d9b35a" stroke-width="1.6"/><path d="M12,15 L7,23 M36,15 L41,23" stroke="#d9b35a" stroke-width="1"/><rect x="13" y="36" width="22" height="3" fill="#d9b35a"/><path d="M5,62 Q24,67 43,62" stroke="#d9b35a" stroke-width="1.2" fill="none"/>')},
+book:function(){return sv(48,48,'<defs><linearGradient id="iLeather" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6234"/><stop offset="1" stop-color="#3e2210"/></linearGradient></defs><rect x="37" y="7" width="5" height="35" rx="1" fill="#efe2c4" stroke="#8a7a5a" stroke-width=".5"/><rect x="6" y="5" width="34" height="38" rx="3" fill="url(#iLeather)" stroke="#1e1006" stroke-width=".8"/><rect x="9" y="8" width="28" height="32" rx="2" fill="none" stroke="#d9b35a" stroke-width=".8" opacity=".8"/><path d="M6,5 h6 l-6,6Z M40,5 h-6 l6,6Z M6,43 h6 l-6,-6Z M40,43 h-6 l6,-6Z" fill="#d9b35a"/>'+H.flames(23,31,12,15)+'<rect x="38" y="20" width="6" height="7" rx="1.5" fill="url(#aGold)"/>')},
+callig:function(){return sv(48,48,'<path d="M8,20 h14 v18 a4,4 0 0 1 -4,4 h-6 a4,4 0 0 1 -4,-4Z" fill="#1c1838" stroke="#9aa9bc" stroke-width=".9"/><rect x="11.5" y="13" width="7" height="7" rx="1" fill="#7a5a3a"/><path d="M10,24 h3" stroke="#ffffff" stroke-width="1.2" opacity=".5"/><path d="M44,3 C36,10 28,20 22,34 L20,42 L24,36 C30,24 38,14 44,3Z" fill="#f3ead8" stroke="#9a8a6a" stroke-width=".6"/><path d="M42,6 L23,35" stroke="#9a8a6a" stroke-width=".6"/><path d="M20,42 l2,-4" stroke="#1a1a1a" stroke-width="1.4"/><rect x="26" y="36" width="18" height="8" rx="1" fill="#e8dcc0" stroke="#8a7a5a" stroke-width=".5" transform="rotate(-6 35 40)"/>')},
+crystal:function(){return sv(24,24,H.glow(12,12,11,"#a48cff",.35)+'<path d="M12,2 L16,9 L14.5,21 L9.5,21 L8,9Z" fill="url(#aLens)" stroke="#e2d8ff" stroke-width=".7"/><path d="M12,2 L12,21 M8,9 L16,9" stroke="#ffffff" stroke-width=".5" opacity=".6"/><path d="M5,13 L7.5,10 L9,20 L6,20Z M19,12 L17,9.5 L15.5,20 L18.5,20Z" fill="#8a74d6" stroke="#e2d8ff" stroke-width=".5"/>')},
+holy:function(){return sv(24,24,'<path d="M6,3 Q12,7 18,3" stroke="#b89a6a" stroke-width=".8" fill="none"/><circle cx="12" cy="14" r="8.5" fill="url(#aGold)" stroke="#5a3a1c" stroke-width=".7"/><path d="M5.5,18 L9,10.5 L12,15 L15,10.5 L18.5,18Z" fill="#3a1a0c"/><path d="M8.5,11.5 l.5,-2 .6,2 M14.4,11.5 l.6,-2 .5,2" stroke="#ff6a2b" stroke-width="1"/><circle cx="12" cy="8.3" r="1.3" fill="#fff6d0"/>')},
+parch:function(){return sv(24,24,'<rect x="5" y="7" width="14" height="11" fill="#eadbb4" stroke="#8a7a5a" stroke-width=".6"/><ellipse cx="5" cy="12.5" rx="2" ry="5.8" fill="#d9c79a" stroke="#8a7a5a" stroke-width=".6"/><ellipse cx="19" cy="12.5" rx="2" ry="5.8" fill="#d9c79a" stroke="#8a7a5a" stroke-width=".6"/><path d="M8,10h8M8,12.5h7M8,15h8" stroke="#8a7a5a" stroke-width=".6"/><path d="M11,18 l1,4 1,-4" fill="#b3263a"/>')},
+potion:function(){return sv(24,24,'<defs><radialGradient id="iPot" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#ff9aa6"/><stop offset=".5" stop-color="#e01e3c"/><stop offset="1" stop-color="#6a0716"/></radialGradient></defs>'+H.glow(12,15,10,"#ff4f5e",.3)+'<rect x="10" y="3.5" width="4" height="5.5" rx="1" fill="#cfe6f0" opacity=".8" stroke="#9aa9bc" stroke-width=".5"/><rect x="9.6" y="2" width="4.8" height="3" rx="1" fill="#8a5a32"/><circle cx="12" cy="15" r="7.5" fill="url(#iPot)" stroke="#e8eef2" stroke-width=".8"/><ellipse cx="9.4" cy="12.4" rx="2.2" ry="1.4" fill="#ffffff" opacity=".55"/>')},
+pepper:function(){return sv(24,24,'<path d="M7,9 Q5,22 12,22 Q19,22 17,9Z" fill="#a8301a" stroke="#3a0c06" stroke-width=".7"/><path d="M7,9 Q12,6 17,9" fill="#c84a24" stroke="#3a0c06" stroke-width=".6"/><path d="M9,6 Q12,3 15,6" stroke="#d9b35a" stroke-width="1.1" fill="none"/>'+H.flames(12,19,6,8))},
+caltrops:function(){return sv(24,24,'<path d="M5,12 Q4,21 12,21 Q20,21 19,12Z" fill="#7a5a3a" stroke="#2a1608" stroke-width=".6"/><path d="M5,12 Q12,9 19,12" fill="#9a7a4a"/>'+H.star(8,7,4,1,4,"url(#aSteel)",.4)+H.star(15,6,4,1,4,"url(#aSteel)")+H.star(12,9.5,3.4,.9,4,"url(#aSteel)",.8))},
+crowbar:function(){return sv(24,72,'<path d="M7,6 Q3,10 7.5,13.5 L13,17 L13,66 Q13,70.5 17.5,68.5" fill="none" stroke="#20242c" stroke-width="5" stroke-linecap="round"/><path d="M7,6 Q3,10 7.5,13.5 L13,17 L13,66 Q13,70.5 17.5,68.5" fill="none" stroke="url(#aSteel)" stroke-width="3.2" stroke-linecap="round"/><path d="M12,20 V62" stroke="#ffffff" stroke-width=".7" opacity=".5"/>')},
+oil:function(){return sv(24,24,'<path d="M9.5,3 h5 v4 l2.5,3 v10 a2,2 0 0 1 -2,2 h-6 a2,2 0 0 1 -2,-2 v-10 l2.5,-3Z" fill="#b07a2a" stroke="#3a2208" stroke-width=".7"/><rect x="9" y="2" width="6" height="2.5" rx="1" fill="#5a3a1c"/><path d="M12,11 C13.5,13.5 14.5,14.5 14.5,16 a2.5,2.5 0 0 1 -5,0 C9.5,14.5 10.5,13.5 12,11Z" fill="#ffe08a" opacity=".85"/>')},
+rations:function(){return sv(48,24,'<rect x="4" y="6" width="40" height="13" rx="5" fill="#c9a06a" stroke="#5a3a1c" stroke-width=".7"/><path d="M15,6 v13 M33,6 v13" stroke="#7a4a1a" stroke-width="2"/><ellipse cx="24" cy="12.5" rx="6" ry="4" fill="#a8743f" stroke="#5a3a1c" stroke-width=".5"/><path d="M20,12 q4,-2 8,0" stroke="#e0b87a" stroke-width=".8" fill="none"/>')},
+rope:function(){return sv(48,48,'<circle cx="24" cy="24" r="17" fill="none" stroke="#6a4a22" stroke-width="5"/><circle cx="24" cy="24" r="17" fill="none" stroke="#c9a06a" stroke-width="3.4" stroke-dasharray="2.5 1.5"/><circle cx="24" cy="24" r="11" fill="none" stroke="#6a4a22" stroke-width="5"/><circle cx="24" cy="24" r="11" fill="none" stroke="#c9a06a" stroke-width="3.4" stroke-dasharray="2.5 1.5"/><path d="M41,24 Q46,34 40,44" stroke="#c9a06a" stroke-width="3.4" fill="none" stroke-linecap="round"/>')},
+tinder:function(){return sv(24,24,'<rect x="4" y="10" width="16" height="10" rx="1.5" fill="url(#aSteel)" stroke="#2c323c" stroke-width=".6"/><rect x="4" y="7.5" width="16" height="3.5" rx="1" fill="#7d8ca0" stroke="#2c323c" stroke-width=".5"/>'+H.star(17,5,3.5,1,4,"#ffd36b")+'<circle cx="10" cy="15" r="1.4" fill="#2c323c"/>')},
+torch:function(){return sv(24,48,'<rect x="10.2" y="18" width="3.6" height="28" rx="1.4" fill="url(#aWood)" stroke="#2a1608" stroke-width=".5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5" fill="#8a6a42" stroke="#3a2208" stroke-width=".5"/>'+H.flames(12,17,12,16))},
+waterskin:function(){return sv(24,48,'<path d="M10,3 h4 v6 C21,13 21,20 20,30 C19,40 16,45 12,45 C8,45 5,40 4,30 C3,20 3,13 10,9Z" fill="#8a5a32" stroke="#2a1608" stroke-width=".7"/><rect x="9.5" y="1.5" width="5" height="3" rx="1" fill="#3a2208"/><path d="M7,18 C6,26 7,34 10,40" stroke="#c09060" stroke-width="1" fill="none" opacity=".7"/><path d="M5,22 C10,24 14,24 19,22" stroke="#4a2a12" stroke-width=".8" fill="none"/>')}};
+return function(k){return D[k]?D[k]():""}})();
+function invWeight(g){var t=0;S.inv.forEach(function(it){if(!g||it.g===g)t+=ITEMDEF[it.k].wt*it.q});return Math.round(t*10)/10}
+function fits(g,x,y,w,hh,ex){var G=GRIDS[g];if(x<0||y<0||x+w>G.cols||y+hh>G.rows)return false;for(var i=0;i<S.inv.length;i++){if(i===ex)continue;var o=S.inv[i],d=ITEMDEF[o.k];if(o.g!==g)continue;if(x<o.x+d.w&&x+w>o.x&&y<o.y+d.h&&y+hh>o.y)return false}return true}
+var COINS=[["pp","Platinum","#e6eef6"],["gp","Gold","#ffc24a"],["ep","Electrum","#d6e0a0"],["sp","Silver","#c9d3dc"],["cp","Copper","#d0865a"]];
+function coinSvg(c){return '<svg class="coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="'+c+'" stroke="#2a1a0c" stroke-width="1"/><circle cx="10" cy="10" r="6" fill="none" stroke="#2a1a0c" stroke-width=".8" opacity=".5"/><ellipse cx="7.5" cy="7" rx="2.5" ry="1.5" fill="#ffffff" opacity=".45"/></svg>'}
+function renderInv(){var box=$("#inv");if(!box)return;var tot=invWeight()+5,cap=13*15,bpw=invWeight("bp");
+  var h='<div class="invtop"><div class="coins">'+COINS.map(function(c){return '<label class="cn"'+tipAttr(c[1]+" pieces","Tap the number to edit it.")+'>'+coinSvg(c[2])+'<input type="number" min="0" data-coin="'+c[0]+'" value="'+(S.coins[c[0]]||0)+'" aria-label="'+c[1]+'"><span>'+c[0]+'</span></label>'}).join("")+'</div>'+
+    '<div class="wbar"'+tipAttr("Carrying weight","Everything you carry plus the 5 lb backpack. You can carry 15 × your Strength (13) = 195 lb.")+'><span>'+ic("str")+'<b>'+tot+'</b> / '+cap+' lb</span><div class="bar"><i style="width:'+Math.min(100,tot/cap*100)+'%"></i></div></div></div>';
+  h+='<div class="bags">';["eq","bp"].forEach(function(g){var G=GRIDS[g],w=invWeight(g),over=G.cap&&w>G.cap;
+    h+='<div class="bag"><div class="bagh"><b>'+(g==="bp"?bagIcon():ic("shield"))+G.name+'</b><em class="'+(over?"over":"")+'"'+(over?tipAttr("Over capacity","A backpack holds 30 lb. D&D Beyond shows "+w+" lb inside. Ask your DM or move something out."):"")+'>'+w+(G.cap?" / "+G.cap:"")+' lb'+(over?" · over":"")+'</em></div><div class="igrid" data-grid="'+g+'" data-cols="'+G.cols+'" style="--cols:'+G.cols+';--rows:'+G.rows+'">';
+    S.inv.forEach(function(it,i){if(it.g!==g)return;var d=ITEMDEF[it.k];h+='<div class="it'+(ui.invSel===i?" sel":"")+(d.use?" usable":"")+'" data-it="'+i+'" style="grid-column:'+(it.x+1)+' / span '+d.w+';grid-row:'+(it.y+1)+' / span '+d.h+'"'+tipAttr(d.n,d.t+(it.q>1?" · ×"+it.q:"")+"\n"+d.d)+'>'+IART(it.k)+(it.q>1?'<b class="iq">'+it.q+'</b>':'')+'</div>'});
+    h+='</div></div>'});h+='</div><div id="invd" class="invd"></div>';
+  box.innerHTML=h;renderInvDetail()}
+function bagIcon(){return '<svg class="ic" viewBox="0 0 24 24"><path d="M8 8a4 4 0 0 1 8 0"/><rect x="4" y="8" width="16" height="13" rx="3"/><path d="M4 13h16M10 13v3h4v-3"/></svg>'}
+function renderInvDetail(){var d=$("#invd");if(!d)return;var i=ui.invSel,it=S.inv[i];if(i==null||!it){d.innerHTML='<p class="ihint">Tap an item to inspect it. Drag items to rearrange your bag.</p>';return}
+  var D=ITEMDEF[it.k],a="";
+  if(D.use==="potion")a+='<button class="btn hot" data-iuse="'+i+'"'+(it.q<1?" disabled":"")+'>'+ic("cure")+'Drink · bonus action</button>';
+  if(D.use==="pepper")a+='<button class="btn hot" data-iuse="'+i+'">'+ic("e_fire")+'Use · roll 2d6 fire</button>';
+  if(D.act==="spear")a+='<button class="btn hot" data-iatk="spear">'+ic("spear")+'Attack +3</button>';
+  if(D.act==="dagger")a+='<button class="btn hot" data-iatk="dagger">'+ic("spear")+'Attack +3</button>';
+  if(D.stack)a+='<div class="seg qty"><button data-iq="'+i+'|-1" aria-label="One less">−</button><span class="num">'+it.q+'</span><button data-iq="'+i+'|1" aria-label="One more">+</button></div>';
+  d.innerHTML='<div class="idc"><button class="dx" data-act="invClose" aria-label="Close item">'+ic("x")+'</button><div class="ibig">'+IART(it.k)+'</div><div class="ibody"><h3>'+esc(D.n)+(it.q>1?' <span class="tag l">×'+it.q+'</span>':'')+'</h3><div class="dchips"><span class="dchip">'+D.t+'</span><span class="dchip">'+ic("str")+(Math.round(D.wt*it.q*10)/10)+' lb</span>'+(D.c?'<span class="dchip">'+coinSvg("#ffc24a")+D.c+'</span>':'')+'<span class="dchip">'+(it.g==="bp"?"In backpack":"On your person")+'</span></div><p class="sum">'+esc(D.d)+'</p><div class="acts">'+a+'</div></div></div>'}
+function itemAttack(k){if(k==="spear"){ui.cur="spear";attack(byId("spear"),null);return}
+  var p=d20("Dagger attack",3,{icon:"item:dagger",attack:1,col:"#c9d3dc",el:"phys",actions:[{label:"Roll damage",cls:"hot",keep:1,fn:function(){var o=rollExpr("1d4+1",p===20);show({icon:"item:dagger",kind:"dmg",title:"Dagger piercing damage",total:o.total,brk:o.brk,note:p===20?"Critical hit":"",cls:p===20?"crit":"",col:"#c9d3dc",dcol:"#9aa9bc",el:"phys"},o.dice)}}]})}
+var drag=null;
+document.addEventListener("pointerdown",function(e){var el=e.target.closest(".it");if(!el||e.button>0)return;var i=+el.dataset.it,r=el.getBoundingClientRect(),g=el.parentElement,gr=g.getBoundingClientRect(),cell=gr.width/+g.dataset.cols;
+  drag={i:i,el:el,sx:e.clientX,sy:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,co:[Math.floor((e.clientX-r.left)/cell),Math.floor((e.clientY-r.top)/cell)],moved:false,w:r.width,h:r.height,tgt:null};el.setPointerCapture&&el.setPointerCapture(e.pointerId)});
+document.addEventListener("pointermove",function(e){if(!drag)return;if(!drag.moved){if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)<6)return;drag.moved=true;tipEl.hidden=true;
+    var gh=drag.el.cloneNode(true);gh.className="it ghost";gh.removeAttribute("style");gh.style.width=drag.w+"px";gh.style.height=drag.h+"px";document.body.appendChild(gh);drag.gh=gh;drag.el.classList.add("dragging")}
+  drag.gh.style.left=(e.clientX-drag.ox)+"px";drag.gh.style.top=(e.clientY-drag.oy)+"px";
+  var g=null;Array.prototype.forEach.call(document.querySelectorAll(".igrid"),function(x){var b=x.getBoundingClientRect();if(e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom)g=x});
+  var fp=document.querySelector(".ifp");if(fp)fp.remove();drag.tgt=null;if(!g)return;
+  var gr=g.getBoundingClientRect(),cell=gr.width/+g.dataset.cols,D=ITEMDEF[S.inv[drag.i].k],cx=Math.floor((e.clientX-gr.left)/cell)-drag.co[0],cy=Math.floor((e.clientY-gr.top)/cell)-drag.co[1],ok=fits(g.dataset.grid,cx,cy,D.w,D.h,drag.i);
+  fp=document.createElement("div");fp.className="ifp "+(ok?"ok":"bad");fp.style.gridColumn=(Math.max(0,cx)+1)+" / span "+D.w;fp.style.gridRow=(Math.max(0,cy)+1)+" / span "+D.h;g.appendChild(fp);if(ok)drag.tgt={g:g.dataset.grid,x:cx,y:cy}});
+document.addEventListener("pointerup",function(e){if(!drag)return;var d=drag;drag=null;var fp=document.querySelector(".ifp");if(fp)fp.remove();
+  if(!d.moved){ui.invSel=d.i;Array.prototype.forEach.call(document.querySelectorAll(".it.sel"),function(x){x.classList.remove("sel")});d.el.classList.add("sel");renderInvDetail();return}
+  if(d.gh)d.gh.remove();d.el.classList.remove("dragging");
+  tipEl.hidden=true;if(d.tgt){var it=S.inv[d.i],moved=it.g!==d.tgt.g;mut(function(){it.g=d.tgt.g;it.x=d.tgt.x;it.y=d.tgt.y;ui.invSel=d.i},moved?{k:"note",icon:"item:"+it.k,title:"Moved "+ITEMDEF[it.k].n,brk:"To "+GRIDS[d.tgt.g].name.toLowerCase()}:null);renderInv();var ne=document.querySelector('.it[data-it="'+d.i+'"]');if(ne){ne.classList.add("drop");FX.burst(ne,"#ffd27a",10,3)}}});
+document.addEventListener("change",function(e){var c=e.target.dataset&&e.target.dataset.coin;if(!c)return;var v=Math.max(0,parseInt(e.target.value,10)||0);mut(function(){S.coins[c]=v},{k:"note",title:"Coins: "+v+" "+c});renderInv()});
+
 /* ---------- state ---------- */
-function fresh(){return {charLvl:3,hp:20,temp:1,used:{1:0,2:0},extra:{1:0,2:0},sp:3,innate:2,innateOn:false,innRounds:0,free:{rebuke:1,cure:0},hd:3,insp:false,conc:null,burst:false,conds:[],death:{s:0,f:0},turn:{A:1,BA:1,R:1},round:1,log:[]}}
+function fresh(){return {inv:defaultInv(),coins:{pp:0,gp:133,ep:0,sp:5,cp:0},charLvl:3,hp:20,temp:1,used:{1:0,2:0},extra:{1:0,2:0},sp:3,innate:2,innateOn:false,innRounds:0,free:{rebuke:1,cure:0},hd:3,insp:false,conc:null,burst:false,conds:[],death:{s:0,f:0},turn:{A:1,BA:1,R:1},round:1,log:[]}}
 var S=fresh(), hist=[], ui={casting:null,pendAtk:null,grip:"one",f:"all",cur:null,sel:{},mode:"n",crit:null,flash:{},lastDmg:null,d3:true,mm:{},pend:null,bel:"fire"};
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw),d=fresh();for(var k in d)if(o[k]===undefined)o[k]=d[k];S=o}}catch(e){}
 try{ui.d3=localStorage.getItem("tlecatl-d3")!=="off";ui.bel=localStorage.getItem("tlecatl-bel")||"fire"}catch(e){}
@@ -1066,14 +1192,16 @@ function render(){
     '<button class="bopt" data-act="bolster" style="--e:#3fd0a2"><span class="bi">'+ART.art("flife",2)+'</span><span><b>Bolstering Flames</b><small>You or an ally within 30 ft gains 1d4 + 4 temp HP.</small></span></button>'+
     '<button class="bopt" data-act="radiant" style="--e:#ffd35a"><span class="bi">'+ART.art("sflame",2)+'</span><span><b>Radiant Fire</b><small>One creature within 30 ft takes 1d4 fire or radiant damage. No roll to hit.</small></span></button></div></div>';
   $("#banners").innerHTML=b;
-  renderMini();renderHot();renderDetail();ui.flash={}}
+  renderMini();renderHot();renderDetail();if(ui.view==="inv"||ui.view==="all")renderInv();ui.flash={}}
 function renderHot(anim){var h="",i=0;GROUPS.forEach(function(G){var list=SPELLS.filter(function(s){return s.lvl===G[0]});if(!list.length)return;
     var lab='<b>'+G[1]+'</b>';if(G[0]>0){var tot=SLOTS[G[0]]+S.extra[G[0]];lab='<b'+tp("slot"+G[0])+'>'+G[1]+' <em class="num">'+left(G[0])+'/'+tot+'</em></b>'+pips("slot"+G[0],"l"+G[0],tot,S.used[G[0]],S.extra[G[0]])}
-    h+='<div class="hg"><div class="hgl">'+lab+'</div><div class="hgt">';
-    list.forEach(function(sp){var dim=ui.f!=="all"&&sp.time!==ui.f;
-      h+='<button class="tile'+(sp.id===ui.cur?" sel":"")+(dim?" dim":"")+(canCast(sp)?"":" out")+'" data-tile="'+sp.id+'" style="--c:'+COL[sp.t]+';'+(anim?"animation-delay:"+(i*28)+"ms":"animation:none")+'"'+tipAttr(sp.name,sp.sum)+'>'+ic(sp.time,"tm "+sp.time)+(sp.lvl>0?'<i class="lv">'+(sp.lvl===1?"I":"II")+'</i>':"")+artFor(sp,baseTier(sp),"big "+sp.an).replace('<svg ','<svg style="animation-delay:-'+(i*0.37%2).toFixed(2)+'s" ')+'<span class="tl">'+(sp.short||sp.name)+'</span></button>';i++});
-    h+='</div></div>'});
-  $("#hot").innerHTML=h}
+    var sides={def:"",off:""};
+    list.forEach(function(sp){var h="";var dim=ui.f!=="all"&&sp.time!==ui.f;
+      h+='<button class="tile'+(sp.id===ui.cur?" sel":"")+(dim?" dim":"")+(canCast(sp)?"":" out")+'" data-tile="'+sp.id+'" style="--c:'+COL[sp.t]+';'+(anim?"animation-delay:"+(i*28)+"ms":"animation:none")+'"'+tipAttr(sp.name,sp.sum)+'>'+ic(sp.time,"tm "+sp.time)+(sp.lvl>0?'<i class="lv">'+(sp.lvl===1?"I":"II")+'</i>':"")+artFor(sp,baseTier(sp),"big "+sp.an).replace('<svg ','<svg style="animation-delay:-'+(i*0.37%2).toFixed(2)+'s" ')+'<span class="tl">'+(sp.short||sp.name)+'</span></button>';i++;
+    sides[OFF[sp.id]?"off":"def"]+=h});
+    h+='<div class="hg"><div class="hgl">'+lab+'</div><div class="hgt def">'+(sides.def||'<span class="hnone">·</span>')+'</div><div class="hgt off">'+(sides.off||'<span class="hnone">·</span>')+'</div></div>'});
+  $("#hot").innerHTML='<div class="hg hhead"><div></div><div class="hside def">'+ic("shield")+'Defense and utility</div><div class="hside off">'+ic("sburst")+'Offense</div></div>'+h}
+var OFF={spear:1,unarmed:1,sburst:1,firebolt:1,sflame:1,bhands:1,cbolt:1,gbolt:1,rebuke:1,sray:1};
 var TIME={A:"Action",BA:"Bonus action",R:"Reaction"};
 function opt(key,on,ok,inner,cost,tt,tip){return '<button class="opt'+(on?" on":"")+'" data-mm="'+key+'"'+(ok?"":" disabled")+tipAttr(tt,tip)+'>'+inner+(cost?'<span class="cost">'+cost+'</span>':'')+'</button>'}
 var TL={spear:"Melee or thrown. Hits harder with two hands.",unarmed:"Punch for 2, or grapple or shove instead.",sburst:"Pick an element. Every 8 rolled adds another die.",firebolt:"Hurl fire. Ignites loose flammable objects.",sflame:"DEX save or take radiant damage. Ignores cover.",bward:"Attackers subtract 1d4 from rolls against you.",guidance:"An ally adds 1d4 to checks with one skill.",cflames:"Shape, spread or snuff a small fire.",thaum:"A minor wonder: booming voice, tremors, flickering light.",retrieve:"Pull a light object (10 lb or less) to your hand.",bhands:"15 ft cone. DEX save, half on a success.",cbolt:"The d8s pick the element. Doubles leap to a new target.",gbolt:"On a hit, the next attack on the target has advantage.",cure:"Heal a creature you touch.",flife:"Gain temporary hit points.",dmagic:"Sense magic within 30 ft for 10 minutes.",rebuke:"Reaction when hurt. DEX save, half on a success.",sray:"Three rays, plus one per level above 2. Each ray rolls its own attack and 2d6.",lresto:"End blinded, deafened, paralyzed or poisoned."};
@@ -1135,7 +1263,7 @@ function closeDetail(){if(!ui.cur)return;var c=document.querySelector(".detail")
   if(c&&!RM){c.classList.add("closing");setTimeout(renderDetail,180)}else renderDetail()}
 document.addEventListener("mousedown",function(e){if(!ui.cur)return;if(e.target.closest(".detail,.tile,#result,#res,#rpop,.tip,#overlay,.tray,#gmenu,.banner"))return;closeDetail()});
 /* ---------- game menu ---------- */
-var VIEWS=[["combat","Battle",function(){return ic("sburst")}],["checks","Abilities",function(){return ic("cha")}],["traits","Traits",function(){return ic("book")}],["all","Show all",function(){return '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'}]];
+var VIEWS=[["combat","Battle",function(){return ic("sburst")}],["checks","Abilities",function(){return ic("cha")}],["traits","Traits",function(){return ic("book")}],["inv","Inventory",function(){return bagIcon()}],["all","Show all",function(){return '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'}]];
 function vIdx(v){for(var i=0;i<VIEWS.length;i++)if(VIEWS[i][0]===v)return i;return 0}
 function renderMenu(){var m=$("#gmenu");m.innerHTML='<span class="gmink" id="gmink"></span>'+VIEWS.map(function(V,i){return '<button class="gm'+(ui.view===V[0]?" on":"")+'" data-view="'+V[0]+'">'+V[2]()+V[1]+'<kbd>'+(i+1)+'</kbd></button>'}).join("");placeInk()}
 function placeInk(){var on=document.querySelector(".gm.on"),k=$("#gmink");if(on&&k){k.style.left=on.offsetLeft+"px";k.style.width=on.offsetWidth+"px"}}
@@ -1143,6 +1271,7 @@ function setView(v,first){var pi=vIdx(ui.view),ni=vIdx(v);ui.view=v;document.bod
   document.documentElement.style.setProperty("--dir",ni>=pi?1:-1);
   Array.prototype.forEach.call(document.querySelectorAll("[data-v]"),function(sec){var on=sec.dataset.v.split(" ").indexOf(v)>=0;sec.classList.toggle("von",on);sec.classList.remove("vin");if(on&&!first){void sec.offsetWidth;sec.classList.add("vin")}});
   Array.prototype.forEach.call(document.querySelectorAll(".gm"),function(b){b.classList.toggle("on",b.dataset.view===v)});placeInk();
+  if(v==="inv"||v==="all")renderInv();
   if(!first){var ob=document.querySelector(".gm.on");if(ob)FX.burst(ob,"#ff8a3a",12,3)}}
 function renderMini(){var m=$("#minires");if(!m)return;function g(res,tot,have){var s="";for(var i=0;i<tot;i++)s+=rico(res,i<have?"":"dim");return '<span class="mg">'+s+'</span>'}
   m.innerHTML='<button class="mr" data-view="magic"'+tp("slot1")+'>'+g("l1",SLOTS[1]+S.extra[1],left(1))+'<b>'+left(1)+'</b></button>'+
@@ -1199,7 +1328,13 @@ document.addEventListener("click",function(e){
     else if(d.cast==="dmg")damage(sp,sp.alt&&ui.grip==="two"?sp.alt:null);
     else if(d.cast==="util"){var o=rollExpr(sp.util);show({title:sp.name,total:o.total,brk:o.brk,col:COL[sp.t],dcol:COL[sp.t],el:"radiant"},o.dice)}return}
   if(d.grip){ui.grip=d.grip;renderDetail();return}
+  if(d.iuse){var ii=+d.iuse,itm=S.inv[ii];if(itm.k==="potion"&&itm.q>0){var po=rollExpr("2d4+2");mut(function(){itm.q--;useTok("BA")});show({icon:"item:potion",kind:"heal",title:"Potion of Healing",total:po.total,brk:po.brk,note:"Bonus action. "+itm.q+" left.",col:"#ff4f5e",dcol:"#e01e3c",el:"heal",actions:[{label:"Heal me",cls:"heal",fn:function(){heal(po.total)}}]},po.dice)}
+      else if(itm.k==="pepper"){var pe=rollExpr("2d6");show({icon:"item:pepper",kind:"dmg",title:"Flame Thrower Pepper Powder",total:pe.total,brk:pe.brk,note:"30 ft line. DC 15 save for half.",col:"#ff6a2b",dcol:"#ff6a2b",el:"fire"},pe.dice)}
+      renderInv();return}
+  if(d.iatk){itemAttack(d.iatk);return}
+  if(d.iq){var pq=d.iq.split("|"),qi=+pq[0];mut(function(){S.inv[qi].q=Math.max(0,S.inv[qi].q+(+pq[1]))});renderInv();return}
   var a2=d.act;if(!a2)return;
+  if(a2==="invClose"){ui.invSel=null;renderInv();return}
   if(a2==="closeDetail"){closeDetail();return}
   if(a2==="endTurn")endTurn();
   else if(a2==="round1"){mut(function(){S.round=1;S.turn={A:1,BA:1,R:1}})}
@@ -1222,7 +1357,7 @@ function closeModal(){$("#overlay").hidden=true}
 $("#overlay").addEventListener("click",function(e){if(e.target.id==="overlay"||e.target.dataset.close!=null)closeModal()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(!$("#overlay").hidden||!$("#rpop").hidden){closeModal();closeReact()}else if(!$("#logd").hidden)closeLog();else closeDetail();tipHide()}});
 renderStatic();
-$("#undo").onclick=function(){if(!hist.length)return;S=JSON.parse(hist.pop());save();render()};
+$("#undo").onclick=function(){if(!hist.length)return;S=JSON.parse(hist.pop());save();render();renderInv()};
 function applyZoom(){var z=ui.zoom;Array.prototype.forEach.call(document.querySelectorAll(".layout,.tray,.sheet,.tip,.rpop"),function(e){e.style.zoom=z});$("#zV").textContent=Math.round(z*100)+"%";try{localStorage.setItem("tlecatl-zoom",String(z))}catch(e){}setTimeout(placeInk,50)}
 function setZoom(z){ui.zoom=Math.round(Math.max(.8,Math.min(1.8,z))*10)/10;applyZoom()}
 (function(){var z=0;try{z=parseFloat(localStorage.getItem("tlecatl-zoom"))}catch(e){}if(!z){var w=screen.width*(devicePixelRatio>1.5?1:1),vw=innerWidth;z=vw>=2400?1.4:vw>=1900?1.2:1}ui.zoom=z})();
@@ -1231,7 +1366,7 @@ document.addEventListener("keydown",function(e){var tg=e.target;if(tg&&(tg.tagNa
 applyZoom();
 $("#d3Btn").onclick=function(){ui.d3=!ui.d3;try{localStorage.setItem("tlecatl-d3",ui.d3?"on":"off")}catch(e){}this.textContent="3D dice "+(ui.d3?"on":"off")};
 var LOGF="all",LKIND={all:["All"],roll:["Rolls",["roll","atk","die"]],spell:["Spells",["cast","dmg"]],hp:["HP",["hurt","heal"]]};
-function logIcon(e){if(e.icon&&byId(e.icon))return ART.art(e.icon,1)||ic(e.icon);var c={hurt:["bolt","#ff4f5e"],heal:["cure","#3fd0a2"],rest:["wis","#a48cff"],die:["die","#ffc24a"],note:["star","#cdb07a"]}[e.k]||[e.icon&&ICO[e.icon]?e.icon:"die",e.col||"#cdb07a"];if(e.icon&&ICO[e.icon]&&!c[0])c[0]=e.icon;return '<svg class="ic" viewBox="0 0 24 24" style="color:'+(e.col||c[1])+'">'+ICO[e.icon&&ICO[e.icon]?e.icon:c[0]]+'</svg>'}
+function logIcon(e){if(e.icon&&String(e.icon).indexOf("item:")===0)return IART(e.icon.slice(5));if(e.icon&&byId(e.icon))return ART.art(e.icon,1)||ic(e.icon);var c={hurt:["bolt","#ff4f5e"],heal:["cure","#3fd0a2"],rest:["wis","#a48cff"],die:["die","#ffc24a"],note:["star","#cdb07a"]}[e.k]||[e.icon&&ICO[e.icon]?e.icon:"die",e.col||"#cdb07a"];if(e.icon&&ICO[e.icon]&&!c[0])c[0]=e.icon;return '<svg class="ic" viewBox="0 0 24 24" style="color:'+(e.col||c[1])+'">'+ICO[e.icon&&ICO[e.icon]?e.icon:c[0]]+'</svg>'}
 function fmtTime(t){if(!t)return "";var d=new Date(t);return d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}
 function renderLog(){var L=$("#logList"),list=S.log.map(function(m){return typeof m==="string"?{k:"note",title:m}:m});
   if(LOGF!=="all")list=list.filter(function(e){return LKIND[LOGF][1].indexOf(e.k)>=0});
@@ -1255,9 +1390,9 @@ function lvlModal(){modal('<h2>Character level</h2><p>Set this when Tlecatl leve
   $("#lvDn").onclick=function(){set(S.charLvl-1)};$("#lvUp").onclick=function(){set(S.charLvl+1)}}
 $("#lvlBtn").onclick=lvlModal;lvlUI();
 $("#longRest").onclick=function(){modal('<h2>Long rest</h2><p>Back to full HP with all spell slots, Sorcery Points, Innate Sorcery, free castings and Hit Dice. Temp HP, made slots and concentration end.</p><div class="row"><button class="btn hot" id="lrGo">Take the long rest</button><button class="btn" data-close>Cancel</button></div>');
-  $("#lrGo").onclick=function(){closeModal();mut(function(){log({k:"rest",title:"Long rest",brk:"Everything refilled"});var keep={log:S.log,insp:S.insp,conds:S.conds,charLvl:S.charLvl};S=fresh();S.charLvl=keep.charLvl;S.temp=0;S.free.cure=1;S.log=keep.log;S.insp=keep.insp;S.conds=keep.conds;ui.flash={slot1:1,slot2:1,sp:1,innate:1,hd:1}},"Long rest");var d=document.createElement("div");d.className="dawn";document.body.appendChild(d);setTimeout(function(){d.remove()},1600);FX.rain("#ffc24a");renderHot(1)}};
+  $("#lrGo").onclick=function(){closeModal();mut(function(){log({k:"rest",title:"Long rest",brk:"Everything refilled"});var keep={log:S.log,insp:S.insp,conds:S.conds,charLvl:S.charLvl,inv:S.inv,coins:S.coins};S=fresh();S.charLvl=keep.charLvl;S.inv=keep.inv;S.coins=keep.coins;S.temp=0;S.free.cure=1;S.log=keep.log;S.insp=keep.insp;S.conds=keep.conds;ui.flash={slot1:1,slot2:1,sp:1,innate:1,hd:1}},"Long rest");var d=document.createElement("div");d.className="dawn";document.body.appendChild(d);setTimeout(function(){d.remove()},1600);FX.rain("#ffc24a");renderHot(1)}};
 
-var sv="combat";try{sv=localStorage.getItem("tlecatl-view")||"combat"}catch(e){}if(["combat","checks","traits","all"].indexOf(sv)<0)sv="combat";ui.view=sv;renderMenu();setView(sv,true);
+var sv="combat";try{sv=localStorage.getItem("tlecatl-view")||"combat"}catch(e){}if(["combat","checks","traits","inv","all"].indexOf(sv)<0)sv="combat";ui.view=sv;renderMenu();setView(sv,true);
 $("#hpCur").textContent=S.hp;idle();render();renderHot(1);setTimeout(placeInk,300);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeInk);
 })();
 </script>

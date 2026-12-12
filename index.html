@@ -493,6 +493,18 @@ body{background:radial-gradient(1000px 520px at 50% -18%,rgba(255,96,32,.2),tran
 .chip.on{background:linear-gradient(180deg,#ffe2a8,#d9a24a);color:#2a1505;border-color:#ffe2a8}
 .lvlb{font-family:var(--display)}
 .mtitle{margin-bottom:8px}
+.tip.itip{max-width:320px;min-width:250px;padding:10px 12px}
+.ith b{display:block;font:700 16px var(--display);color:#fff0d6;margin:0}.ith b small{color:var(--ash);font-size:12px}.ith span{display:block;font-size:12px;color:#a8a29e;margin-bottom:6px}
+.ist{display:flex;flex-direction:column;gap:2px;margin-bottom:5px}.ist div{display:flex;justify-content:space-between;gap:12px;font-size:13px}.ist em{font-style:normal;color:var(--ash)}.ist span{color:#fff;font-weight:600}
+.iprops{font-size:12px;color:#e2c27a;margin-bottom:5px}
+.tip .idesc{margin:0 0 5px;font-style:italic;color:#d8ccc8;font-size:12.5px}
+.iuses{font-size:12px;color:#cfc4c0;margin-bottom:5px}.iuses em{font-style:normal;color:var(--ash);margin-right:6px}
+.icmp{border-top:1px solid #4a3526;padding-top:5px;margin:4px 0 5px;font-size:12.5px}.icmp>span{display:block;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--ash);margin-bottom:2px}
+.icmp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}.icmp li{display:flex;gap:6px;align-items:baseline}.icmp li i{font-style:normal;font-size:10px}
+.icmp li.up{color:#4fe0a8}.icmp li.down{color:#ff6b78}.icmp .same{color:var(--ash);font-style:normal}.icmp.eqd{color:#e2c27a;font-weight:700;font-size:12px;letter-spacing:.6px;text-transform:uppercase}
+.ift{display:flex;justify-content:space-between;font-size:12px;color:#a8a29e;border-top:1px solid #3a2a22;padding-top:4px}
+.tip .ihint{font-size:11px;color:#7a6e68;margin-top:3px}
+.ibody .icmp{max-width:520px;margin:6px 0}
 .paper{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:10px;border:1px solid #4a3526;border-radius:3px;background:radial-gradient(ellipse at 30% 40%,rgba(255,106,43,.08),transparent 60%),linear-gradient(180deg,#1a1215,#0e0a0c)}
 .doll{--sl:54px;display:grid;grid-template-columns:var(--sl) 170px var(--sl);grid-template-rows:repeat(5,var(--sl)) var(--sl);gap:6px 8px;grid-template-areas:"head fig hands" "neck fig waist" "cloak fig feet" "body fig ring1" ". fig ring2" "main main2 off";}
 .doll .eslot[data-slot="main"]{grid-area:main!important;justify-self:end;width:var(--sl)}.doll .eslot[data-slot="off"]{grid-area:off!important}
@@ -958,7 +970,7 @@ function renderInv(){var box=$("#inv");if(!box)return;var tot=invWeight()+5,cap=
     '<div class="wbar"'+tipAttr("Carrying weight","Everything you carry plus the 5 lb backpack. You can carry 15 × your Strength (13) = 195 lb.")+'><span>'+ic("str")+'<b>'+tot+'</b> / '+cap+' lb</span><div class="bar"><i style="width:'+Math.min(100,tot/cap*100)+'%"></i></div></div></div>';
   h+=renderDoll();h+='<div class="bags">';["eq","bp"].forEach(function(g){var G=GRIDS[g],w=invWeight(g),over=G.cap&&w>G.cap;
     h+='<div class="bag"><div class="bagh"><b>'+(g==="bp"?bagIcon():ic("shield"))+G.name+'</b><em class="'+(over?"over":"")+'"'+(over?tipAttr("Over capacity","A backpack holds 30 lb. D&D Beyond shows "+w+" lb inside. Ask your DM or move something out."):"")+'>'+w+(G.cap?" / "+G.cap:"")+' lb'+(over?" · over":"")+'</em></div><div class="igrid" data-grid="'+g+'" data-cols="'+G.cols+'" style="--cols:'+G.cols+';--rows:'+G.rows+'">';
-    S.inv.forEach(function(it,i){if(it.g!==g)return;var d=ITEMDEF[it.k];h+='<div class="it'+(ui.invSel===i?" sel":"")+(d.use?" usable":"")+'" data-it="'+i+'" style="grid-column:'+(it.x+1)+' / span '+d.w+';grid-row:'+(it.y+1)+' / span '+d.h+'"'+tipAttr(d.n,d.t+(it.q>1?" · ×"+it.q:"")+"\n"+d.d)+'>'+IART(it.k)+(it.q>1?'<b class="iq">'+it.q+'</b>':'')+'</div>'});
+    S.inv.forEach(function(it,i){if(it.g!==g)return;var d=ITEMDEF[it.k];h+='<div class="it'+(ui.invSel===i?" sel":"")+(d.use?" usable":"")+'" data-it="'+i+'" data-itip="'+i+'" style="grid-column:'+(it.x+1)+' / span '+d.w+';grid-row:'+(it.y+1)+' / span '+d.h+'"'+tipAttr(d.n,d.t+(it.q>1?" · ×"+it.q:"")+"\n"+d.d)+'>'+IART(it.k)+(it.q>1?'<b class="iq">'+it.q+'</b>':'')+'</div>'});
     h+='</div></div>'});h+='</div><div id="invd" class="invd"></div>';
   box.innerHTML=h;renderInvDetail()}
 function bagIcon(){return '<svg class="ic" viewBox="0 0 24 24"><path d="M8 8a4 4 0 0 1 8 0"/><rect x="4" y="8" width="16" height="13" rx="3"/><path d="M4 13h16M10 13v3h4v-3"/></svg>'}
@@ -971,7 +983,7 @@ function renderInvDetail(){var d=$("#invd");if(!d)return;if(ui.slotSel&&ui.invSe
   if(it.g==="worn")a+='<button class="btn" data-uneq="'+i+'">'+ic("x")+'Unequip ('+SLOTN[it.s][1].toLowerCase()+')</button>';
   else if(D.sl){if(D.sl==="hand"){a+='<button class="btn hot" data-eq="'+i+'|main">'+sIco("hand")+'Equip main hand</button><button class="btn" data-eq="'+i+'|off">Equip off hand</button>'}else{var tsl=SLOTS_EQ.filter(function(x){return x[2]===D.sl})[0][0];a+='<button class="btn hot" data-eq="'+i+'|'+tsl+'">'+sIco(D.sl)+'Equip ('+SLOTN[tsl][1].toLowerCase()+')</button>'}}
   if(D.stack)a+='<div class="seg qty"><button data-iq="'+i+'|-1" aria-label="One less">−</button><span class="num">'+it.q+'</span><button data-iq="'+i+'|1" aria-label="One more">+</button></div>';
-  d.innerHTML='<div class="idc"><button class="dx" data-act="invClose" aria-label="Close item">'+ic("x")+'</button><div class="ibig">'+IART(it.k)+'</div><div class="ibody"><h3>'+esc(D.n)+(it.q>1?' <span class="tag l">×'+it.q+'</span>':'')+'</h3><div class="dchips"><span class="dchip">'+D.t+'</span><span class="dchip">'+ic("str")+(Math.round(D.wt*it.q*10)/10)+' lb</span>'+(D.c?'<span class="dchip">'+coinSvg("#ffc24a")+D.c+'</span>':'')+'<span class="dchip">'+(it.g==="worn"?"Equipped · "+SLOTN[it.s][1]:it.g==="bp"?"In backpack":"On your person")+'</span></div><p class="sum">'+esc(D.d)+'</p>'+(a?'<div class="acts">'+a+'</div>':'')+(uh?'<div class="uses">'+uh+'</div>'+ux:'')+'</div></div>'}
+  d.innerHTML='<div class="idc"><button class="dx" data-act="invClose" aria-label="Close item">'+ic("x")+'</button><div class="ibig">'+IART(it.k)+'</div><div class="ibody"><h3>'+esc(D.n)+(it.q>1?' <span class="tag l">×'+it.q+'</span>':'')+'</h3><div class="dchips"><span class="dchip">'+D.t+'</span><span class="dchip">'+ic("str")+(Math.round(D.wt*it.q*10)/10)+' lb</span>'+(D.c?'<span class="dchip">'+coinSvg("#ffc24a")+D.c+'</span>':'')+'<span class="dchip">'+(it.g==="worn"?"Equipped · "+SLOTN[it.s][1]:it.g==="bp"?"In backpack":"On your person")+'</span></div><p class="sum">'+esc(D.d)+'</p>'+cmpHTML(i)+(a?'<div class="acts">'+a+'</div>':'')+(uh?'<div class="uses">'+uh+'</div>'+ux:'')+'</div></div>'}
 function itemAttack(k){if(k==="spear"){ui.cur="spear";attack(byId("spear"),null);return}
   var p=d20("Dagger attack",3,{icon:"item:dagger",attack:1,col:"#c9d3dc",el:"phys",actions:[{label:"Roll damage",cls:"hot",keep:1,fn:function(){var o=rollExpr("1d4+1",p===20);show({icon:"item:dagger",kind:"dmg",title:"Dagger piercing damage",total:o.total,brk:o.brk,note:p===20?"Critical hit":"",cls:p===20?"crit":"",col:"#c9d3dc",dcol:"#9aa9bc",el:"phys"},o.dice)}}]})}
 var drag=null;
@@ -1045,7 +1057,7 @@ function dollSvg(){var robe=worn("body")>=0,holy=worn("neck")>=0;
   '<circle cx="40" cy="141" r="5.5" fill="url(#pdSkin)" stroke="#1a0606" stroke-width=".8"/><circle cx="120" cy="141" r="5.5" fill="url(#pdSkin)" stroke="#1a0606" stroke-width=".8"/>'+
   handItem("main",40)+handItem("off",120)+'</svg>'}
 function renderDoll(){var h='<div class="paper"><div class="doll">';
-  function slot(sl){var x=SLOTN[sl],i=worn(sl),it=i>=0?S.inv[i]:null;return '<div class="eslot'+(it?" full":"")+(ui.slotSel===sl||(it&&ui.invSel===i)?" sel":"")+'" data-slot="'+sl+'" style="grid-area:'+sl+'"'+tipAttr(x[1],it?ITEMDEF[it.k].n+"\nDrag it to your bag to unequip":"Empty. Drag an item here, or tap to see what fits.")+'>'+(it?'<div class="it worn'+(ITEMDEF[it.k].h>=3?" tall":"")+'" data-it="'+i+'">'+IART(it.k)+'</div>':'<span class="sghost">'+sIco(x[2])+'</span>')+'<small>'+x[1]+'</small></div>'}
+  function slot(sl){var x=SLOTN[sl],i=worn(sl),it=i>=0?S.inv[i]:null;return '<div class="eslot'+(it?" full":"")+(ui.slotSel===sl||(it&&ui.invSel===i)?" sel":"")+'" data-slot="'+sl+'" style="grid-area:'+sl+'"'+tipAttr(x[1],it?ITEMDEF[it.k].n+"\nDrag it to your bag to unequip":"Empty. Drag an item here, or tap to see what fits.")+'>'+(it?'<div class="it worn'+(ITEMDEF[it.k].h>=3?" tall":"")+'" data-it="'+i+'" data-itip="'+i+'" data-tip="1">'+IART(it.k)+'</div>':'<span class="sghost">'+sIco(x[2])+'</span>')+'<small>'+x[1]+'</small></div>'}
   SLOTS_EQ.forEach(function(x){h+=slot(x[0])});
   h+='<div class="dfig" style="grid-area:fig">'+dollSvg()+'</div></div>';
   var ac=calcAC(),mi=worn("main"),oi=worn("off"),mk=mi>=0?S.inv[mi].k:null,ok2=oi>=0?S.inv[oi].k:null,att=0,lines=[];
@@ -1061,6 +1073,42 @@ function renderDoll(){var h='<div class="paper"><div class="doll">';
 function renderSlotDetail(d){var sl=ui.slotSel,x=SLOTN[sl],c=[];S.inv.forEach(function(it,i){if(it.g!=="worn"&&accepts(sl,it.k)&&!c.some(function(z){return S.inv[z].k===it.k}))c.push(i)});
   d.innerHTML='<div class="idc"><button class="dx" data-act="invClose" aria-label="Close">'+ic("x")+'</button><div class="ibig">'+sIco(x[2])+'</div><div class="ibody"><h3>'+x[1]+' slot</h3><p class="sum">'+(c.length?"Tap an item to equip it here, or drag one in from your bag.":(x[2]==="hand"?"Nothing else in your bags fits a hand.":"Nothing you carry fits here yet. Magic "+({head:"hats and helms",neck:"amulets",cloak:"cloaks",body:"armor and robes",hands:"gloves and bracers",waist:"belts",feet:"boots",ring:"rings"}[x[2]])+" will go here, and attuned items count toward your 3 attunement slots."))+'</p>'+
     (c.length?'<div class="acts">'+c.map(function(i){return '<button class="btn" data-eq="'+i+'|'+sl+'"><span class="mini">'+IART(S.inv[i].k)+'</span>'+ITEMDEF[S.inv[i].k].n+'</button>'}).join("")+'</div>':'')+'</div></div>'}
+
+
+/* ---------- item tooltips with compare ---------- */
+var IST={spear:{dmg:"1d6+1",dt:"piercing",vers:"1d8+1",thr:"20/60",hit:3,props:["Versatile","Thrown"],pref:"main"},
+  dagger:{dmg:"1d4+1",dt:"piercing",thr:"20/60",hit:3,props:["Finesse","Light","Thrown"],pref:"main"},
+  torch:{dmg:"1",dt:"fire",hit:3,light:1,props:["Light source","Burns 1 hour"],pref:"off"},
+  crystal:{focus:1,props:["Arcane focus"],pref:"off"},
+  robe:{ac:0,props:["Ceremonial"]},holy:{props:["Holy symbol"]},
+  potion:{heal:"2d4+2"},pepper:{dmg:"2d6",dt:"fire",save:"DC 15, half on success"},oil:{save:"DC 11 Dex",extra:"+5 fire if lit"}};
+function avgOf(x){if(!x)return 0;var m=/^(\d+)d(\d+)([+-]\d+)?$/.exec(x);if(!m)return +x||0;return +m[1]*(+m[2]+1)/2+(+(m[3]||0))}
+function fmtD(x){return x.replace(/\+/g," + ")}
+function cmpFor(i){var it=S.inv[i],D=ITEMDEF[it.k],T=IST[it.k]||{};if(!D.sl)return null;if(it.g==="worn")return {worn:1};
+  var sl=D.sl==="hand"?(T.pref||"main"):SLOTS_EQ.filter(function(x){return x[2]===D.sl})[0][0],j=worn(sl),ck=j>=0?S.inv[j].k:null,C=ck?(IST[ck]||{}):{},L=[];
+  function line(up,t){L.push([up?"up":"down",t])}
+  if(sl==="main"){var cd=ck?C.dmg:"2",a=avgOf(T.dmg),b=avgOf(cd),df=a-b;if(Math.abs(df)>0.01)line(df>0,(df>0?"+":"")+df.toFixed(1)+" average damage ("+a.toFixed(1)+" vs "+b.toFixed(1)+")");
+    if(T.vers&&!C.vers)line(1,"Two handed option: "+fmtD(T.vers));if(!T.vers&&C.vers)line(0,"No two handed option");
+    if(T.thr&&!C.thr)line(1,"Can be thrown "+T.thr+" ft");if(!T.thr&&C.thr)line(0,"Can't be thrown");
+    if(T.props&&T.props.indexOf("Light")>=0&&!(C.props&&C.props.indexOf("Light")>=0))line(1,"Light: off hand strike with a second light weapon");
+    if(T.dt&&C.dt&&T.dt!==C.dt)line(1,"Deals "+T.dt+" instead of "+C.dt)}
+  if(sl==="off"){if(T.focus&&!C.focus)line(1,"Spellcasting focus in hand");if(!T.focus&&C.focus)line(0,"Lose your spellcasting focus. Material components need a free hand or the crystal");
+    if(T.light&&!C.light)line(1,"Lights 20 ft bright, 20 ft dim");if(!T.light&&C.light)line(0,"Lose your light source");
+    if(T.dmg&&!C.dmg)line(1,"Can attack with it ("+fmtD(T.dmg)+" "+T.dt+")")}
+  if(sl==="body"){var ac0=calcAC().ac,ac1=10+1+(T.ac||0);if(ac1!==ac0)line(ac1>ac0,(ac1>ac0?"+":"")+(ac1-ac0)+" AC")}
+  return {sl:sl,ck:ck,lines:L}}
+function cmpHTML(i){var c=cmpFor(i);if(!c)return "";if(c.worn)return '<div class="icmp eqd">Equipped · '+SLOTN[S.inv[i].s][1]+'</div>';
+  return '<div class="icmp"><span>vs '+(c.ck?ITEMDEF[c.ck].n:(c.sl==="main"?"Unarmed strike":"an empty slot"))+' in '+SLOTN[c.sl][1].toLowerCase()+'</span>'+(c.lines.length?'<ul>'+c.lines.map(function(l){return '<li class="'+l[0]+'"><i>'+(l[0]==="up"?"▲":"▼")+'</i>'+l[1]+'</li>'}).join("")+'</ul>':'<em class="same">No change to your stats</em>')+'</div>'}
+function itemTip(i){var it=S.inv[i],D=ITEMDEF[it.k],T=IST[it.k]||{},st=[];
+  if(T.dmg&&T.hit)st.push(['Damage',fmtD(T.dmg)+' '+T.dt]);if(T.vers)st.push(['Two hands',fmtD(T.vers)]);if(T.hit)st.push(['To hit','+'+T.hit]);if(T.thr)st.push(['Thrown',T.thr+' ft']);
+  if(T.heal)st.push(['Heals',fmtD(T.heal)+' HP']);if(T.dmg&&!T.hit)st.push(['Damage',fmtD(T.dmg)+' '+T.dt]);if(T.save)st.push(['Save',T.save]);if(T.extra)st.push(['Bonus',T.extra]);
+  if(T.focus)st.push(['Focus','Covers material components']);if(T.light)st.push(['Light','20 ft bright + 20 ft dim']);if(D.sl==="body")st.push(['Armor','+'+(T.ac||0)+' AC']);
+  var U=(IUSE[it.k]||[]).map(function(u){return u.n});
+  return '<div class="ith"><b>'+esc(D.n)+(it.q>1?' <small>×'+it.q+'</small>':'')+'</b><span>'+D.t+' · Common</span></div>'+
+    (st.length?'<div class="ist">'+st.map(function(r){return '<div><em>'+r[0]+'</em><span>'+r[1]+'</span></div>'}).join("")+'</div>':'')+
+    (T.props?'<div class="iprops">'+T.props.join(" · ")+'</div>':'')+
+    '<p class="idesc">'+esc(D.d)+'</p>'+(U.length?'<div class="iuses"><em>Uses</em>'+U.join(" · ")+'</div>':'')+cmpHTML(i)+
+    '<div class="ift"><span>'+(Math.round(D.wt*it.q*10)/10)+' lb</span>'+(D.c?'<span>'+D.c+'</span>':'')+'</div><div class="ihint">'+(it.g==="worn"?"Drag to your bag to unequip":D.sl?"Drag to a slot to equip · tap for actions":"Tap for actions")+'</div>'}
 
 /* ---------- item uses ---------- */
 var HGI='<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg>';
@@ -1552,7 +1600,7 @@ addEventListener("resize",placeInk);
 function fmtTip(t){var lines=String(t).split("\n"),h="",inList=false;lines.forEach(function(l){if(l.indexOf("* ")===0){if(!inList){h+="<ul>";inList=true}h+="<li>"+rt(l.slice(2))+"</li>"}else{if(inList){h+="</ul>";inList=false}h+="<span>"+rt(l)+"</span>"}});if(inList)h+="</ul>";return h}
 var tipEl=$("#tip"),tipCur=null,tipTimer=0,tipPin=null;
 function Z(){return ui.zoom||1}
-function tipShow(el){tipEl.innerHTML='<b></b><p></p>';tipEl.querySelector("b").innerHTML=rt(el.getAttribute("data-tt")||"");tipEl.querySelector("p").innerHTML=fmtTip(el.getAttribute("data-tip"));tipEl.hidden=false;
+function tipShow(el){var ii=el.getAttribute("data-itip");if(ii!=null&&S.inv[+ii]){tipEl.innerHTML=itemTip(+ii);tipEl.classList.add("itip")}else{tipEl.classList.remove("itip");tipEl.innerHTML='<b></b><p></p>';tipEl.querySelector("b").innerHTML=rt(el.getAttribute("data-tt")||"");tipEl.querySelector("p").innerHTML=fmtTip(el.getAttribute("data-tip"))}tipEl.hidden=false;
   var b=el.getBoundingClientRect(),tr=tipEl.getBoundingClientRect(),tw=tr.width,th=tr.height,x=Math.min(innerWidth-tw-8,Math.max(8,b.left+b.width/2-tw/2)),y=b.top-th-8;if(y<8)y=b.bottom+8;
   tipEl.style.left=(x/Z())+"px";tipEl.style.top=(y/Z())+"px";tipEl.classList.remove("in");void tipEl.offsetWidth;tipEl.classList.add("in")}
 function tipHide(){tipEl.hidden=true;tipCur=null;if(tipPin){tipPin.classList.remove("on");tipPin=null}}

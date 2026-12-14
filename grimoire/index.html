@@ -4314,19 +4314,35 @@ html body #hud2#hud2 .hpp .h2vital.big .hpn{font-size:38px}
 html body #hud2#hud2 .hpp .h2vital.big .hpm{font-size:14px}
 html body #hud2#hud2 .hpp .h2vital.big .h2vb{height:7px}
 html body #hud2#hud2 .hpp button{font-family:var(--body)}
-html body #hud2#hud2 .hpamt{display:grid;grid-template-columns:52px 1fr 52px;gap:6px;margin-bottom:6px}
-html body #hud2#hud2 .hpamt button,html body #hud2#hud2 .hpquick button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border-radius:5px;background:linear-gradient(180deg,#3a2216,#22120b);border:1px solid rgba(232,192,96,.5);color:#f1cc6a;font:800 24px/44px var(--numf,var(--body));height:46px}
-html body #hud2#hud2 .hpamt button:hover,html body #hud2#hud2 .hpquick button:hover{filter:brightness(1.3)}
-html body #hud2#hud2 .hpamt input{all:unset;box-sizing:border-box;height:46px;width:100%;text-align:center;font:800 28px var(--numf,var(--body));color:#fff4dc;background:rgba(0,0,0,.45);border:1.5px solid #b98d3c;border-radius:5px;-moz-appearance:textfield}
-html body #hud2#hud2 .hpamt input::-webkit-outer-spin-button,html body #hud2#hud2 .hpamt input::-webkit-inner-spin-button{-webkit-appearance:none}
-html body #hud2#hud2 .hpamt input.nudge{animation:hpShake .4s;border-color:#ff6a5a}
-html body #hud2#hud2 .hpquick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
-html body #hud2#hud2 .hpquick button{font:700 14px/30px var(--body);height:32px;color:#ead9b4}
-html body #hud2#hud2 .hpacts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px}
-html body #hud2#hud2 .hpacts .ha{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px 8px;border-radius:6px;font:700 11.5px var(--display);letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--b) 65%,#fff);background:linear-gradient(180deg,color-mix(in srgb,var(--b) 30%,#2a140c),color-mix(in srgb,var(--b) 12%,#170b07));border:1.5px solid color-mix(in srgb,var(--b) 70%,#1a0d06);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 4px rgba(0,0,0,.4)}
-html body #hud2#hud2 .hpacts .ha span{width:30px;height:30px;color:var(--b)}
-html body #hud2#hud2 .hpacts .ha:hover{filter:brightness(1.25)}html body #hud2#hud2 .hpacts .ha:active{transform:translateY(1px)}
-html body #hud2#hud2 .hpacts .dmg{--b:#ff6a5a}html body #hud2#hud2 .hpacts .heal{--b:#5fe09a}html body #hud2#hud2 .hpacts .temp{--b:#6fd8e8}
+html body #hud2#hud2 .hpw{display:grid;grid-template-columns:118px 1fr;gap:12px;margin-bottom:12px;align-items:stretch}
+html body #hud2#hud2 .hpwheel{position:relative;height:180px;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;border-radius:8px;background:linear-gradient(180deg,#070303 0%,#241210 30%,#33190f 50%,#241210 70%,#070303 100%);box-shadow:inset 0 0 0 1.5px #140a05,inset 0 0 0 3.5px #b98d3c,inset 0 0 0 4.5px #140a05,inset 0 14px 18px rgba(0,0,0,.75),inset 0 -14px 18px rgba(0,0,0,.75);cursor:grab;outline:none;touch-action:pan-y;user-select:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+html body #hud2#hud2 .hpwheel::-webkit-scrollbar{display:none}
+html body #hud2#hud2 .hpwheel.drag{cursor:grabbing;scroll-snap-type:none}
+html body #hud2#hud2 .hpwheel:focus-visible{box-shadow:inset 0 0 0 1.5px #140a05,inset 0 0 0 3.5px #ffd766,inset 0 0 0 4.5px #140a05}
+html body #hud2#hud2 .hpwl{padding:72px 0}
+html body #hud2#hud2 .hpwi{height:36px;line-height:36px;text-align:center;scroll-snap-align:center;font:700 17px/36px var(--numf,var(--body));color:#8a765a;opacity:.45;transform:scale(.82) rotateX(48deg);transition:transform .12s,opacity .12s,color .12s;font-variant-numeric:tabular-nums}
+html body #hud2#hud2 .hpwi.n2{opacity:.6;transform:scale(.9) rotateX(34deg)}
+html body #hud2#hud2 .hpwi.n1{opacity:.85;color:#cdb98f;transform:scale(1.02) rotateX(18deg)}
+html body #hud2#hud2 .hpwi.cur{opacity:1;color:#fff4dc;font-size:30px;font-weight:800;transform:none;text-shadow:0 2px 0 rgba(0,0,0,.7)}
+html body #hud2#hud2 .hpwheel.neg .hpwi.cur{color:#ff8a7a;text-shadow:0 0 12px rgba(255,80,60,.7),0 2px 0 rgba(0,0,0,.7)}
+html body #hud2#hud2 .hpwheel.pos .hpwi.cur{color:#86f5b0;text-shadow:0 0 12px rgba(80,240,150,.6),0 2px 0 rgba(0,0,0,.7)}
+html body #hud2#hud2 .hpw{position:relative}
+html body #hud2#hud2 .hpw::before,html body #hud2#hud2 .hpw::after{content:"";position:absolute;left:8px;width:102px;height:2px;background:linear-gradient(90deg,transparent,#e8c060 20%,#e8c060 80%,transparent);pointer-events:none;z-index:2}
+html body #hud2#hud2 .hpw::before{top:70px}html body #hud2#hud2 .hpw::after{top:108px}
+html body #hud2#hud2 .hpwside{display:flex;flex-direction:column;gap:7px;min-width:0}
+html body #hud2#hud2 .hpwhint{display:flex;justify-content:space-between;font:700 10px var(--display);letter-spacing:.08em;text-transform:uppercase}
+html body #hud2#hud2 .hpwhint .up{color:#7ddfa5}html body #hud2#hud2 .hpwhint .dn{color:#ff9488}
+html body #hud2#hud2 .hpwside .ha{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:6px;--b:#b9a27a;color:color-mix(in srgb,var(--b) 60%,#fff);background:linear-gradient(180deg,color-mix(in srgb,var(--b) 30%,#2a140c),color-mix(in srgb,var(--b) 12%,#170b07));border:1.5px solid color-mix(in srgb,var(--b) 70%,#1a0d06);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 4px rgba(0,0,0,.4);transition:filter .15s}
+html body #hud2#hud2 .hpwside .ha span{width:28px;height:28px;color:var(--b);flex:none}
+html body #hud2#hud2 .hpwside .ha em{font:700 13px var(--display);font-style:normal;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+html body #hud2#hud2 .hpwside .ha.apply{flex:1.5;min-height:58px}
+html body #hud2#hud2 .hpwside .ha.apply em{font-size:14px;white-space:normal;line-height:1.15}
+html body #hud2#hud2 .hpwside .ha.temp{flex:1;min-height:40px;--b:#6fd8e8}
+html body #hud2#hud2 .hpwside .ha.dmg{--b:#ff6a5a}html body #hud2#hud2 .hpwside .ha.heal{--b:#5fe09a}
+html body #hud2#hud2 .hpwside .ha:hover:not(:disabled){filter:brightness(1.25)}html body #hud2#hud2 .hpwside .ha:active:not(:disabled){transform:translateY(1px)}
+html body #hud2#hud2 .hpwside .ha:disabled{opacity:.45;cursor:default}
+html body #hud2#hud2 .hpwside .hpfire{margin:0;padding:5px 9px}
+html body #hud2#hud2 .hpwside .hpfire.dim{opacity:.4}
 html body #hud2#hud2 .hpfire{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px;border-radius:6px;border:1px dashed rgba(255,154,58,.55);color:#e9c9a4;margin-bottom:12px}
 html body #hud2#hud2 .hpfire span{width:20px;height:20px;color:#ff9a3a;flex:none}
 html body #hud2#hud2 .hpfire b{font:700 12.5px var(--body);color:#ffc98a}
@@ -4349,28 +4365,17 @@ html body #hud2#hud2 .condflash.off{border-color:#8a8a8a;box-shadow:0 6px 18px r
 html body #hud2#hud2 .condflash.off .cfi{opacity:.5}
 html body #hud2#hud2 .condflash.show{animation:condFl 1.6s ease-out forwards}
 @keyframes condFl{0%{opacity:0;transform:translate(-50%,14px) scale(.85)}14%{opacity:1;transform:translate(-50%,0) scale(1.06)}22%{transform:translate(-50%,0) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
-/* split attack tile */
-html body #hud2#hud2 .h2t.split{padding:0;background:linear-gradient(to bottom right,#3a1c4a 0,#231030 calc(50% - 1.5px),#c9993f calc(50% - 1.5px),#c9993f calc(50% + 1.5px),#1c2430 calc(50% + 1.5px),#2c3a4c 100%)}
-html body #hud2#hud2 .h2t.split .hs{position:absolute;display:flex;flex-direction:column;gap:1px}
-html body #hud2#hud2 .h2t.split .hs.a{left:8px;top:8px;align-items:flex-start}
-html body #hud2#hud2 .h2t.split .hs.b{right:8px;bottom:8px;align-items:flex-end}
-html body #hud2#hud2 .h2t.split b{font-size:22px}
-html body #hud2#hud2 .h2t.split .hs.a b{color:#f0d8ff}html body #hud2#hud2 .h2t.split .hs.b b{color:#dfe9f5}
-html body #hud2#hud2 .h2t.split i{display:flex;align-items:center;gap:3px;margin:0;font-size:8px;letter-spacing:.05em}
-html body #hud2#hud2 .h2t.split .hs.a i{color:#d6b4ff}html body #hud2#hud2 .h2t.split .hs.b i{color:#b9cbe0}
-html body #hud2#hud2 .h2t.split .hsi{display:none}
 /* stat tiles */
 html body #hud2#hud2 .h2stats{display:flex;gap:6px}
-html body #hud2#hud2 .h2t{all:unset;flex:none;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;width:76px;height:82px;padding:0 8px 7px;border-radius:5px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--k) 30%,#150b08),#1b0e0b 62%,#0e0706);box-shadow:inset 0 0 0 1.5px #140a05,inset 0 0 0 3px #b98d3c,inset 0 0 0 4px #140a05,0 2px 4px rgba(0,0,0,.45);cursor:help}
+html body #hud2#hud2 .h2t{all:unset;flex:none;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;width:70px;height:82px;padding:0 7px 7px;border-radius:5px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--k) 30%,#150b08),#1b0e0b 62%,#0e0706);box-shadow:inset 0 0 0 1.5px #140a05,inset 0 0 0 3px #b98d3c,inset 0 0 0 4px #140a05,0 2px 4px rgba(0,0,0,.45);cursor:help}
 html body #hud2#hud2 button.h2t{cursor:pointer}
 html body #hud2#hud2 button.h2t:hover{filter:brightness(1.2)}
-html body #hud2#hud2 .h2t .wm{position:absolute;right:1px;top:6px;width:50px;height:50px;color:var(--k);opacity:.34;pointer-events:none}
+html body #hud2#hud2 .h2t .wm{position:absolute;right:1px;top:6px;width:48px;height:48px;color:var(--k);opacity:.34;pointer-events:none}
 html body #hud2#hud2 .h2t b{position:relative;font:800 27px/1 var(--numf,var(--body));color:#fff4dc;text-shadow:0 2px 0 rgba(0,0,0,.6)}
 html body #hud2#hud2 .h2t b small{font-size:11px;font-weight:600;margin-left:2px;color:#cdb98f}
-html body #hud2#hud2 .h2t i{position:relative;font:700 9.5px var(--display);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--k) 65%,#fff);margin-top:3px;white-space:nowrap}
-html body #hud2#hud2 .h2t .h2alt{position:absolute;left:8px;top:8px;font:700 9.5px var(--body);font-style:normal;color:#e9d7ae;background:rgba(0,0,0,.45);border-radius:8px;padding:1px 6px;white-space:nowrap}
+html body #hud2#hud2 .h2t i{position:relative;font:700 8.5px var(--display);font-style:normal;letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--k) 65%,#fff);margin-top:3px;white-space:nowrap}
 html body #hud2#hud2 .h2t.up b{color:#ffd27a}
-html body #hud2#hud2 .k-ac{--k:#8fb4e8}html body #hud2#hud2 .k-init{--k:#ffd24a}html body #hud2#hud2 .k-spd{--k:#6fdc9a}html body #hud2#hud2 .k-dc{--k:#b79cff}html body #hud2#hud2 .k-hit{--k:#ff8a5a}
+html body #hud2#hud2 .k-ac{--k:#8fb4e8}html body #hud2#hud2 .k-init{--k:#ffd24a}html body #hud2#hud2 .k-spd{--k:#6fdc9a}html body #hud2#hud2 .k-dc{--k:#b79cff}html body #hud2#hud2 .k-hit{--k:#ff8a5a}html body #hud2#hud2 .k-wpn{--k:#b9cbe0}
 /* rests: round emblem buttons */
 html body #hud2#hud2 .rests{display:flex!important;flex-direction:column;gap:6px!important;margin:0!important}
 html body #hud2#hud2 .rests .btn{position:relative;width:38px!important;height:38px!important;min-height:0!important;min-width:0!important;padding:0!important;border-radius:50%!important;font-size:0!important;line-height:0!important;display:block!important;opacity:1!important;border:0!important;background:radial-gradient(circle at 35% 30%,#4a2a18,#1b0e0b)!important;box-shadow:inset 0 0 0 1.5px #140a05,inset 0 0 0 3px #b98d3c,0 2px 4px rgba(0,0,0,.5)!important;color:#f1cc6a!important}
@@ -5726,7 +5731,7 @@ function hud2Sync(){var el=document.getElementById("hud2");if(!el||!H2N)return;v
    ["spd","Speed","Speed","How far you can move on your turn.\n* Feet | "+sp+"\n* Squares | "+(sp/5),null],
    ["dc","Save DC","Spell save DC","A creature saving against one of your spells has to roll this number or higher.\n* Base | 8\n* Proficiency | +"+PB+"\n* Charisma modifier | "+sign(cha)+(inn?"\n* Innate Sorcery | +1":"")+"\n* = Spell save DC | "+V[3],null],
    ["hit","Spell hit","Attack bonus","Added to the d20 when you attack.\n* Proficiency | +"+PB+"\n* Charisma modifier | "+sign(cha)+"\n* = Spell attack | "+sign(PB+cha)+"\n* Proficiency | +"+PB+"\n* Strength modifier | "+sign(str)+"\n* = Weapon attack | "+sign(PB+str),null]];
-  box.innerHTML=T.map(function(t,i){var tag=t[4]?"button":"div",val=i===4?sign(PB+cha):V[i];if(i===4)return '<div class="h2t k-hit split" tabindex="0"'+tipAttr(t[2],t[3])+'><span class="hs a"><b>'+sign(PB+cha)+'</b><i><span class="hsi">'+hi("cls")+'</span>Spell</i></span><span class="hs b"><i>Weapon<span class="hsi">'+hi("sword")+'</span></i><b>'+sign(PB+str)+'</b></span></div>';return '<'+tag+' class="h2t k-'+t[0]+(st[i]&&st[i].classList.contains("up")?" up":"")+'"'+(t[4]?' data-roll="'+esc(t[4])+'"':' tabindex="0"')+tipAttr(t[2],t[3])+'><span class="wm">'+hi(t[0])+'</span>'+(i===4?'<em class="h2alt">'+sign(PB+str)+' weapon</em>':'')+'<b>'+val+(i===2?'<small>ft</small>':'')+'</b><i>'+t[1]+'</i></'+tag+'>'}).join("");
+  box.innerHTML=T.map(function(t,i){var tag=t[4]?"button":"div",val=i===4?sign(PB+cha):V[i];if(i===4)return '<div class="h2t k-hit" tabindex="0"'+tipAttr("Spell attack","Added to the d20 when you attack with a spell.\n* Proficiency | +"+PB+"\n* Charisma modifier | "+sign(cha)+"\n* = Spell attack | "+sign(PB+cha))+'><span class="wm">'+hi("cls")+'</span><b>'+sign(PB+cha)+'</b><i>Spell</i></div><div class="h2t k-wpn" tabindex="0"'+tipAttr("Weapon attack","Added to the d20 when you attack with your spear or an unarmed strike.\n* Proficiency | +"+PB+"\n* Strength modifier | "+sign(str)+"\n* = Weapon attack | "+sign(PB+str))+'><span class="wm">'+hi("sword")+'</span><b>'+sign(PB+str)+'</b><i>Weapon</i></div>';return '<'+tag+' class="h2t k-'+t[0]+(st[i]&&st[i].classList.contains("up")?" up":"")+'"'+(t[4]?' data-roll="'+esc(t[4])+'"':' tabindex="0"')+tipAttr(t[2],t[3])+'><span class="wm">'+hi(t[0])+'</span>'+(i===4?'<em class="h2alt">'+sign(PB+str)+' weapon</em>':'')+'<b>'+val+(i===2?'<small>ft</small>':'')+'</b><i>'+t[1]+'</i></'+tag+'>'}).join("");
   var o=H2N.orb,mx=((o.querySelector(".v span")||{}).textContent||"").replace(/[^0-9]/g,""),pn=(parseFloat(o.style.getPropertyValue("--p"))||0)/100;
   [].forEach.call(el.querySelectorAll(".h2vital"),function(vt){vt.style.setProperty("--pn",pn);vt.style.setProperty("--tn",S.temp>0?Math.min(1,S.temp/(parseInt(mx,10)||1)):0);vt.classList.toggle("low",pn<=.34);vt.classList.toggle("down",S.hp<=0);vt.querySelector(".hpn").textContent=S.hp;vt.querySelector(".hpm").textContent="/ "+mx+" HP";vt.querySelector(".hptmp").innerHTML=S.temp>0?'<span class="cci">'+hi("temp")+'</span>+'+S.temp:"";if(vt.classList.contains("h2plate")){vt.dataset.tt="Hit points";vt.dataset.tip="Tap to take damage, heal, add temporary hit points or set conditions.\n* Current | "+S.hp+"\n* Maximum | "+mx+(S.temp>0?"\n* Temporary | +"+S.temp:"");vt.setAttribute("aria-expanded",!!ui.hpOpen)}});
   var cb=el.querySelector(".h2conds");if(cb)cb.innerHTML=S.conds.map(condChip).join("");
@@ -5736,20 +5741,32 @@ function hpFx(kind,txt){[].forEach.call(document.querySelectorAll("#hud2 .h2vita
 function hpPanel(open){var el=document.getElementById("hud2");if(!el)return;var host=el.querySelector(".hppa");ui.hpOpen=!!open;if(!open){host.innerHTML="";hud2Sync();return}ui.abSel=ui.skSel=null;try{renderAbil();renderSkills()}catch(e){}tipHide();
   host.innerHTML='<div class="pop hpp" role="dialog" aria-label="Hit points"><div class="poph"><b>Hit points</b><button class="popx" data-hpp="close" aria-label="Close">&times;</button></div>'+
    '<div class="h2vital big"><span class="wm">'+hi("hp")+'</span><div class="h2vn"><b class="hpn"></b><span class="hpm"></span><em class="hptmp"></em></div><div class="h2vb"><i class="fill"></i><i class="tfill"></i></div></div>'+
-   '<div class="hpamt"><button data-hpp="-1" aria-label="Minus one">\u2212</button><input id="hpamt" type="number" min="0" inputmode="numeric" value="'+(ui.hpAmt||"")+'" placeholder="0" aria-label="Amount"><button data-hpp="+1" aria-label="Plus one">+</button></div>'+
-   '<div class="hpquick"><button data-hpp="+5">+5</button><button data-hpp="+10">+10</button><button data-hpp="clear">Clear</button></div>'+
-   '<div class="hpacts"><button class="ha dmg" data-hpp="dmg"><span>'+hi("dmg")+'</span>Damage</button><button class="ha heal" data-hpp="heal"><span>'+hi("heal")+'</span>Heal</button><button class="ha temp" data-hpp="temp"'+tipAttr("Temporary HP","A buffer that soaks damage first. It does not stack: new temporary HP replaces the old.")+'><span>'+hi("temp")+'</span>Temp HP</button></div>'+
-   '<button class="hpfire'+(ui.hpFire?" on":"")+'" data-hpp="fire" aria-pressed="'+!!ui.hpFire+'"'+tipAttr("Fire resistance","Turn this on when the damage is fire. Type the full amount and it is halved for you, rounded down.")+'><span>'+hi("fire")+'</span><b>Fire damage</b><i>halved by your resistance</i></button>'+
+   '<div class="hpw"><div class="hpwheel" tabindex="0" role="spinbutton" aria-label="Amount. Roll up to heal, down for damage" aria-valuemin="-99" aria-valuemax="99" aria-valuenow="0"><div class="hpwl">'+(function(){var o="";for(var v=99;v>=-99;v--)o+='<div class="hpwi" data-n="'+v+'">'+(v>0?"+"+v:v<0?"\u2212"+(-v):"0")+'</div>';return o})()+'</div></div>'+
+   '<div class="hpwside"><div class="hpwhint"><span class="up">\u25B2 Heal</span><span class="dn">\u25BC Damage</span></div><button class="ha apply" data-hpp="apply" disabled><span>'+hi("hp")+'</span><em>Roll the wheel</em></button><button class="ha temp" data-hpp="temp" disabled'+tipAttr("Temporary HP","A buffer that soaks damage first. It does not stack: new temporary HP replaces the old.")+'><span>'+hi("temp")+'</span><em>Set as temp HP</em></button>'+
+   '<button class="hpfire'+(ui.hpFire?" on":"")+'" data-hpp="fire" aria-pressed="'+!!ui.hpFire+'"'+tipAttr("Fire resistance","Turn this on when the damage is fire. Roll the full amount and it is halved for you, rounded down.")+'><span>'+hi("fire")+'</span><b>Fire damage</b><i>halved</i></button></div></div>'+
    '<div class="hpch">Conditions</div><div class="hpconds">'+CONDS.map(function(c){return '<button class="cond'+(S.conds.indexOf(c)>=0?" on":"")+'" data-cond="'+c+'"'+tipAttr(c,CONDTIP[c]||"")+'><span class="cci">'+hi("c_"+c)+'</span>'+c+'</button>'}).join("")+'</div><div class="condflash" aria-live="polite"></div></div>';
-  hud2Sync();var inp=host.querySelector("#hpamt");if(inp&&!("ontouchstart" in window))inp.focus()}
+  hud2Sync();hpWheelInit(host.querySelector(".hpwheel"))}
+var HPW_H=36;
+function hpWheelSet(w,v,smooth){v=Math.max(-99,Math.min(99,v));w.scrollTo({top:(99-v)*HPW_H,behavior:smooth?"smooth":"auto"})}
+function hpWheelRead(w){var v=99-Math.round(w.scrollTop/HPW_H);v=Math.max(-99,Math.min(99,v));if(v===ui.hpVal&&w._init)return;w._init=1;ui.hpVal=v;w.setAttribute("aria-valuenow",v);w.classList.toggle("neg",v<0);w.classList.toggle("pos",v>0);
+  var its=w.querySelectorAll(".hpwi"),ci=99-v;for(var k=Math.max(0,ci-5);k<=Math.min(198,ci+5);k++){var d=Math.abs(k-ci);its[k].className="hpwi"+(d===0?" cur":d===1?" n1":d===2?" n2":"")}
+  var pp=w.closest(".hpp"),ap=pp.querySelector('[data-hpp="apply"]'),tp=pp.querySelector('[data-hpp="temp"]'),fr=pp.querySelector(".hpfire"),n=Math.abs(v),half=ui.hpFire?Math.floor(n/2):n;
+  ap.disabled=v===0;ap.className="ha apply"+(v<0?" dmg":v>0?" heal":"");ap.querySelector("span").innerHTML=hi(v<0?"dmg":v>0?"heal":"hp");ap.querySelector("em").textContent=v<0?"Take "+half+(ui.hpFire&&n?" fire":"")+" damage":v>0?"Heal "+n:"Roll the wheel";
+  tp.disabled=v<=0;tp.querySelector("em").textContent=v>0?"Set "+n+" temp HP":"Set as temp HP";fr.classList.toggle("dim",v>0)}
+function hpWheelInit(w){if(!w)return;ui.hpVal=0;w._init=0;hpWheelSet(w,0);hpWheelRead(w);var raf=0;w.addEventListener("scroll",function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;hpWheelRead(w)})});
+  var drag=null;w.addEventListener("pointerdown",function(e){if(e.pointerType==="touch")return;drag={y:e.clientY,t:w.scrollTop,moved:0};w.classList.add("drag");w.setPointerCapture(e.pointerId)});
+  w.addEventListener("pointermove",function(e){if(!drag)return;var dy=e.clientY-drag.y;if(Math.abs(dy)>3)drag.moved=1;w.scrollTop=drag.t-dy});
+  function end(e){if(!drag)return;var d=drag;drag=null;w.classList.remove("drag");if(!d.moved){var it=document.elementFromPoint(e.clientX,e.clientY);it=it&&it.closest(".hpwi");if(it){hpWheelSet(w,+it.dataset.n,true);return}}hpWheelSet(w,99-Math.round(w.scrollTop/HPW_H),true)}
+  w.addEventListener("pointerup",end);w.addEventListener("pointercancel",end);
+  w.addEventListener("keydown",function(e){var st=e.key==="ArrowUp"?1:e.key==="ArrowDown"?-1:e.key==="PageUp"?5:e.key==="PageDown"?-5:e.key==="Home"?-ui.hpVal:0;if(st){e.preventDefault();hpWheelSet(w,ui.hpVal+st,true)}else if(e.key==="Enter"){var ap=w.closest(".hpp").querySelector('[data-hpp="apply"]');if(!ap.disabled)ap.click()}});
+  if(!("ontouchstart" in window))w.focus({preventScroll:true})}
 document.addEventListener("click",function(e){var el=document.getElementById("hud2");if(!el)return;var b=e.target.closest("[data-hpp]"),inp;
-  if(b&&el.contains(b)){e.stopPropagation();inp=el.querySelector("#hpamt");var k=b.dataset.hpp,v=parseInt(inp.value,10)||0;
+  if(b&&el.contains(b)){e.stopPropagation();var k=b.dataset.hpp,w=el.querySelector(".hpwheel"),v=ui.hpVal||0;
     if(k==="close"){hpPanel(false);return}
-    if(k==="+1"||k==="+5"||k==="+10"||k==="-1"){inp.value=Math.max(0,v+parseInt(k,10))||"";ui.hpAmt=inp.value;return}
-    if(k==="clear"){inp.value="";ui.hpAmt="";inp.focus();return}
-    if(k==="fire"){ui.hpFire=!ui.hpFire;b.classList.toggle("on",ui.hpFire);b.setAttribute("aria-pressed",ui.hpFire);return}
-    if(!v){inp.focus();inp.classList.remove("nudge");void inp.offsetWidth;inp.classList.add("nudge");return}
-    inp.value="";ui.hpAmt="";if(k==="dmg"){hurt(v,!!ui.hpFire);if(ui.hpFire){ui.hpFire=false;var fb=el.querySelector(".hpfire");if(fb){fb.classList.remove("on");fb.setAttribute("aria-pressed","false")}}}else if(k==="heal")heal(v);else if(k==="temp")setTemp(v);return}
+    if(k==="fire"){ui.hpFire=!ui.hpFire;b.classList.toggle("on",ui.hpFire);b.setAttribute("aria-pressed",ui.hpFire);w._init=0;hpWheelRead(w);return}
+    if(b.disabled||!v)return;
+    if(k==="apply"){if(v<0){hurt(-v,!!ui.hpFire);if(ui.hpFire){ui.hpFire=false;var fb=el.querySelector(".hpfire");fb.classList.remove("on");fb.setAttribute("aria-pressed","false")}}else heal(v)}else if(k==="temp"&&v>0)setTemp(v);
+    w._init=0;hpWheelSet(w,0,true);setTimeout(function(){if(w.isConnected){w._init=0;hpWheelRead(w)}},350);return}
   var cd=e.target.closest(".hpp .cond");if(cd){var nm=cd.dataset.cond,on=S.conds.indexOf(nm)<0,fl=el.querySelector(".condflash");if(fl){fl.className="condflash";void fl.offsetWidth;fl.innerHTML='<span class="cfi">'+hi("c_"+nm)+'</span><b>'+nm+'</b><i>'+(on?"added":"removed")+'</i>';fl.className="condflash show "+(on?"on":"off")}return}
   if(e.target.closest("#hud2 .h2plate")){hpPanel(!ui.hpOpen);return}
   if(ui.hpOpen&&!e.target.closest("#hud2 .hpp"))hpPanel(false)},true);

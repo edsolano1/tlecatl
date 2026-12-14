@@ -4242,68 +4242,96 @@ html body #tip p ul li.mrow.tot b{font-size:17px}html body #tip p ul li.mrow.tot
 }
 </style>
 <style id="round27">
-/* ---------- header variants (review switcher) ---------- */
-#hudsw{position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:9000;display:flex;gap:4px;align-items:center;background:#1b0e0b;border:1.5px solid #c9993f;border-radius:20px;padding:3px 6px;font:700 11px system-ui;color:#e8c060;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+/* ---------- header overhaul concepts (review switcher) ---------- */
+#hudsw{position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:9000;display:flex;gap:4px;align-items:center;background:#1b0e0b;border:1.5px solid #c9993f;border-radius:20px;padding:3px 6px;font:700 11px system-ui;color:#e8c060;box-shadow:0 4px 12px rgba(0,0,0,.5);white-space:nowrap}
 #hudsw button{all:unset;cursor:pointer;padding:3px 10px;border-radius:12px;color:#f1e2bf}
 #hudsw button.on{background:#c9993f;color:#1b0e0b}
 @media (max-width:1180px){#hudsw{display:none}}
-@media (min-width:1181px){
-/* shared compaction for A, B, C */
-html body[data-hud] .hud{min-height:0!important;height:auto!important;padding:16px 24px 18px!important;row-gap:0!important;align-items:center!important}
-html body[data-hud] .hud .facts.hudfacts{margin:8px 0 0!important;padding:6px 0 0!important;gap:2px 20px;flex-wrap:nowrap;justify-content:space-between;white-space:nowrap;overflow:hidden}
-html body[data-hud] .hud .facts.hudfacts span{font-size:12.5px!important}
-html body[data-hud] .hud .hudR{min-width:0}
-html body[data-hud] .hud #orb #tempTxt{left:auto!important;right:-8px!important;bottom:-8px!important;top:auto!important;transform:scale(.85)!important;transform-origin:100% 100%}
-html body[data-hud] .hud #orb .v span{font-size:10.5px!important;white-space:nowrap}
-html body[data-hud] .hud .idrow{display:contents!important}
-html body[data-hud] .hud h1{line-height:1!important;margin:0!important}
-html body[data-hud] .hud .sub{margin:0!important}
-html body[data-hud] .hud .hpctl{margin:0!important;gap:5px!important;flex-wrap:nowrap!important}
-html body[data-hud] .hud .hpctl .btn,html body[data-hud] .hud .hpctl input{min-height:30px!important;height:30px!important;font-size:11px!important;padding:0 9px!important}
-html body[data-hud] .hud .hpctl input{width:46px!important;font-size:15px!important}
-html body[data-hud] .hud .rests{gap:5px!important}
-html body[data-hud] .hud .rests .btn{min-height:30px!important;height:30px!important;font-size:11px!important;padding:0 9px!important}
-html body[data-hud] .hud #stats{margin:0!important}
+html body .rests .hri{display:none}
+html body[data-hud] section.hud{display:none!important}
+html body #hud2#hud2{position:relative;display:grid;align-items:center;gap:10px 22px;margin:22px 0 0;padding:16px 22px 14px;border-radius:8px;color:#f1e2bf;background:radial-gradient(120% 140% at 20% 0%,#5a2a1e 0%,#3a1810 50%,#22100b 100%);box-shadow:inset 0 0 0 1.5px #140a05,inset 0 0 0 4px #b98d3c,inset 0 0 0 5px #140a05,0 10px 24px rgba(0,0,0,.5)}
+html body #hud2#hud2 svg.hi{width:100%;height:100%;display:block}
+html body #hud2#hud2 h1{font:700 32px/1 "Cinzel Decorative","Cinzel",serif!important;margin:0!important;color:#eac66a!important;text-shadow:0 2px 0 rgba(0,0,0,.55)!important;letter-spacing:.02em}
+html body #hud2#hud2 .sub{margin:7px 0 0!important;font:italic 13.5px var(--body)!important;color:#e7d6b0!important;display:flex;gap:4px 14px;flex-wrap:wrap;align-items:baseline}
+html body #hud2#hud2 .sub>span+span::before{content:"❦";color:#c9993f;font-style:normal;margin-right:14px;font-size:11px}
+html body #hud2#hud2 .h2id{min-width:0}
+html body #hud2#hud2 .hpctl{margin:0!important;gap:5px!important;flex-wrap:wrap!important;display:flex}
+html body #hud2#hud2 .hpctl .btn,html body #hud2#hud2 .hpctl input{min-height:28px!important;height:28px!important;font-size:10.5px!important;padding:0 8px!important}
+html body #hud2#hud2 .hpctl input{width:44px!important;font-size:15px!important}
+html body #hud2#hud2 .hpctl .btn{opacity:1!important;background:rgba(0,0,0,.28)!important;border:1px solid rgba(232,192,96,.38)!important;color:#f1e2bf!important;box-shadow:none!important}
+html body #hud2#hud2 .hpctl .btn.dmg{color:#ffb0a0!important;border-color:rgba(255,120,100,.5)!important}
+html body #hud2#hud2 .hpctl .btn.heal{color:#9ff0c0!important;border-color:rgba(120,230,170,.5)!important}
+html body #hud2#hud2 .hpctl input{opacity:1!important;background:rgba(0,0,0,.35)!important;border:1px solid rgba(232,192,96,.38)!important;color:#fff4dc!important}
+html body #hud2#hud2 .rests .btn{opacity:1!important;border:0!important}
+html body #hud2#hud2 .facts.hudfacts{display:flex!important;flex-wrap:nowrap;justify-content:space-between;background:none!important;color:#e7d6b0;position:relative;margin:0!important;padding:8px 0 0!important;gap:2px 20px;white-space:nowrap;border-top:1px solid rgba(232,192,96,.22)}
+html body #hud2#hud2 .facts.hudfacts::before{display:none!important;content:none!important}
+html body #hud2#hud2 .facts.hudfacts span{font-size:12.5px!important;color:#e7d6b0!important;font-style:italic}
+html body #hud2#hud2 .facts.hudfacts b{color:#e8c060!important;font-style:normal}
+html body #hud2#hud2 .facts.hudfacts i[data-tip]{border-bottom-color:rgba(232,192,96,.55)}
+html body #hud2#hud2 .facts.hudfacts [data-tip]:hover{background:rgba(232,192,96,.16)!important}
+html body #hud2#hud2 #orb #tempTxt{left:50%!important;right:auto!important;bottom:1px!important;top:auto!important;transform:translateX(-50%) scale(.72)!important;transform-origin:50% 100%}
+html body #hud2#hud2 .h2facts{grid-column:1/-1}
+/* rest buttons become round emblems */
+html body #hud2#hud2 .rests{display:flex!important;gap:8px!important;margin:0!important}
+html body #hud2#hud2 .rests .btn{position:relative;width:44px!important;height:44px!important;min-height:0!important;padding:0!important;border-radius:50%!important;font-size:0!important;display:grid!important;place-items:center;background:radial-gradient(circle at 35% 30%,#4a2a18,#1b0e0b)!important;box-shadow:inset 0 0 0 1.5px #140a05,inset 0 0 0 3px #b98d3c,0 2px 4px rgba(0,0,0,.5)!important;color:#f1cc6a!important}
+html body #hud2#hud2 .rests .btn>svg{display:none!important}
+html body #hud2#hud2 .rests .btn .hri{display:block;width:24px;height:24px}
+html body #hud2#hud2 .rests .btn:hover{filter:brightness(1.25)}
+html body #hud2#hud2 .rests #longRest{color:#b9c8ff!important}
+/* stat tiles with watermark emblems */
+html body #hud2#hud2 .h2stats{display:flex;gap:8px}
+html body #hud2#hud2 .h2t{all:unset;flex:none;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;width:78px;height:78px;padding:0 8px 7px;border-radius:5px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--k) 30%,#150b08),#1b0e0b 62%,#0e0706);box-shadow:inset 0 0 0 1.5px #140a05,inset 0 0 0 3px #b98d3c,inset 0 0 0 4px #140a05,0 2px 4px rgba(0,0,0,.45);cursor:help}
+html body #hud2#hud2 button.h2t{cursor:pointer}
+html body #hud2#hud2 button.h2t:hover{filter:brightness(1.2)}
+html body #hud2#hud2 .h2t .wm{position:absolute;right:-4px;top:2px;width:58px;height:58px;color:var(--k);opacity:.3;pointer-events:none}
+html body #hud2#hud2 .h2t b{position:relative;font:800 27px/1 var(--numf,var(--body));color:#fff4dc;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+html body #hud2#hud2 .h2t b small{font-size:11px;font-weight:600;margin-left:2px;color:#cdb98f}
+html body #hud2#hud2 .h2t i{position:relative;font:700 9.5px var(--display);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--k) 65%,#fff);margin-top:3px;white-space:nowrap}
+html body #hud2#hud2 .h2t.up b{color:#ffd27a}
+html body #hud2#hud2 .k-ac{--k:#8fb4e8}html body #hud2#hud2 .k-init{--k:#ffd24a}html body #hud2#hud2 .k-spd{--k:#6fdc9a}html body #hud2#hud2 .k-dc{--k:#b79cff}html body #hud2#hud2 .k-hit{--k:#ff8a5a}
 
-/* A: one slim bar */
-html body[data-hud="a"] .hud #orb{width:72px!important;height:72px!important;margin:0!important}
-html body[data-hud="a"] .hud #orb #hpCur{font-size:26px!important;line-height:1!important}
-html body[data-hud="a"] .hud #orb .v span{font-size:10px!important}
-html body[data-hud="a"] .hud .hudR{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"id stats rest" "id ctl ctl";align-items:center;gap:8px 22px!important;padding:0!important}
-html body[data-hud="a"] .hud .idrow>div:first-child{grid-area:id}
-html body[data-hud="a"] .hud h1{font-size:30px!important}
-html body[data-hud="a"] .hud .sub{font-size:12.5px!important;margin-top:5px!important;flex-direction:column;align-items:flex-start!important;gap:1px!important}
-html body[data-hud="a"] .hud .sub span::before{display:none!important}
-html body[data-hud="a"] .hud .rests{grid-area:rest;justify-self:end}
-html body[data-hud="a"] .hud #stats{grid-area:stats}
-html body[data-hud="a"] .hud .hpctl{grid-area:ctl}
+/* 1 Crest: name, HP and a row of emblem tiles in one band */
+html body #hud2#hud2.hv-d{grid-template-columns:minmax(200px,1fr) auto auto auto}
+html body #hud2#hud2.hv-d .sub,html body #hud2#hud2.hv-e .sub{flex-direction:column;gap:1px!important;font-size:12.5px!important}
+html body #hud2#hud2.hv-d .sub>span+span::before,html body #hud2#hud2.hv-e .sub>span+span::before{display:none}
+html body #hud2#hud2.hv-d .h2hp{display:flex;align-items:center;gap:12px}
+html body #hud2#hud2.hv-d #orb{width:78px!important;height:78px!important;margin:0!important}
+html body #hud2#hud2.hv-d #orb #hpCur{font-size:27px!important;line-height:1!important}
+html body #hud2#hud2.hv-d #orb .v span{font-size:10px!important;white-space:nowrap}
+html body #hud2#hud2.hv-d .h2hpr{max-width:196px}
+html body #hud2#hud2.hv-d .h2stats{justify-content:flex-end}
+html body #hud2#hud2.hv-d .h2rest .rests{flex-direction:column}
 
-/* B: title plate with stat tiles */
-html body[data-hud="b"] .hud{grid-template-columns:auto minmax(0,1fr)!important;column-gap:26px!important}
-html body[data-hud="b"] .hud #orb{width:104px!important;height:104px!important;margin:0!important}
-html body[data-hud="b"] .hud .hudR{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"id stats" "ctl rest";align-items:center;gap:10px 24px!important;padding:0!important}
-html body[data-hud="b"] .hud .idrow>div:first-child{grid-area:id}
-html body[data-hud="b"] .hud h1{font-size:40px!important}
-html body[data-hud="b"] .hud .sub{font-size:14px!important;margin-top:6px!important}
-html body[data-hud="b"] .hud .rests{grid-area:rest;justify-self:end}
-html body[data-hud="b"] .hud .hpctl{grid-area:ctl}
-html body[data-hud="b"] .hud #stats{grid-area:stats;display:flex!important;gap:8px!important}
-html body[data-hud="b"] .hud #stats .stat{flex-direction:column-reverse!important;align-items:center!important;justify-content:center!important;gap:1px!important;width:64px;height:58px;padding:0!important;margin:0!important;border:0!important;border-radius:4px;background:radial-gradient(120% 90% at 50% 0%,#4a2218,#1b0e0b 65%,#0e0706)!important;box-shadow:inset 0 0 0 1.5px #140a05,inset 0 0 0 3px #b98d3c,inset 0 0 0 4px #140a05!important}
-html body[data-hud="b"] .hud #stats .stat::before,html body[data-hud="b"] .hud #stats .stat::after{display:none!important}
-html body[data-hud="b"] .hud #stats .stat b{font-size:22px!important;line-height:1!important}
-html body[data-hud="b"] .hud #stats .stat i,html body[data-hud="b"] .hud #stats .stat span,html body[data-hud="b"] .hud #stats .stat em{font-size:10px!important;text-transform:uppercase;letter-spacing:.08em;font-style:normal!important}
+/* 2 Badges: health bar and stats drawn as their own shapes */
+html body #hud2#hud2.hv-e{grid-template-columns:minmax(200px,1fr) auto auto auto}
+html body #hud2#hud2.hv-e .h2rest .rests{flex-direction:column}
+html body #hud2#hud2.hv-e .h2bar{display:flex;flex-direction:column;gap:9px;min-width:0;width:316px}
+html body #hud2#hud2 .hpbar{position:relative;height:30px;margin-left:20px;border-radius:15px;background:#150807;box-shadow:inset 0 0 0 1.5px #140a05,inset 0 0 0 3px #b98d3c,inset 0 2px 6px rgba(0,0,0,.7);overflow:visible}
+html body #hud2#hud2 .hpbar .fill{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)*var(--pn,1));border-radius:11px;background:linear-gradient(180deg,#ff6a6a,#c21f2c 55%,#8a1019);box-shadow:inset 0 2px 0 rgba(255,255,255,.35);transition:width .4s}
+html body #hud2#hud2 .hpbar .tfill{position:absolute;right:4px;top:4px;bottom:4px;width:var(--tp,0%);max-width:calc(100% - 8px);border-radius:11px;background:linear-gradient(180deg,#7ff0d0,#1f9a80);opacity:.85}
+html body #hud2#hud2 .hpbar .hpt{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;gap:5px;line-height:30px;font:800 15px/30px var(--numf,var(--body));color:#fff;text-shadow:0 1px 2px #000;white-space:nowrap}
+html body #hud2#hud2 .hpbar .hpt small{font-weight:600;font-size:11px;opacity:.9}html body #hud2#hud2 .hpbar .hpt em{font-style:normal;color:#9ff5dc;font-size:11px}
+html body #hud2#hud2 .hpbar .hpcap{position:absolute;left:-22px;top:-7px;width:44px;height:44px;color:#ff5a5a;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));z-index:2}
+html body #hud2#hud2.hv-e .h2stats{gap:14px;align-items:center}
+html body #hud2#hud2.hv-e .h2t{overflow:visible;width:auto;height:auto;padding:0;background:none;box-shadow:none;display:grid;grid-template-columns:auto;justify-items:center;gap:0}
+html body #hud2#hud2.hv-e .h2t .wm{position:relative;right:auto;top:auto;width:62px;height:62px;opacity:1;color:color-mix(in srgb,var(--k) 78%,#3a2010);filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+html body #hud2#hud2.hv-e .h2t b{position:absolute;left:0;right:0;top:17px;text-align:center;font-size:23px;color:#fff;text-shadow:0 0 4px #000,0 1px 2px #000,0 0 8px #000}
+html body #hud2#hud2.hv-e .h2t.k-ac b{color:#14213a;text-shadow:0 1px 0 rgba(255,255,255,.5);top:14px}
+html body #hud2#hud2.hv-e .h2t.k-dc b{top:22px}
+html body #hud2#hud2.hv-e .h2t.k-spd b{top:19px}
+html body #hud2#hud2.hv-e .h2t i{margin-top:2px}
 
-/* C: two tight rows */
-html body[data-hud="c"] .hud #orb{width:88px!important;height:88px!important;margin:0!important}
-html body[data-hud="c"] .hud #orb #hpCur{font-size:30px!important;line-height:1!important}
-html body[data-hud="c"] .hud .hudR{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"id id rest" "stats ctl ctl";align-items:center;gap:10px 26px!important;padding:0!important}
-html body[data-hud="c"] .hud .idrow>div:first-child{grid-area:id;display:flex!important;align-items:baseline;gap:16px;flex-wrap:wrap}
-html body[data-hud="c"] .hud h1{font-size:34px!important}
-html body[data-hud="c"] .hud .sub{font-size:14px!important}
-html body[data-hud="c"] .hud .rests{grid-area:rest;justify-self:end}
-html body[data-hud="c"] .hud #stats{grid-area:stats}
-html body[data-hud="c"] .hud .hpctl{grid-area:ctl;justify-self:end}
-}
+/* 3 Side card: the header becomes a character card above the roll log */
+html body[data-hud="f"] .col.dock{display:flex;flex-direction:column;gap:14px}
+html body #hud2#hud2.hv-f{grid-template-columns:1fr;justify-items:center;text-align:center;margin:10px 0 0;padding:18px 16px 14px;gap:12px}
+html body #hud2#hud2.hv-f .sub{justify-content:center;flex-wrap:wrap}
+html body #hud2#hud2.hv-f #orb{width:116px!important;height:116px!important;margin:0!important}
+html body #hud2#hud2.hv-f .hpctl{justify-content:center}
+html body #hud2#hud2.hv-f .h2stats{flex-wrap:wrap;justify-content:center;gap:7px}
+html body #hud2#hud2.hv-f .h2t{width:88px;height:70px}
+html body #hud2#hud2.hv-f .h2rest .rests{justify-content:center}
+html body #hud2#hud2.hv-f .facts.hudfacts{white-space:normal;justify-content:center;text-align:center;flex-wrap:wrap}
+html body[data-hud="f"] .tome{margin-top:22px}
 </style>
 <script>
 (function(){
@@ -5614,7 +5642,33 @@ document.addEventListener("mousedown",function(e){if(!ui.cur)return;if(e.target.
 /* ---------- game menu ---------- */
 var VIEWS=[["checks","Abilities",function(){return ic("cha")}],["combat","Battle",function(){return ic("swords")}],["inv","Inventory",function(){return bagIcon()}],["traits","Traits",function(){return ic("book")}],["all","Show all",function(){return '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'}]];
 function vIdx(v){for(var i=0;i<VIEWS.length;i++)if(VIEWS[i][0]===v)return i;return 0}
-function hudSwitch(){if(document.getElementById("hudsw"))return;var cur="";try{cur=localStorage.getItem("tlecatl-hudv")||""}catch(e){}function ap(v){if(v)document.body.dataset.hud=v;else delete document.body.dataset.hud;try{localStorage.setItem("tlecatl-hudv",v)}catch(e){}[].forEach.call(sw.querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.hv===v)})}var sw=document.createElement("div");sw.id="hudsw";sw.innerHTML='Header <button data-hv="">Current</button><button data-hv="a">A</button><button data-hv="b">B</button><button data-hv="c">C</button>';sw.addEventListener("click",function(e){var b=e.target.closest("button");if(b){e.stopPropagation();ap(b.dataset.hv)}});document.body.appendChild(sw);ap(cur)}
+/* HUD2 START */
+/* header emblems: game-icons.net (Lorc, Skoll, sbed, Delapouite), CC BY 3.0 */
+var HUD_IC={"ac": "M256 16c25 24 100 72 150 72v96c0 96-75 240-150 312-75-72-150-216-150-312V88c50 0 125-48 150-72z", "init": "M29.805 29.777L242.14 209.55H118.712l112.54 86.784H95.995l225.656 174.012-81.537-116.05 66.487.143 179.185 138.175-171.96-244.746h84.568L248.082 29.776H29.805z", "spd": "M372.97 24.938c-8.67.168-17.816 3.644-26.69 10.28-12.618 9.44-24.074 25.203-30.5 44.844-6.424 19.642-6.48 39.12-1.874 54.157 4.608 15.036 13.375 25.225 24.97 29 11.593 3.772 24.724.72 37.343-8.72 12.618-9.44 24.074-25.234 30.5-44.875 6.424-19.642 6.512-39.12 1.905-54.156-4.607-15.038-13.404-25.196-25-28.97-2.9-.944-5.88-1.465-8.938-1.563-.573-.018-1.14-.01-1.718 0zm-155.69 69.78c-21.696.024-43.394 2.203-65.093 7.094-24.91 29.824-43.848 60.255-52.875 98.47l37.376 17.812c8.273-30.735 21.485-53.817 43.375-77 22.706-7.844 45.418-6.237 68.125 1.5-74.24 65.137-51.17 120.676-80.344 226.47-42.653 17.867-85.098 20.53-123.25-.002L23 415.625c59.418 27.09 125.736 29.818 190.844 0 20.368-43.443 27.214-88.603 25-132.906C295.31 354.663 323.11 398.2 338.78 498.56h57.94c-3.12-14.706-6.21-28.394-9.345-41.218-22.522-92.133-47.263-139.63-100.22-198.406 9.695-36.13 22.143-59.665 52.44-74.282 11.167 19.767 29.982 36.682 51.092 48.906l97.375 1.563.47-41.03L402 191.968c-8.05-5.556-14.925-11.73-20.75-18.314-14.886 9.08-32.024 12.563-48.156 7.313-18.422-5.997-31.143-21.962-37.063-41.282-3.482-11.37-4.742-24.05-3.686-37.25-25.017-4.884-50.047-7.746-75.063-7.72z", "dc": "M312.344 16.813c5.096 53.015-76.687 71.94 3.812 131-21.002-67.855 39.96-80.94-3.812-131zm-173.47 43.124c2.864 58.907-7.995 100.984-34.093 136.97l-.5.28c1.42-28.968-14.337-52.78-32.093-75.906 2.882 39.21-3.964 78.4-20.156 117.564-20.79 23.86-32.718 51.704-32.718 81.437 0 88.458 105.59 160.158 235.875 160.158s235.907-71.7 235.907-160.157c0-10.08-1.377-19.935-4-29.5-6.37-30.335-7.76-49.572-.313-59.155 12.078-15.54 11.654-39.39-2.405-62.406-7.558 48.062-39.085 30.124-63.063-53.72-27.96 94.983-72.27-4.392-58.406-53.156-26.26 21.598-29.623 69.962-28.22 107.125-5.712-1.39-11.528-2.66-17.436-3.75-44.64-15.223-78.633-56.624-62.375-86.814-22.038 10.264-24.77 32.17-16.375 57.22 19.214 57.337-56.703-10.13-53.72-56.064l-17.093 72.688c-.154-34.474-5.844-73.924-28.812-92.813zM255.19 197c109.056 0 197.468 60.017 197.468 134.063 0 22.193-7.938 43.127-22 61.562-15.436 6.877-24-22.344-25.53-41.47-16.12 20.592-.576 58.922-17.407 75.064-2.128-10.244-11.962-22.962-25.345-30.75 2.11 22.203-4.025 43.33-29.72 58.936-31.15 5.69-44.428-28.71-49.56-54.22-4.033 33.512-16.028 58.988-49.97 64.095-4.066-.306-8.107-.683-12.094-1.155-30.51-18.392-20.632-49.433-24.25-78.594-2.93 29.505-24.438 65.4-39 56.158-25.677-16.295 10.893-33.548-9.53-63.657-2.415 30.193-21.75 31.483-42.03 29.876.94-14.196 1.723-28.353-2.75-41.25-9.138 7.68-18.04 15.838-34.564 9.938-7.223-13.934-11.156-28.92-11.156-44.53C57.75 257.017 146.13 197 255.188 197z", "hit": "M311.133 257.95a15.074 15.074 0 0 1-12.845 17.026l-147.248 20.61-21.33 32.522-82.637 11.57 21.33-32.568-24.547 3.44c-.278 0-.555.12-.843.165a15.218 15.218 0 0 1-2.108.144 15.074 15.074 0 0 1-2.074-30.016c.29 0 .567 0 .855-.078l24.547-3.438-29.45-25.512 82.582-11.547 29.45 25.51 147.26-20.608a15.196 15.196 0 0 1 2.107-.145 15.085 15.085 0 0 1 14.953 12.923zm-36.704-38.546a32.4 32.4 0 0 1 10.847-10.326 23.427 23.427 0 0 1 13.422-3.04 27.875 27.875 0 0 1 13.542 5.047 44.557 44.557 0 0 1 11.924 12.59 66.342 66.342 0 0 1 8.386 19.134 77.48 77.48 0 0 1 2.562 21.995 67.895 67.895 0 0 1-3.494 19.966 46.132 46.132 0 0 1-8.54 15.352 28.163 28.163 0 0 1-12.402 8.552 23.382 23.382 0 0 1-13.765.255 32.012 32.012 0 0 1-12.512-7.122 45.478 45.478 0 0 1-5.734-6.2l-32.278 4.514a131.154 131.154 0 0 0 7.1 15.973 104.566 104.566 0 0 0 18.656 25.512 69.016 69.016 0 0 0 23.893 15.806 48.373 48.373 0 0 0 27.597 2.22 53.43 53.43 0 0 0 26.31-14.876c7.898-7.853 14.42-18.258 19.112-30.514a131.997 131.997 0 0 0 8.32-41.995 153.26 153.26 0 0 0-5.48-46.92 128.758 128.758 0 0 0-18.49-39.932c-7.6-10.726-16.417-18.946-25.78-24.403a52.998 52.998 0 0 0-27.962-7.62 48.573 48.573 0 0 0-26.278 8.718 69.88 69.88 0 0 0-20.165 21.897 107.505 107.505 0 0 0-11.99 29.516A137.144 137.144 0 0 0 237.68 235l31.192-4.37a49.172 49.172 0 0 1 5.557-11.226zm198.305-34.984c-10.926-35.274-27.287-64.757-46.842-87.374-18.557-21.518-39.544-36.26-61.118-44.213-20.155-7.41-40.564-8.74-59.953-4.248-18.058 4.204-35.196 13.466-50.603 27.62-14.42 13.21-26.09 29.626-35.185 47.807a233.224 233.224 0 0 0-19.29 56.57 286.023 286.023 0 0 0-5.856 60.674l22.582-3.16a209.143 209.143 0 0 1 5.047-40.344 166.26 166.26 0 0 1 15.972-42.926c7.365-13.4 16.716-25.124 27.997-34.087 11.89-9.44 24.88-14.986 38.3-16.64 14.165-1.774 28.773.744 42.938 7.51 14.863 7.1 29.084 18.78 41.485 34.774 12.856 16.572 23.515 37.46 30.66 61.917a225.515 225.515 0 0 1 8.74 74.65c-1.254 24.05-6.4 46.422-14.72 65.656-8.042 18.58-18.857 33.887-31.824 44.88-12.313 10.47-26.345 16.915-41.463 18.656a76.226 76.226 0 0 1-41.163-7.1c-12.313-5.722-23.826-14.485-34.03-25.51a162.212 162.212 0 0 1-25.724-37.637 204.584 204.584 0 0 1-14.542-38.578l-22.484 3.106a280.965 280.965 0 0 0 19.966 57.823 228.2 228.2 0 0 0 32.168 50.092c12.99 15.186 27.82 27.83 43.914 36.793 17.18 9.574 36.027 15.064 55.705 14.865 21.263-.21 41.44-7.022 59.52-19.778 19.356-13.654 36.005-33.897 48.617-59.432 13.244-26.82 21.697-58.788 24.048-93.64a300.742 300.742 0 0 0-12.856-108.76z", "short": "M281.53 23.438c48.44 71.504-18.447 145.556-63.655 58.968 27.295 144.502-65.22 166.347-74.75 74.75-73.554 65.057-59.358 147.17-20.438 210.75l45.844-26.344c-12.004-18.318-17.995-42.502-15.31-66.218 25.688 39.43 106.855 10.088 97.124-59.938 10.695 32.074 37.802 28.97 65.78-20.5C278.07 297.622 337.95 364.248 378.032 333.5c1.47 11.97-2.95 25.657-10.592 38.063l46.968 12.53c55.122-47.503 79.71-135.97-3.812-175.53 39.08 60.478-13.1 105.064-60.72 41.468-38.546-72.133 82.366-113.394-68.343-226.593zM173.876 48.124c-64.128 32.333-14.642 60.51-14.03 92.344 44.122-38.935-3.722-53.508 14.03-92.345zm74.47 269.094L75 416.874c2.71 18.39 8.98 34.417 18.813 48.5l92-44.063-78.688 59.875c3.39 3.38 7.033 6.62 10.938 9.75L192.78 448c-.023-.738-.06-1.475-.06-2.22 0-37.22 30.495-67.56 67.81-67.56 10.53 0 20.527 2.413 29.44 6.717-2.323-13.414-7.28-27.104-14.72-39.28l-94.938 40.124 82.47-56.467c-4.34-4.55-9.166-8.64-14.438-12.094zm58.874 57.624c1.61 7.148 2.6 14.315 2.967 21.312l.22 3.938c11.13 12.042 17.937 28.09 17.937 45.687 0 7.795-1.356 15.276-3.813 22.25l91.345 24.376c4.642-6.327 8.588-12.768 11.844-19.375l-63.158-24.686 70.125 6.844c.866-2.948 1.61-5.923 2.22-8.938l-97.063-34.22L439 427.5c.156-5.772-.103-11.67-.813-17.72L307.22 374.845zm-46.69 22.062c-27.26 0-49.124 21.8-49.124 48.875 0 27.078 21.864 48.876 49.125 48.876 27.263 0 49.126-21.798 49.126-48.875 0-27.075-21.863-48.874-49.125-48.874zm-4.936 11.78c43.778.002 58.435 71.595 0 71.595 26.622-23.113 29.81-46.888 0-71.592zm.187 9.845c-21.616 17.916-19.304 35.177 0 51.94-42.375 0-31.745-51.94 0-51.94z", "long": "M294.8 26.57L238 60.37l7.8 13.17L281 52.59 270.8 118l6.3 10.6L336 93.53l-7.8-13.17-37.3 22.14L301 37.12l-6.2-10.55zM147.1 60.55A224 224 0 0 0 32 256a224 224 0 0 0 224 224 224 224 0 0 0 214.9-161.2A208 208 0 0 1 320 384a208 208 0 0 1-208-208 208 208 0 0 1 35.1-115.45zm244.5 52.05l-6.9 16.5 44.1 18.4-68.3 35.9-5.5 13.2 73.7 30.8 6.9-16.5-46.7-19.5 68.3-35.9 5.5-13.2-71.1-29.7zm-115 64l-97.8 35 8.1 22.7 60.6-21.7-35.4 97.9 6.5 18.1L320 292.4l-8.1-22.7-64.2 23 35.4-97.9-6.5-18.2z", "hp": "M371.28 18.906c-40.78.092-82.526 21.026-110.624 65.813-35.57-51.667-93.288-71.73-143.5-61.47-54.427 11.12-99.783 58.946-97.47 134.688 2.17 70.978 43.028 120.858 91.25 168.53 48.225 47.674 104.27 94.2 141.97 159.5L261 500l8.094-14.03c37.55-65.042 95.404-109.375 144.625-156.064 49.22-46.69 90.167-97.202 87.905-172.53C499.49 86.238 455.06 36.64 401.875 22.81c-9.972-2.593-20.252-3.93-30.594-3.906zm-.06 18.532c8.754.06 17.462 1.233 25.936 3.437 45.197 11.753 83.9 53.345 85.813 117.063 2.054 68.423-33.94 112.727-82.095 158.406-44.992 42.678-100.275 85.296-139.844 147-39.266-61.85-92.684-106.41-136.936-150.156-47.363-46.823-83.76-91.68-85.72-155.813C36.29 89.075 74.47 51.05 120.907 41.562c46.437-9.487 101.338 10.72 131.938 65.844l8.5 15.375 8-15.655C294.42 57.898 333.28 37.17 371.22 37.437zM358.81 58.343c-1.67-.023-3.264.033-4.78.156-6.066.49-10.737 2.085-13.782 4.156-3.045 2.07-4.678 4.384-5.5 8-1.644 7.233 2.136 19.413 12.188 32.03 10.05 12.62 25.672 25.346 43.937 34.44 18.265 9.092 35.618 12.667 47.75 11.686 6.066-.49 10.705-2.085 13.75-4.156 3.045-2.07 4.71-4.384 5.53-8 1.645-7.232-2.166-19.38-12.217-32-10.052-12.62-25.642-25.345-43.907-34.437-15.98-7.957-31.27-11.718-42.967-11.876zm-210 .03c-1.315-.017-2.565.03-3.75.126-4.736.38-8.26 1.594-10.437 3.063-2.176 1.468-3.208 2.934-3.78 5.437-1.148 5.006 1.59 14.41 9.593 24.375 8 9.964 20.55 20.132 35.218 27.375 14.667 7.243 28.56 10.04 38.03 9.28 4.738-.378 8.263-1.624 10.44-3.093 2.175-1.468 3.207-2.934 3.78-5.437 1.147-5.006-1.592-14.41-9.594-24.375-8-9.964-20.55-20.1-35.218-27.344-12.834-6.336-25.076-9.28-34.28-9.405zm114.313 130c-54.47 0-103.808 4.458-138.938 11.5-17.564 3.523-31.616 7.76-40.5 11.97-4.44 2.105-7.545 4.263-9.062 5.75-.73.715-1.024 1.135-1.156 1.344.13.215.424.658 1.155 1.375 1.517 1.486 4.62 3.613 9.063 5.718 8.883 4.212 22.935 8.448 40.5 11.97 35.13 7.043 84.466 11.53 138.937 11.53 54.47 0 103.808-4.487 138.938-11.53 17.564-3.522 31.616-7.758 40.5-11.97 4.44-2.104 7.545-4.23 9.062-5.718.73-.716 1.024-1.16 1.156-1.375-.13-.208-.425-.628-1.155-1.343-1.517-1.487-4.62-3.645-9.063-5.75-8.883-4.21-22.935-8.447-40.5-11.97-35.13-7.042-84.466-11.5-138.937-11.5zM452.78 218.94c.144.225.095.203.095 0 0-.204.048-.232-.094 0zm-379.31 0c-.143-.232-.095-.204-.095 0 0 .203-.05.225.094 0zm364.592 29c-9.2 3.16-20.002 5.93-32.343 8.406-36.928 7.403-87.112 11.875-142.595 11.875-55.483 0-105.7-4.473-142.625-11.876-11.487-2.303-21.663-4.86-30.438-7.75 43.797 57.35 119.452 106.2 170.688 184.937 28.976-43.9 66.72-77.32 101.78-108.374 29.198-25.858 56.307-50.194 75.533-77.22z"};
+function hi(k){return '<svg class="hi" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="'+HUD_IC[k]+'"/></svg>'}
+var H2N=null;
+function hud2Build(v){var hud=document.querySelector("section.hud");if(!hud)return;
+  if(!H2N){H2N={orb:$("#orb"),id:hud.querySelector(".idrow>div"),rest:hud.querySelector(".rests"),ctl:hud.querySelector(".hpctl"),death:$("#death"),idrow:hud.querySelector(".idrow"),hudR:hud.querySelector(".hudR"),stats:$("#stats")};
+    [["shortRest","short"],["longRest","long"]].forEach(function(r){var b=$("#"+r[0]);if(b&&!b.querySelector(".hri")){var sp=document.createElement("span");sp.className="hri";sp.innerHTML=hi(r[1]);b.insertBefore(sp,b.firstChild)}});
+    new MutationObserver(function(){hud2Sync()}).observe(H2N.stats,{childList:true})}
+  var N=H2N,facts=document.querySelector(".facts.hudfacts"),old=document.getElementById("hud2");
+  hud.insertBefore(N.orb,hud.firstChild);N.idrow.insertBefore(N.id,N.idrow.firstChild);N.idrow.appendChild(N.rest);N.hudR.insertBefore(N.ctl,N.stats);N.hudR.insertBefore(N.death,N.stats);if(facts)hud.appendChild(facts);
+  if(old)old.remove();
+  if(!v||!window.matchMedia("(min-width:1181px)").matches){delete document.body.dataset.hud;return}
+  document.body.dataset.hud=v;var el=document.createElement("section");el.id="hud2";el.className="hud2 hv-"+v;
+  var T={d:'<div class="h2id" data-slot="id"></div><div class="h2hp"><span class="h2orb" data-slot="orb"></span><div class="h2hpr"><div data-slot="ctl"></div><div data-slot="death"></div></div></div><div class="h2stats" data-stats="tile"></div><div class="h2rest" data-slot="rest"></div><div class="h2facts" data-slot="facts"></div>',
+   e:'<div class="h2id" data-slot="id"></div><div class="h2bar"><div class="hpbar"><span class="hpcap">'+hi("hp")+'</span><i class="fill"></i><i class="tfill"></i><b class="hpt"></b></div><div data-slot="ctl"></div><div data-slot="death"></div><span hidden data-slot="orb"></span></div><div class="h2stats" data-stats="shape"></div><div class="h2rest" data-slot="rest"></div><div class="h2facts" data-slot="facts"></div>',
+   f:'<div class="h2id" data-slot="id"></div><div class="h2hp"><span class="h2orb" data-slot="orb"></span></div><div data-slot="ctl"></div><div data-slot="death"></div><div class="h2stats" data-stats="tile"></div><div class="h2rest" data-slot="rest"></div><div class="h2facts" data-slot="facts"></div>'};
+  el.innerHTML=T[v];
+  if(v==="f"){var dk=document.querySelector(".col.dock");dk.insertBefore(el,dk.firstChild)}else hud.parentElement.insertBefore(el,hud);
+  var M={id:N.id,orb:N.orb,ctl:N.ctl,death:N.death,rest:N.rest,facts:facts};Object.keys(M).forEach(function(k){var sl=el.querySelector('[data-slot="'+k+'"]');if(sl&&M[k])sl.appendChild(M[k])});
+  hud2Sync()}
+function hud2Sync(){var el=document.getElementById("hud2");if(!el||!H2N)return;var box=el.querySelector("[data-stats]");if(!box)return;var mode=box.dataset.stats,K=["ac","init","spd","dc","hit"],L=["Armor Class","Initiative","Speed","Spell save DC","Spell attack"],SH=["AC","Init","Speed","Save DC","To hit"];
+  box.innerHTML=[].map.call(H2N.stats.querySelectorAll(".stat"),function(st,i){var b=st.querySelector("b"),val=b?b.textContent:"",roll=st.dataset.roll,tt=st.dataset.tt||L[i],tip=st.dataset.tip||(i===2?"How far you can move on your turn: "+val+" feet, or "+(parseInt(val,10)/5)+" squares.":""),tag=roll?"button":"div";
+    return '<'+tag+' class="h2t k-'+K[i]+(st.classList.contains("up")?" up":"")+'"'+(roll?' data-roll="'+esc(roll)+'"':' tabindex="0"')+tipAttr(tt,tip)+'><span class="wm">'+hi(K[i])+'</span><b>'+val+(i===2?'<small>ft</small>':'')+'</b><i>'+SH[i]+'</i></'+tag+'>'}).join("");
+  var bar=el.querySelector(".hpbar");if(bar){var o=H2N.orb;bar.style.setProperty("--p",o.style.getPropertyValue("--p")||"100%");bar.style.setProperty("--pn",(parseFloat(o.style.getPropertyValue("--p"))||0)/100);bar.style.setProperty("--tp",S.temp>0?(o.style.getPropertyValue("--tp")||"0%"):"0%");bar.classList.toggle("low",o.classList.contains("low"));var mx=(o.querySelector(".v span")||{}).textContent||"";bar.querySelector(".hpt").innerHTML=S.hp+" <small>"+mx+"</small>"+(S.temp>0?' <em>+'+S.temp+' temp</em>':'')}}
+function hudSwitch(){if(document.getElementById("hudsw"))return;var cur="";try{cur=localStorage.getItem("tlecatl-hudv")||""}catch(e){}if("def".indexOf(cur)<0)cur="";function ap(v){hud2Build(v);try{localStorage.setItem("tlecatl-hudv",v)}catch(e){}[].forEach.call(sw.querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.hv===v)})}var sw=document.createElement("div");sw.id="hudsw";sw.innerHTML='Header <button data-hv="">Current</button><button data-hv="d">1 Crest</button><button data-hv="e">2 Badges</button><button data-hv="f">3 Side card</button>';sw.addEventListener("click",function(e){var b=e.target.closest("button");if(b){e.stopPropagation();ap(b.dataset.hv)}});document.body.appendChild(sw);setTimeout(function(){ap(cur)},0)}
+/* HUD2 END */
 function tomeWrap(){var m=$("#gmenu");if(!m||m.closest(".tome"))return;var col=m.parentElement,t=document.createElement("div");t.className="tome";var pg=document.createElement("div");pg.className="tomepages";var n=m.nextSibling,mv=[];while(n){mv.push(n);n=n.nextSibling}col.insertBefore(t,m);t.appendChild(m);t.appendChild(pg);mv.forEach(function(x){pg.appendChild(x)})}
 function placeSide(){var pg=$(".tomepages"),side=$(".col.side");if(!pg||!side)return;side.classList.add("tomeside");var all=ui.view==="all",host=all?side:pg;Array.prototype.forEach.call(document.querySelectorAll('section.pan[data-v="checks all"],section.pan[data-v="traits all"]'),function(x){if(x.parentElement!==host)host.appendChild(x)});try{renderSkills()}catch(e){}}
 function renderMenu(){tomeWrap();hudSwitch();placeSide();var m=$("#gmenu");m.innerHTML='<div class="bmk">'+VIEWS.map(function(V,i){var BK={checks:"abil",combat:"combat",inv:"inv",traits:"traits",all:"all"}[V[0]],bu=ART3.iurl("ban_"+BK),bm=ART3.iurl("em_"+BK),TC={abil:"#66272a",combat:"#374166",inv:"#2e4e33",traits:"#6b4e1c",all:"#553762"}[BK],TX={abil:"#1e090a",combat:"#0c1124",inv:"#09170d",traits:"#1f1606",all:"#150b1c"}[BK];return '<button class="gm bm'+(ui.view===V[0]?" on":"")+'" style="--i:'+i+';--bc:'+TC+';--bx:'+TX+'" data-view="'+V[0]+'" aria-label="'+V[1]+'"><img class="bmside" alt="" src="'+bm[0]+'"><img class="bmtop" alt="" src="'+bu[0]+'"><span class="rbl">'+V[1]+'</span></button>'}).join("")+'</div>'}

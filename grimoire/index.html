@@ -4017,6 +4017,48 @@ html body .tome::before,html body[data-view="all"] .col.tomeside::before{backgro
  html body .tome .gm.bm.on::after{bottom:0;background:radial-gradient(circle at 0 100%,var(--bx) 0 1.5px,#c9993f 1.5px 4px,var(--bx) 4px 5px,var(--bc) 5px)}
 }
 </style>
+<style id="round21">
+/* action markers keep their own colours everywhere: orange circle, gold triangle, violet diamond */
+html body #filters .chip svg.A,html body #filters .chip svg.ic.A{color:#f26a1b!important;fill:#f26a1b}
+html body #filters .chip svg.BA,html body #filters .chip svg.ic.BA{color:#d99a1c!important;fill:#d99a1c}
+html body #filters .chip svg.R,html body #filters .chip svg.ic.R{color:#8a64f0!important;fill:#8a64f0}
+/* column headers get their emblem */
+html body .hside{display:flex!important;align-items:center;gap:7px}
+html body .hside svg{display:inline-block!important;width:17px;height:17px;flex:none;filter:none!important}
+html body .hside.def svg{color:#3d6ea8!important}
+html body .hside.off svg{color:var(--rubric)!important}
+/* tabs are fixed to the divider: they scroll with the book */
+@media (min-width:1181px){
+ html body .tome .gm.bm{position:relative!important;top:auto!important}
+}
+/* desktop: tighter controls, type and spacing */
+@media (min-width:1181px){
+ html body .tome{padding:16px 16px 18px 20px}
+ html body .tome .tomepages{gap:8px}
+ html body .tome .tomepages>.pan:first-child{padding:4px 0 0!important}
+ html body .tome #turn{gap:9px!important}
+ html body .tome #turn .tok{min-height:36px!important;height:36px!important;font-size:12.5px!important;padding:0 13px 0 9px!important;gap:8px!important}
+ html body .tome #turn .tok svg{width:17px!important;height:17px!important;font-size:17px!important}
+ html body .tome #turn .round{gap:12px!important}
+ html body .tome #turn .round .btn.ghost{min-height:34px!important;font-size:14.5px!important}
+ html body .tome #turn .round .btn.hot{width:74px!important;height:74px!important;min-width:0!important;font-size:11px!important;padding:0 8px!important;margin:-16px 2px -18px 0!important}
+ html body .tome .tomepages>.pan:not(:first-child),html body .tomeside>.pan{padding:20px 26px 18px!important}
+ html body .tome h2.sh,html body .tomeside h2.sh{font-size:21px!important;margin-bottom:8px!important;min-height:0!important}
+ html body .tome .shT::first-letter,html body .tomeside .shT::first-letter{font-size:32px!important;padding:4px 5px 2px!important;margin-top:-5px!important}
+ html body .tome #filters .chip{min-height:28px!important;height:28px!important;font-size:14px!important;padding:0 8px!important}
+ html body .tome #hot .hg{padding:9px 0 7px!important;margin-top:2px!important}
+ html body .tome #hot .hg.hhead{padding:0 0 1px!important;margin-top:0!important}
+ html body .tome #hot .hgl{padding-top:8px!important}
+ html body .tome #hot .hgl b{font-size:18px!important}
+ html body .tome .hside{font-size:14.5px!important}
+ html body .tome #res{margin:4px 0 6px!important;padding-bottom:8px!important;row-gap:4px!important}
+ html body .tome #res .rbox.wide{padding:8px 12px!important}
+ html body .tome #res h2{font-size:16px!important}
+ html body .tome #res .rbox.wide em.num{font-size:22px!important}
+ html body .tome #res .spacts{margin-top:10px!important;gap:16px 12px!important}
+ html body .tome #res .spgrp{padding:20px 10px 9px!important}
+}
+</style>
 <script>
 (function(){
 "use strict";
@@ -5232,7 +5274,7 @@ function renderHot(anim){var h="",i=0;GROUPS.forEach(function(G){var list=SPELLS
       h+='<button class="tile'+(freeOK(sp)?" free":"")+(sp.id===ui.cur?" sel":"")+(dim?" dim":"")+(canCast(sp)?"":" out")+'" data-tile="'+sp.id+'" style="--c:'+COL[sp.t]+';'+(anim?"animation-delay:"+(i*28)+"ms":"animation:none")+'"'+tipAttr(sp.name,sp.sum+(freeOK(sp)?"\n* Free cast ready: "+FREESRC[sp.free]+", once per long rest, no slot":""))+'>'+(freeOK(sp)?'<span class="freet" aria-label="Free cast ready">Free</span>':'')+ic(sp.time,"tm "+sp.time)+(sp.lvl>0?'<i class="lv">'+(sp.lvl===1?"I":"II")+'</i>':"")+'<span class="artw"><span class="aura"></span><span class="art3d" style="--sd:-'+(i*0.53%6).toFixed(2)+'s">'+artFor(sp,baseTier(sp),"big "+sp.an).replace('<svg ','<svg style="animation-delay:-'+(i*0.37%2).toFixed(2)+'s" ')+'</span></span>'+'<span class="tl">'+(sp.short||sp.name)+'</span></button>';i++;
     sides[OFF[sp.id]?"off":"def"]+=h});
     h+='<div class="hg"><div class="hgl">'+lab+'</div><div class="hgt def">'+(sides.def||'<span class="hnone">·</span>')+'</div><div class="hgt off">'+(sides.off||'<span class="hnone">·</span>')+'</div></div>'});
-  $("#hot").innerHTML='<div class="hg hhead"><div></div><div class="hside def">'+ic("shield")+'Defense and utility</div><div class="hside off">'+ic("sburst")+'Offense</div></div>'+h}
+  $("#hot").innerHTML='<div class="hg hhead"><div></div><div class="hside def">'+ic("shield")+'Defense and utility</div><div class="hside off">'+ic("swords")+'Offense</div></div>'+h}
 var OFF={spear:1,unarmed:1,sburst:1,firebolt:1,sflame:1,bhands:1,cbolt:1,gbolt:1,rebuke:1,sray:1};
 var TIME={A:"Action",BA:"Bonus action",R:"Reaction"};
 function opt(key,on,ok,inner,cost,tt,tip){return '<button class="opt'+(on?" on":"")+'" aria-pressed="'+!!on+'" data-mm="'+key+'"'+(ok?"":" disabled")+tipAttr(tt,tip)+'>'+inner+(cost?'<span class="cost">'+cost+'</span>':'')+'</button>'}

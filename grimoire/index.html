@@ -4241,6 +4241,70 @@ html body #tip p ul li.mrow.tot b{font-size:17px}html body #tip p ul li.mrow.tot
  html body:not([data-view="all"]) .tome #skl.skcols .rowb .profst{display:table;margin-top:2px;font-size:7.5px!important;padding:1px 5px 0}
 }
 </style>
+<style id="round27">
+/* ---------- header variants (review switcher) ---------- */
+#hudsw{position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:9000;display:flex;gap:4px;align-items:center;background:#1b0e0b;border:1.5px solid #c9993f;border-radius:20px;padding:3px 6px;font:700 11px system-ui;color:#e8c060;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+#hudsw button{all:unset;cursor:pointer;padding:3px 10px;border-radius:12px;color:#f1e2bf}
+#hudsw button.on{background:#c9993f;color:#1b0e0b}
+@media (max-width:1180px){#hudsw{display:none}}
+@media (min-width:1181px){
+/* shared compaction for A, B, C */
+html body[data-hud] .hud{min-height:0!important;height:auto!important;padding:16px 24px 18px!important;row-gap:0!important;align-items:center!important}
+html body[data-hud] .hud .facts.hudfacts{margin:8px 0 0!important;padding:6px 0 0!important;gap:2px 20px;flex-wrap:nowrap;justify-content:space-between;white-space:nowrap;overflow:hidden}
+html body[data-hud] .hud .facts.hudfacts span{font-size:12.5px!important}
+html body[data-hud] .hud .hudR{min-width:0}
+html body[data-hud] .hud #orb #tempTxt{left:auto!important;right:-8px!important;bottom:-8px!important;top:auto!important;transform:scale(.85)!important;transform-origin:100% 100%}
+html body[data-hud] .hud #orb .v span{font-size:10.5px!important;white-space:nowrap}
+html body[data-hud] .hud .idrow{display:contents!important}
+html body[data-hud] .hud h1{line-height:1!important;margin:0!important}
+html body[data-hud] .hud .sub{margin:0!important}
+html body[data-hud] .hud .hpctl{margin:0!important;gap:5px!important;flex-wrap:nowrap!important}
+html body[data-hud] .hud .hpctl .btn,html body[data-hud] .hud .hpctl input{min-height:30px!important;height:30px!important;font-size:11px!important;padding:0 9px!important}
+html body[data-hud] .hud .hpctl input{width:46px!important;font-size:15px!important}
+html body[data-hud] .hud .rests{gap:5px!important}
+html body[data-hud] .hud .rests .btn{min-height:30px!important;height:30px!important;font-size:11px!important;padding:0 9px!important}
+html body[data-hud] .hud #stats{margin:0!important}
+
+/* A: one slim bar */
+html body[data-hud="a"] .hud #orb{width:72px!important;height:72px!important;margin:0!important}
+html body[data-hud="a"] .hud #orb #hpCur{font-size:26px!important;line-height:1!important}
+html body[data-hud="a"] .hud #orb .v span{font-size:10px!important}
+html body[data-hud="a"] .hud .hudR{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"id stats rest" "id ctl ctl";align-items:center;gap:8px 22px!important;padding:0!important}
+html body[data-hud="a"] .hud .idrow>div:first-child{grid-area:id}
+html body[data-hud="a"] .hud h1{font-size:30px!important}
+html body[data-hud="a"] .hud .sub{font-size:12.5px!important;margin-top:5px!important;flex-direction:column;align-items:flex-start!important;gap:1px!important}
+html body[data-hud="a"] .hud .sub span::before{display:none!important}
+html body[data-hud="a"] .hud .rests{grid-area:rest;justify-self:end}
+html body[data-hud="a"] .hud #stats{grid-area:stats}
+html body[data-hud="a"] .hud .hpctl{grid-area:ctl}
+
+/* B: title plate with stat tiles */
+html body[data-hud="b"] .hud{grid-template-columns:auto minmax(0,1fr)!important;column-gap:26px!important}
+html body[data-hud="b"] .hud #orb{width:104px!important;height:104px!important;margin:0!important}
+html body[data-hud="b"] .hud .hudR{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"id stats" "ctl rest";align-items:center;gap:10px 24px!important;padding:0!important}
+html body[data-hud="b"] .hud .idrow>div:first-child{grid-area:id}
+html body[data-hud="b"] .hud h1{font-size:40px!important}
+html body[data-hud="b"] .hud .sub{font-size:14px!important;margin-top:6px!important}
+html body[data-hud="b"] .hud .rests{grid-area:rest;justify-self:end}
+html body[data-hud="b"] .hud .hpctl{grid-area:ctl}
+html body[data-hud="b"] .hud #stats{grid-area:stats;display:flex!important;gap:8px!important}
+html body[data-hud="b"] .hud #stats .stat{flex-direction:column-reverse!important;align-items:center!important;justify-content:center!important;gap:1px!important;width:64px;height:58px;padding:0!important;margin:0!important;border:0!important;border-radius:4px;background:radial-gradient(120% 90% at 50% 0%,#4a2218,#1b0e0b 65%,#0e0706)!important;box-shadow:inset 0 0 0 1.5px #140a05,inset 0 0 0 3px #b98d3c,inset 0 0 0 4px #140a05!important}
+html body[data-hud="b"] .hud #stats .stat::before,html body[data-hud="b"] .hud #stats .stat::after{display:none!important}
+html body[data-hud="b"] .hud #stats .stat b{font-size:22px!important;line-height:1!important}
+html body[data-hud="b"] .hud #stats .stat i,html body[data-hud="b"] .hud #stats .stat span,html body[data-hud="b"] .hud #stats .stat em{font-size:10px!important;text-transform:uppercase;letter-spacing:.08em;font-style:normal!important}
+
+/* C: two tight rows */
+html body[data-hud="c"] .hud #orb{width:88px!important;height:88px!important;margin:0!important}
+html body[data-hud="c"] .hud #orb #hpCur{font-size:30px!important;line-height:1!important}
+html body[data-hud="c"] .hud .hudR{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"id id rest" "stats ctl ctl";align-items:center;gap:10px 26px!important;padding:0!important}
+html body[data-hud="c"] .hud .idrow>div:first-child{grid-area:id;display:flex!important;align-items:baseline;gap:16px;flex-wrap:wrap}
+html body[data-hud="c"] .hud h1{font-size:34px!important}
+html body[data-hud="c"] .hud .sub{font-size:14px!important}
+html body[data-hud="c"] .hud .rests{grid-area:rest;justify-self:end}
+html body[data-hud="c"] .hud #stats{grid-area:stats}
+html body[data-hud="c"] .hud .hpctl{grid-area:ctl;justify-self:end}
+}
+</style>
 <script>
 (function(){
 "use strict";
@@ -5550,9 +5614,10 @@ document.addEventListener("mousedown",function(e){if(!ui.cur)return;if(e.target.
 /* ---------- game menu ---------- */
 var VIEWS=[["checks","Abilities",function(){return ic("cha")}],["combat","Battle",function(){return ic("swords")}],["inv","Inventory",function(){return bagIcon()}],["traits","Traits",function(){return ic("book")}],["all","Show all",function(){return '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'}]];
 function vIdx(v){for(var i=0;i<VIEWS.length;i++)if(VIEWS[i][0]===v)return i;return 0}
+function hudSwitch(){if(document.getElementById("hudsw"))return;var cur="";try{cur=localStorage.getItem("tlecatl-hudv")||""}catch(e){}function ap(v){if(v)document.body.dataset.hud=v;else delete document.body.dataset.hud;try{localStorage.setItem("tlecatl-hudv",v)}catch(e){}[].forEach.call(sw.querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.hv===v)})}var sw=document.createElement("div");sw.id="hudsw";sw.innerHTML='Header <button data-hv="">Current</button><button data-hv="a">A</button><button data-hv="b">B</button><button data-hv="c">C</button>';sw.addEventListener("click",function(e){var b=e.target.closest("button");if(b){e.stopPropagation();ap(b.dataset.hv)}});document.body.appendChild(sw);ap(cur)}
 function tomeWrap(){var m=$("#gmenu");if(!m||m.closest(".tome"))return;var col=m.parentElement,t=document.createElement("div");t.className="tome";var pg=document.createElement("div");pg.className="tomepages";var n=m.nextSibling,mv=[];while(n){mv.push(n);n=n.nextSibling}col.insertBefore(t,m);t.appendChild(m);t.appendChild(pg);mv.forEach(function(x){pg.appendChild(x)})}
 function placeSide(){var pg=$(".tomepages"),side=$(".col.side");if(!pg||!side)return;side.classList.add("tomeside");var all=ui.view==="all",host=all?side:pg;Array.prototype.forEach.call(document.querySelectorAll('section.pan[data-v="checks all"],section.pan[data-v="traits all"]'),function(x){if(x.parentElement!==host)host.appendChild(x)});try{renderSkills()}catch(e){}}
-function renderMenu(){tomeWrap();placeSide();var m=$("#gmenu");m.innerHTML='<div class="bmk">'+VIEWS.map(function(V,i){var BK={checks:"abil",combat:"combat",inv:"inv",traits:"traits",all:"all"}[V[0]],bu=ART3.iurl("ban_"+BK),bm=ART3.iurl("em_"+BK),TC={abil:"#66272a",combat:"#374166",inv:"#2e4e33",traits:"#6b4e1c",all:"#553762"}[BK],TX={abil:"#1e090a",combat:"#0c1124",inv:"#09170d",traits:"#1f1606",all:"#150b1c"}[BK];return '<button class="gm bm'+(ui.view===V[0]?" on":"")+'" style="--i:'+i+';--bc:'+TC+';--bx:'+TX+'" data-view="'+V[0]+'" aria-label="'+V[1]+'"><img class="bmside" alt="" src="'+bm[0]+'"><img class="bmtop" alt="" src="'+bu[0]+'"><span class="rbl">'+V[1]+'</span></button>'}).join("")+'</div>'}
+function renderMenu(){tomeWrap();hudSwitch();placeSide();var m=$("#gmenu");m.innerHTML='<div class="bmk">'+VIEWS.map(function(V,i){var BK={checks:"abil",combat:"combat",inv:"inv",traits:"traits",all:"all"}[V[0]],bu=ART3.iurl("ban_"+BK),bm=ART3.iurl("em_"+BK),TC={abil:"#66272a",combat:"#374166",inv:"#2e4e33",traits:"#6b4e1c",all:"#553762"}[BK],TX={abil:"#1e090a",combat:"#0c1124",inv:"#09170d",traits:"#1f1606",all:"#150b1c"}[BK];return '<button class="gm bm'+(ui.view===V[0]?" on":"")+'" style="--i:'+i+';--bc:'+TC+';--bx:'+TX+'" data-view="'+V[0]+'" aria-label="'+V[1]+'"><img class="bmside" alt="" src="'+bm[0]+'"><img class="bmtop" alt="" src="'+bu[0]+'"><span class="rbl">'+V[1]+'</span></button>'}).join("")+'</div>'}
 function placeInk(){var on=document.querySelector(".gm.on"),k=$("#gmink");if(on&&k){k.style.left=on.offsetLeft+"px";k.style.width=on.offsetWidth+"px"}}
 function setView(v,first){var pi=vIdx(ui.view),ni=vIdx(v);ui.view=v;document.body.dataset.view=v;placeSide();try{localStorage.setItem("tlecatl-view",v)}catch(e){}
   document.documentElement.style.setProperty("--dir",ni>=pi?1:-1);

@@ -4142,6 +4142,32 @@ html body .facts i[data-tip]:hover,html body .facts b[data-tip]:hover{background
 html body,html body #tip,html body #tip *{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"dlig" 0,"clig" 0!important}
 html body #tip>b{font-family:"Cinzel","Trajan Pro",Georgia,serif!important;letter-spacing:.3px}
 </style>
+<style id="round24">
+/* senses live in the header */
+html body .hud .facts.hudfacts{grid-column:1/-1;width:100%;display:flex!important;flex-wrap:wrap;gap:3px 22px;margin:8px 0 0!important;padding:8px 0 0!important;border-top:1px solid rgba(232,192,96,.22);background:none!important;font-size:13.5px;color:#e7d6b0;position:relative;z-index:2}
+html body .hud .facts.hudfacts::before{display:none!important;content:none!important}
+html body .hud .facts.hudfacts span{font-size:13.5px!important;color:#e7d6b0!important;font-style:italic}
+html body .hud .facts.hudfacts b{color:#e8c060!important;font-style:normal}
+html body .hud .facts.hudfacts i[data-tip]{border-bottom-color:rgba(232,192,96,.55)}
+html body .hud .facts.hudfacts [data-tip]:hover{background:rgba(232,192,96,.16)!important}
+/* six columns: ability, save, then the skills that ability drives */
+@media (min-width:1181px){
+ html body:not([data-view="all"]) .tome #abil{background:none!important;padding-bottom:6px!important}
+ html body:not([data-view="all"]) .tome #skl.skcols{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-flow:row!important;gap:0 10px!important;padding-top:12px!important;align-items:start}
+ html body:not([data-view="all"]) .tome #skl.skcols .skcol{display:flex;flex-direction:column;gap:3px;min-width:0;padding-top:2px;border-top:2px solid color-mix(in srgb,var(--c) 55%,#3a2010)}
+ html body:not([data-view="all"]) .tome #skl.skcols .rowb{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;gap:5px!important;padding:4px 2px!important;font-size:12.8px!important;width:100%;text-align:left}
+ html body:not([data-view="all"]) .tome #skl.skcols .rowb::before{display:none!important}
+ html body:not([data-view="all"]) .tome #skl.skcols .rowb .skico{width:23px!important;height:23px!important}
+ html body:not([data-view="all"]) .tome #skl.skcols .rowb .skico svg{width:16px!important;height:16px!important}
+ html body:not([data-view="all"]) .tome #skl.skcols .rowb>span:not(.skico){white-space:normal!important;display:block!important;line-height:1.1;overflow-wrap:normal;letter-spacing:-.2px}
+ html body:not([data-view="all"]) .tome #skl.skcols .rowb .skab2{display:none!important}
+ html body:not([data-view="all"]) .tome #skl.skcols .rowb.p>span:not(.skico){font-weight:700;text-decoration:underline;text-decoration-color:#c9993f;text-decoration-thickness:2px;text-underline-offset:3px}
+ html body:not([data-view="all"]) .tome #skl.skcols .rowb b{font-size:14px!important}
+ html body:not([data-view="all"]) .tome #skl.skcols .sknone{font:italic 13px var(--body);color:rgba(60,36,16,.55);padding:8px 4px}
+ html body:not([data-view="all"]) .tome #skl.skcols .skinfo{grid-column:1/-1!important;margin:10px 0 6px!important}
+}
+@media (min-width:1181px) and (max-width:1399px){html body:not([data-view="all"]) .tome #skl.skcols{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:0 7px!important}html body:not([data-view="all"]) .tome #skl.skcols .rowb{font-size:12px!important;gap:4px!important}html body:not([data-view="all"]) .tome #skl.skcols .rowb .skico{width:22px!important;height:22px!important}}
+</style>
 <script>
 (function(){
 "use strict";
@@ -4734,12 +4760,13 @@ function iuRun(key,i){var it=S.inv[i],D=ITEMDEF[it.k],k=key.split(":"),ty=k[0],a
     show({icon:"item:"+it.k,title:X[1],total:X[2],brk:X[3],col:a.indexOf("oil")===0||a==="light"?"#ffb347":"#ffc24a"});
     FX.burst(document.querySelector('.it[data-it="'+i+'"]'),a.indexOf("oil")===0?"#ffcf6b":"#c9d3dc",14,3);if(X[4])renderInv();return}}
 
-function renderSkills(){var el=$("#skl");if(!el)return;var h="",sel=ui.skSel,cols=Math.max(1,(getComputedStyle(el).gridTemplateColumns||"x").split(" ").length),si=-1,card="";var n=SKILLS.length,rows=Math.ceil(n/cols),ORD=[];for(var r0=0;r0<rows;r0++)for(var c0=0;c0<cols;c0++){var ix=c0*rows+r0;if(ix<n)ORD.push(SKILLS[ix])}ORD.forEach(function(s,i){if(s[0]===sel)si=i});var at=si<0?-1:Math.min(ORD.length-1,si-si%cols+cols-1);
-  ORD.forEach(function(s,i){var a=ABC[s[1]],on=sel===s[0];h+='<button class="rowb'+(s[3]?" p":"")+(on?" on":"")+'" data-sk="'+s[0]+'" aria-expanded="'+on+'" style="--c:'+a[6]+'"'+tipAttr(s[0]+" "+sign(s[2]),SKDESC[s[0]]+" "+a[1]+" "+sign(s[2]-(s[3]?PB:0))+(s[3]?", proficiency +"+PB+".":", no proficiency."))+'>'+skIco(s[0],s[1])+'<span>'+s[0]+'<i class="skab2">'+s[1]+'</i></span><b>'+sign(s[2])+'</b></button>';
+function renderSkills(){var el=$("#skl");if(!el)return;var colMode=!!(window.matchMedia&&window.matchMedia("(min-width:1181px)").matches&&ui.view!=="all"&&el.closest(".tomepages"));el.classList.toggle("skcols",colMode);var h="",R=[],sel=ui.skSel,cols=Math.max(1,(getComputedStyle(el).gridTemplateColumns||"x").split(" ").length),si=-1,card="";var n=SKILLS.length,rows=Math.ceil(n/cols),ORD=[];for(var r0=0;r0<rows;r0++)for(var c0=0;c0<cols;c0++){var ix=c0*rows+r0;if(ix<n)ORD.push(SKILLS[ix])}if(colMode){ORD=[];AB.forEach(function(a){SKILLS.forEach(function(k){if(k[1]===a[0])ORD.push(k)})})}ORD.forEach(function(s,i){if(s[0]===sel)si=i});var at=si<0?-1:Math.min(ORD.length-1,si-si%cols+cols-1);
+  ORD.forEach(function(s,i){var a=ABC[s[1]],on=sel===s[0];R[i]='<button class="rowb'+(s[3]?" p":"")+(on?" on":"")+'" data-sk="'+s[0]+'" aria-expanded="'+on+'" style="--c:'+a[6]+'"'+tipAttr(s[0]+" "+sign(s[2]),SKDESC[s[0]]+" "+a[1]+" "+sign(s[2]-(s[3]?PB:0))+(s[3]?", proficiency +"+PB+".":", no proficiency."))+'>'+skIco(s[0],s[1])+'<span>'+s[0]+'<i class="skab2">'+s[1]+'</i></span><b>'+sign(s[2])+'</b></button>';
     if(on){var mod=s[2]-(s[3]?PB:0);card='<div class="skinfo" style="--c:'+a[6]+'"><div class="skh">'+skIco(s[0],s[1],"big")+'<b>'+s[0]+'</b><span class="skab">'+a[1]+'</span>'+(s[3]?'<span class="skp">Proficient</span>':'')+'</div><p>'+SKDESC[s[0]]+'</p>'+
       '<div class="skmath"><span>'+a[1]+' '+sign(mod)+'</span>'+(s[3]?'<span class="pb">+ proficiency '+sign(PB)+'</span>':'<span class="np">no proficiency</span>')+'<span class="eq">= <b>'+sign(s[2])+'</b></span></div>'+
       '<div class="acts"><button class="btn hot" data-roll="'+s[0]+'|'+s[2]+'|'+a[6]+'|'+a[7]+'">'+ic("die")+'Roll '+s[0]+' '+sign(s[2])+'</button><button class="btn ghost" data-sk="'+s[0]+'">Close</button></div></div>'}
-    if(i===at)h+=card});
+    if(!colMode){h+=R[i];if(i===at)h+=card}});
+  if(colMode){h=AB.map(function(a){var c="";ORD.forEach(function(k,i){if(k[1]===a[0])c+=R[i]});return '<div class="skcol" style="--c:'+a[6]+'">'+(c||'<span class="sknone">No skills</span>')+'</div>'}).join("")+card}
   el.innerHTML=h}
 ["#floatres","#dockres"].forEach(function(q){var fl=$(q);if(!fl)return;
   fl.addEventListener("mouseenter",function(){if(!RT.on||fl.classList.contains("paused")||!fl.contains($("#result")))return;clearTimeout(RT.t);RT.left-=Date.now()-RT.start;fl.classList.add("paused")});
@@ -5425,7 +5452,7 @@ function renderDetail(swap){if(!ui.cur||!byId(ui.cur)){$("#detail").innerHTML=""
 function renderStatic(){
   $("#filters").innerHTML='<button class="chip on" data-f="all">All</button><button class="chip" data-f="A">'+ic("A","A")+'Action</button><button class="chip" data-f="BA">'+ic("BA","BA")+'Bonus</button><button class="chip" data-f="R">'+ic("R","R")+'Reaction</button>';
   $("#abil").innerHTML=AB.map(function(a){return '<div class="ab ab2" style="--c:'+a[6]+'"><button class="chk ab2main" data-roll="'+a[1]+' check|'+a[3]+'|'+a[6]+'|'+a[7]+'"'+tipAttr(a[1]+" "+a[2]+" ("+sign(a[3])+")",ABDESC[a[0]])+'><span class="ab2top">'+abIco(a[0])+'<span class="ab2name">'+a[1]+'</span></span><span class="ab2mod">'+sign(a[3])+'</span><span class="ab2score"><i>Score</i><span>'+a[2]+'</span></span></button><button class="sv ab2save'+(a[5]?" p":"")+'" data-roll="'+a[1]+' save|'+a[4]+'|'+a[6]+'|shield"'+tipAttr(a[1]+" save "+sign(a[4]),SVDESC[a[0]]+" "+a[1]+" "+sign(a[4]-(a[5]?PB:0))+(a[5]?", proficiency +"+PB+".":", no proficiency."))+'><i class="ab2gem" aria-hidden="true"></i><span>Save'+(a[5]?' <em>proficient</em>':'')+'</span><b>'+sign(a[4])+'</b></button></div>'}).join("");
-  renderSkills();var fx=document.querySelector(".facts");if(fx)fx.innerHTML=factsHTML();
+  renderSkills();var fx=document.querySelector(".facts");if(fx){fx.innerHTML=factsHTML();var hud=document.querySelector("section.hud");if(hud&&fx.parentElement!==hud){fx.classList.add("hudfacts");hud.appendChild(fx)}}window.addEventListener("resize",function(){clearTimeout(window.__skT);window.__skT=setTimeout(function(){try{renderSkills()}catch(e){}},200)});
   $("#feats").innerHTML=FEATS.map(function(f){return '<div class="frow" style="--c:'+COL[f.t]+'"><span class="fic">'+ic(f.i,f.an)+'</span><span class="fn"><b>'+f.n+'</b><small>'+f.src+'</small></span><div class="fd">'+fmtTip(f.d)+'</div></div>'}).join("");
   $("#tray").innerHTML=[4,6,8,10,12,20,100].map(function(n){return '<button class="die" data-die="'+n+'" aria-label="Roll d'+n+'">'+dieIco(n)+'<span>'+n+'</span></button>'}).join("")+'<button class="tmore" id="tmore" aria-label="More dice options" aria-expanded="false" aria-controls="traysp"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg><span class="tmode" id="tmode"></span></button><div class="sp" id="traysp"><div class="seg" id="mode"'+tipAttr("Advantage","Applies to every d20 roll until you switch back. Advantage rolls two and keeps the higher, disadvantage keeps the lower.")+'><button data-m="n" class="on">Normal</button><button data-m="a">Adv</button><button data-m="d">Dis</button></div><button class="btn ghost" id="d3Btn"'+tipAttr("3D dice","Turn the tumbling dice on or off. Off shows results instantly.")+'>3D dice '+(ui.d3?"on":"off")+'</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="logBtn">Log</button><div class="seg zoomc"'+tipAttr("Size","Make everything bigger or smaller. Keyboard: + and −")+'><button id="zDn" aria-label="Smaller">A−</button><button id="zV" aria-label="Reset size">100%</button><button id="zUp" aria-label="Bigger">A+</button></div></div>'}
 

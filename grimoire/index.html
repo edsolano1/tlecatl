@@ -4058,6 +4058,11 @@ html body .hside.off svg{color:var(--rubric)!important}
  html body .tome #res .spacts{margin-top:10px!important;gap:16px 12px!important}
  html body .tome #res .spgrp{padding:20px 10px 9px!important}
 }
+/* the book takes the room: narrower roll log, wider pages, so a spell row fits on one line */
+@media (min-width:1181px){
+ html body:not([data-view="all"]) .layout{grid-template-columns:minmax(0,1fr) minmax(280px,330px)!important;column-gap:24px!important}
+ html body .tome #hot .hg{grid-template-columns:132px minmax(0,1.32fr) minmax(0,1fr)!important}
+}
 </style>
 <script>
 (function(){

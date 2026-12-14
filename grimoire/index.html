@@ -3750,11 +3750,29 @@ html body .sx-bn .sxc{animation:bnCoin 4s cubic-bezier(.3,0,.3,1) infinite}
 html body .sx-bn .sxf{animation:mkFlash 4s ease-out infinite}
 @keyframes bnGem{0%{opacity:0;transform:scale(.6)}8%,30%{opacity:1;transform:scale(1)}36%,40%{transform:scale(1.15) rotate(8deg)}46%,100%{opacity:0;transform:scale(.3)}}
 @keyframes bnCoin{0%,44%{opacity:0;transform:translateX(0) scale(.3)}56%{opacity:1;transform:translateX(calc(var(--k)*24px)) scale(1.15)}62%,90%{opacity:1;transform:translateX(calc(var(--k)*24px)) scale(1)}98%,100%{opacity:0;transform:translateX(calc(var(--k)*24px))}}
-html body #res .btn.spa[disabled] .sx *{animation-play-state:paused}
-html body #res .btn.spa[disabled] .sx-mk .sxc,html body #res .btn.spa[disabled] .sx-bn .sxg{animation:none;opacity:1}
-html body #res .btn.spa[disabled] .sx-mk .sxc{transform:translateX(calc(var(--k)*24px))}
-html body #res .btn.spa[disabled] .sx-mk .sxg,html body #res .btn.spa[disabled] .sx-bn .sxc,html body #res .btn.spa[disabled] .sxf{animation:none;opacity:0}
 @media (prefers-reduced-motion:reduce){html body .sx *{animation:none!important}html body .sx-emp .n1,html body .sx-tr .sxfrost,html body .sx-tr .sxfl,html body .sx .sxf,html body .sx-mk .sxc,html body .sx-bn .sxc{opacity:0}}
+html body #res .btn.spa[disabled]{opacity:.62!important}
+html body .sx-mk i,html body .sx-bn i{display:grid!important;place-items:center!important}
+html body .sx .sxg{width:28px!important;height:28px!important;margin:-14px 0 0 -14px!important}
+html body .sx .sxg svg{width:28px!important;height:28px!important;margin:0!important;display:block!important}
+html body .sx .sxc svg{display:block!important;margin:0!important}
+/* Transmute cycles through every element */
+html body .sx-tr .sxe{transform-box:view-box;transform-origin:43px 20px;opacity:0;animation:sxEl 6.6s linear infinite}
+html body .sx-tr .sxe path,html body .sx-tr .sxe circle{fill:var(--f);stroke:var(--s);stroke-width:.8;stroke-linejoin:round}
+html body .sx-tr .sxe .c{fill:#fff;fill-opacity:.75;stroke:none}
+html body .sx-tr .sxe .s{fill:none;stroke:var(--f);stroke-width:1.5;stroke-linecap:round}
+html body .sx-tr .sxe .k{fill:#1a0a24;stroke:#1a0a24;stroke-width:1.2;stroke-linecap:round}
+html body .sx-tr .sxe .o{fill:#fff}
+html body .sx-tr .sxe .w{stroke-width:1.8}
+@keyframes sxEl{0%{opacity:0;transform:scale(.4) rotate(-25deg)}2.5%{opacity:1;transform:scale(1.15)}4.5%{transform:scale(1) translateX(.8px)}6%{transform:scale(1) translateX(-.8px)}7.5%,13.5%{opacity:1;transform:scale(1)}16.6%,100%{opacity:0;transform:scale(.5) rotate(25deg)}}
+html body .sx-tr .sxfl{animation:sxFl2 1.1s linear infinite!important}
+@keyframes sxFl2{0%{opacity:.9;transform:scale(.9)}18%,100%{opacity:0;transform:scale(1.4)}}
+/* Chaos Bolt: element color changes on every strike (per part, so nothing overrides it) */
+html body .ly-cbolt .p-orb{animation:cbStep 19.2s steps(8) infinite!important}
+html body .ly-cbolt .p-bolts{animation:cbA 2.4s linear infinite,cbStep 19.2s steps(8) infinite!important}
+html body .ly-cbolt .p-chain{animation:cbB 2.4s linear infinite,cbStep 19.2s steps(8) infinite!important}
+html body .ly-cbolt .p-hit1{animation:cbH1 2.4s ease-out infinite,cbStep 19.2s steps(8) infinite!important}
+html body .ly-cbolt .p-hit2{animation:cbH2 2.4s ease-out infinite,cbStep 19.2s steps(8) infinite!important}
 </style>
 <script>
 (function(){
@@ -4582,7 +4600,7 @@ function spScene(act){
   if(act==="emp"){var v=["5","1","4","2","6","3"],hi={1:"6",3:"5"},h='<svg class="sx sx-emp" viewBox="0 0 86 40" aria-hidden="true">';
     for(var k=0;k<6;k++){var lo=hi[k]!=null;h+='<g class="sxd'+(lo?" lo":"")+'" style="--k:'+k+';transform-origin:'+(7+k*14.4)+'px 22px"><rect x="'+(1+k*14.4)+'" y="16" width="12" height="12" rx="2.6"/>'+(lo?'<text class="n0" x="'+(7+k*14.4)+'" y="25.6">'+v[k]+'</text><text class="n1" x="'+(7+k*14.4)+'" y="25.6">'+hi[k]+'</text>':'<text x="'+(7+k*14.4)+'" y="25.6">'+v[k]+'</text>')+'</g>'}
     return h+'</svg>'}
-  if(act==="trans")return '<svg class="sx sx-tr" viewBox="0 0 86 40" aria-hidden="true"><circle class="sxfl" cx="43" cy="20" r="14"/><g class="sxbolt"><path d="M50 2 31 22h10l-7 16 22-22H45z"/><path class="c" d="M47 7 36 20h8l-4 9 11-11h-8z"/></g><g class="sxfrost"><path d="M43 1 50 20 43 39 36 20Z"/><path class="c" d="M43 7 46.4 20 43 33 39.6 20Z"/><path class="s" d="M26 12l6 4M60 12l-6 4M26 28l6-4M60 28l-6-4M24 20h7M62 20h-7"/></g></svg>';
+  if(act==="trans")return '<svg class="sx sx-tr" viewBox="0 0 86 40" aria-hidden="true"><circle class="sxfl" cx="43" cy="20" r="14"/><g class="sxe" style="--f:#f2b21a;--s:#7a4a08;animation-delay:-6.60s"><path d="M50 2 31 22h10l-7 16 22-22H45z"/><path class="c" d="M47 8 37 20h8l-4 9 10-11h-7z"/><path class="s" d="M26 8l4 5M60 30l-4-4M24 26l5-2"/></g><g class="sxe" style="--f:#f0641a;--s:#7a1c04;animation-delay:-5.50s"><path d="M43 2C50 10 56 16 54 26C53 33 48 38 43 38S33 33 32 26C31 20 35 18 36 12C39 15 40 17 41 17C42 12 42 7 43 2Z"/><path class="c" d="M43 16C47 21 49 24 48 29C47 33 45 35 43 35S39 33 38 29C38 25 41 22 43 16Z"/></g><g class="sxe" style="--f:#58b8f0;--s:#1a4a7a;animation-delay:-4.40s"><path d="M20 20 62 13 66 20 62 27Z"/><path class="c" d="M28 20 60 16.5 63 20 60 23.5Z"/><path d="M30 24 33 35 37 23ZM41 25 43.5 38 47 24ZM52 26 54 34 57 26Z"/><path class="s" d="M18 12l4 3M16 20h5M18 28l4-3"/></g><g class="sxe" style="--f:#8ad02a;--s:#2e5a08;animation-delay:-3.30s"><path d="M43 3C50 14 55 20 55 27C55 33.6 49.6 38 43 38S31 33.6 31 27C31 20 36 14 43 3Z"/><path class="c" d="M38 27C38 31 40.4 33.6 44 34"/><circle cx="27" cy="12" r="2.6"/><circle cx="60" cy="18" r="2"/></g><g class="sxe" style="--f:#9a5ad0;--s:#3a1460;animation-delay:-2.20s"><path d="M43 4C34 4 28 10 28 18C28 23 30 26 33 28V34H53V28C56 26 58 23 58 18C58 10 52 4 43 4Z"/><path class="k" d="M36 16a3.4 3.4 0 1 0 .1 0ZM50 16a3.4 3.4 0 1 0 .1 0ZM43 22l2 4h-4ZM38 30v4M43 30v4M48 30v4"/></g><g class="sxe" style="--f:#c8d8f0;--s:#3a4a6a;animation-delay:-1.10s"><circle class="o" cx="43" cy="20" r="5"/><path class="s w" d="M32 9A16 16 0 0 0 32 31M54 9A16 16 0 0 1 54 31M25 5A24 24 0 0 0 25 35M61 5A24 24 0 0 1 61 35"/></g></svg>';
   var n=act==="mk1"?2:act==="mk2"?3:act==="burn1"?1:2,gem=act.slice(-1)==="1"?"l1":"l2";
   return '<span class="sx sx-'+(act.indexOf("mk")===0?"mk":"bn")+'" aria-hidden="true">'+spCoins(n)+'<i class="sxf"></i><i class="sxg">'+rico(gem)+'</i></span>'}
 function spAct(act,icn,name,sub,cost,dis,ba){return '<button class="btn spa'+(act.indexOf("burn")===0?" ghost":"")+'" data-act="'+act+'"'+(dis?" disabled":"")+tp(act)+'>'+(ba?'<svg class="ic tm BA" viewBox="0 0 24 24"><path d="M12 3l10 17H2z" fill="currentColor"/></svg>':'')+'<span class="spq">'+spScene(act)+'</span><span class="spt"><b>'+name+'</b><small>'+sub+'</small></span>'+(cost?'<span class="spc"><b class="num">'+cost+'</b>'+rico("sp")+'</span>':'')+'</button>'}
@@ -4914,7 +4932,7 @@ sp:["Sorcery Points {sp}","Three per long rest. Spending one on your turn wakes 
 inn:["Innate Sorcery {inn}","Ten rounds of +1 spell save DC and advantage on Sorcerer spell attacks."],
 hd:["Hit Dice {hd}","Each heals 1d6 + 2 on a short rest."],
 insp:["Heroic Inspiration","Reroll any one die."],
-emp:["Empower {sp}","Empowered Spell. No action. Right after you roll damage for a spell, spend 1 point to reroll your 4 lowest damage dice (up to your Charisma modifier). You must keep the new rolls. The sheet offers it after each damage roll."],
+emp:["Empower {sp}","Empowered Spell. No action. Right after you roll damage for a spell, spend 1 point to reroll up to 4 of the damage dice (your Charisma modifier). You choose which dice, and you must keep the new rolls. The sheet rerolls your lowest dice for you."],
 trans:["Transmute {sp}","Transmuted Spell. No action. When you cast a spell that deals acid, cold, fire, lightning, poison or thunder damage, spend 1 point to change it to another type from that list."],
 mk1:["Create level 1 slot","Font of Magic. Costs your bonus action. 2 {sp} become 1 {l1}. The slot vanishes when you finish a long rest."],
 mk2:["Create level 2 slot","Font of Magic. Costs your bonus action. 3 {sp} become 1 {l2}. The slot vanishes when you finish a long rest."],
@@ -4942,7 +4960,7 @@ function render(){
   h+='<div class="rbox'+(S.innateOn?" on":"")+'">'+rhead("inn","inn","Innate",S.innate+" / 2")+'<div class="rbody">'+pips("innate","inn",2,2-S.innate)+'<div class="mini">'+(S.innateOn?'<button class="btn" data-act="innOff">End <b class="num">'+S.innRounds+'</b></button>':'<button class="btn hot" data-act="innOn"'+(S.innate<1?" disabled":"")+'>Activate</button>')+'</div></div></div>';
   h+='<div class="rbox">'+rhead("hd","hd","Hit dice",S.hd+" / 3")+'<div class="rbody">'+pips("hd","hd",3,3-S.hd)+'<div class="mini"><button class="btn icon'+(S.insp?" hot":"")+'" data-act="insp" aria-label="Heroic Inspiration"'+tp("insp")+'>'+ic("star5")+(S.insp?"Insp":"")+'</button></div></div></div>';
   h='<div class="rbox wide">'+rhead("sp","sp","Sorcery points",S.sp+" / "+MAXSP)+pips("sp","sp",MAXSP,MAXSP-S.sp)+'<div class="spacts"><div class="spgrp"><span class="spgl">Metamagic</span>'+
-    spAct("emp",null,"Empower","Reroll your 4 lowest damage dice",1,S.sp<1,0)+spAct("trans",null,"Transmute","Change the damage type",1,S.sp<1,0)+
+    spAct("emp",null,"Empower","Reroll up to 4 damage dice",1,S.sp<1,0)+spAct("trans",null,"Transmute","Change the damage type",1,S.sp<1,0)+
     '</div><div class="spgrp"><span class="spgl">Font of Magic</span>'+
     spAct("mk1",null,"Create level 1 slot","2 points become a slot",2,S.sp<2,1)+
     spAct("mk2",null,"Create level 2 slot","3 points become a slot",3,S.sp<3,1)+

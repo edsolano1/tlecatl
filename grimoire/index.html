@@ -4400,8 +4400,6 @@ html body #hud2#hud2 .facts.hudfacts [data-tip]:hover{background:rgba(232,192,96
 html body #dock.empty .dkempty{display:none!important}
 /* bigger skills on the Abilities page */
 @media (min-width:1181px){
-}
-@media (min-width:1400px){
 html body:not([data-view="all"]) .tome #skl.skcols .skcol{gap:7px!important;padding-top:8px!important}
 html body:not([data-view="all"]) .tome .pan[data-v="checks all"]{--lab:0px}
 html body:not([data-view="all"]) .tome #abil,html body:not([data-view="all"]) .tome #skl.skcols{padding-left:0!important}
@@ -4416,13 +4414,28 @@ html body:not([data-view="all"]) .tome #skl.skcols .rowb>span:not(.skico){line-h
 html body:not([data-view="all"]) .tome #skl.skcols .rowb b{font-size:clamp(16px,1.2vw,19px)!important}
 html body:not([data-view="all"]) .tome #skl.skcols .sknone{font-size:15px!important;padding:14px 4px!important}
 }
-@media (min-width:1400px) and (max-width:1519px){
-html body:not([data-view="all"]) .tome #skl.skcols .rowb{font-size:13.6px!important;gap:5px!important;letter-spacing:-.2px}
-html body:not([data-view="all"]) .tome #skl.skcols .rowb .skico{width:29px!important;height:29px!important}
-html body:not([data-view="all"]) .tome #skl.skcols .rowb .skico svg{width:20px!important;height:20px!important}
-html body:not([data-view="all"]) .tome #skl.skcols .rowb>span:not(.skico){letter-spacing:-.5px!important}
-html body:not([data-view="all"]) .tome #skl.skcols .rowb b{font-size:15.5px!important}
+@media (min-width:1400px){
+html body:not([data-view="all"]) .tome #skl.skcols .rowb{font-size:17.5px!important;gap:10px!important;padding:8px 4px!important;min-height:58px}
+html body:not([data-view="all"]) .tome #skl.skcols .rowb .skico{width:44px!important;height:44px!important}
+html body:not([data-view="all"]) .tome #skl.skcols .rowb .skico svg{width:30px!important;height:30px!important}
+html body:not([data-view="all"]) .tome #skl.skcols .rowb b{font-size:22px!important}
 }
+</style>
+<style id="round29">
+/* no side column: the tome takes the full width, the detail card floats beside what you picked */
+@media (min-width:1181px){
+html body:not([data-view="all"]) .layout{grid-template-columns:minmax(0,1fr)!important;max-width:1560px!important}
+html body #dock{position:absolute!important;grid-column:auto!important;grid-row:auto!important;left:0;top:0;width:340px!important;max-height:none!important;z-index:45;gap:0!important;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+html body #dock.empty{display:none!important}
+html body #dock #dockres{display:none!important}
+}
+/* roll result: an overlay at the bottom that times out */
+html body #floatres{z-index:70}
+@media (min-width:1181px){html body #floatres:not(.dec) #result{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;margin:0 auto!important;width:100%!important;box-sizing:border-box;padding:16px 46px 18px 20px!important;border-radius:6px!important;border:1px solid #6b4a1f!important;background:radial-gradient(ellipse at 50% 0%,rgba(255,244,214,.55),transparent 60%),linear-gradient(180deg,#ead9b0,#d9c08e)!important;box-shadow:0 0 0 1px #2a180b,0 0 0 3px #b98d3c,0 0 0 4px #2a180b,0 18px 34px rgba(0,0,0,.65)!important;-webkit-mask:none!important;mask:none!important;animation:resUp .28s ease-out}
+@keyframes resUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+html body #floatres:not(.dec) #result.idle{display:none!important}}
+/* adventure log: a half-height drawer that scrolls */
+html body .logd{top:auto!important;bottom:calc(var(--trayh,56px) + 8px)!important;height:min(48vh,520px)!important;border-radius:10px 0 0 10px}
 </style>
 <script>
 (function(){
@@ -5473,7 +5486,7 @@ function dockOn(){return WIDE.matches}
 function phoneOn(){return PHONE.matches}
 function idle(){rollTok++;document.body.classList.remove("decide");var el=$("#result");el.className="result idle";var h=el.parentNode;if(h&&h.classList)h.classList.remove("timing","paused","hold");if(typeof RT!=="undefined"){RT.on=false;clearTimeout(RT.t)}dockState()}
 /* where the roll result lives: the right dock on wide screens, the floating card otherwise. A blocking Empower decision always floats above the dimmed page. */
-function placeResult(dec){var el=$("#result"),fl=$("#floatres"),dr=$("#dockres");if(!el||!fl)return;if(dec==null)dec=document.body.classList.contains("decide");var host=(!dec&&dr&&dockOn())?dr:fl;
+function placeResult(dec){var el=$("#result"),fl=$("#floatres"),dr=$("#dockres");if(!el||!fl)return;if(dec==null)dec=document.body.classList.contains("decide");var host=fl;
   if(el.parentNode!==host){var old=el.parentNode;if(old&&old.classList)old.classList.remove("timing","paused","hold");host.appendChild(el)}
   fl.classList.toggle("dec",host===fl&&!!dec);document.body.classList.toggle("floating",host===fl);var tr=document.querySelector(".tray");if(tr&&!phoneOn())fl.style.bottom=(tr.getBoundingClientRect().height+10)+"px";else fl.style.bottom="";dockState()}
 var RT={t:null,left:10000,start:0,on:false};
@@ -5837,7 +5850,7 @@ function fmtTip(t){var lines=String(t).split("\n"),h="",inList=false;lines.forEa
 var tipEl=$("#tip"),tipCur=null,tipTimer=0,tipPin=null;
 function Z(){return ui.zoom||1}
 var PROFTBL=[[1,4],[5,8],[9,12],[13,16],[17,20]].map(function(r,i){return "\n* "+(i+2===PB?"> ":"")+"Levels "+r[0]+" to "+r[1]+" | +"+(i+2)}).join("");
-function tipShow(el){if(ui.hpOpen&&!el.closest(".hpp"))return;if(ui.abSel||ui.skSel||el.getAttribute("aria-expanded")==="true")return;var ii=el.getAttribute("data-itip");if(ii!=null&&S.inv[+ii]){tipEl.innerHTML=nd(itemTip(+ii));tipEl.classList.add("itip")}else{tipEl.classList.remove("itip");tipEl.innerHTML='<b></b><p></p>';tipEl.querySelector("b").innerHTML=rt(nd(el.getAttribute("data-tt")||""));tipEl.querySelector("p").innerHTML=fmtTip(nd(el.getAttribute("data-tip")))}tipEl.hidden=false;
+function tipShow(el){if(dockOn()&&(ui.cur||ui.invSel!=null||ui.slotSel)&&!el.closest("#dock,#floatres,#hud2,footer,.tray"))return;if(ui.hpOpen&&!el.closest(".hpp"))return;if(ui.abSel||ui.skSel||el.getAttribute("aria-expanded")==="true")return;var ii=el.getAttribute("data-itip");if(ii!=null&&S.inv[+ii]){tipEl.innerHTML=nd(itemTip(+ii));tipEl.classList.add("itip")}else{tipEl.classList.remove("itip");tipEl.innerHTML='<b></b><p></p>';tipEl.querySelector("b").innerHTML=rt(nd(el.getAttribute("data-tt")||""));tipEl.querySelector("p").innerHTML=fmtTip(nd(el.getAttribute("data-tip")))}tipEl.hidden=false;
   var b=el.getBoundingClientRect(),tr=tipEl.getBoundingClientRect(),tw=tr.width,th=tr.height,x=Math.min(innerWidth-tw-8,Math.max(8,b.left+b.width/2-tw/2)),y=b.top-th-8;if(y<8)y=b.bottom+8;
   tipEl.style.left=(x/Z())+"px";tipEl.style.top=(y/Z())+"px";tipEl.classList.remove("in");void tipEl.offsetWidth;tipEl.classList.add("in")}
 function tipHide(){tipEl.hidden=true;tipCur=null;if(tipPin){tipPin.classList.remove("on");tipPin=null}}
@@ -5959,8 +5972,17 @@ $("#longRest").onclick=function(){modal('<h2>Long Rest</h2><p>Back to full HP wi
 /* ---------- Version A: right dock, phone sheets, vitals strip, tray drawer ---------- */
 var INVD=document.createElement("div");INVD.id="invd";INVD.className="invd";
 function measure(){var tr=document.querySelector(".tray"),z=ui.zoom||1,th=tr?tr.getBoundingClientRect().height:0,R=document.documentElement.style;R.setProperty("--trayh",th+"px");R.setProperty("--trayhz",(th/z)+"px");R.setProperty("--vhz",(innerHeight/z)+"px");R.setProperty("--z",z);var fl=$("#floatres");if(fl&&!phoneOn()&&tr)fl.style.bottom=(th/z+10)+"px"}
-function dockState(){var d=$("#dock");if(!d)return;var v=ui.view,res=$("#result"),hasRes=!!(res&&res.parentNode&&res.parentNode.id==="dockres"&&!res.classList.contains("idle")),card=((v==="combat"||v==="all")&&!!document.querySelector("#dock .detail"))||((v==="inv"||v==="all")&&!!document.querySelector("#dock .idc"));d.classList.toggle("empty",!hasRes&&!card);d.classList.toggle("has-res",hasRes);d.classList.toggle("has-card",card);
+function dockState(){var d=$("#dock");if(!d)return;var v=ui.view,res=$("#result"),hasRes=!!(res&&res.parentNode&&res.parentNode.id==="dockres"&&!res.classList.contains("idle")),card=((v==="combat"||v==="all")&&!!document.querySelector("#dock .detail"))||((v==="inv"||v==="all")&&!!document.querySelector("#dock .idc"));d.classList.toggle("empty",!hasRes&&!card);d.classList.toggle("has-res",hasRes);d.classList.toggle("has-card",card);dockPlaceSoon();
   document.body.classList.toggle("has-sheet",phoneOn()&&(((v==="combat"||v==="all")&&!!document.querySelector("#detail .detail"))||((v==="inv"||v==="all")&&!!document.querySelector("#invd .idc"))))}
+/* the detail card floats beside whatever was picked instead of living in a side column */
+function dockPlace(){var d=$("#dock"),L=document.querySelector(".layout");if(!d||!L||!dockOn())return;if(d.classList.contains("empty")){d.style.left="";d.style.top="";return}
+  var a=document.querySelector(".tome .tile.sel")||document.querySelector(".tome .it.sel")||document.querySelector(".tome [data-slot].sel,.tome .slot.sel")||document.querySelector(".tome .pan.von");if(!a)return;
+  var z=ui.zoom||1,lr=L.getBoundingClientRect(),r=a.getBoundingClientRect(),w=d.offsetWidth,h=d.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight,tr=document.querySelector(".tray"),bot=vh-(tr?tr.getBoundingClientRect().height:56)-10;
+  var big=r.width>400,x=big?r.right-w-30:r.right+14;if(!big&&x+w>vw-10)x=r.left-w-14;if(x<10)x=10;
+  var y=big?r.top+60:r.top-8;if(y+h>bot)y=bot-h;if(y<8)y=8;
+  d.style.left=((x-lr.left)/z)+"px";d.style.top=((y-lr.top)/z)+"px"}
+var dockPT=0;function dockPlaceSoon(){dockPlace();cancelAnimationFrame(dockPT);dockPT=requestAnimationFrame(function(){dockPlace();setTimeout(dockPlace,220)})}
+window.addEventListener("resize",dockPlaceSoon);
 function placeCards(){var dc=$("#dockcard"),det=$("#detail"),stg=document.querySelector(".stage");if(!dc||!det)return;
   if(dockOn()){if(det.parentNode!==dc)dc.insertBefore(det,dc.firstChild);if(INVD.parentNode!==dc)dc.appendChild(INVD)}
   else{if(stg&&det.parentNode!==stg)stg.insertBefore(det,stg.firstChild);var box=$("#inv");if(box&&box.firstChild&&INVD.parentNode!==box){box.appendChild(INVD)}}

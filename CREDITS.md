@@ -4,3 +4,4 @@ Emblems on the Grimoire sheet are from [game-icons.net](https://game-icons.net),
 
 - Ability emblems (drama masks, glass heart, eye, winged foot, book) by Lorc, and biceps by Delapouite. The book emblem was modified (cover mark replaced with a flame).
 - Header and condition emblems by Lorc, Delapouite, Skoll, sbed and Carl Olsen, plus heart plus by Zeromancer (CC0).
+- Skill emblems by Lorc and Delapouite.

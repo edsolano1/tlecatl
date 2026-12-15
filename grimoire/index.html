@@ -4497,7 +4497,7 @@ html body #hud2#hud2 .h2facts{grid-row:3}
 <style id="round31">
 </style>
 <style id="round32">
-/* animated skill emblems: still at rest, a short looping scene while you point at the skill */
+/* animated skill emblems: every skill plays its own short looping scene */
 html body:not(#z):not(#y) .skico.skg2{position:relative;overflow:hidden!important;clip-path:circle(50%)}
 html body .skico.skg2:not(#z):not(#y)>i{position:absolute;left:17%;top:17%;width:66%;height:66%;display:block;transform-origin:50% 55%}
 html body .skico.skg2:not(#z):not(#y)>i>svg{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;display:block!important;overflow:visible;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))!important}
@@ -4542,44 +4542,44 @@ html body .skico.skg2:not(#z):not(#y).sk-insight>.ga{left:11%;top:11%;width:78%;
 html body .skico.skg2:not(#z):not(#y).sk-history>.ga{transform-origin:50% 14%}
 html body .skico.skg2:not(#z):not(#y).sk-insight>.ga{transform-origin:50% 48%}
 @media (prefers-reduced-motion:no-preference){
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-acrobatics>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-acrobatics>.ga{animation:skAcro 2.2s cubic-bezier(.5,0,.5,1) infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-animalhandling>.ga>svg.tail,html body .skd .skico.skg2:not(#z):not(#y).sk-animalhandling>.ga>svg.tail{animation:skTail .28s ease-in-out infinite alternate}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-animalhandling>.ga>svg.head,html body .skd .skico.skg2:not(#z):not(#y).sk-animalhandling>.ga>svg.head{animation:skHead 1.6s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-animalhandling>.heart,html body .skd .skico.skg2:not(#z):not(#y).sk-animalhandling>.heart{animation:skRise 1.6s ease-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-arcana>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-arcana>.ga{animation:skFloat 2.4s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-arcana>.sp1,html body .skd .skico.skg2:not(#z):not(#y).sk-arcana>.sp1{animation:skTwinkle 1.6s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-arcana>.sp2,html body .skd .skico.skg2:not(#z):not(#y).sk-arcana>.sp2{animation:skTwinkle 1.6s ease-in-out .5s infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-arcana>.sp3,html body .skd .skico.skg2:not(#z):not(#y).sk-arcana>.sp3{animation:skTwinkle 1.6s ease-in-out 1s infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-athletics>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-athletics>.ga{animation:skRunBob .36s ease-in-out infinite alternate}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-athletics>.lines,html body .skd .skico.skg2:not(#z):not(#y).sk-athletics>.lines{animation:skLines .5s linear infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-deception>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-deception>.ga{animation:skTurn 3s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-deception>.ga>svg.hl.mm,html body .skd .skico.skg2:not(#z):not(#y).sk-deception>.ga>svg.hl.mm{animation:skMouth 3s steps(1) infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-deception>.ga>svg.hl.mir.mm,html body .skd .skico.skg2:not(#z):not(#y).sk-deception>.ga>svg.hl.mir.mm{animation:skMouthM 3s steps(1) infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-history>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-history>.ga{animation:skUnroll 2.8s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-insight>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-insight>.ga{animation:skSquint 3s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-intimidation>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-intimidation>.ga{animation:skLoom 2.4s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-intimidation>.ga>svg.el,html body .skd .skico.skg2:not(#z):not(#y).sk-intimidation>.ga>svg.el{animation:skBrowL 2.4s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-intimidation>.ga>svg.er,html body .skd .skico.skg2:not(#z):not(#y).sk-intimidation>.ga>svg.er{animation:skBrowR 2.4s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-intimidation>.bl,html body .skd .skico.skg2:not(#z):not(#y).sk-intimidation>.bl{animation:skBarL 2.4s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-intimidation>.br,html body .skd .skico.skg2:not(#z):not(#y).sk-intimidation>.br{animation:skBarR 2.4s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-investigation>.ga>svg.lg,html body .skd .skico.skg2:not(#z):not(#y).sk-investigation>.ga>svg.lg{animation:skLens 2.6s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-investigation>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-investigation>.ga{animation:skSearch 2.6s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-medicine>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-medicine>.ga{animation:skGrind 1s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-medicine>.pl1,html body .skd .skico.skg2:not(#z):not(#y).sk-medicine>.pl1{animation:skRise 1.8s ease-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-medicine>.pl2,html body .skd .skico.skg2:not(#z):not(#y).sk-medicine>.pl2{animation:skRise 1.8s ease-out .9s infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-nature>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-nature>.ga{animation:skLeaf 3s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-perception>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-perception>.ga{animation:skOpen 2.6s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-perception>.glint,html body .skd .skico.skg2:not(#z):not(#y).sk-perception>.glint{animation:skGlint 2.6s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-performance>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-performance>.ga{animation:skSwayH 1.6s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-performance>.n1,html body .skd .skico.skg2:not(#z):not(#y).sk-performance>.n1{animation:skNote 1.6s ease-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-performance>.n2,html body .skd .skico.skg2:not(#z):not(#y).sk-performance>.n2{animation:skNote 1.6s ease-out .8s infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-persuasion>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-persuasion>.ga{animation:skPump .7s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-religion>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-religion>.ga{animation:skFloat 2.6s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-religion>.halo,html body .skd .skico.skg2:not(#z):not(#y).sk-religion>.halo{animation:skHalo 2.6s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-sleightofhand>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-sleightofhand>.ga{animation:skGrab 1.8s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-stealth>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-stealth>.ga{animation:skHide 2.8s ease-in-out infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-survival>.ga,html body .skd .skico.skg2:not(#z):not(#y).sk-survival>.ga{animation:skPitch 2.8s cubic-bezier(.3,1.4,.5,1) infinite}
-html body .rowb:hover .skico.skg2:not(#z):not(#y).sk-survival>.sp1,html body .skd .skico.skg2:not(#z):not(#y).sk-survival>.sp1{animation:skGlint 2.8s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-acrobatics>.ga{animation:skAcro 2.2s cubic-bezier(.5,0,.5,1) infinite}
+html body .skico.skg2:not(#z):not(#y).sk-animalhandling>.ga>svg.tail{animation:skTail .28s ease-in-out infinite alternate}
+html body .skico.skg2:not(#z):not(#y).sk-animalhandling>.ga>svg.head{animation:skHead 1.6s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-animalhandling>.heart{animation:skRise 1.6s ease-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-arcana>.ga{animation:skFloat 2.4s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-arcana>.sp1{animation:skTwinkle 1.6s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-arcana>.sp2{animation:skTwinkle 1.6s ease-in-out .5s infinite}
+html body .skico.skg2:not(#z):not(#y).sk-arcana>.sp3{animation:skTwinkle 1.6s ease-in-out 1s infinite}
+html body .skico.skg2:not(#z):not(#y).sk-athletics>.ga{animation:skRunBob .36s ease-in-out infinite alternate}
+html body .skico.skg2:not(#z):not(#y).sk-athletics>.lines{animation:skLines .5s linear infinite}
+html body .skico.skg2:not(#z):not(#y).sk-deception>.ga{animation:skTurn 3s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-deception>.ga>svg.hl.mm{animation:skMouth 3s steps(1) infinite}
+html body .skico.skg2:not(#z):not(#y).sk-deception>.ga>svg.hl.mir.mm{animation:skMouthM 3s steps(1) infinite}
+html body .skico.skg2:not(#z):not(#y).sk-history>.ga{animation:skUnroll 2.8s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-insight>.ga{animation:skSquint 3s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-intimidation>.ga{animation:skLoom 2.4s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-intimidation>.ga>svg.el{animation:skBrowL 2.4s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-intimidation>.ga>svg.er{animation:skBrowR 2.4s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-intimidation>.bl{animation:skBarL 2.4s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-intimidation>.br{animation:skBarR 2.4s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-investigation>.ga>svg.lg{animation:skLens 2.6s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-investigation>.ga{animation:skSearch 2.6s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-medicine>.ga{animation:skGrind 1s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-medicine>.pl1{animation:skRise 1.8s ease-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-medicine>.pl2{animation:skRise 1.8s ease-out .9s infinite}
+html body .skico.skg2:not(#z):not(#y).sk-nature>.ga{animation:skLeaf 3s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-perception>.ga{animation:skOpen 2.6s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-perception>.glint{animation:skGlint 2.6s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-performance>.ga{animation:skSwayH 1.6s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-performance>.n1{animation:skNote 1.6s ease-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-performance>.n2{animation:skNote 1.6s ease-out .8s infinite}
+html body .skico.skg2:not(#z):not(#y).sk-persuasion>.ga{animation:skPump .7s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-religion>.ga{animation:skFloat 2.6s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-religion>.halo{animation:skHalo 2.6s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-sleightofhand>.ga{animation:skGrab 1.8s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-stealth>.ga{animation:skHide 2.8s ease-in-out infinite}
+html body .skico.skg2:not(#z):not(#y).sk-survival>.ga{animation:skPitch 2.8s cubic-bezier(.3,1.4,.5,1) infinite}
+html body .skico.skg2:not(#z):not(#y).sk-survival>.sp1{animation:skGlint 2.8s ease-in-out infinite}
 }
 @keyframes skAcro{0%{transform:translateX(-14%) rotate(0)}45%{transform:translateX(14%) rotate(360deg)}55%{transform:translateX(14%) rotate(360deg)}100%{transform:translateX(-14%) rotate(0)}}
 @keyframes skTail{from{transform:rotate(-16deg)}to{transform:rotate(22deg)}}

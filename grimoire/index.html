@@ -4395,6 +4395,35 @@ html body #hud2#hud2 .facts.hudfacts [data-tip]:hover{background:rgba(232,192,96
 /* every page of the tome is the same height */
 @media (min-width:1181px){html body .tome .tomepages>.pan:last-of-type,html body .tome .tomepages>.pan:not(:first-child){flex:1 0 auto}}
 </style>
+<style id="round28">
+/* empty detail panel: no placeholder art, the panel only shows when it has something */
+html body #dock.empty .dkempty{display:none!important}
+/* bigger skills on the Abilities page */
+@media (min-width:1181px){
+}
+@media (min-width:1400px){
+html body:not([data-view="all"]) .tome #skl.skcols .skcol{gap:7px!important;padding-top:8px!important}
+html body:not([data-view="all"]) .tome .pan[data-v="checks all"]{--lab:0px}
+html body:not([data-view="all"]) .tome #abil,html body:not([data-view="all"]) .tome #skl.skcols{padding-left:0!important}
+html body:not([data-view="all"]) .tome #abil{padding-top:44px!important}
+html body:not([data-view="all"]) .tome #skl.skcols{padding-top:52px!important}
+html body:not([data-view="all"]) .tome #abil::before{top:8px!important}
+html body:not([data-view="all"]) .tome #skl::before{top:16px!important}
+html body:not([data-view="all"]) .tome #skl.skcols .rowb{font-size:clamp(13.4px,1.01vw,15.5px)!important;gap:clamp(5px,.5vw,8px)!important;padding:7px 2px!important;min-height:50px}
+html body:not([data-view="all"]) .tome #skl.skcols .rowb .skico{width:clamp(30px,2.3vw,36px)!important;height:clamp(30px,2.3vw,36px)!important}
+html body:not([data-view="all"]) .tome #skl.skcols .rowb .skico svg{width:clamp(21px,1.6vw,25px)!important;height:clamp(21px,1.6vw,25px)!important}
+html body:not([data-view="all"]) .tome #skl.skcols .rowb>span:not(.skico){line-height:1.12!important;letter-spacing:-.3px!important}
+html body:not([data-view="all"]) .tome #skl.skcols .rowb b{font-size:clamp(16px,1.2vw,19px)!important}
+html body:not([data-view="all"]) .tome #skl.skcols .sknone{font-size:15px!important;padding:14px 4px!important}
+}
+@media (min-width:1400px) and (max-width:1519px){
+html body:not([data-view="all"]) .tome #skl.skcols .rowb{font-size:13.6px!important;gap:5px!important;letter-spacing:-.2px}
+html body:not([data-view="all"]) .tome #skl.skcols .rowb .skico{width:29px!important;height:29px!important}
+html body:not([data-view="all"]) .tome #skl.skcols .rowb .skico svg{width:20px!important;height:20px!important}
+html body:not([data-view="all"]) .tome #skl.skcols .rowb>span:not(.skico){letter-spacing:-.5px!important}
+html body:not([data-view="all"]) .tome #skl.skcols .rowb b{font-size:15.5px!important}
+}
+</style>
 <script>
 (function(){
 "use strict";

@@ -5006,6 +5006,91 @@ html body:not(#z):not(#y) .skico.skg2.ab-WIS{--m:#57305f}
 html body:not(#z):not(#y) .skico.skg2.ab-CHA{--m:#6e5216}
 html body:not(#z):not(#y) .skico.skg2::before,html body:not(#z):not(#y) .skico.skg2::after{display:none!important}
 </style>
+<style id="round33">
+/* ===== round33: Inventory overhaul. Two page spread: Equipped | Carried ===== */
+html body #invsec #inv{gap:14px}
+html body #invsec .invtop{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding:0 0 12px;border-bottom:1px solid rgba(74,48,32,.3)}
+html body #invsec .worth{margin-left:auto;display:flex;align-items:center;gap:7px;font:italic 600 15px Spectral,serif;color:#6e5238;white-space:nowrap}
+html body #invsec .worth b{font:700 19px Cinzel,serif;font-style:normal;color:#2a190e;font-variant-numeric:tabular-nums}
+html body #invsec .worth svg.coin{width:17px;height:17px;flex:none}
+html body #invsec .iv2{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;min-width:0}
+html body #invsec .iv2L,html body #invsec .iv2R{min-width:0;display:flex;flex-direction:column;gap:14px}
+html body #invsec .ivh{align-items:baseline}
+html body #invsec .ivh.sub b{font-size:16px}
+html body #invsec .ivh b svg{font-size:.8em}
+html body #invsec .ivh em{font:italic 500 14px Spectral,serif;color:#6e5238}
+/* --- Equipped --- */
+html body #invsec .iv2L .paper{display:flex!important;flex-direction:column;align-items:stretch;gap:18px;padding:4px 0 0!important;border:0!important;background:none!important;box-shadow:none!important}
+html body #invsec .iv2L .doll{--sl:64px;grid-template-columns:var(--sl) minmax(150px,200px) var(--sl)!important;grid-template-rows:repeat(6,var(--sl))!important;gap:8px 14px!important;justify-content:center;margin:0 auto}
+html body #invsec .iv2L .pdoll{max-height:none;height:100%}
+html body #invsec .iv2L .eslot{width:var(--sl)!important;height:var(--sl)!important}
+html body #invsec .iv2L .pstats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+html body #invsec .iv2L .pst{display:flex!important;flex-direction:column;gap:2px;padding:10px 12px 11px!important;border:1px solid rgba(74,48,32,.34)!important;border-radius:4px!important;background:linear-gradient(180deg,rgba(255,250,230,.5),rgba(255,244,214,.18))!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 1px 2px rgba(60,36,14,.12)!important;min-width:0}
+html body #invsec .iv2L .pst>span{font:700 10.5px Cinzel,serif!important;letter-spacing:1.6px;color:#6e5238!important}
+html body #invsec .iv2L .pst b{font:700 30px/1.05 Cinzel,serif!important;color:#2a190e!important;margin:2px 0 0!important;text-shadow:none!important}
+html body #invsec .iv2L .pst small{font:italic 13px/1.3 Spectral,serif!important;color:#6e5238!important}
+html body #invsec .iv2L .pst.hands .hrow{font:500 14.5px "Alegreya Sans",sans-serif;color:#2a190e;margin-top:5px;gap:6px;min-width:0}
+html body #invsec .iv2L .pst.hands .hrow em{width:36px;flex:none;font:700 10px Cinzel,serif;letter-spacing:1px;text-transform:uppercase;color:#6e5238;padding-top:3px}
+html body #invsec .iv2L .apips{margin-top:8px}
+html body #invsec .iv2L .pnotes{grid-column:1/-1;gap:7px;padding:2px 2px 0;margin:2px 0 0}
+/* --- Carried --- */
+html body #invsec .ivcarry{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap}
+html body #invsec .ivcarry .wbar{flex:1 1 320px;margin:0!important;min-width:0!important;width:auto!important;display:grid!important;grid-template-columns:auto minmax(80px,1fr) auto;align-items:center;gap:14px}
+html body #invsec .ivcarry .wbar span{white-space:nowrap;font:italic 600 15px Spectral,serif;color:#6e5238}
+html body #invsec .ivcarry .wbar b{font:700 20px Cinzel,serif;font-style:normal;color:#2a190e}
+html body #invsec .ivcarry .wbar small{font:italic 14px Spectral,serif;color:#6e5238;white-space:nowrap}
+html body #invsec .ivcarry .wbar.over small{color:#a3201c;font-weight:700}
+html body #invsec .ivcarry .wbar .bar{height:8px!important}
+html body #invsec .ivq{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid rgba(74,48,32,.3)}
+html body #invsec .ivqr{display:flex;gap:6px 14px;flex-wrap:wrap}
+html body #invsec .qk{all:unset;box-sizing:border-box;cursor:pointer;width:82px;display:flex;flex-direction:column;align-items:center;gap:5px;-webkit-tap-highlight-color:transparent}
+html body #invsec .qki{position:relative;width:64px;height:64px;display:grid;place-items:center;border-radius:4px;border:2px solid #1c100a;background:radial-gradient(circle at 50% 38%,#4a3024,#22140e 78%);box-shadow:inset 0 0 0 1px rgba(226,194,122,.42),inset 0 0 14px rgba(0,0,0,.6),0 2px 4px rgba(40,20,6,.4);transition:transform .15s,box-shadow .15s}
+html body #invsec .qki svg.iart,html body #invsec .qki img{max-width:50px;max-height:50px;width:auto;height:50px}
+html body #invsec .qk:hover .qki{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(255,214,140,.8),inset 0 0 14px rgba(0,0,0,.6),0 5px 9px rgba(40,20,6,.45)}
+html body #invsec .qk:focus-visible .qki,html body #invsec .qk.sel .qki{box-shadow:inset 0 0 0 2px #ffd27a,0 0 0 2px #b5802a,0 0 14px rgba(255,180,70,.55)}
+html body #invsec .qkn{font:700 13px/1.15 "Alegreya Sans",sans-serif;color:#2a190e;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body #invsec .iv2R .bags{display:flex;gap:16px 24px;flex-wrap:wrap;align-items:flex-start;padding-top:12px;border-top:1px solid rgba(74,48,32,.3)}
+html body #invsec .iv2R .bag{display:flex;flex-direction:column;gap:6px;min-width:0}
+html body #invsec .iv2R .bagh em.over{color:#a3201c!important}
+html body #invsec .bcap{height:5px;border-radius:3px;background:rgba(74,48,32,.2);overflow:hidden}
+html body #invsec .bcap.none{visibility:hidden}
+html body #invsec .bcap i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#4f8a52,#c79a32)}
+html body #invsec .bcap.over i{background:linear-gradient(90deg,#c0632a,#a3201c)}
+html body #invsec .ivl{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid rgba(74,48,32,.3)}
+html body #invsec .ivlc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 26px;align-items:start}
+html body #invsec .ivlg{display:flex;flex-direction:column;min-width:0}
+html body #invsec .ivlg h4{margin:0 0 2px;padding:0 0 4px;font:700 11px Cinzel,serif;letter-spacing:1.6px;text-transform:uppercase;color:#6e5238;border-bottom:1px solid rgba(74,48,32,.34)}
+html body #invsec .lrow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:32px;padding:2px 6px 2px 2px;border-bottom:1px dotted rgba(74,48,32,.3);border-radius:3px;min-width:0;-webkit-tap-highlight-color:transparent}
+html body #invsec .lrow:hover{background:rgba(255,236,180,.45)}
+html body #invsec .lrow:focus-visible{outline:2px solid #b5802a;outline-offset:1px}
+html body #invsec .lrow.sel{background:rgba(226,170,70,.36);box-shadow:inset 3px 0 0 #b5802a}
+html body #invsec .lmi{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:3px;background:radial-gradient(circle at 50% 40%,#4a3024,#22140e 80%);box-shadow:inset 0 0 0 1px rgba(226,194,122,.35)}
+html body #invsec .lmi svg.iart,html body #invsec .lmi img{max-width:20px;max-height:20px;width:auto;height:20px}
+html body #invsec .ln{flex:1;min-width:0;font:600 15px/1.2 "Alegreya Sans",sans-serif;color:#2a190e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #invsec .ln i{font:italic 13px Spectral,serif;color:#6e5238;margin-left:4px}
+html body #invsec .lq{flex:none;font:700 13px Cinzel,serif;color:#4a3020}
+html body #invsec .lw{flex:none;width:46px;text-align:right;font:italic 13.5px Spectral,serif;color:#6e5238;font-variant-numeric:tabular-nums}
+/* --- wide: open book, two pages --- */
+@container (min-width:1200px){
+  html body #invsec .iv2{grid-template-columns:430px minmax(0,1fr);gap:0}
+  html body #invsec .iv2L{padding-right:30px;border-right:1px dotted rgba(74,48,32,.5)}
+  html body #invsec .iv2R{padding-left:30px}
+  html body #invsec #inv{--cell:clamp(42px,calc((100cqw - 566px) / 15),62px)}
+  html body #invsec .iv2R .bags{flex-wrap:nowrap}
+}
+@container (max-width:560px){
+  html body #invsec .worth{margin-left:0}
+  html body #invsec .iv2L .doll{--sl:54px;gap:6px 8px!important}
+  html body #invsec .iv2L .pstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body #invsec .iv2L .pst.hands{grid-column:1/-1}
+  html body #invsec .ivqr{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  html body #invsec .qk{flex:none;width:74px}
+  html body #invsec .ivcarry .wbar{grid-template-columns:auto 1fr;}
+  html body #invsec .ivcarry .wbar small{grid-column:1/-1;margin-top:-8px}
+}
+@media (prefers-reduced-motion:reduce){html body #invsec .qki{transition:none}}
+@container (max-width:560px){html body #invsec .ivh em{display:none}html body #invsec .iv2R .bagh em{display:inline}}
+</style>
 <script>
 (function(){
 "use strict";
@@ -5325,12 +5410,12 @@ spear:{sl:"hand",n:"Spear",t:"Simple weapon",w:1,h:4,wt:3,c:"1 gp",d:"1d6 + 1 pi
 dagger:{sl:"hand",n:"Dagger",t:"Simple weapon",w:1,h:2,wt:1,c:"2 gp",d:"1d4 + 1 piercing. Finesse, light, thrown 20/60 ft.",act:"dagger"},
 robe:{sl:"body",n:"Robe",t:"Clothing",w:2,h:3,wt:4,c:"1 gp",d:"Acolyte vestments of the Twin Gods."},
 book:{n:"Book",t:"Adventuring gear",w:2,h:2,wt:5,c:"25 gp",d:"A book of lore or scripture."},
-callig:{n:"Calligrapher's Supplies",t:"Tools · proficient",w:2,h:2,wt:5,c:"10 gp",d:"Ink, quills and parchment for fine lettering."},
+callig:{n:"Calligrapher's Supplies",sn:"Calligrapher's Supplies",t:"Tools · proficient",w:2,h:2,wt:5,c:"10 gp",d:"Ink, quills and parchment for fine lettering."},
 crystal:{sl:"hand",n:"Crystal",t:"Arcane focus",w:1,h:1,wt:1,c:"10 gp",d:"Your spellcasting focus. Hold it in place of material components."},
 holy:{sl:"neck",n:"Holy Symbol",t:"Holy symbol",w:1,h:1,wt:0,c:"",d:"Emblem of the Twin Gods (Lovers)."},
 parch:{n:"Parchment",t:"Adventuring gear",w:1,h:1,wt:0,c:"0.1 gp each",d:"Sheets for writing.",stack:1},
 potion:{n:"Potion of Healing",t:"Potion",w:1,h:1,wt:.5,c:"",d:"Bonus action to drink. You regain 2d4 + 2 hit points.",stack:1,use:"potion"},
-pepper:{n:"Spicy Brother's Flame Thrower Pepper Powder",t:"Custom item",w:1,h:1,wt:0,c:"",d:"30 ft line of fire. DC 15 save for half, 2d6 fire. Fire tea in the belly. Deception.",stack:1,use:"pepper"},
+pepper:{n:"Spicy Brother's Flame Thrower Pepper Powder",sn:"Flame Thrower Pepper",t:"Custom item",w:1,h:1,wt:0,c:"",d:"30 ft line of fire. DC 15 save for half, 2d6 fire. Fire tea in the belly. Deception.",stack:1,use:"pepper"},
 caltrops:{n:"Caltrops (bag)",t:"Adventuring gear",w:1,h:1,wt:.1,c:"1 gp",d:"Utilize action: cover a 5 ft square. A creature entering it makes a DC 15 DEX save or takes 1 piercing and its speed drops to 0.",stack:1},
 crowbar:{n:"Crowbar",t:"Adventuring gear",w:1,h:3,wt:5,c:"2 gp",d:"Advantage on Strength checks where leverage helps."},
 oil:{n:"Oil (flask)",t:"Adventuring gear",w:1,h:1,wt:1,c:"0.1 gp each",d:"Douse a target. If it takes fire damage before the oil dries, it takes 5 extra fire damage.",stack:1},
@@ -5370,13 +5455,21 @@ function invWeight(g){var t=0;S.inv.forEach(function(it){if(!g||it.g===g||(g==="
 function fits(g,x,y,w,hh,ex){var G=GRIDS[g];if(x<0||y<0||x+w>G.cols||y+hh>G.rows)return false;for(var i=0;i<S.inv.length;i++){if(i===ex)continue;var o=S.inv[i],d=ITEMDEF[o.k];if(o.g!==g)continue;if(x<o.x+d.w&&x+w>o.x&&y<o.y+d.h&&y+hh>o.y)return false}return true}
 var COINS=[["pp","Platinum","#e6eef6"],["gp","Gold","#ffc24a"],["ep","Electrum","#d6e0a0"],["sp","Silver","#c9d3dc"],["cp","Copper","#d0865a"]];
 function coinSvg(c){return '<svg class="coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="'+c+'" stroke="#2a1a0c" stroke-width="1"/><circle cx="10" cy="10" r="6" fill="none" stroke="#2a1a0c" stroke-width=".8" opacity=".5"/><ellipse cx="7.5" cy="7" rx="2.5" ry="1.5" fill="#ffffff" opacity=".45"/></svg>'}
-function renderInv(){var box=$("#inv");if(!box)return;var tot=invWeight()+5,cap=13*15,bpw=invWeight("bp");
+function renderInv(){var box=$("#inv");if(!box)return;var tot=Math.round((invWeight()+5)*10)/10,cap=13*15,C=S.coins,worth=Math.round(((C.pp||0)*10+(C.gp||0)+(C.ep||0)/2+(C.sp||0)/10+(C.cp||0)/100)*100)/100;
   var h='<div class="invtop"><div class="coins">'+COINS.map(function(c){return '<label class="cn"'+tipAttr(c[1]+" pieces","Tap the number to edit it.")+'>'+coinSvg(c[2])+'<input type="number" min="0" data-coin="'+c[0]+'" value="'+(S.coins[c[0]]||0)+'" aria-label="'+c[1]+'"><span>'+c[0]+'</span></label>'}).join("")+'</div>'+
-    '<div class="wbar"'+tipAttr("Carrying weight","Everything you carry plus the 5 lb backpack. You can carry 15 × your Strength (13) = 195 lb.")+'><span>'+ic("str")+'<b>'+tot+'</b> / '+cap+' lb</span><div class="bar"><i style="width:'+Math.min(100,tot/cap*100)+'%"></i></div></div></div>';
-  h+=renderDoll();h+='<div class="bags">';["eq","bp"].forEach(function(g){var G=GRIDS[g],w=invWeight(g),over=G.cap&&w>G.cap;
-    h+='<div class="bag"><div class="bagh"><b>'+(g==="bp"?bagIcon():ic("shield"))+G.name+'</b><em class="'+(over?"over":"")+'"'+(over?tipAttr("Over capacity","A backpack holds 30 lb. D&D Beyond shows "+w+" lb inside. Ask your DM or move something out."):"")+'>'+w+(G.cap?" / "+G.cap:"")+' lb</em></div><div class="igrid" data-grid="'+g+'" data-cols="'+G.cols+'" style="--cols:'+G.cols+';--rows:'+G.rows+'">';
+    '<div class="worth"'+tipAttr("Purse total","All your coins counted in gold.\n* 1 pp | 10 gp\n* 1 ep | 0.5 gp\n* 1 sp | 0.1 gp\n* 1 cp | 0.01 gp")+'>'+coinSvg("#ffc24a")+'Worth <b>'+worth+'</b> gp</div></div>';
+  h+='<div class="iv2"><div class="iv2L"><div class="bagh ivh"><b>'+ic("shield")+'Equipped</b><em>Drag gear onto a slot</em></div>'+renderDoll()+'</div><div class="iv2R">';
+  h+='<div class="ivcarry"><div class="bagh ivh"><b>'+bagIcon()+'Carried</b></div><div class="wbar'+(tot>cap?" over":"")+'"'+tipAttr("Carrying weight","Everything you carry plus the 5 lb backpack. You can carry 15 × your Strength (13) = 195 lb.")+'><span>'+ic("str")+'<b>'+tot+'</b> / '+cap+' lb</span><div class="bar"><i style="width:'+Math.min(100,tot/cap*100)+'%"></i></div><small>'+(tot>cap?(Math.round((tot-cap)*10)/10)+' lb too heavy':(Math.round((cap-tot)*10)/10)+' lb to spare')+'</small></div></div>';
+  var qk=[];S.inv.forEach(function(it,i){var U=IUSE[it.k]||[],QD=ITEMDEF[it.k];if((QD.act||QD.use||(QD.stack&&U.some(function(u){return u.c===1})))&&!qk.some(function(j){return S.inv[j].k===it.k}))qk.push(i)});
+  if(qk.length)h+='<div class="ivq"><div class="bagh ivh sub"><b>'+ic("spear")+'Ready in a fight</b><em>Tap one to see what it does</em></div><div class="ivqr">'+qk.map(function(i){var it=S.inv[i],D=ITEMDEF[it.k];return '<button class="qk'+(ui.invSel===i?" sel":"")+'" data-pick="'+i+'"><span class="qki">'+IART(it.k)+(it.q>1?'<b class="iq">'+it.q+'</b>':'')+'</span><span class="qkn">'+esc(D.sn||D.n)+'</span></button>'}).join("")+'</div></div>';
+  h+='<div class="bags">';["eq","bp"].forEach(function(g){var G=GRIDS[g],w=invWeight(g),over=G.cap&&w>G.cap;
+    h+='<div class="bag"><div class="bagh"><b>'+(g==="bp"?bagIcon():ic("shield"))+G.name+'</b><em class="'+(over?"over":"")+'"'+(over?tipAttr("Over capacity","A backpack holds 30 lb. D&D Beyond shows "+w+" lb inside. Ask your DM or move something out."):"")+'>'+w+(G.cap?" / "+G.cap:"")+' lb'+(over?' · '+(Math.round((w-G.cap)*10)/10)+' over':'')+'</em></div>'+(G.cap?'<div class="bcap'+(over?" over":"")+'"><i style="width:'+Math.min(100,w/G.cap*100)+'%"></i></div>':'<div class="bcap none"></div>')+'<div class="igrid" data-grid="'+g+'" data-cols="'+G.cols+'" style="--cols:'+G.cols+';--rows:'+G.rows+'">';
     S.inv.forEach(function(it,i){if(it.g!==g)return;var d=ITEMDEF[it.k];h+='<div class="it'+(ui.invSel===i?" sel":"")+(d.use?" usable":"")+'" data-it="'+i+'" data-itip="'+i+'" style="grid-column:'+(it.x+1)+' / span '+d.w+';grid-row:'+(it.y+1)+' / span '+d.h+'"'+tipAttr(d.n,d.t+(it.q>1?", ×"+it.q:"")+"\n"+d.d)+'>'+IART(it.k)+(it.q>1?'<b class="iq">'+it.q+'</b>':'')+'</div>'});
     h+='</div></div>'});h+='</div>';
+  var LG=[["worn","Equipped"],["eq","On your person"],["bp","Backpack"]],n=0;S.inv.forEach(function(it){n+=it.q});
+  h+='<div class="ivl"><div class="bagh ivh sub"><b>'+ic("book")+'Everything you carry</b><em>'+n+' things</em></div><div class="ivlc">'+LG.map(function(g){var R=[];S.inv.forEach(function(it,i){if(it.g===g[0])R.push(i)});if(!R.length)return "";R.sort(function(x,y){return ITEMDEF[S.inv[x].k].n<ITEMDEF[S.inv[y].k].n?-1:1});
+    return '<div class="ivlg"><h4>'+g[1]+'</h4>'+R.map(function(i){var it=S.inv[i],D=ITEMDEF[it.k],w=Math.round(D.wt*it.q*10)/10;return '<button class="lrow'+(ui.invSel===i?" sel":"")+'" data-pick="'+i+'"><span class="lmi">'+IART(it.k)+'</span><span class="ln">'+esc(D.sn||D.n)+(g[0]==="worn"?' <i>'+SLOTN[it.s][1]+'</i>':'')+'</span>'+(it.q>1?'<span class="lq">×'+it.q+'</span>':'')+'<span class="lw">'+(w?w+' lb':'·')+'</span></button>'}).join("")+'</div>'}).join("")+'</div></div>';
+  h+='</div></div>';
   box.innerHTML=h;if(!dockOn())box.appendChild(INVD);renderInvDetail()}
 function bagIcon(){return '<svg class="ic" viewBox="0 0 24 24"><path d="M8 8a4 4 0 0 1 8 0"/><rect x="4" y="8" width="16" height="13" rx="3"/><path d="M4 13h16M10 13v3h4v-3"/></svg>'}
 function renderInvDetail(){var d=$("#invd");if(!d)return;if(ui.slotSel&&ui.invSel==null){renderSlotDetail(d);dockState();return}var i=ui.invSel,it=S.inv[i];if(i==null||!it){d.innerHTML='';dockState();return}
@@ -6440,7 +6533,8 @@ document.addEventListener("click",function(e){
   var rp0=document.querySelector("#rpop");if(rp0&&!rp0.hidden&&!e.target.closest("#rpop,[data-react]")){try{closeReact()}catch(_){}}
   var es0=e.target.closest(".eslot");if(es0&&!e.target.closest(".it")){var sl0=es0.dataset.slot;ui.slotSel=ui.slotSel===sl0&&ui.invSel==null?null:sl0;ui.invSel=null;ui.invUse=null;renderInv();bringIntoView(document.querySelector("#invd .idc"));return}
   var tq=e.target.closest("[data-tip]");if(tq&&!e.target.closest("button,input,label,a,.it,.eslot,#tip")){if(tipPin===tq){tipHide();return}tipHide();tipShow(tq);tipPin=tq;tq.classList.add("on");return}
-  var t=e.target.closest("button");if(!t)return;var d=t.dataset;tipEl.hidden=true;clearTimeout(tipTimer);
+  var t=e.target.closest("button");if(!t)return;var d=t.dataset;tipEl.hidden=true;clearTimeout(tipTimer);  if(d.pick!=null&&d.pick!==""&&t.closest("#inv")){var pk=+d.pick;if(ui.invSel!==pk)ui.invUse=null;ui.invSel=pk;ui.slotSel=null;renderInv();bringIntoView(document.querySelector("#invd .idc"));return}
+
   if(d.view){setView(d.view);return}
   if(d.tile){if(ui.cur===d.tile){closeDetail();return}ui.casting=null;ui.cur=d.tile;Array.prototype.forEach.call(document.querySelectorAll(".tile"),function(x){x.classList.toggle("sel",x===t)});renderDetail(1);FX.burst(t,COL[byId(d.tile).t],8,3);bringIntoView(document.querySelector("#detail .detail"));return}
   if(d.absel){ui.abSel=ui.abSel===d.absel?null:d.absel;ui.skSel=null;renderAbil();renderSkills();return}

@@ -1,0 +1,1 @@
+These scripts traced the three emblems that move like real people. They read video frames that are not in the repo, so they will not run as they are. Their results are in `emblems/out/`, and `emblems/generate.py` uses those.

@@ -1,0 +1,5 @@
+node_modules/
+.test/
+__pycache__/
+emblems/game-icons/
+package-lock.json

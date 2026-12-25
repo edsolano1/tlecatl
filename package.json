@@ -1,0 +1,13 @@
+{
+  "name": "tlecatl-tools",
+  "private": true,
+  "description": "Only for the tests: local copies of the fonts and three.js, so pages load without the network.",
+  "devDependencies": {
+    "@fontsource/alegreya-sans": "^5.0.0",
+    "@fontsource/alegreya-sans-sc": "^5.0.0",
+    "@fontsource/cinzel": "^5.0.0",
+    "@fontsource/cinzel-decorative": "^5.0.0",
+    "@fontsource/spectral": "^5.0.0",
+    "three": "0.128.0"
+  }
+}

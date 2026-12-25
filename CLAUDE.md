@@ -1,0 +1,65 @@
+# Tlecatl, the Spellfire Grimoire
+
+An animated, game like companion character sheet for Tlecatl (Tiefling, Spellfire Sorcerer 3, Acolyte of the Twin Gods). One HTML file, no server, saves in the browser. The long term goal is a template any player can fill with their own character.
+
+Live: https://edsolano1.github.io/tlecatl/grimoire/ (GitHub Pages, main branch, about 80 seconds after a push).
+Only `grimoire/` is being worked on. `a/`, `b/`, `forge/` and the root `index.html` are older versions kept for reference.
+
+## Where things are
+
+| Path | What it is |
+| --- | --- |
+| `source/app.js` | All behavior and character data. Readable. Edit this. |
+| `source/page.html` | Markup and CSS. Edit this. |
+| `source/data/*.js` | Embedded art, one huge line per file. Never print these, they are up to 4 MB. |
+| `grimoire/index.html` | Built output, 6.8 MB. Never edit or print it. |
+| `emblems/generate.py` | Rebuilds the 18 skill emblems into `source/`. |
+| `emblems/tracing/` | How Persuasion, Sleight of Hand and Athletics were traced. Reference only, the source frames are not in the repo. |
+| `tests/` | Browser tests (Python and Playwright). |
+| `docs/OPEN_ITEMS.md` | What is left, pinned or waiting on Eddie. Read it before starting. |
+
+## Build and test
+
+```
+python3 tools/build.py            # source/ to grimoire/index.html, stops on a syntax error
+npm install                       # once: local fonts and three.js for the tests
+python3 tests/behavior.py         # 51 checks, BAD must be 0
+python3 tests/cards.py            # every spell card fits, no BAD lines
+python3 tests/popups.py           # ability and skill popups stay on screen
+python3 tests/reduced_motion.py   # nothing loops with reduced motion on
+python3 tests/shots.py TAG        # screenshots of every tab at three widths, saved in .test/
+```
+
+Always build before testing. Look at the screenshots, not only the numbers.
+
+## Working with Eddie
+
+* He is not a coder. Explain in plain words, lead with the result, and give the best option instead of a menu.
+* After every update give him the live link with a fresh `?v=` number.
+* Show each change in his browser: scroll to it and draw a red box around it. Use only the browser he has confirmed as his home desktop. If you can't tell which one that is, ask before opening anything.
+* He learns by seeing. Show finished looking work, then tweak.
+* Say plainly when something can't be done well, before trying it.
+
+## Rules for the sheet
+
+* Official D&D names and labels never change. Standard rules wording in tooltips.
+* No dashes or hyphens in new visible text.
+* The Empower decision stays blocking, as in Baldur's Gate 3: Empower or Keep this roll.
+* Rules facts get checked against a source, not memory. Retrieve is real (Obojima: Tales from the Tall Grass). Spellfire Burst is once per turn, when a Sorcery Point is spent as part of a Magic action or Bonus Action.
+* Skill emblems are one ivory color on enamel, and never spill past the ring. No hand drawn fingers or figures: trace from real references.
+* Clicking outside any popup closes it, and so does Escape. Everything works from the keyboard.
+* Keep the saved data keys and shape (`tlecatl-sheet-v1`), so his own sheet keeps loading.
+* Respect reduced motion.
+
+## How the CSS works
+
+`page.html` has about 40 stacked `<style>` blocks, and later ones win. The newest is `round34`. Add to it or start `round35` right after it. Most older rules use `!important`, so selectors look like `html body:not(#z) #thing`. Collapsing these layers into one clean stylesheet is on the roadmap.
+
+Widths: 1400px and up has floating cards beside the pick, 1181px and up has side tabs, 1180px and down is one column with banners, 640px and down is the phone. Inventory uses container queries on `#invsec`.
+
+## How the script works
+
+* `S` is the saved state, `ui` is what is open. `mut(fn, message)` changes state with one Undo step. `remember()` names a step.
+* `renderHot` draws Battle, `renderInv` Inventory, `renderAbil` and `renderSkills` Abilities.
+* `dockPlace()` positions the floating card between the health strip and the dice tray. `bringIntoView()` keeps popups clear of the tray.
+* `calcAC()` is the only place Armor Class is worked out.

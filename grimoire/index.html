@@ -5120,7 +5120,7 @@ html body:not(#z) #invsec .iv2L .pst b{font:800 26px/1.05 var(--numf,"Alegreya S
 html body:not(#z) #invsec .iv2L .pst.hands .hrow em{font-size:11px;letter-spacing:.4px;text-transform:none;width:34px}
 html body:not(#z) #invsec .eslot small{font-size:11.5px!important}
 html body:not(#z) #invsec .ivlg h4{font-size:12px;letter-spacing:1px}
-html body:not(#z) #invsec .qk{width:76px}
+html body:not(#z) #invsec .qk{width:74px}
 html body:not(#z) #invsec .ivqr{gap:8px}
 html body:not(#z) #invsec :is(.it.none,.lrow.none){opacity:.5}
 html body:not(#z) #invsec .lrow .lq{white-space:nowrap}
@@ -5222,6 +5222,12 @@ html body:not(#z):not(#y) #skl .pop button.poproll{margin:4px 0 2px!important}
 html body:not(#z) #invd .idc .ibody{display:block!important}
 html body:not(#z) #invd .idc .ibody>*{margin-block:0 9px}
 html body:not(#z) #invd .idc .ibody>:is(.acts,.ubox){margin-top:12px}
+@media (min-width:641px) and (max-width:1180px){html body:not(#z).vit .tome #gmenu.gmenu::before{left:-8px;right:-8px}}
+/* type floor, the ones older layers were still winning */
+html body:not(#z):not(#y):not(#x) .profp{font-size:11px!important}
+@media (min-width:1181px){html body:not(#z):not(#y) .tome .gm.bm .rbl{font-size:max(11px,calc(var(--bw)*.2))!important}}
+@media (max-width:1180px){html body:not(#z):not(#y) #hud2#hud2 .h2t i{font:700 12px/1.1 "Alegreya Sans",sans-serif!important;text-transform:none!important;white-space:nowrap!important;letter-spacing:0!important}}
+@media (max-width:880px){html body:not(#z) #hud2#hud2 .h2t .lgl{display:none}html body:not(#z) #hud2#hud2 .h2t .shl{display:inline}}
 /* room under the last skills so their card clears the dice tray */
 @media (max-width:1399.98px){html body:not(#z):not(#y):not(.has-sheet):has(:is(#skl,#abil) :is(.skinfo,.pop)) .layout{padding-bottom:calc(var(--trayhz,var(--trayh,64px)) + 240px)!important}}
 </style>
@@ -6821,7 +6827,7 @@ function placeCards(){var dc=$("#dockcard"),det=$("#detail"),stg=document.queryS
   else{if(stg&&det.parentNode!==stg)stg.insertBefore(det,stg.firstChild);var box=$("#inv");if(box&&box.firstChild&&INVD.parentNode!==box){box.appendChild(INVD)}}
   if(!document.body.classList.contains("decide"))placeResult();dockState()}
 function bringIntoView(el){if(!el)return;if(el.closest("#dock"))return;if(phoneOn()&&el.closest("#detail,#invd"))return;if(el.classList.contains("pop")){var pr=el.parentNode.getBoundingClientRect(),z=ui.zoom||1,ow=el.offsetWidth*z,pl=pr.left+el.offsetLeft*z,vw=document.documentElement.clientWidth,dx=pl+ow>vw-10?vw-10-pl-ow:0;if(pl+dx<10)dx=10-pl;if(dx)el.style.translate=dx/z+"px 0"}
-  var go=function(){if(!el.isConnected)return;var r=el.getBoundingClientRect(),tr=document.querySelector(".tray"),gm=$("#gmenu"),bot=tr?tr.getBoundingClientRect().top-12:window.innerHeight,top=gm&&getComputedStyle(gm).position==="sticky"?44+gm.getBoundingClientRect().height+14:56,dy=r.bottom>bot?Math.min(r.bottom-bot,r.top-top):r.top<8?r.top-top:0;if(Math.abs(dy)>1)scrollBy({top:dy,behavior:RM?"auto":"smooth"})};requestAnimationFrame(go);setTimeout(go,420)}
+  var go=function(){if(!el.isConnected)return;var r=el.getBoundingClientRect(),tr=document.querySelector(".tray"),gm=$("#gmenu"),bot=tr?tr.getBoundingClientRect().top-12:window.innerHeight,top=gm&&getComputedStyle(gm).position==="sticky"?44+gm.getBoundingClientRect().height+14:56,dy=r.bottom>bot?Math.min(r.bottom-bot,r.top-top):r.top<8?r.top-top:0;if(Math.abs(dy)>1)scrollBy({top:dy,behavior:RM?"auto":"smooth"})};requestAnimationFrame(go);el.addEventListener("animationend",function(e){if(e.target===el)go()},{once:true});setTimeout(go,420)}
 function renderVitals(){var v=$("#vitals");if(!v)return;var p=Math.max(0,Math.min(100,S.hp/MAXHP*100));
   v.innerHTML='<div class="vrow"><button class="vhp'+(S.hp<=5?" low":"")+'" data-act="vtop" aria-label="Hit points '+S.hp+' of '+MAXHP+(S.temp?', plus '+S.temp+' temporary':'')+'. Jump to the top"><span class="vheart">'+ic("cure")+'</span><b class="num">'+S.hp+'</b><small>/ '+MAXHP+'</small><span class="vbar"><i style="width:'+p+'%"></i>'+(S.temp?'<u style="left:'+Math.min(100,p)+'%;width:'+Math.max(3,Math.min(100,S.temp/MAXHP*100))+'%"></u>':'')+'</span>'+(S.temp?'<span class="vtemp" title="Temporary HP">'+ic("shield")+'<b class="num">'+S.temp+'</b></span>':'')+'</button>'+
   '<span class="vac"'+tipAttr("Armor Class","An attack has to roll this number or higher to hit you.")+'>'+ic("shield")+'<b class="num">'+calcAC().ac+'</b>AC</span>'+

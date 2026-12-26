@@ -160,7 +160,7 @@ button.stat:hover{border-color:var(--ember);transform:translateY(-2px)}
     <div class="hpctl">
       <input id="amt" type="number" min="0" inputmode="numeric" placeholder="0" aria-label="Amount">
       <button class="btn dmg" data-hp="dmg">Damage</button>
-      <button class="btn dmg" data-hp="fire" data-tt="Fire resistance" data-tip="Your Infernal Legacy halves fire damage. Type the full amount and this halves it for you.">Fire ½</button>
+      <button class="btn dmg" data-hp="fire" data-tt="Fire resistance" data-tip="Your Fiendish Legacy halves fire damage. Type the full amount and this halves it for you.">Fire ½</button>
       <button class="btn heal" data-hp="heal">Heal</button>
       <button class="btn" data-hp="temp" data-tt="Temporary HP" data-tip="A buffer that soaks damage first. It does not stack: new temp HP replaces the old.">Temp</button>
       <button class="btn ghost" id="condBtn">Conditions</button>
@@ -736,6 +736,7 @@ body.decide #floatres::before{content:"Your call";position:absolute;top:-24px;le
 <footer class="tray"><div class="in" id="tray"></div></footer>
 <div class="tip" id="tip" hidden></div>
 <div class="rpop" id="rpop" hidden role="dialog" aria-label="Reactions"></div>
+<div class="hitp" id="hitp" hidden tabindex="-1" role="dialog" aria-label="Got hit"></div>
 <aside class="logd" id="logd" hidden aria-label="Adventure log"><div class="logh"><h2>Adventure Log</h2><button class="dx" id="logx" aria-label="Close log"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="logbar"><div id="logf" class="logf"></div><button class="btn ghost" id="logclr">Clear</button></div><div class="loglist" id="logList"></div></aside>
 <div class="overlay" id="overlay" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 
@@ -5618,6 +5619,101 @@ html :is(#z#z#z#z#z#z#z#z,body){
   @container (min-width:940px) and (max-width:1199.98px){.iv2R .igrid{--cell:calc((100cqw - 424px)/8)!important}}
   @container (min-width:1200px){.iv2R .igrid{--cell:calc((100cqw - 484px)/15)!important}}
 }
+</style>
+<style id="round40">
+/* Got hit, conditions that do something, Exhaustion. Same fonts, sizes and gaps as round39. */
+html :is(#z#z#z#z#z#z#z#z,body){
+  .hitp{position:fixed;z-index:58;box-sizing:border-box;width:320px;padding:12px 16px 16px;border-radius:8px;outline:none;color:#f1e2bf;font:var(--r14);background:var(--tx-leather),linear-gradient(180deg,#33170f,#180b08);background-size:260px 260px,auto;box-shadow:0 0 0 2px #120805,0 0 0 4px #b98a34,0 18px 44px rgba(0,0,0,.75);overscroll-behavior:contain}
+  .hitp[hidden]{display:none}.hitp:focus-visible{outline:none!important}
+  .hitp.in{animation:hitin .18s ease-out}
+  .hitp .poph{display:flex;align-items:center;justify-content:space-between;margin:0 -4px 8px 0;padding:0;border:0;background:none}
+  .hitp .poph b{color:#f3dcaa!important}
+  .hitp .popx{color:#f1e2bf!important;background:none!important;border:0!important}
+  .hitp .hci,.hitp .hci svg{display:block;width:24px!important;height:24px!important;flex:none}
+  .hitn{display:flex;align-items:baseline;justify-content:center;gap:8px;height:56px;line-height:56px;margin-bottom:12px;border-radius:6px;background:linear-gradient(180deg,#0c0504,#241009);box-shadow:inset 0 0 0 1px #8a6526}
+  .hitn b{font:700 40px/56px var(--f-ui);color:#fff4dc}
+  .hitn.zero b{color:#8a765a}
+  .hitn span{font:var(--u14);color:#cdb98f}
+  .hitpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .hitpad button{height:44px;border:0;border-radius:6px;font:var(--u22);color:#fff0d6;cursor:pointer;display:grid;place-items:center;background:linear-gradient(180deg,#4a2618,#2c150d);box-shadow:inset 0 0 0 1px rgba(232,194,106,.35)}
+  .hitpad button[data-hk=c]{font:var(--u18);color:#d9bf94}
+  .hitpad button svg{width:24px!important;height:24px!important}
+  .hitpad button:active{transform:translateY(1px)}
+  .hitgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+  .hgo{--b:#ff6a5a;display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:0 8px;min-height:56px;padding:8px 12px;border:0;border-radius:6px;text-align:left;cursor:pointer;color:#fff4e4;background:linear-gradient(180deg,color-mix(in srgb,var(--b) 48%,#2a0f0a),color-mix(in srgb,var(--b) 26%,#1c0a07));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--b) 75%,#fff2)}
+  .hgo.fire{--b:#ff9a3a}
+  .hgo .hci{grid-row:1/3;color:color-mix(in srgb,var(--b) 70%,#fff)}
+  .hgo b{font:var(--u18);white-space:nowrap}.hgo small{font:var(--r14);color:#f0d9bd}
+  .hgo:disabled{filter:grayscale(.75);opacity:.55;cursor:default}
+  .hnote{grid-column:1/-1;font:var(--r14);color:#d9bf94}
+  .hits{display:grid;gap:12px;margin-bottom:16px}
+  .hrw{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:4px 12px}
+  .hrw+.hrw{padding-top:12px;box-shadow:0 -1px 0 rgba(232,194,106,.25)}
+  .hrw>.hci{align-self:start;color:#ff8a7a}
+  .hrt b{display:block;font:var(--u16);color:#fff4dc}.hrt small{display:block;font:var(--r14);color:#d9bf94}
+  .hrw.conc>.hci{color:#7fb4ff}.hrw.good>.hci,.hrw.good .hrt b{color:#7dffb0}.hrw.bad .hrt b{color:#ff9d8f}
+  .hrw>.hci .R,.hrw.reb>.hci svg{color:#a48cff}.hrw.off{opacity:.65}
+  .hrw .rbtns{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+  .hrw .slotc{min-width:0!important;width:auto!important;min-height:44px;padding:4px!important;border:0!important;border-radius:6px!important;color:#fff0d6!important;background:linear-gradient(180deg,#4a2618,#2c150d)!important;box-shadow:inset 0 0 0 1px rgba(232,194,106,.35)!important;justify-content:center;align-items:center}
+  .hrw .slotc :is(b,small){color:inherit!important;white-space:nowrap}
+  .hrw .slotc.upc b::after{display:none!important}
+  .hrw .slotc:disabled{opacity:.45}
+  .hitend{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hitp .btn{min-height:40px;justify-content:center}
+  .hitp .btn:not(.hot){color:#fff0d6!important;background:linear-gradient(180deg,#4a2618,#2c150d)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(232,194,106,.35)!important}
+  .hitp button:focus-visible{outline:2px solid #ffd766!important;outline-offset:2px!important}
+
+  /* the button under the hit points, and in the strip that stays on top */
+  .hitb.btn{display:flex!important;align-items:center;justify-content:center;gap:8px;margin:0!important;color:#ffe3d6!important;background:linear-gradient(180deg,#8c2318,#5a120c)!important;border:0!important;border-radius:6px!important;box-shadow:inset 0 0 0 1px #d8785f,0 2px 6px rgba(0,0,0,.4)!important;cursor:pointer;white-space:nowrap}
+  .hitb.btn:hover{filter:brightness(1.18)}
+  #hud2 .h2hp{gap:0!important}
+  #hud2 .h2hp>.hitb{height:32px;padding:0 12px!important;margin-top:8px!important}
+  #hud2 .h2conds:not(:empty),#hud2 [data-slot=death]:has(#death:not([hidden])){margin-top:8px}
+  #hud2 .hitb .hci,#hud2 .hitb .hci svg{display:block;width:16px!important;height:16px!important;color:#ffb8a4}
+  #vitals .vrow>.hitb{flex:none!important;height:32px!important;min-height:0!important;align-self:center!important;margin:0 8px!important;padding:0 12px!important;font:var(--u14)!important;font-style:normal!important;pointer-events:auto}
+  #vitals .vrow>.hitb span{font:inherit!important}
+  .hitb .shl{display:none}
+
+  /* Adv, Dis, Fails: the small word beside a number */
+  .rtag{display:inline-block;margin-left:8px;padding:0 4px;border-radius:4px;font:var(--u12)!important;line-height:16px!important;font-style:normal!important;vertical-align:middle;color:#fff!important;background:#7a2fb0}
+  .rtag.adv{background:#1f6b4a}
+  .btn.hot .rtag{box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+  #hud2 .h2t:has(.rtag){overflow:visible!important}
+  #hud2 .h2t .rtag{position:absolute;right:8px;top:-8px;margin:0;box-shadow:0 0 0 2px #1a0a06}
+  #hud2 .h2t.dn b{color:#ff9d8f!important}
+
+  /* fourteen conditions and Exhaustion */
+  #hud2 .hpconds{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  #hud2 .hpconds .cond{grid-column:span 2}
+  #hud2 .hpconds .cond:nth-child(n+13){grid-column:span 3}
+  .exh{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 12px;margin-top:12px}
+  .exhl{display:flex;align-items:center;gap:8px;font:var(--u14);color:#e6dcf5}
+  .exhl .cci,.exhl .cci svg{display:block;width:16px!important;height:16px!important;color:#b79cff}
+  .exhn{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+  #hud2 .hpp .exb{all:unset;box-sizing:border-box;cursor:pointer;height:28px;border-radius:4px;text-align:center;font:var(--u14)!important;line-height:26px!important;color:#e6dcf5;background:rgba(0,0,0,.3);border:1px solid rgba(154,120,216,.45)}
+  #hud2 .hpp .exb.on{background:#5a3590;border-color:#d9c2ff;color:#fff}
+  #hud2 .hpp .exb:focus-visible{outline:2px solid #ffd766;outline-offset:1px}
+  .exht{grid-column:1/-1;font:var(--r14);color:#cdb98f}
+
+  @media (max-width:640px){
+    .hitp{left:0!important;right:0!important;top:auto!important;bottom:var(--trayhz);width:auto;border-radius:12px 12px 0 0;padding:12px 16px 16px;box-shadow:0 -4px 0 #b98a34,0 -18px 40px rgba(0,0,0,.75)}
+    .hitp.in{animation:sheetup .3s ease-out}
+    .hitpad button{height:48px}
+    .hitp .btn{min-height:44px}
+    #hud2 .h2hp{display:grid!important;grid-template-columns:minmax(0,1fr) 96px;gap:0 8px!important}
+    #hud2 .h2hp>.hitb{margin-top:0!important}
+    #hud2 .h2hp>*{grid-column:1/-1}
+    #hud2 .h2hp>.h2plate{grid-column:1}#hud2 .h2hp>.hitb{grid-column:2;height:auto;flex-direction:column;gap:4px;padding:0!important}
+    #hud2 .hitb .hci,#hud2 .hitb .hci svg{width:20px!important;height:20px!important}
+    #hud2 .hpp .exb{height:36px;line-height:34px!important}
+    #vitals .hitb .lgl{display:none}#vitals .hitb .shl{display:inline}
+    #vitals .vrow>.hitb{margin:0 0 0 auto!important}
+  }
+  @media (max-width:359px){#hud2 .hpconds .cond,#hud2 .hpconds .cond:nth-child(n+13){grid-column:span 3}#hud2 .hpconds{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+  @media (hover:none){[data-tip]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
+  @media (prefers-reduced-motion:reduce){.hitp.in{animation:none}}
+}
+@keyframes hitin{from{opacity:0;transform:translateY(-8px)}}
 </style>
 <script>
 //@app

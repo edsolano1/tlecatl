@@ -46,9 +46,6 @@ body{background:
   radial-gradient(ellipse 70% 40% at 50% -10%,rgba(179,18,46,.10),transparent 70%),
   radial-gradient(circle at 15% 30%,rgba(255,120,40,.04),transparent 40%),
   linear-gradient(180deg,#0d0708,#070405) fixed!important;color:var(--bone)}
-.embers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.embers i{position:absolute;bottom:-12px;width:var(--sz);height:var(--sz);border-radius:50%;background:radial-gradient(circle,#fff1c4 0,#ffb347 40%,rgba(255,90,20,0) 72%);box-shadow:0 0 6px 1px rgba(255,120,30,.55);opacity:0;animation:emberRise var(--d) linear var(--dl) infinite}
-@keyframes emberRise{0%{transform:translate(0,0) scale(1);opacity:0}8%{opacity:.9}60%{opacity:.55}100%{transform:translate(var(--dx),-105vh) scale(.3);opacity:0}}
 .layout{position:relative;z-index:1}
 /* character name */
 .hud h1,#hudName,.name{font-family:"Cinzel Decorative","Cinzel",serif!important;font-weight:900!important;letter-spacing:1px;
@@ -94,7 +91,7 @@ body{background:
 /* scrollbars */
 *{scrollbar-color:#6e3c18 #0d0708}
 ::selection{background:rgba(255,106,26,.45);color:#fff}
-@media (prefers-reduced-motion:reduce){.embers{display:none}.hud h1,#hudName,.name,#orb{animation:none}}
+@media (prefers-reduced-motion:reduce){.hud h1,#hudName,.name,#orb{animation:none}}
 </style>
 </head>
 <body>
@@ -846,7 +843,7 @@ html body{
   color:var(--ui-text);
   font-size:14.5px;line-height:1.45;
 }
-html .embers{opacity:.55}
+
 html .layout{gap:var(--ui-s3);padding-top:var(--ui-s3)}
 html .col{gap:var(--ui-s3)}
 
@@ -2473,7 +2470,7 @@ html{min-height:100%;
   background-size:auto,auto,auto,260px 260px,auto!important;
   background-attachment:fixed!important;
 }
-html .embers{opacity:.7}
+
 
 /* parchment recipe, shared by every leaf */
 html body .pan::before,html body #dock .detail::before,html body #dock .idc::before,
@@ -5334,6 +5331,25 @@ html body:not(#z):not(#y) #feats .frow .fd{font-size:15.5px!important;line-heigh
 @media (min-width:861px) and (max-width:1180px){html body:not(#z):not(#y) #feats .tr3h{font-size:16px;white-space:nowrap}html body:not(#z):not(#y) #feats .tr3h small{font-size:13px}}
 @media (min-width:861px) and (max-width:1040px){html body:not(#z):not(#y) #feats .tr3h{flex-direction:column;gap:4px;font-size:18px}}
 @media (max-width:420px){html body:not(#z):not(#y) #feats .tr3h{font-size:19px}html body:not(#z):not(#y) #feats .tr3h small{font-size:14.5px}}
+</style>
+<style id="round36">
+/* ===== round36: still until chosen. Nothing loops while the sheet sits there. A spell plays while its card is open,
+   a skill's emblem while that skill is open. One time effects (a cast, a roll, a card opening) are untouched.
+   The still poses are the reduced motion ones. tests/still.py checks this. ===== */
+html body:not(#z):not(#y):not(#x):not(#w) :is(svg.art,svg.n2,svg.n3,.skico,.sx,.artw) *:not(:is(.tile.sel,#detail,#rpop,.rowb.on,.skinfo,.result.rolling) *),
+html body:not(#z):not(#y):not(#x):not(#w) :is(.a-flick,.a-pulse,.a-spin,.a-bob,.a-zap,.a-swing,.pd-aura,.pd-crystal,.pd-flame,.pd-eye):not(:is(.tile.sel,#detail,#rpop,.rowb.on,.skinfo,.result.rolling) *),
+html body:not(#z):not(#y):not(#x):not(#w) :is(#orb,.rbox.on,.banner.conc,.banner>svg,.bhead>svg,.cc2tag svg,.cc3tag svg,.fog,.tok svg,.pip svg,.elc.on svg,.h2vital .wm,.hud h1,#hudName,.name,.idrow h1,.result.idle .dwrap svg):not(:is(.tile.sel,#detail,#rpop,.rowb.on,.skinfo,.result.rolling) *),
+html body:not(#z):not(#y):not(#x):not(#w).concentrating .pan[data-v~="combat"],
+html body:not(#z):not(#y):not(#x):not(#w) .hud::after,html body:not(#z):not(#y):not(#x):not(#w) .liq::before,html body:not(#z):not(#y):not(#x):not(#w) .tile:not(.sel)::before{animation:none!important}
+html body:not(#z):not(#y):not(#x):not(#w) svg.n3 image.fx:not(:is(.tile.sel,#detail,#rpop,.rowb.on,.skinfo,.result.rolling) *){opacity:.3}
+html body:not(#z):not(#y):not(#x):not(#w) svg.sf3 :is(.sfcol,.sfhit):not(:is(.tile.sel,#detail,#rpop,.rowb.on,.skinfo,.result.rolling) *){opacity:1}
+html body:not(#z):not(#y):not(#x):not(#w) .ly-lresto :is(.p-sick,.p-wave,.p-flecks):not(:is(.tile.sel,#detail,#rpop,.rowb.on,.skinfo,.result.rolling) *){opacity:0}
+html body:not(#z):not(#y):not(#x):not(#w) :is(.sx-emp .n1,.sx-tr .sxfrost,.sx-tr .sxfl,.sx .sxf,.sx-mk .sxc,.sx-bn .sxc):not(:is(.tile.sel,#detail,#rpop,.rowb.on,.skinfo,.result.rolling) *){opacity:0}
+html body:not(#z):not(#y):not(#x):not(#w) .sx-tr2 .sxe:nth-of-type(2):not(:is(.tile.sel,#detail,#rpop,.rowb.on,.skinfo,.result.rolling) *){opacity:1}
+/* Sorcerous Burst changes color through every element only while it is open */
+html body:not(#z):not(#y):not(#x):not(#w) svg.sb3 .sbcyc:not(:is(.tile.sel,#detail,#rpop,.rowb.on,.skinfo,.result.rolling) *){display:none}
+html body:not(#z):not(#y):not(#x):not(#w) svg.sb3 .sbfix:not(:is(.tile.sel,#detail,#rpop,.rowb.on,.skinfo,.result.rolling) *){display:inline}
+@media (prefers-reduced-motion:reduce){html body:not(#z) svg.sb3 .sbcyc{display:none}html body:not(#z) svg.sb3 .sbfix{display:inline}}
 </style>
 <script>
 //@app

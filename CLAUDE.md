@@ -27,6 +27,7 @@ npm install                       # once: local fonts and three.js for the tests
 python3 tests/behavior.py         # 66 checks, BAD must be 0
 python3 tests/cards.py            # every spell card fits, no BAD lines
 python3 tests/popups.py           # ability and skill popups stay on screen
+python3 tests/still.py            # nothing loops until a spell or skill is open, BAD must be 0
 python3 tests/reduced_motion.py   # nothing loops with reduced motion on
 python3 tests/shots.py TAG        # screenshots of every tab at three widths, saved in .test/
 ```
@@ -72,11 +73,12 @@ Line endings are set in `.gitattributes`. Always read and write files as UTF-8.
 * Skill emblems are one ivory color on enamel, and never spill past the ring. No hand drawn fingers or figures: trace from real references.
 * Clicking outside any popup closes it, and so does Escape. Everything works from the keyboard.
 * Keep the saved data keys and shape (`tlecatl-sheet-v1`), so his own sheet keeps loading.
+* Everything sits still at rest. A spell plays only while its card is open, and a skill emblem only while that skill is open. One time effects (a cast, a roll, a card opening) are fine. `round36` does this, and any new loop has to follow it.
 * Respect reduced motion.
 
 ## How the CSS works
 
-`page.html` has about 40 stacked `<style>` blocks, and later ones win. The newest is `round35`. Add to it or start `round36` right after it. Most older rules use `!important`, so selectors look like `html body:not(#z) #thing`. Collapsing these layers into one clean stylesheet is on the roadmap.
+`page.html` has about 40 stacked `<style>` blocks, and later ones win. The newest is `round36`. Add to it or start `round37` right after it. Most older rules use `!important`, so selectors look like `html body:not(#z) #thing`. Collapsing these layers into one clean stylesheet is on the roadmap.
 
 Widths: 1400px and up has floating cards beside the pick, 1181px and up has side tabs, 1180px and down is one column with banners, 640px and down is the phone. The Abilities panels are 3 across from 1181px, 2 across from 901px and 1 across below that. Inventory uses container queries on `#invsec`.
 

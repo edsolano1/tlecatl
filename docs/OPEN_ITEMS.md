@@ -12,7 +12,7 @@ Read from his own character there. These are settled, so don't ask him again.
 
 * **Survival** is right. Tlecatl has Religion from Sorcerer, and Acolyte also gives Religion, so D&D Beyond let him replace the second one. He picked Survival. Add that to the Survival tooltip.
 * **Skills:** Arcana and Religion from Sorcerer, Insight and Survival from Acolyte.
-* **Prepared spells:** D&D Beyond also has only Burning Hands, Chaos Bolt, Detect Magic and False Life. A level 3 Sorcerer gets 6, so he really does have 2 free picks.
+* **Prepared spells:** D&D Beyond also has only Burning Hands, Chaos Bolt, Detect Magic and False Life. A level 3 Sorcerer gets 6, so he really does have 2 free picks. The second Cure Wounds and Hellish Rebuke in his list come with Spellfire Spells and Fiendish Legacy, so they don't use up picks. Checked again after he asked.
 * **Magic Initiate:** Guidance, Sacred Flame and Cure Wounds. Cure Wounds also comes free from Spellfire. The feat only lets him swap it when he gains a level, so this waits for level 4.
 * Ability scores, saves, HP, AC, attacks, cantrips, Metamagic (Transmuted, Empowered) and Spellfire features all match the sheet.
 
@@ -21,11 +21,14 @@ Read from his own character there. These are settled, so don't ask him again.
 
 ## Eddie's answers
 
-* **2 free spells:** leave them open for now.
+* **2 free spells:** leave them open for now. He is open to picking.
+* **Animations:** stop them all, and play a spell only while it is selected.
 * **Abilities as six panels:** yes. Built.
 * **Traits in three columns:** yes, he compared both and kept it. The original is gone.
 
 ## Pinned emblem work
+
+These only show while a skill is open now, since every emblem rests on a clean still pose.
 
 * Persuasion and Sleight of Hand have blank stretches in their loops and cross the ring.
 * Athletics is mostly an empty disk between runs.
@@ -51,4 +54,5 @@ Read from his own character there. These are settled, so don't ask him again.
 * Coyote Pelt of Survival (worn as a cloak, +1 Survival while it is on) and the Straw doll, with art. Coins match D&D Beyond.
 * The Survival tooltip says why he is proficient, and the sum shows the pelt.
 * Abilities as six panels at every width.
+* Everything is still at rest. A spell or skill plays only while it is open, and the floating embers are gone.
 * Traits in three columns by where each trait comes from, with live counts.

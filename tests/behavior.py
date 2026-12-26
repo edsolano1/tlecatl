@@ -386,7 +386,7 @@ async def sync(pg,T,st,idle):
     FAKE="""window.claude={use:n=>new Promise(r=>setTimeout(()=>r(n!=='db'?null:{doc:p=>({set:d=>window.cset(JSON.stringify(d)).then(e=>{if(e)throw {code:e}}),
         onSnapshot:(f,bad)=>{const s=(d,c)=>f({exists:!!d,data:()=>d||undefined,metadata:{fromCache:!!c,hasPendingWrites:false}});window.__bad=bad;window.__hear=d=>s(d);s(null,true);window.cget().then(d=>s(d))}})}),window.__slow||120))}"""
     async def dev(w,save=None,slow=0):
-        c=await B.new_context(viewport={'width':w,'height':844});g=await c.new_page();await g.expose_function('cset',cset);await g.expose_function('cget',cget)
+        c=await B.new_context(viewport={'width':w,'height':844},**({'user_agent':'Mozilla/5.0 (Linux; Android 16) Chrome/140 Mobile Safari/537.36'} if w<700 else {}));g=await c.new_page();await g.expose_function('cset',cset);await g.expose_function('cget',cget)
         await g.add_init_script(f"window.__slow={slow};"+FAKE)
         if save: await g.add_init_script("if(!localStorage.getItem('tlecatl-sheet-v1'))localStorage.setItem('tlecatl-sheet-v1',"+json.dumps(json.dumps(save))+")")
         await g.goto(URL);pages.append(g);await g.wait_for_timeout(1000+slow);return g

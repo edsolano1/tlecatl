@@ -2123,15 +2123,16 @@ $("#hpCur").textContent=S.hp;idle();render();renderHot(1);placeCards();modeUI();
 var SYK="tlecatl-sync-v1",SY={st:"local",seen:null,dirty:0,cloud:null,doc:null,busy:0,ready:0,ask:null,past:{},fails:0,t:0,dev:"",at:0,by:""};
 (function(){var o=null;try{o=JSON.parse(localStorage.getItem(SYK)||"null")}catch(e){}if(o&&typeof o==="object"){SY.seen=typeof o.seen==="string"?o.seen:null;SY.dirty=o.dirty?1:0;SY.dev=String(o.dev||"");SY.at=+o.at||0;SY.by=o.by==="phone"?"phone":"computer"}
   if(!SY.dev)SY.dev=Math.random().toString(36).slice(2,8)})();
+function syWho(){return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"phone":"computer"}
 function syKeep(){try{localStorage.setItem(SYK,JSON.stringify({seen:SY.seen,dirty:SY.dirty,dev:SY.dev,at:SY.at,by:SY.by}))}catch(e){}}
 function sySame(a,b){function k(s){var c={},x;Object.keys(s).sort().forEach(function(x){if(x!=="log")c[x]=s[x]});return JSON.stringify(c)}return k(a)===k(b)}
 function syAgo(t){var m=Math.round((Date.now()-t)/6e4);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":new Date(t).toLocaleDateString("en-US",{month:"short",day:"numeric"})}
 function syShow(st){SY.st=st;var b=$("#syBtn");if(!b)return;var t={local:"Save",link:"Syncing",busy:"Syncing",ok:"Synced",wait:"Not synced",ask:"2 versions"}[st];b.innerHTML=(st==="ok"?dic("tick"):"")+"<span>"+t+"</span>";b.dataset.st=st;b.setAttribute("aria-label",t);if($("#sheet .syw")&&!$("#overlay").hidden)syModal()}
 /* every save ends here */
-function sySaved(){SY.dirty=1;SY.at=Date.now();SY.by=phoneOn()?"phone":"computer";syKeep();if(SY.ready&&!SY.ask)syLater(900)}
+function sySaved(){SY.dirty=1;SY.at=Date.now();SY.by=syWho();syKeep();if(SY.ready&&!SY.ask)syLater(900)}
 function syLater(ms){clearTimeout(SY.t);SY.t=setTimeout(syPush,ms)}
 function syPush(){clearTimeout(SY.t);if(!SY.doc||!SY.ready||SY.busy||SY.ask||!SY.dirty)return;if(SY.cloud&&SY.cloud.tag!==SY.seen){syMeet();return}
-  var j=JSON.stringify(S),tag=Date.now().toString(36)+"-"+SY.dev,at=SY.at||Date.now(),by=phoneOn()?"phone":"computer";SY.busy=1;syShow("busy");
+  var j=JSON.stringify(S),tag=Date.now().toString(36)+"-"+SY.dev,at=SY.at||Date.now(),by=syWho();SY.busy=1;syShow("busy");
   SY.doc.set({v:1,tag:tag,at:at,by:by,sheet:j}).then(function(){SY.busy=0;SY.fails=0;if(SY.seen)SY.past[SY.seen]=1;if(SY.cloud)SY.past[SY.cloud.tag]=1;SY.seen=tag;SY.cloud={tag:tag,sheet:j,at:at,by:by};SY.dirty=JSON.stringify(S)===j?0:1;syKeep();syShow(SY.dirty?"busy":"ok");if(SY.next){var n=SY.next;SY.next=null;syGot(n)}else if(SY.dirty)syLater(600)},
     function(e){var c=e&&e.code;SY.busy=0;if(c==="unavailable"||c==="resource_exhausted"){syShow("wait");SY.fails++;syLater(Math.min(60000,3000*Math.pow(2,SY.fails)))}else syOff()})}
 function syOff(){SY.doc=null;SY.ready=0;clearTimeout(SY.t);syShow(SY.seen?"wait":"local")}
@@ -2152,7 +2153,7 @@ function syMeet(){var c=SY.cloud,got;if(!c||SY.busy)return;if(c.tag===SY.seen){i
 function sySeen(c){if(SY.seen&&SY.seen!==c.tag)SY.past[SY.seen]=1;SY.seen=c.tag;SY.dirty=0;SY.ask=null;SY.at=c.at;SY.by=c.by;syKeep();syShow("ok")}
 function syCard(k,who,s,at){var slots=0,x;for(x=1;x<=9;x++)slots+=s.used[x]||0;return '<button class="btn lub" data-sy="'+k+'"><b>'+who+'</b><span>Level '+(3+s.ups.length)+', '+s.hp+' HP</span><small>'+s.sp+' Sorcery Point'+(s.sp===1?"":"s")+'</small><small>'+(slots?slots+" slot"+(slots>1?"s":"")+" used":"No slots used")+'</small><small>'+(at?syAgo(at):"")+'</small></button>'}
 function syAsk(){var c=SY.ask,g=c&&readSave(c.sheet);if(!g)return;if(!$("#overlay").hidden&&!$("#sheet .syw"))return;
-  modal('<div class="lu syw"><h2>Two versions</h2><p class="lus">The sheet changed in two places. Which one do you keep?</p><div class="lu2">'+syCard("mine","This "+(phoneOn()?"phone":"computer"),S,SY.at)+syCard("other",c.by===(phoneOn()?"phone":"computer")?"The other one":"Your "+c.by,g,c.at)+'</div><div class="row lunav"><button class="btn" data-close>Later</button></div></div>')}
+  modal('<div class="lu syw"><h2>Two versions</h2><p class="lus">The sheet changed in two places. Which one do you keep?</p><div class="lu2">'+syCard("mine","This "+syWho(),S,SY.at)+syCard("other",c.by===syWho()?"The other one":"Your "+c.by,g,c.at)+'</div><div class="row lunav"><button class="btn" data-close>Later</button></div></div>')}
 function syModal(){if(SY.ask){syAsk();return}var on=SY.st!=="local";
   modal('<div class="lu syw"><h2>Your sheet</h2><div class="lug"><span class="lur"><span>'+(on?"Phone and computer":"Saved on")+'</span><b>'+{local:"This device",link:"Connecting",busy:"Syncing",ok:"Synced",wait:"Can\u2019t reach it yet"}[SY.st]+'</b></span>'+(on&&SY.at?'<span class="lur"><span>Last change</span><b>'+syAgo(SY.at)+', '+SY.by+'</b></span>':"")+'</div>'+
     (on?"":'<p class="lus">Open the sheet inside Claude to keep your phone and computer together.</p>')+'<div class="row lusm"><button class="btn" data-sy="copy"'+tipAttr("Copy sheet","Puts the whole sheet on your clipboard, as a backup or to move it to another copy.")+'>Copy sheet</button><button class="btn" data-sy="paste"'+tipAttr("Paste a sheet","Replaces this sheet with one you copied. You can undo it.")+'>Paste sheet</button><button class="btn" data-close>Close</button></div></div>')}

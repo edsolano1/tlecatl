@@ -11,7 +11,7 @@ Only `grimoire/` is being worked on. `a/`, `b/`, `forge/` and the root `index.ht
 | --- | --- |
 | `source/app.js` | All behavior and character data. Readable. Edit this. |
 | `source/page.html` | Markup and CSS. Edit this. |
-| `source/data/*.js` | Embedded art, one huge line per file. Never print these, they are up to 4 MB. |
+| `source/data/*.js` | Embedded art, one huge line per file. Never print these, they are up to 4 MB. `spellbook.js` is the one readable file: the spells he can learn. |
 | `grimoire/index.html` | Built output, 6.8 MB. Never edit or print it. |
 | `emblems/generate.py` | Rebuilds the 18 skill emblems into `source/`. |
 | `emblems/items/` | Draws the pelt and the straw doll into `source/data/item_art.js`. |
@@ -24,16 +24,16 @@ Only `grimoire/` is being worked on. `a/`, `b/`, `forge/` and the root `index.ht
 ```
 python3 tools/build.py            # source/ to grimoire/index.html, stops on a syntax error
 npm install                       # once: local fonts and three.js for the tests
-python3 tests/behavior.py         # 118 checks, BAD must be 0. Name parts to run only those
+python3 tests/behavior.py         # 263 checks, BAD must be 0. Name parts to run only those
 python3 tests/consistency.py      # every word and icon follows the one look, BAD must be 0
-python3 tests/cards.py            # every spell card fits, no BAD lines
+python3 tests/cards.py            # every spell card fits, also at level 9 and on a phone, no BAD lines
 python3 tests/popups.py           # ability and skill popups stay on screen
 python3 tests/still.py            # nothing loops until a spell or skill is open, BAD must be 0
 python3 tests/reduced_motion.py   # nothing loops with reduced motion on
 python3 tests/shots.py TAG        # screenshots of every tab at three widths, saved in .test/
 ```
 
-Always build before testing. Look at the screenshots, not only the numbers. `behavior.py` takes about a minute in two windows side by side: `behavior.py cards tips items battle gear widths` and `behavior.py rolls fits strips picks saving hints`. Run it apart from the other suites, since a busy computer makes its timing checks miss.
+Always build before testing. Look at the screenshots, not only the numbers. `behavior.py` is best run in groups of three windows, each under a minute: `cards tips items gear widths`, `rolls picks saving hints` and `states fits`, then `turn`, `ddb battle strips` and `hits keys touch`, then `level`, `book` and `sync`. Run it apart from the other suites, since a busy computer makes its timing checks miss.
 
 ## Running on Eddie's computer (Windows)
 
@@ -51,7 +51,8 @@ Every update:
 1. Edit in `source/`, build, test, look at the screenshots.
 2. Commit straight to `main` and push. The site only changes from `main`, so work left on another branch never reaches it.
 3. Commits must use his GitHub private address, or GitHub refuses the push: `git config user.name "Eddie Solano"` and `git config user.email "313591051+edsolano1@users.noreply.github.com"`.
-4. Wait about 80 seconds, then show him in the browser pane inside Claude with the red box, and give him the link.
+4. Update his artifact with `grimoire/index.html` ("Tlecatl · The Spellfire Grimoire", keep its link out of this public repo). It declares a private database, so leave its declaration alone. His real sheet is saved there: never write to it.
+5. Wait about 80 seconds, then show him in the browser pane inside Claude with the red box, and give him the link.
 
 Line endings are set in `.gitattributes`. Always read and write files as UTF-8.
 
@@ -61,6 +62,7 @@ Line endings are set in `.gitattributes`. Always read and write files as UTF-8.
 * After every update give him the live link with a fresh `?v=` number.
 * Show each change in the browser pane inside Claude: scroll to it and draw a red box around it. Don't open his Chrome for this (he asked on December 26, 2026). Chrome is only for D&D Beyond, where he is signed in.
 * He learns by seeing. Show finished looking work, then tweak.
+* Only the copy inside Claude shares one sheet between his phone and computer. The public page saves on each device. His group rolls on Roll20.
 * His character lives on D&D Beyond (My Characters, Tlecatl). Look it up there in his home desktop Chrome, where he is signed in, before asking him about it. Look only. Never change anything there, and stay clear of the delete buttons in the item panels.
 * He usually talks by voice, so odd words are transcription slips. Read for what he meant.
 * Say plainly when something can't be done well, before trying it.
@@ -82,7 +84,7 @@ Line endings are set in `.gitattributes`. Always read and write files as UTF-8.
 
 ## How the CSS works
 
-`page.html` has about 40 stacked `<style>` blocks, and later ones win. The newest is `round39`, which holds the one look as a list of roles (`--h18` title, `--u14` label, `--r14` fact, `--n16` note). Change a role there, not in the older layers. New work goes in it or in a `round40` right after it. Most older rules use `!important`, so selectors look like `html body:not(#z) #thing`. Collapsing these layers into one clean stylesheet is on the roadmap.
+`page.html` has about 40 stacked `<style>` blocks, and later ones win. The newest is `round40` (Got hit, turn guide, levels, shared save). `round39` holds the one look as a list of roles (`--h18` title, `--u14` label, `--r14` fact, `--n16` note). Change a role there, not in the older layers. New work goes in `round40`, inside its braces, or its rules lose to the older ones. Most older rules use `!important`, so selectors look like `html body:not(#z) #thing`. Collapsing these layers into one clean stylesheet is on the roadmap.
 
 Widths: 641px and up has floating cards beside the pick, 1181px and up has side tabs, 1180px and down is one column with banners, 640px and down is the phone. The Abilities panels are 3 across from 1181px, 2 across from 901px and 1 across below that. Inventory uses container queries on `#invsec`.
 
@@ -96,5 +98,11 @@ Widths: 641px and up has floating cards beside the pick, 1181px and up has side 
 * `calcAC()` is the only place Armor Class is worked out.
 * `gearSk()` reads skill bonuses from worn items (`skb` in `ITEMDEF`), so the pelt's +1 comes and goes with the pelt.
 * `readSave()` opens every save: it fills what is missing, drops what can't be read and keeps the rest. `catchUp()` brings in changes made in another tab.
+* `derive()` works out every number from the level: `S.ups` (one record per level after 3), `S.learn`, `S.drop` and `S.mms` go in, `LV`, `PB`, `CHA`, `DC`, `HIT`, `MAXHP`, `SLOTS`, `SPELLS`, tips and traits come out. Never write a level number anywhere else. The guide is `lvlModal()` and the `lu…` functions, its draft is `ui.lu`.
+* `mkSpell(row)` turns a row from `spellbook.js`, or one he wrote in, into a spell. The row format is explained at the top of that file.
+* `takeHit()` and the `#hitp` window are Got hit. `CONDS`, `CONDTIP`, `d20c()` and `speedNow()` hold what conditions change.
+* `drawPanel()` and `doAct()` run the turn guide in `#rpop`.
+* `ddbRows()` lists what differs from D&D Beyond since `S.ddb`, the last time he ticked it off.
+* `save()` ends in `sySaved()`. The shared save (`SY`, `sy…`) only runs where `window.claude` exists, so inside his artifact. It is one document, `sheet/tlecatl`, that only he can read or write. `swapSheet()` changes the whole sheet at once.
 * `addGear()` gives new items to a sheet that was saved before they existed. It never resets anything.
 * `FEATS` holds the Traits tab, in three groups by where each trait comes from. A tag that starts with `@` is a live count from `traitTag()`.

@@ -2,28 +2,51 @@
 
 Updated December 26, 2026.
 
-## Do first
+## Next
 
-The fresh review is done (December 25, 2026). He tapped through every finding on the review page and marked them all "Fix". The first batch is built, see the end of this file. These are left. Reproduce each one before fixing it.
+* **Roll20 link** is offered and waits for his yes. See "Roll20" below for what was found.
+* **His D&D Beyond list** is in the sheet (the D&D Beyond button by the dice). He types it in there himself after a session.
 
-**Rules**
+The rules and keyboard lists from the fresh review are all built (December 26, 2026).
 
-* Transmute stays on with no Sorcery Points, then deals the normal type.
-* Old death saves stick after healing, and a Short Rest needs at least 1 HP.
-* Incapacitated, Stunned and Paralyzed should end Concentration.
-* A Short Rest should end 1 minute effects and refresh the turn.
-* After a Long Rest an open Cure Wounds card still has Level 1 picked instead of Free.
-* False Life can lower temporary HP. Keep the higher number.
-* Infernal Legacy should read Fiendish Legacy. Infernal is the kind he chose.
-* Exhaustion, Petrified and Unconscious are missing from the conditions.
-* A torch can be equipped with 0 torches left.
+## The big upgrade, December 26, 2026
 
-**Keyboard**
+He asked how to make it better than D&D Beyond's own sheet and picked from a list. "Yes to all of those except enemies on the table and talking to it." Do not suggest those two again.
 
-* An attack card ignores Escape.
-* Popups do not take focus, and Cast is 33 Tabs from its spell.
-* Tab can leave the Empower card, and Enter outside it can lose the choice.
-* Number keys switch tabs behind Hit Points.
+Built:
+
+* **Got hit:** one button for damage. Type, half, resistance, temporary HP, the Concentration save, dropping to 0 and what you can answer with.
+* **Conditions that do something:** they change rolls, speed, actions and Concentration, and say why.
+* **Turn guide:** tap Action, Bonus Action, Reaction or the feet to see what is possible right now. Hide, Search, Ready, Dash, standing up and movement count for real.
+* **Press and hold** on a phone shows any tooltip. The eye button does the same with a tap.
+* **D&D Beyond list:** what changed here since he last updated the page there.
+* **Levels:** the level number opens a guide from level 3 to 20. Hit Points (roll or average), ability scores or a feat, cantrips, spells, trades, Metamagic. Every number on the sheet follows. It can be changed, undone and taken back.
+* **One sheet on phone and computer:** only in the version inside Claude (his artifact). It asks when both changed.
+* **Copy sheet and Paste sheet:** behind the Save or Synced button. A backup, or a way to move a sheet from the public page into Claude.
+
+Known limits:
+
+* The spell list has every Sorcerer spell in the free rules up to spell level 3, enough to character level 6. Later ones are written in by hand, and so is any spell outside the free rules.
+* A feat is written in by hand. Its score change counts, its other effects do not.
+* One Metamagic option can't be traded for another at a level up.
+* A spell that was traded away can't be learned again from the list. Take the trade back instead.
+* The Spellfire spells and features past level 3 were read on a fan wiki (dnd2024.wikidot.com), since the free rules don't have that subclass. Check them in his book when he gets there.
+* The shared save was tested for real from his computer, and with a stand in for the phone. Two devices changing it in the same second: the later one wins.
+
+## D&D Beyond
+
+There is no official way in, and its terms ban bots and scripts. He read them and decided on December 26, 2026: **reading is fine, never write there.** The list above is how the two stay in line.
+
+## Roll20
+
+His group plays and rolls on Roll20. Looked up December 26, 2026, when he asked if it is friendlier. It is.
+
+* Any player can paste rolls into the chat, such as `/roll 1d20+6` or `&{template:default} {{name=Fire Bolt}} {{Attack=[[1d20+6]]}}`.
+* Beyond20 is a free browser extension that sends rolls into Roll20, and it takes other websites as a sheet: https://beyond20.here-for-more.info/api.html. He would add this site's address in its options. It can also pass Hit Points along. It works on a computer.
+* Roll20's own scripts need a Pro subscription, held by whoever runs the game.
+* Not settled: if Roll20 shows the total from here or rolls again, and how it treats a phone. The full terms page refuses automated reading, so he should skim it.
+
+Plan if he says yes: a "Copy for Roll20" button on every roll card, then "Send to Roll20" when Beyond20 is there.
 
 ## Checked on D&D Beyond, December 25, 2026
 
@@ -77,7 +100,7 @@ He noticed tooltips missing against the old version (the root `index.html`, his 
 
 Facts that had been cut came back, checked against the D&D Beyond free rules glossary: Action, Bonus Action, Reaction, slots, Sorcery Points, Innate Sorcery, Hit Dice and Heroic Inspiration.
 
-On a phone a button does its job when tapped, so its tooltip can't show. That was also true in the old version. Press and hold was offered.
+On a phone a button does its job when tapped, so its tooltip can't show. That was also true in the old version. Press and hold is built now.
 
 ## Pinned emblem work
 
@@ -90,7 +113,7 @@ These only show while a skill is open now, since every emblem rests on a clean s
 
 ## Roadmap
 
-* Real leveling past 3: HP, slots, points, proficiency and new features. The level button says plainly that only cantrip damage changes today.
+* Sorcerer spells of level 4 and up in the spell list, before he reaches character level 7.
 * Move all character facts out of the script into one data file, so another player can load their own character.
 * Collapse the stacked CSS layers into one stylesheet.
 * Wording pass on the Spellfire and Acolyte tooltips.

@@ -1074,7 +1074,7 @@ var Dice=(function(){
         d.g.position.set(px,py,pz);
         if(el){if(t>0&&t<1&&fr%2===0){var s1=scr(d);FX.trail(el,s1[0],s1[1])}
           if(t>=1&&!d.landed){d.landed=1;var s2=scr(d);FX.elem(el,s2[0],s2[1],d.sc*(n>3?.6:1))}}});
-      if(!fired&&el2>=landAt){fired=true;res()}
+      if(!fired&&el2>=landAt+400){fired=true;res()} /* the dice get a beat to be read before the card answers */
       R.render(scene,cam);
       if(el2<landAt+HOLD+OUT)raf=requestAnimationFrame(tick);else{live.forEach(drop);live=[];R.render(scene,cam)}})(start);
     return pr}
@@ -1088,6 +1088,14 @@ function rollExpr(expr,crit){var g=[],mod=0,re=/([+-]?)(\d+)d(\d+)|([+-])?(\d+)/
   return calc(g,mod)}
 function rerollLow(o,mask){var all=[];o.g.forEach(function(x,gi){if(!x.neg&&(!mask||mask[gi]))x.rolls.forEach(function(v,ri){all.push({gi:gi,ri:ri,q:v/x.s})})});
   all.sort(function(a,b){return a.q-b.q});var pick=all.slice(0,4);pick.forEach(function(p){var x=o.g[p.gi];x.rolls[p.ri]=r(x.s)});return {o:calc(o.g,o.mod),n:pick.length}}
+/* Empowered Spell: reroll up to CHA of the damage dice, and the player picks which. Dice below average start picked. */
+function empDice(L){var out=[];L.o.g.forEach(function(x,gi){if(x.neg||(L.hits&&!L.hits[gi]))return;x.rolls.forEach(function(v,ri){out.push({k:gi+"_"+ri,gi:gi,ri:ri,s:x.s,v:v})})});return out}
+function empAuto(L){var g=L.o.g,twin=L.sp.special==="chaos"&&g[0].rolls[0]===g[0].rolls[1],p={};empDice(L).filter(function(d){return d.v<(d.s+1)/2&&!(twin&&d.gi===0)}).sort(function(a,b){return a.v/a.s-b.v/b.s}).slice(0,CHA).forEach(function(d){p[d.k]=1});return p}
+function empPicked(L){return empDice(L).filter(function(d){return L.pick[d.k]})}
+function drawEmp(L){var box=$("#epick"),n=empPicked(L).length,b=document.querySelector("#ract .btn.hot");if(!box)return;box.hidden=false;
+  box.innerHTML='<div class="edice" role="group" aria-label="Dice to reroll">'+empDice(L).map(function(d){var on=!!L.pick[d.k];return '<button class="ed'+(on?" on":"")+'" data-ed="'+d.k+'" aria-pressed="'+on+'" aria-label="d'+d.s+" showing "+d.v+(on?", will be rerolled":", kept")+'">'+dieIco(d.s).replace(/>\d+<\/text>/,">"+d.v+"</text>")+'</button>'}).join("")+'</div><small class="ehint">'+(n>=CHA?"That is the most you can reroll.":"Tap the dice to reroll, up to "+CHA+".")+'</small>';
+  if(b){b.innerHTML=rt(n?"Empower "+n+(n>1?" dice":" die")+" {sp}":"Empower {sp}");b.disabled=!n}
+  Array.prototype.forEach.call(box.querySelectorAll(".ed"),function(e){e.onclick=function(){var k=e.dataset.ed;if(L.pick[k])delete L.pick[k];else if(empPicked(L).length<CHA)L.pick[k]=1;else return;drawEmp(L);var f=box.querySelector('[data-ed="'+k+'"]');if(f)f.focus({preventScroll:true})}})}
 function d20(label,mod,opt){opt=opt||{};var mode=ui.mode,why="";
   if(opt.adv){if(mode==="d"){mode="n";why="Advantage and Disadvantage cancel out"}else{mode="a";why=opt.advWhy||""}}
   var a=r(20),b=r(20),pick=mode==="a"?Math.max(a,b):mode==="d"?Math.min(a,b):a;
@@ -1099,7 +1107,7 @@ function d20(label,mod,opt){opt=opt||{};var mode=ui.mode,why="";
   show(so,mode==="n"?[{s:20,v:a}]:[{s:20,v:a},{s:20,v:b}]);
   save();return pick}
 var rollTok=0;
-var WIDE=matchMedia("(min-width:1400px)"),PHONE=matchMedia("(max-width:640px)");
+var WIDE=matchMedia("(min-width:641px)"),PHONE=matchMedia("(max-width:640px)");
 function dockOn(){return WIDE.matches}
 function phoneOn(){return PHONE.matches}
 function idle(){rollTok++;document.body.classList.remove("decide");var el=$("#result");el.className="result idle";var h=el.parentNode;if(h&&h.classList)h.classList.remove("timing","paused","hold");if(typeof RT!=="undefined"){RT.on=false;clearTimeout(RT.t)}dockState()}
@@ -1122,16 +1130,16 @@ function keepCardClear(){if(dockOn()||phoneOn()||document.body.classList.contain
   var fr=fl.getBoundingClientRect(),cr=c.getBoundingClientRect(),ac=c.querySelector(".cbody>.acts")||c,ab=ac.getBoundingClientRect().bottom,room=cr.top-(44+12)*(ui.zoom||1);if(ab>fr.top-12&&room>0)scrollBy({top:Math.min(ab-fr.top+16,room),behavior:RM?"auto":"smooth"})}
 function rayTotal(o,hits){var t=0;o.g.forEach(function(x,i){if(!hits||hits[i])t+=x.rolls.reduce(function(a,b){return a+b},0)});return t}
 function show(o,dice){var dec=(o.actions||[]).some(function(a){return /^Empower/.test(a.label)});placeResult(dec);setTimeout(resTimer,30);var lg=null;if(typeof o.total==="number"&&!o.nolog){lg={k:o.kind||"roll",icon:o.icon,title:o.title,total:o.total,brk:o.brk,note:o.note,cls:o.cls,col:o.col||o.dcol,el:o.el};log(lg);save()}var my=++rollTok,el=$("#result"),use3d=!!(dice&&dice.length&&ui.d3&&Dice);
-  var tparts=String(o.title).split(" · ");el.innerHTML='<div class="dwrap">'+ic("die")+'<i class="seal" aria-hidden="true"></i><div class="tot" id="tot"></div></div><div class="txt"><div class="ttl"></div>'+(tparts.length>1?'<div class="tsub"></div>':'')+'<div class="verdict" hidden></div><div class="brk"></div>'+(o.rays?'<div class="rays" id="rays" hidden></div>':'')+'<div class="note"></div><div class="acts" id="ract"></div></div><button class="x" aria-label="Close result" id="rx">×</button>';
+  var tparts=String(o.title).split(" · ");el.innerHTML='<div class="dwrap">'+ic("die")+'<i class="seal" aria-hidden="true"></i><div class="tot" id="tot"></div></div><div class="txt"><div class="ttl"></div>'+(tparts.length>1?'<div class="tsub"></div>':'')+'<div class="verdict" hidden></div><div class="brk"></div>'+(o.rays?'<div class="rays" id="rays" hidden></div>':'')+(o.emp?'<div class="epick" id="epick" hidden></div>':'')+'<div class="note"></div><div class="acts" id="ract"></div></div><button class="x" aria-label="Close result" id="rx">×</button>';
   el.querySelector(".ttl").textContent=tparts[0];if(tparts.length>1)el.querySelector(".tsub").textContent=tparts.slice(1).join(", ");$("#rx").onclick=function(){if(document.body.classList.contains("decide"))keepRoll();else idle()};
   (o.actions||[]).forEach(function(a){var b=document.createElement("button");b.className="btn "+(a.cls||"");b.innerHTML=rt(a.label);b.onclick=function(){a.fn();if(!a.keep)idle()};$("#ract").appendChild(b)});
   var fired=false;function fire(){if(fired||!o.onReveal)return;fired=true;o.onReveal()}if(o.onReveal&&use3d)setTimeout(fire,3500);
   function drawRays(){var R=o.rays,box=el.querySelector(".rays");if(!R||!box)return;box.hidden=false;
     box.innerHTML=R.list.map(function(x,i){var on=!!R.hits[i];return '<button class="ray'+(on?" hit":" miss")+(x.crit?" crit":"")+(x.nat1?" nat1":"")+'" data-ray="'+i+'" aria-pressed="'+on+'"'+tipAttr("Ray "+(i+1),x.why)+'><span class="rl">Ray '+(i+1)+'</span><b class="num">'+x.v+'</b><em>'+(on?"Hit":"Miss")+'</em></button>'}).join("");
-    Array.prototype.forEach.call(box.querySelectorAll(".ray"),function(b){b.onclick=function(){var i=+b.dataset.ray;R.hits[i]=!R.hits[i];if(R.onToggle){var t=R.onToggle(R.hits);if(t!=null){o.total=t;var tt=$("#tot");if(tt){tt.textContent=t;tt.classList.remove("settle");void tt.offsetWidth;tt.classList.add("settle")}if(lg){lg.total=t;save()}}}drawRays()}})}
+    Array.prototype.forEach.call(box.querySelectorAll(".ray"),function(b){b.onclick=function(){var i=+b.dataset.ray;R.hits[i]=!R.hits[i];if(R.onToggle){var t=R.onToggle(R.hits);if(t!=null){o.total=t;var tt=$("#tot");if(tt){tt.textContent=t;tt.classList.remove("settle");void tt.offsetWidth;tt.classList.add("settle")}if(lg){lg.total=t;save()}}}drawRays();if(o.emp){o.emp.pick=empAuto(o.emp);drawEmp(o.emp)}}})}
   function reveal(){fire();if(my!==rollTok)return;el.querySelector(".brk").textContent=nd(o.brk||"");el.querySelector(".note").innerHTML=rt(nd(o.note||""));
     if(o.verdict){var vd=el.querySelector(".verdict");vd.hidden=false;vd.className="verdict "+o.verdict;vd.innerHTML=(o.verdict==="ok"?ic("cure"):o.verdict==="held"?ic("shield"):ic("x"))+'<b>'+o.vlabel+'</b>'+(o.vsub?'<span>'+o.vsub+'</span>':'')}
-    drawRays();
+    drawRays();if(o.emp)drawEmp(o.emp);
     el.className="result "+(o.cls||"")+(o.verdict?" v-"+o.verdict:"");void el.offsetWidth;el.classList.add("pop");var dw=el.querySelector(".dwrap");
     if(o.cls==="crit"){FX.burst(dw,"#ffc24a",70,11);FX.rain("#ffc24a")}else if(o.cls==="fumble")FX.burst(dw,"#ff4f5e",20,4);
     else if(o.el&&!use3d){var cc=center(dw);FX.elem(o.el,cc[0],cc[1],.8)}else FX.burst(dw,o.col||"#ff6a2b",12,3);
@@ -1146,6 +1154,8 @@ function freeOK(sp){return !!(sp.free&&S.free[sp.free]>0)}
 function selLvl(sp){var v=ui.sel[sp.id];if(v==="free"&&!(sp.free&&S.free[sp.free]>0))v=null;if(v&&v!=="free"&&left(v)<=0)v=null;
   if(!v){if(sp.free&&S.free[sp.free]>0)v="free";else{v=sp.lvl;if(left(v)<=0&&left(2)>0)v=2}}return v}
 function castLvl(sp){var v=selLvl(sp);return v==="free"?sp.lvl:v}
+/* the level of the slot that was just spent. Asking castLvl again after the cast gives the next slot, not this one. */
+function rollLvl(sp){return ui.cl&&ui.cl.id===sp.id?ui.cl.l:castLvl(sp)}
 function canCast(sp){if(sp.lvl<=0)return true;if(sp.free&&S.free[sp.free]>0)return true;for(var l=sp.lvl;l<=2;l++)if(left(l)>0)return true;return false}
 function mmOf(id){return ui.mm[id]||(ui.mm[id]={emp:false,tm:null})}
 function canMM(sp){return sp.lvl>=0&&!!sp.dmg&&!sp.heal&&!sp.tmp}
@@ -1153,7 +1163,7 @@ function canTM(sp){return canMM(sp)&&sp.special!=="burst"&&(sp.special==="chaos"
 function elOf(sp,mm){if(mm&&mm.tm)return mm.tm;if(sp.special==="burst")return ui.bel;return sp.el}
 function dtypeOf(sp,mm){if(mm&&mm.tm)return mm.tm;if(sp.special==="burst")return ui.bel;return sp.dtype}
 function castFX(sp,el){var t=document.querySelector('[data-tile="'+sp.id+'"]');if(t){t.classList.remove("cast");void t.offsetWidth;t.classList.add("cast");var c=center(t);if(el)FX.elem(el,c[0],c[1],.6);else FX.burst(t,COL[sp.t],sp.lvl>0?46:26,sp.lvl>0?8:5)}}
-function rayAttack(sp,mm){var l=castLvl(sp),n=sp.rays(l),adv=!!(S.innateOn&&sp.sorc),mode=ui.mode,why="",el=elOf(sp,mm),dice=[],lines=[],crits=[],list=[],anyCrit=false;
+function rayAttack(sp,mm){var l=rollLvl(sp),n=sp.rays(l),adv=!!(S.innateOn&&sp.sorc),mode=ui.mode,why="",el=elOf(sp,mm),dice=[],lines=[],crits=[],list=[],anyCrit=false;
   if(adv){if(mode==="d"){mode="n";why="Advantage and Disadvantage cancel out. "}else{mode="a";why="Advantage from Innate Sorcery. "}}
   for(var i=0;i<n;i++){var a=r(20),b=r(20),pick=mode==="a"?Math.max(a,b):mode==="d"?Math.min(a,b):a;dice.push({s:20,v:a});if(mode!=="n")dice.push({s:20,v:b});
     crits.push(pick===20);if(pick===20)anyCrit=true;lines.push("Ray "+(i+1)+": "+(pick+sp.atk)+(pick===20?" CRIT":pick===1?" miss (nat 1)":"")+" ["+(mode==="n"?a:a+", "+b)+"]");
@@ -1167,7 +1177,7 @@ function rayBrkOf(o,hits){var on=[],off=[];o.g.forEach(function(x,i){(hits[i]?on
 function attack(sp,mm){if(sp.rays)return rayAttack(sp,mm);var adv=!!(S.innateOn&&sp.sorc),el=elOf(sp,mm);var p=d20(sp.name+" attack",sp.atk,{icon:sp.id,attack:1,adv:adv,advWhy:"Advantage from Innate Sorcery",col:ELEM[el]||COL[sp.t],el:el,actions:[{label:"Roll damage",cls:"hot",keep:1,fn:function(){damage(sp,sp.alt&&ui.grip==="two"?sp.alt:null)}}]});ui.crit=p===20?sp.id:null;ui.pendAtk=sp.id;renderDetail()}
 function chaosType(g){var a=CHAOS[g[0].rolls[0]-1],b=CHAOS[g[0].rolls[1]-1];return a===b?a:a+" or "+b}
 function chaosNote(g){var a=g[0].rolls[0],b=g[0].rolls[1];return a===b?cap(CHAOS[a-1])+" damage. Doubles, so the bolt leaps to a new target within 30 ft.":"Choose "+cap(CHAOS[a-1])+" or "+cap(CHAOS[b-1])+" damage."}
-function damage(sp,alt){if(ui.pendAtk===sp.id){ui.pendAtk=null;setTimeout(renderDetail,0)}var l=sp.lvl>0?castLvl(sp):1,crit=ui.crit===sp.id;ui.crit=null;var o,g=null,note="",acts=[];
+function damage(sp,alt){if(ui.pendAtk===sp.id){ui.pendAtk=null;setTimeout(renderDetail,0)}var l=sp.lvl>0?rollLvl(sp):1,crit=ui.crit===sp.id;ui.crit=null;var o,g=null,note="",acts=[];
   var mm=(ui.pend&&ui.pend.id===sp.id)?ui.pend:null;ui.pend=null;
   if(!mm&&canMM(sp)){var m0=mmOf(sp.id);if(m0.emp||m0.tm){mm={emp:m0.emp,tm:m0.tm&&S.sp>=1?m0.tm:null};if(mm.tm)spendSP(1,"Transmuted "+sp.name,sp.time==="R");ui.mm[sp.id]={emp:false,tm:null}}}
   if(sp.special==="chaos"){var r8=[r(8),r(8)];if(crit)r8.push(r(8),r(8));var r6=[];for(var i=0;i<(crit?2*l:l);i++)r6.push(r(6));g=[{s:8,rolls:r8},{s:6,rolls:r6}]}
@@ -1182,22 +1192,25 @@ function damage(sp,alt){if(ui.pendAtk===sp.id){ui.pendAtk=null;setTimeout(render
   else if(mm&&mm.tm)note=(note?note+" ":"")+"Transmuted to "+mm.tm+".";
   if(sp.save)note=sp.save+" save DC "+dcFor(sp)+(sp.half?", half on a success. ":", nothing on a success. ")+note;
   if(crit)note="Critical hit. "+note;
-  var ttl=sp.name+(sp.lvl>0&&sp.up?" (level "+l+")":"")+(sp.rays?" · "+sp.rays(l)+" rays":"")+(sp.heal?" healing":sp.tmp?" temp HP":" "+(sp.special==="chaos"&&!(mm&&mm.tm)?chaosType(o.g):dtypeOf(sp,mm))+" damage");
+  var wild=sp.special==="chaos"&&!(mm&&mm.tm);function mkTtl(o){return sp.name+(sp.lvl>0&&sp.up?" (level "+l+")":"")+(sp.rays?" · "+sp.rays(l)+" rays":"")+(sp.heal?" healing":sp.tmp?" temp HP":" "+(wild?chaosType(o.g):dtypeOf(sp,mm))+" damage")}
+  var ttl=mkTtl(o),L=null;
   if(sp.heal)acts.push({label:"Heal me",cls:"heal",fn:function(){heal(o.total)}});
   if(sp.tmp)acts.push({label:"Set my temp HP",cls:"heal",fn:function(){setTemp(o.total)}});
   ui.lastDmg=null;
-  if(canMM(sp)&&o.dice.length){ui.lastDmg={sp:sp,o:o,ttl:ttl,emp:emped,el:el,hits:hits};if(!emped&&S.sp>=1){acts.push({label:"Empower {sp}",cls:"hot",keep:1,fn:empower});acts.push({label:"Keep this roll",cls:"ghost",keep:1,fn:keepRoll})}}
-  show({icon:sp.id,kind:sp.heal?"heal":"dmg",title:ttl,total:o.total,brk:o.brk,note:note,cls:crit?"crit":"",actions:acts,col:ELEM[el]||COL[sp.t],dcol:ELEM[el]||COL[sp.t],el:el,rays:hits?rayRes(o,hits):null},o.dice);save()}
+  if(canMM(sp)&&o.dice.length){ui.lastDmg={sp:sp,o:o,mkTtl:mkTtl,wild:wild,emp:emped,el:el,hits:hits};if(!emped&&S.sp>=1){L=ui.lastDmg;L.pick=empAuto(L);acts.push({label:"Empower {sp}",cls:"hot",keep:1,fn:empower});acts.push({label:"Keep this roll",cls:"ghost",keep:1,fn:keepRoll})}}
+  show({icon:sp.id,kind:sp.heal?"heal":"dmg",title:ttl,total:o.total,brk:o.brk,note:note,cls:crit?"crit":"",actions:acts,col:ELEM[el]||COL[sp.t],dcol:ELEM[el]||COL[sp.t],el:el,emp:L,rays:hits?rayRes(o,hits):null},o.dice);save()}
 function rayRes(o,hits){return {kind:"dmg",list:rayList(o),hits:hits,onToggle:function(h){var L=ui.lastDmg;if(L&&L.o===o)L.hits=h.slice();var t=rayTotal(o,h);o.total=t;var b=document.querySelector("#result .brk");if(b)b.textContent=rayBrkOf(o,h);return t}}}
 function empower(){var L=ui.lastDmg;
-  if(!L||L.emp){show({title:"Empowered Spell",total:"✦",brk:"Roll damage for a spell first. Empower is offered right on the damage result, before you keep the roll.",note:"Costs 1 {sp}. Rerolls your 4 lowest damage dice.",col:"#ffc24a"});return}
-  if(S.sp<1)return;var old=L.o.total,rr=rerollLow(L.o,L.hits),o=rr.o,dice=[];if(L.sp.rays){o.total=rayTotal(o,L.hits);o.brk=rayBrkOf(o,L.hits)}L.o=o;L.emp=1;o.dice.forEach(function(d){dice.push(d)});spendSP(1,"Empowered "+L.sp.name,L.sp.time==="R");
-  var note="Rerolled the "+rr.n+" lowest "+(rr.n>1?"dice":"die")+". It was "+old+". Spent 1 {sp}"+(L.sp.time==="R"?" (Reactions don't trigger Spellfire Burst).":S.burst?", so Spellfire Burst is ready.":". Spellfire Burst was already used this turn.");
+  if(!L||L.emp){show({title:"Empowered Spell",total:"✦",brk:"Roll damage for a spell first. Empower is offered right on the damage result, before you keep the roll.",note:"Costs 1 {sp}. You pick up to "+CHA+" damage dice to reroll.",col:"#ffc24a"});return}
+  var picked=L.pick?empPicked(L):[];if(S.sp<1||!picked.length)return;var old=L.o.total,was=[],o,dice;
+  picked.forEach(function(d){var x=L.o.g[d.gi],v=r(d.s);x.rolls[d.ri]=v;was.push(v===d.v?d.v+" came up "+v+" again":d.v+" became "+v)});o=calc(L.o.g,L.o.mod);dice=picked.map(function(d){return {s:d.s,v:o.g[d.gi].rolls[d.ri]}});
+  if(L.sp.rays){o.total=rayTotal(o,L.hits);o.brk=rayBrkOf(o,L.hits)}L.o=o;L.emp=1;if(L.wild)L.el=CHAOS[o.g[0].rolls[0]-1];spendSP(1,"Empowered "+L.sp.name,L.sp.time==="R");
+  var note=(L.wild?chaosNote(o.g)+" ":"")+was.join(", ")+". The total was "+old+". Spent 1 {sp}"+(L.sp.time==="R"?" (Reactions don't trigger Spellfire Burst).":S.burst?", so Spellfire Burst is ready.":". Spellfire Burst was already used this turn.");
   if(L.sp.save)note+=" "+L.sp.save+" save DC "+dcFor(L.sp)+".";
-  show({icon:L.sp.id,kind:"dmg",title:L.ttl+" · Empowered",total:o.total,brk:o.brk,note:note,col:"#ffc24a",dcol:ELEM[L.el],el:L.el,rays:L.hits?rayRes(o,L.hits):null},dice)}
+  show({icon:L.sp.id,kind:"dmg",title:L.mkTtl(o)+" · Empowered",total:o.total,brk:o.brk,note:note,col:"#ffc24a",dcol:ELEM[L.el],el:L.el,rays:L.hits?rayRes(o,L.hits):null},dice)}
 function cast(sp,force,rit){if(sp.conc&&S.conc&&S.conc!==sp.name&&!force){concWarn(sp,rit);return}var v=rit?"ritual":sp.lvl>0?selLvl(sp):null,m=mmOf(sp.id),tm=canMM(sp)&&m.tm&&S.sp>=1?m.tm:null,emp=canMM(sp)&&m.emp;
   if(sp.lvl>0&&!rit&&v!=="free"&&left(v)<=0){show({title:"No level "+v+" slots left",total:"0",brk:"Spend Sorcery Points to make a slot, or pick another level.",cls:"fumble"});return}
-  ui.mm[sp.id]={emp:false,tm:null};ui.pend=canMM(sp)?{id:sp.id,emp:emp,tm:tm}:null;
+  ui.cl={id:sp.id,l:+v||sp.lvl};ui.mm[sp.id]={emp:false,tm:null};ui.pend=canMM(sp)?{id:sp.id,emp:emp,tm:tm}:null;
   mut(function(){if(sp.lvl>0&&!rit){if(v==="free")S.free[sp.free]--;else{S.used[v]++;ui.flash["slot"+v]=1}}if(tm){S.sp--;if(sp.time!=="R")armBurst();ui.flash.sp=1}afterCast(sp,rit)},
     sp.lvl<0?null:{k:"cast",icon:sp.id,title:"Cast "+sp.name,brk:(rit?"Ritual · 10 min, no slot":v==="free"?"Free use":v?"Level "+v+" slot {l"+v+"}":"Cantrip")+(tm?" · Transmuted to "+tm+" {sp}":""),el:tm||sp.el});
   if(sp.lvl>0&&!rit)ui.sel[sp.id]=v==="free"?null:v;
@@ -1366,7 +1379,8 @@ function openReact(){var p=$("#rpop"),rb=byId("rebuke"),h='<div class="rph"><b>'
   for(var x=1;x<=2;x++)h+='<button class="slotc mini'+(x>1?" upc":"")+'" data-rb="'+x+'"'+(left(x)>0?"":" disabled")+'><b>'+rico("l"+x)+'Level '+x+'</b><small>'+rb.dmg(x)+' fire</small></button>';
   h+='</div></div></div>';
   h+='<div class="rcard" style="--c:#9fb2c4"><div class="rci">'+ART.art("spear",1,null,"a-swing")+'</div><div class="rcb"><b>Opportunity attack</b><small>When an enemy you can see leaves your reach.</small><div class="rbtns"><button class="btn" data-oa="spear">'+ic("spear")+'Spear +3</button><button class="btn" data-oa="unarmed">'+ic("unarmed")+'Unarmed +3</button></div></div></div>';
-  p.innerHTML=h;p.hidden=false;var b=$("#rtok").getBoundingClientRect(),w=p.getBoundingClientRect().width;p.style.left=(Math.max(8,Math.min(innerWidth-w-8,b.left))/Z())+"px";p.style.top=((b.bottom+8)/Z())+"px";p.classList.remove("in");void p.offsetWidth;p.classList.add("in");FX.burst($("#rtok"),"#a48cff",14,3)}
+  p.innerHTML=h;p.hidden=false;var b=$("#rtok").getBoundingClientRect(),w=p.getBoundingClientRect().width;p.style.left=(Math.max(8,Math.min(innerWidth-w-8,b.left))/Z())+"px";p.style.maxHeight="";p.classList.remove("tall");var tr=document.querySelector(".tray"),vt=$("#vitals"),lo=(tr?tr.getBoundingClientRect().top:innerHeight)-10,hi=Math.max(8,vt&&document.body.classList.contains("vit")?vt.getBoundingClientRect().bottom+8:8),ph=p.getBoundingClientRect().height,y=Math.max(hi,Math.min(b.bottom+8,lo-ph));if(ph>lo-hi){p.classList.add("tall");p.style.maxHeight=((lo-hi)/Z())+"px"}
+  p.style.top=(y/Z())+"px";p.classList.remove("in");void p.offsetWidth;p.classList.add("in");FX.burst($("#rtok"),"#a48cff",14,3)}
 function closeReact(){$("#rpop").hidden=true}
 var invFrom=null;
 function invShut(kb){var i=ui.invSel,sl=ui.slotSel,w=i!=null&&S.inv[i]&&S.inv[i].g==="worn"?S.inv[i].s:sl;ui.invSel=null;ui.slotSel=null;ui.invUse=null;renderInv();if(!kb)return;var e=(invFrom&&document.querySelector("#inv ."+invFrom+'[data-pick="'+i+'"]'))||(w&&document.querySelector('#inv .eslot[data-slot="'+w+'"]'))||document.querySelector('#inv .igrid .it[data-it="'+i+'"]');if(e)e.focus({preventScroll:true})}
@@ -1609,7 +1623,8 @@ function dockState(){var d=$("#dock");if(!d)return;var v=ui.view,res=$("#result"
 /* the detail card floats beside whatever was picked instead of living in a side column */
 function dockPlace(still){var d=$("#dock"),L=document.querySelector(".layout");if(!d||!L||!dockOn())return;if(d.classList.contains("empty")){d._set=0;d.style.transition="none";d.style.left="";d.style.top="";return}
   var a=(ui.view==="inv"&&invFrom&&document.querySelector("#inv ."+invFrom+".sel"))||document.querySelector(".tome .tile.sel")||document.querySelector(".tome .it.sel")||document.querySelector(".tome [data-slot].sel,.tome .slot.sel")||document.querySelector(".tome .pan.von");if(!a)return;
-  var z=ui.zoom||1,vh=window.innerHeight,vw=document.documentElement.clientWidth,tr=document.querySelector(".tray"),bot=vh-(tr?tr.getBoundingClientRect().height:56)-10,vt=$("#vitals"),vr=vt&&document.body.classList.contains("vit")?vt.getBoundingClientRect().bottom:0,top=Math.max(8,vr>0?vr+8:8);
+  var z=ui.zoom||1,vh=window.innerHeight,vw=document.documentElement.clientWidth,tr=document.querySelector(".tray"),bot=vh-(tr?tr.getBoundingClientRect().height:56)-10,vt=$("#vitals"),vr=vt&&document.body.classList.contains("vit")?vt.getBoundingClientRect().bottom:0,top=Math.max(8,vr>0?vr+8:8),gm=$("#gmenu");
+  if(gm&&getComputedStyle(gm).position==="sticky"){var gb=gm.getBoundingClientRect();if(gb.top<80)top=Math.max(top,gb.bottom+6)} /* below 1181 the banners stick to the top, so the card stays under them */
   d.style.setProperty("--dockmax",Math.max(220,(bot-top)/z)+"px");
   var lr=L.getBoundingClientRect(),r=a.getBoundingClientRect(),dr=d.getBoundingClientRect(),w=dr.width,h=dr.height;
   var big=r.width>400,x=big?r.right-w-30:r.right+14;if(!big&&x+w>vw-10)x=r.left-w-14;if(x<10)x=10;

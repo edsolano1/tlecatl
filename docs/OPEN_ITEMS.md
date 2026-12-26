@@ -4,7 +4,48 @@ Updated December 25, 2026.
 
 ## Do first
 
-1. A fresh review of the whole sheet, by reviewers who did not build it: one for behavior and rules, one for design and consistency. Check at 1920, 1500, 1180 and 390 wide. Every finding needs steps or a screenshot. Show him the findings before changing anything.
+The fresh review is done (December 25, 2026). He tapped through every finding on the review page and marked them all "Fix". The first batch is built, see the end of this file. These are left. Reproduce each one before fixing it.
+
+**Saving and Undo**
+
+* Two open tabs erase each other's changes (`save`). Listen for the `storage` event.
+* Free Cure Wounds comes back after about 80 rolls and a reload. `fresh()` needs `freeFix:1`.
+* Undo leaves "Roll damage" behind, so the damage is free (`undo` should clear `ui.pendAtk`, `ui.pend`, `ui.crit`).
+* Undo misses the level badge (`lvlUI`).
+* An empty or minus coin entry sets the coins to 0.
+* A damaged save with a null field breaks the page. Not on the review page, the sheet never writes one itself.
+
+**Rules**
+
+* Transmute stays on with no Sorcery Points, then deals the normal type.
+* Old death saves stick after healing, and a Short Rest needs at least 1 HP.
+* Incapacitated, Stunned and Paralyzed should end Concentration.
+* A Short Rest should end 1 minute effects and refresh the turn.
+* After a Long Rest an open Cure Wounds card still has Level 1 picked instead of Free.
+* False Life can lower temporary HP. Keep the higher number.
+* Infernal Legacy should read Fiendish Legacy. Infernal is the kind he chose.
+* Exhaustion, Petrified and Unconscious are missing from the conditions.
+* A torch can be equipped with 0 torches left.
+
+**Looks**
+
+* Long blank pages after visiting Inventory (`tomeEven`).
+* A strip of page shows above the stuck banners from 641 to 1180.
+* Action colors turn brown inside spell cards.
+* Skill bonuses are red and saves are gold. Both should be gold.
+* Traits tags: what is left and what it costs look the same.
+* Inventory boxes do not line up on the right.
+* "Lesser Restore" should be the full name on two lines.
+* Heroic Inspiration has no label.
+* A tooltip stays up on phones after tapping an empty slot.
+* The Free ribbon hides the spell level.
+* Small ones, not on the review page: "Initiative" touches its frame, tile names sit 4 px left, header label capitals, an attack card ignores Escape.
+
+**Keyboard**
+
+* Popups do not take focus, and Cast is 33 Tabs from its spell.
+* Tab can leave the Empower card, and Enter outside it can lose the choice.
+* Number keys switch tabs behind Hit Points.
 
 ## Checked on D&D Beyond, December 25, 2026
 
@@ -21,7 +62,8 @@ Read from his own character there. These are settled, so don't ask him again.
 
 ## Eddie's answers
 
-* **2 free spells:** leave them open for now. He is open to picking.
+* **2 free spells:** leave them open. Asked again December 25 with Shield and Misty Step as the suggestion, and he chose Later.
+* **Dice:** seeing the die roll is one of the most important things to him. Never skip or hide the 3D roll, and keep it on in demos.
 * **Animations:** stop them all, and play a spell only while it is selected.
 * **Abilities as six panels:** yes. Built.
 * **Traits in three columns:** yes, he compared both and kept it. The original is gone.
@@ -41,6 +83,17 @@ These only show while a skill is open now, since every emblem rests on a clean s
 * Move all character facts out of the script into one data file, so another player can load their own character.
 * Collapse the stacked CSS layers into one stylesheet.
 * Wording pass on the Spellfire and Acolyte tooltips.
+
+## Fixed from the fresh review, December 25
+
+* Roll cards and the Empower choice stay on screen at every size. The ability popup style was catching them.
+* The dice stay up for a beat after they land, before the card answers.
+* Empower: he taps which dice to reroll, up to 4. Dice below average start picked. Only those dice roll again. Chaos Bolt works out its damage type again.
+* A spell rolls at the level that was paid for, also with the last slot and on a free casting.
+* The Reaction window stays between the health strip and the dice.
+* Spell and item cards float beside the pick from 641px up, so the page never jumps.
+* The rounds left on a concentration spell always show in full on a phone.
+* Side tab names clear their icons. On a window under 920px tall the name gets the whole tab.
 
 ## Fixed in the December 25 pass
 

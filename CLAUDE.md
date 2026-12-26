@@ -24,7 +24,7 @@ Only `grimoire/` is being worked on. `a/`, `b/`, `forge/` and the root `index.ht
 ```
 python3 tools/build.py            # source/ to grimoire/index.html, stops on a syntax error
 npm install                       # once: local fonts and three.js for the tests
-python3 tests/behavior.py         # 66 checks, BAD must be 0
+python3 tests/behavior.py         # 80 checks, BAD must be 0
 python3 tests/cards.py            # every spell card fits, no BAD lines
 python3 tests/popups.py           # ability and skill popups stay on screen
 python3 tests/still.py            # nothing loops until a spell or skill is open, BAD must be 0
@@ -68,7 +68,8 @@ Line endings are set in `.gitattributes`. Always read and write files as UTF-8.
 
 * Official D&D names and labels never change. Standard rules wording in tooltips.
 * No dashes or hyphens in new visible text.
-* The Empower decision stays blocking, as in Baldur's Gate 3: Empower or Keep this roll.
+* The Empower decision stays blocking, as in Baldur's Gate 3: Empower or Keep this roll. He taps which dice to reroll, and dice below average start picked.
+* The dice roll is the heart of it. Never hide the 3D dice or cover them before they can be read.
 * Rules facts get checked against a source, not memory. Retrieve is real (Obojima: Tales from the Tall Grass). Spellfire Burst is once per turn, when a Sorcery Point is spent as part of a Magic action or Bonus Action.
 * Skill emblems are one ivory color on enamel, and never spill past the ring. No hand drawn fingers or figures: trace from real references.
 * Clicking outside any popup closes it, and so does Escape. Everything works from the keyboard.
@@ -78,14 +79,16 @@ Line endings are set in `.gitattributes`. Always read and write files as UTF-8.
 
 ## How the CSS works
 
-`page.html` has about 40 stacked `<style>` blocks, and later ones win. The newest is `round36`. Add to it or start `round37` right after it. Most older rules use `!important`, so selectors look like `html body:not(#z) #thing`. Collapsing these layers into one clean stylesheet is on the roadmap.
+`page.html` has about 40 stacked `<style>` blocks, and later ones win. The newest is `round37`. Add to it or start `round38` right after it. Most older rules use `!important`, so selectors look like `html body:not(#z) #thing`. Collapsing these layers into one clean stylesheet is on the roadmap.
 
-Widths: 1400px and up has floating cards beside the pick, 1181px and up has side tabs, 1180px and down is one column with banners, 640px and down is the phone. The Abilities panels are 3 across from 1181px, 2 across from 901px and 1 across below that. Inventory uses container queries on `#invsec`.
+Widths: 641px and up has floating cards beside the pick, 1181px and up has side tabs, 1180px and down is one column with banners, 640px and down is the phone. The Abilities panels are 3 across from 1181px, 2 across from 901px and 1 across below that. Inventory uses container queries on `#invsec`.
 
 ## How the script works
 
 * `S` is the saved state, `ui` is what is open. `mut(fn, message)` changes state with one Undo step. `remember()` names a step.
 * `renderHot` draws Battle, `renderInv` Inventory, `renderAbil` and `renderSkills` Abilities.
+* `rollLvl()` is the level a cast paid for. Use it for anything rolled after the slot is spent, never `castLvl()`.
+* `empAuto()`, `drawEmp()` and `empower()` run the dice picking on the Empower card.
 * `dockPlace()` positions the floating card between the health strip and the dice tray. `bringIntoView()` keeps popups clear of the tray.
 * `calcAC()` is the only place Armor Class is worked out.
 * `gearSk()` reads skill bonuses from worn items (`skb` in `ITEMDEF`), so the pelt's +1 comes and goes with the pelt.

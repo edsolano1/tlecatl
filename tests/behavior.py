@@ -1,4 +1,4 @@
-"""Plays through the sheet and checks how it behaves. BAD must be 0. Five parts run side by side, each on its own fresh sheet. About 45 seconds."""
+"""Plays through the sheet and checks how it behaves. BAD must be 0. Nine parts run side by side, each on its own fresh sheet. About 45 seconds."""
 import asyncio,json
 from page import URL, OUT
 from playwright.async_api import async_playwright
@@ -115,6 +115,69 @@ async def widths(pg,T,st,idle):
     T('Traits columns fit at 8 widths',not bad and await pg.locator('#feats .frow').count()==10,bad)
     tg=lambda:pg.evaluate("document.querySelector('#feats [data-tg=\"@sp\"]').textContent.trim()")
     a=await tg();await pg.keyboard.press('2');await pg.wait_for_timeout(700);await pg.locator('[data-pip="sp"]').first.click();await pg.wait_for_timeout(300);T('Traits counts follow Battle',(a,await tg())==('3/3','2/3'),(a,await tg()))
+def helpers(pg):
+    async def put(**o):
+        await pg.evaluate("history.scrollRestoration='manual'");await pg.evaluate("([k,o])=>{const s=Object.assign(JSON.parse(localStorage.getItem(k)||'{}'),o);localStorage.setItem(k,JSON.stringify(s))}",[KEY,o]);await pg.reload();await pg.wait_for_timeout(1000);await pg.keyboard.press('2');await pg.wait_for_timeout(500)
+    async def cast(t,lv=None):
+        await pg.evaluate("t=>{const e=document.querySelector(`#hot [data-tile=${t}]`);e.scrollIntoView({block:'center',behavior:'instant'});e.click()}",t);await pg.wait_for_timeout(350)
+        if lv: await pg.locator('#detail [data-sel="%s"]'%lv).click();await pg.wait_for_timeout(250)
+        await pg.evaluate("document.querySelector('[data-cast=go]').click()");await pg.wait_for_timeout(700)
+    return put,cast
+async def rolls(pg,T,st,idle):
+    put,cast=helpers(pg)
+    # the level that was paid for is the level that rolls
+    for nm,used,t,lv,want in (('last level 1 slot',{'1':3,'2':0},'bhands',None,'3d6'),('last level 2 slot',{'1':1,'2':1},'bhands',2,'4d6'),('free Cure Wounds with no level 1 slots',{'1':4,'2':0},'cure',None,'2d8')):
+        await put(used=used,sp=3,free={'rebuke':1,'cure':1},conc=None,turn={'A':1,'BA':1,'R':1});await cast(t,lv);x=await pg.inner_text('#result .brk');T(nm+' rolls its own level',want in x,x)
+        await pg.keyboard.press('Escape')
+    # Empower rerolls only the picked dice, and the low ones start picked
+    await put(used={'1':0,'2':0},sp=3)
+    await cast('bhands')
+    lab=lambda:pg.evaluate("[...document.querySelectorAll('.ed')].map(e=>[+e.textContent,e.getAttribute('aria-pressed')==='true'])")
+    d=await lab();T('low dice start picked, good dice do not',len(d)==3 and all(on==(v<4) for v,on in d),d)
+    keep=0
+    if d[keep][1]: await pg.locator('.ed').nth(keep).click()
+    for i in (1,2):
+        if not d[i][1]: await pg.locator('.ed').nth(i).click()
+    await pg.wait_for_timeout(150);x=await pg.inner_text('#ract .btn.hot');T('Empower counts the picked dice','2 dice' in x.lower(),x)
+    await pg.locator('#ract .btn.hot').click();await pg.wait_for_timeout(700);x=await pg.inner_text('#result .brk');T('a kept die never changes',x.startswith('3d6 [%d,'%d[0][0]),(x,d));T('Empower costs 1 point',(await st(pg))['sp']==2,(await st(pg))['sp'])
+    await put(sp=3,used={'1':0,'2':0});await cast('bhands')
+    for i in range(3):
+        if (await lab())[i][1]: await pg.locator('.ed').nth(i).click()
+    T('Empower waits for a die',await pg.locator('#ract .btn.hot').is_disabled());await pg.keyboard.press('Escape');T('Escape keeps the roll and the point',(await st(pg))['sp']==3 and not await pg.evaluate("document.body.classList.contains('decide')"))
+async def fits(pg,T,st,idle):
+    put,cast=helpers(pg)
+    # every roll card, the Empower buttons and the Reaction window stay on screen, and picking a spell never moves the page
+    bad=[];far=[];rx=[]
+    for w,h in ((390,844),(768,1024),(948,1105),(1180,820),(1280,720),(1500,950)):
+        await pg.set_viewport_size({'width':w,'height':h});await put(sp=3,used={'1':0,'2':0},turn={'A':1,'BA':1,'R':1})
+        if w>640:
+            await pg.evaluate("(()=>{document.querySelector('#hot [data-tile=bward]').scrollIntoView({block:'center',behavior:'instant'})})()");await pg.wait_for_timeout(300);y=await pg.evaluate('scrollY');await pg.click('#hot [data-tile=bward]');await pg.wait_for_timeout(700);m=await pg.evaluate("y=>{const a=document.querySelector('#hot [data-tile=bward]').getBoundingClientRect(),c=document.querySelector('#detail .detail').getBoundingClientRect(),t=document.querySelector('.tray').getBoundingClientRect();return [Math.round(scrollY-y),a.bottom>0&&a.top<t.top,c.left>=a.right-2||c.right<=a.left+2,c.top>=0&&c.bottom<=t.top+1]}",y)
+            if m[0] or not all(m[1:]): far.append((w,m))
+            await pg.keyboard.press('Escape');await pg.wait_for_timeout(250)
+        await pg.evaluate("document.querySelector('.tray [data-die=\"20\"]').click()");await pg.wait_for_timeout(700);r=await pg.evaluate("(()=>{const a=document.querySelector('#result').getBoundingClientRect(),t=document.querySelector('.tray').getBoundingClientRect();return [Math.round(a.top),Math.round(a.bottom),Math.round(t.top),Math.round(a.width)]})()")
+        if r[0]<0 or r[1]>r[2]+1 or r[3]<300: bad.append((w,'d20',r))
+        await idle(pg);await cast('bhands');n=await pg.evaluate("[...document.querySelectorAll('#ract .btn,.ed')].filter(e=>{const q=e.getBoundingClientRect();return !e.contains(document.elementFromPoint(q.left+q.width/2,q.top+q.height/2))}).length")
+        if n: bad.append((w,'Empower buttons out of reach',n))
+        await pg.keyboard.press('Escape');await pg.wait_for_timeout(200);await pg.keyboard.press('Escape');await pg.evaluate("scrollTo({top:0,behavior:'instant'})");await pg.wait_for_timeout(250);await pg.click('#rtok');await pg.wait_for_timeout(350)
+        q=await pg.evaluate("(()=>{const p=document.querySelector('#rpop').getBoundingClientRect(),t=document.querySelector('.tray').getBoundingClientRect();return [Math.round(p.top),Math.round(p.bottom),Math.round(t.top),[...document.querySelectorAll('#rpop button')].filter(b=>b.scrollWidth>b.clientWidth+1).length]})()")
+        if q[0]<0 or q[1]>q[2]+1 or q[3]: rx.append((w,q))
+        await pg.keyboard.press('Escape')
+    T('roll cards stay above the dice at 6 sizes',not bad,bad);T('picking a spell keeps it in view at 5 sizes',not far,far);T('Reaction window fits at 6 sizes',not rx,rx)
+async def strips(pg,T,st,idle):
+    put,cast=helpers(pg)
+    # the rounds left are never cut off on a phone
+    bad=[]
+    for w in (360,390):
+        for tmp in (0,14):
+            await pg.set_viewport_size({'width':w,'height':800});await put(conc='Detect Magic',concLeft=100,concMax=100,temp=tmp);await pg.evaluate("scrollTo({top:900,behavior:'instant'})");await pg.wait_for_timeout(350);q=await pg.evaluate("(()=>{const b=document.querySelector('.vconc b'),r=b.getBoundingClientRect(),v=document.querySelector('.vconc').getBoundingClientRect();return [b.textContent,Math.round(r.right),Math.round(v.right),innerWidth,b.scrollWidth>b.clientWidth+1]})()")
+            if q[0]!='100' or q[1]>q[3] or q[1]>q[2]+1 or q[4]: bad.append((w,tmp,q))
+    T('rounds left show in full on a phone',not bad,bad)
+    # side tab names stay inside their tab and clear of the icon
+    bad=[]
+    for w,h in ((1280,720),(1366,650),(1440,900),(1500,950),(1920,1080)):
+        await pg.set_viewport_size({'width':w,'height':h});await pg.wait_for_timeout(400);q=await pg.evaluate("Math.min(...[...document.querySelectorAll('.gm.bm')].map(t=>{const i=t.querySelector('.bmside'),b=t.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(t.querySelector('.rbl'));const q=r.getBoundingClientRect();return Math.min(q.top-(i.offsetWidth?i.getBoundingClientRect().bottom:b.top),b.bottom-q.bottom)}))")
+        if q<4: bad.append((w,h,round(q)))
+    T('side tab names fit at 5 sizes',not bad,bad)
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=["--use-gl=swiftshader"]);errs=[];ok=[];bad=[]
@@ -132,6 +195,6 @@ async def main():
         async def part(f):
             try: await f(await new(),T,st,idle)
             except Exception as e: bad.append('STOPPED in '+f.__name__+': '+str(e)[:400])
-        await asyncio.gather(*[part(f) for f in (cards,tips,items,battle,gear,widths)])
+        await asyncio.gather(*[part(f) for f in (cards,tips,items,battle,gear,widths,rolls,fits,strips)])
         print('OK',len(ok));print('BAD',len(bad));[print('  x',x) for x in bad];print('errors',errs[:5]);await b.close()
 asyncio.run(main())

@@ -100,7 +100,7 @@ Widths: 641px and up has floating cards beside the pick, 1181px and up has side 
 * `readSave()` opens every save: it fills what is missing, drops what can't be read and keeps the rest. `catchUp()` brings in changes made in another tab.
 * `derive()` works out every number from the level: `S.ups` (one record per level after 3), `S.learn`, `S.drop` and `S.mms` go in, `LV`, `PB`, `CHA`, `DC`, `HIT`, `MAXHP`, `SLOTS`, `SPELLS`, tips and traits come out. Never write a level number anywhere else. The guide is `lvlModal()` and the `lu…` functions, its draft is `ui.lu`.
 * `mkSpell(row)` turns a row from `spellbook.js`, or one he wrote in, into a spell. The row format is explained at the top of that file.
-* `takeHit()` and the `#hitp` window are Got hit. `CONDS`, `CONDTIP`, `d20c()` and `speedNow()` hold what conditions change.
+* `takeHit()` and the `#hitp` window are Got hit. `CONDS`, `CONDTIP`, `which()` and `speedNow()` hold what conditions change.
 * `drawPanel()` and `doAct()` run the turn guide in `#rpop`.
 * `ddbRows()` lists what differs from D&D Beyond since `S.ddb`, the last time he ticked it off.
 * `save()` ends in `sySaved()`. The shared save (`SY`, `sy…`) only runs where `window.claude` exists, so inside his artifact. It is one document, `sheet/tlecatl`, that only he can read or write. `swapSheet()` changes the whole sheet at once.

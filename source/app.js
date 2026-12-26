@@ -1796,7 +1796,7 @@ document.addEventListener("click",function(e){
 });
 $("#amt").addEventListener("keydown",function(e){if(e.key==="Enter")document.querySelector('[data-hp="dmg"]').click()});
 var modalFrom=null;
-function modal(html){var o=$("#overlay"),sh=$("#sheet");if(o.hidden)modalFrom=document.activeElement;sh.innerHTML=html;o.hidden=false;sh.setAttribute("role","dialog");sh.setAttribute("aria-modal","true");var h=sh.querySelector("h2");if(h)sh.setAttribute("aria-label",h.textContent);var f=sh.querySelector("button:not([disabled])");if(f)f.focus({preventScroll:true})}
+function modal(html){var o=$("#overlay"),sh=$("#sheet");if(o.hidden)modalFrom=document.activeElement;sh.innerHTML=html;o.hidden=false;sh.setAttribute("role","dialog");sh.setAttribute("aria-modal","true");var h=sh.querySelector("h2");if(h)sh.setAttribute("aria-label",h.textContent);var f=sh.querySelector("button:not([disabled]):not([data-tip])")||sh.querySelector("button:not([disabled])");if(f)f.focus({preventScroll:true})}
 function closeModal(){var o=$("#overlay");if(o.hidden)return;o.hidden=true;if(modalFrom&&modalFrom.isConnected&&modalFrom.focus)modalFrom.focus({preventScroll:true});modalFrom=null}
 document.addEventListener("keydown",function(e){if(e.key!=="Tab"||$("#overlay").hidden)return;var f=$("#sheet").querySelectorAll("button:not([disabled]),input,select,textarea,[tabindex='0']");if(!f.length)return;var a=f[0],z=f[f.length-1],c=document.activeElement;if(!$("#sheet").contains(c)){e.preventDefault();a.focus()}else if(e.shiftKey&&c===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&c===z){e.preventDefault();a.focus()}});
 $("#overlay").addEventListener("click",function(e){if(e.target.id==="overlay"||e.target.dataset.close!=null)closeModal()});

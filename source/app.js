@@ -154,7 +154,7 @@ var SPELLS=[
 {id:"dmagic",name:"Detect Magic",lvl:1,time:"A",range:"Self, 30 ft",sorc:1,conc:1,ritual:1,t:"arcane",an:"a-bob",sum:"For 10 minutes you sense magic within 30 ft and can take an Action to see its aura and school. Cast it as a ritual in 10 extra minutes to keep the slot."},
 {id:"rebuke",name:"Hellish Rebuke",lvl:1,time:"R",range:"60 ft",save:"DEX",half:1,dmg:function(l){return (2+l-1)+"d10"},dtype:"fire",el:"fire",up:1,free:"rebuke",t:"fire",an:"a-flick",sum:"When a creature you can see within 60 ft damages you. DEX save, half damage on a success. One free casting per Long Rest from your infernal legacy."},
 {id:"sray",rays:function(l){return 3+(l-2)},name:"Scorching Ray",short:"Scorch&shy;ing Ray",lvl:2,time:"A",range:"120 ft",sorc:1,atk:HIT,dmg:function(){return "2d6"},dtype:"fire",el:"fire",t:"fire",an:"a-pulse",sum:"Three rays. Roll a separate attack for each and aim them at one target or several."},
-{id:"lresto",name:"Lesser Restoration",short:"Lesser Restore",lvl:2,time:"BA",range:"Touch",sorc:1,t:"heal",an:"a-bob",sum:"End one condition on a creature: Blinded, Deafened, Paralyzed or Poisoned."}
+{id:"lresto",name:"Lesser Restoration",lvl:2,time:"BA",range:"Touch",sorc:1,t:"heal",an:"a-bob",sum:"End one condition on a creature: Blinded, Deafened, Paralyzed or Poisoned."}
 ];
 var GROUPS=[[0,"Weapons and cantrips"],[1,"Level 1"],[2,"Level 2"]];
 /* Traits, in three columns by where they come from. tg are the small tags: an @ name is a live count from traitTag(). */
@@ -162,8 +162,8 @@ var FEATS=[
 {g:"Sorcerer",from:"class",list:[
 {n:"Innate Sorcery",i:"innate",t:"arcane",an:"a-spin",tg:["Bonus Action","@innate"],d:"* 2 per Long Rest {inn}\n* Lasts 10 rounds\n* +1 spell save DC for Sorcerer spells\n* Advantage on Sorcerer spell attacks"},
 {n:"Font of Magic",i:"font",t:"radiant",an:"a-bob",tg:["@sp"],d:"* 3 Sorcery Points {sp} per Long Rest\n* 2 {sp} creates a level 1 slot {l1} (Bonus Action)\n* 3 {sp} creates a level 2 slot {l2} (Bonus Action)\n* Convert a slot to {sp} equal to its level (no action)"},
-{n:"Empowered Spell",i:"empower",t:"arcane",an:"a-zap",tg:["1 {sp}"],d:"* Reroll up to 4 damage dice\n* Offered right after a damage roll, once per roll"},
-{n:"Transmuted Spell",i:"transmute",t:"arcane",an:"a-pulse",tg:["1 {sp}"],d:"* Swap damage to acid, cold, fire, lightning, poison or thunder\n* Great when an enemy resists fire"}]},
+{n:"Empowered Spell",i:"empower",t:"arcane",an:"a-zap",tg:["Costs 1 {sp}"],d:"* Reroll up to 4 damage dice\n* Offered right after a damage roll, once per roll"},
+{n:"Transmuted Spell",i:"transmute",t:"arcane",an:"a-pulse",tg:["Costs 1 {sp}"],d:"* Swap damage to acid, cold, fire, lightning, poison or thunder\n* Great when an enemy resists fire"}]},
 {g:"Spellfire",from:"subclass",list:[
 {n:"Spellfire Burst",i:"sburst",t:"fire",an:"a-spin",tg:["@burst"],d:"* When you spend {sp} on your turn as part of a Magic action or Bonus Action, choose one:\n* Bolstering Flames: you or an ally gains 1d4 + 4 temp HP\n* Radiant Fire: one creature takes 1d4 fire or radiant"},
 {n:"Spellfire Spells",i:"book",t:"fire",an:"a-bob",tg:["Always prepared"],d:"* Cure Wounds\n* Guiding Bolt\n* Lesser Restoration\n* Scorching Ray"}]},
@@ -418,7 +418,7 @@ document.addEventListener("pointerup",function(e){if(!drag)return;document.body.
   tipEl.hidden=true;if(d.tgt&&d.tgt.slot){equip(d.i,d.tgt.slot);return}
   if(d.tgt&&S.inv[d.i].g==="worn"){unequip(d.i,d.tgt);return}
   if(d.tgt){var it=S.inv[d.i],moved=it.g!==d.tgt.g;mut(function(){it.g=d.tgt.g;it.x=d.tgt.x;it.y=d.tgt.y;if(!phoneOn())ui.invSel=d.i},moved?{k:"note",icon:"item:"+it.k,title:"Moved "+ITEMDEF[it.k].n,brk:GRIDS[d.tgt.g].to}:null);renderInv();var ne=document.querySelector('.it[data-it="'+d.i+'"]');if(ne){ne.classList.add("drop");FX.burst(ne,"#ffd27a",10,3)}}});
-document.addEventListener("change",function(e){var c=e.target.dataset&&e.target.dataset.coin;if(!c)return;var v=Math.max(0,parseInt(e.target.value,10)||0);if(v===(S.coins[c]||0)){e.target.value=v;return}remember("Coins: "+v+" "+c);S.coins[c]=v;e.target.value=v;log({k:"note",title:"Coins: "+v+" "+c});save();var wb=document.querySelector("#inv .worth b");if(wb)wb.textContent=purse()});
+document.addEventListener("change",function(e){var c=e.target.dataset&&e.target.dataset.coin;if(!c)return;var v=parseInt(e.target.value,10);if(!(v>=0)||v===(S.coins[c]||0)){e.target.value=S.coins[c]||0;return}remember("Coins: "+v+" "+c);S.coins[c]=v;e.target.value=v;log({k:"note",title:"Coins: "+v+" "+c});save();var wb=document.querySelector("#inv .worth b");if(wb)wb.textContent=purse()});
 /* keyboard: Enter or Space opens a bag item or an equipment slot */
 document.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var el=e.target;if(!el.classList||!(el.classList.contains("it")||el.classList.contains("eslot"))||!el.closest("#inv"))return;e.preventDefault();invFrom=null;var w=el.classList.contains("eslot")?el.querySelector(".it"):el;ui.invUse=null;if(w){ui.invSel=+w.dataset.it;ui.slotSel=null}else{ui.invSel=null;ui.slotSel=el.dataset.slot}renderInv();focusCard()});
 function focusCard(){var c=document.querySelector("#invd .idc .dx");if(c)c.focus({preventScroll:true})}
@@ -482,15 +482,15 @@ function renderDoll(){var h='<div class="paper"><div class="doll">';
   h+='<div class="dfig" style="grid-area:fig">'+dollSvg()+'</div></div>';
   var ac=calcAC(),mi=worn("main"),oi=worn("off"),mk=mi>=0?S.inv[mi].k:null,ok2=oi>=0?S.inv[oi].k:null,att=0,lines=[];
   var focus=mk==="crystal"||ok2==="crystal",free=mi<0||oi<0;
-  lines.push(focus?['ok','Crystal in hand: covers material components, and that hand can make the gestures too']:['warn','Hold your crystal to cast spells that need material components']);
-  if(mk==="spear"||ok2==="spear")lines.push(free?['ok','Spear: off hand is free, so you can stab two handed (1d8 + 1)']:['info','Spear is one handed right now (1d6 + 1). Free the other hand for 1d8 + 1']);
-  lines.push(free?['ok','A free hand for grapples, potions and doors']:['info','Both hands full. Stow something to grapple or use the rope']);
+  lines.push(focus?['ok','Focus in hand','Your crystal covers material components, and the hand holding it can make the gestures too.','star']:['warn','No focus in hand','Hold your crystal to cast spells that need material components.','star']);
+  if(mk==="spear"||ok2==="spear")lines.push(free?['ok','Spear 1d8 + 1','Your off hand is free, so you can stab two handed for 1d8 + 1.','spear']:['info','Spear 1d6 + 1','The spear is in one hand right now. Free the other hand for 1d8 + 1.','spear']);
+  lines.push(free?['ok','One hand free','You can grapple, drink a potion or open a door.','unarmed']:['info','Both hands full','Stow something to grapple or use the rope.','unarmed']);
   h+='<div class="pstats"><div class="pst big"'+tipAttr("Armor Class",ac.why)+'><span class="spgl">Armor Class</span><b>'+ac.ac+'</b><small>'+ac.why+'</small></div>'+
     '<div class="pst"'+tipAttr("Attunement","* Some magic items need attunement to work\n* You can be attuned to 3 at a time\n* Attuning takes a Short Rest with the item")+'><span class="spgl">Attuned</span><b>'+att+' / '+ATTUNE_MAX+'</b><div class="apips">'+[0,1,2].map(function(n){return '<i class="'+(n<att?"on":"")+'"></i>'}).join("")+'</div></div>'+
     '<div class="pst hands"><span class="spgl">Hands</span><div class="hrow"><em>Main</em>'+(mk?ITEMDEF[mk].n:'<i>Empty</i>')+'</div><div class="hrow"><em>Off</em>'+(ok2?ITEMDEF[ok2].n:'<i>Empty</i>')+'</div></div>'+
-    '<ul class="pnotes">'+lines.map(function(l){return '<li class="'+l[0]+'">'+l[1]+'</li>'}).join("")+'</ul></div></div>';
+    '<ul class="pnotes">'+lines.map(function(l){return '<li class="'+l[0]+'" tabindex="0"'+tipAttr(l[1],l[2])+'>'+ic(l[3])+l[1]+'</li>'}).join("")+'</ul></div></div>';
   return h}
-function renderSlotDetail(d){var sl=ui.slotSel,x=SLOTN[sl],c=[];S.inv.forEach(function(it,i){if(it.g!=="worn"&&accepts(sl,it.k)&&!c.some(function(z){return S.inv[z].k===it.k}))c.push(i)});
+function renderSlotDetail(d){tipHide();clearTimeout(tipTimer);var sl=ui.slotSel,x=SLOTN[sl],c=[];S.inv.forEach(function(it,i){if(it.g!=="worn"&&accepts(sl,it.k)&&!c.some(function(z){return S.inv[z].k===it.k}))c.push(i)});
   d.innerHTML='<div class="idc"><span class="grab" aria-hidden="true"></span><button class="dx" data-act="invClose" aria-label="Close">'+ic("x")+'</button><div class="ibody"><div class="ibig">'+sIco(x[2])+'</div><h3>'+x[1]+' slot</h3><p class="sum">'+(c.length?"Tap an item to equip it here, or drag one in from your bag.":(x[2]==="hand"?"Nothing else in your bags fits a hand.":"Nothing you carry fits here yet. Magic "+({head:"hats and helms",neck:"amulets",cloak:"cloaks",body:"armor and robes",hands:"gloves and bracers",waist:"belts",feet:"boots",ring:"rings"}[x[2]])+" will go here, and attuned items count toward your 3 attunement slots."))+'</p>'+
     (c.length?'<div class="acts">'+c.map(function(i){return '<button class="btn" data-eq="'+i+'|'+sl+'"><span class="mini">'+IART(S.inv[i].k)+'</span>'+ITEMDEF[S.inv[i].k].n+'</button>'}).join("")+'</div>':'')+'</div></div>'}
 
@@ -627,7 +627,7 @@ function iuRun(key,i){var it=S.inv[i],D=ITEMDEF[it.k],k=key.split(":"),ty=k[0],a
 function popCover(){Array.prototype.forEach.call(document.querySelectorAll(".popa"),function(pa){var row=pa.previousElementSibling,p=pa.querySelector(".pop");if(!row||!p||p.classList.contains("cover"))return;p.style.top=(row.getBoundingClientRect().top-pa.getBoundingClientRect().top-2)+"px";p.classList.add("cover")});
   var c=document.querySelector("#skl .skinfo"),sk=document.querySelector("#skl .rowb.on"),host=document.getElementById("skl");if(c&&sk&&host&&!c.classList.contains("cover")){var hr=host.getBoundingClientRect(),rr=sk.getBoundingClientRect(),w=Math.min(hr.width,Math.max(rr.width,340)),l=rr.left-hr.left;if(l+w>hr.width)l=hr.width-w;c.classList.add("cover");c.style.top=(rr.top-hr.top-3)+"px";c.style.left=l+"px";c.style.width=w+"px"}}
 (function(){var mo=new MutationObserver(function(){popCover()});function go(){["#abil","#skl"].forEach(function(q){var e=document.querySelector(q);if(e)mo.observe(e,{childList:true,subtree:true})});popCover()}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else setTimeout(go,0)})();
-function popH(title,col,desc,rows,roll,rollLabel,closeAttr){return '<div class="popa"><div class="pop" style="--c:'+col+'" role="dialog" aria-label="'+esc(title)+'"><div class="poph"><b>'+title+'</b><button class="popx" '+closeAttr+' aria-label="Close">&times;</button></div><p>'+desc+'</p><ul class="popm">'+rows.map(function(r){return '<li><span>'+r[0]+'</span><b>'+r[1]+'</b></li>'}).join("")+'</ul><button class="btn hot poproll" data-roll="'+roll+'">'+ic("die")+rollLabel+'</button></div></div>'}
+function popH(title,col,desc,rows,roll,rollLabel,closeAttr){return '<div class="popa"><div class="pop" style="--c:'+col+'" role="dialog" aria-label="'+esc(title)+'"><div class="poph"><b>'+title+'</b><button class="popx" '+closeAttr+' aria-label="Close">'+ic("x")+'</button></div><p>'+desc+'</p><ul class="popm">'+rows.map(function(r){return '<li><span>'+r[0]+'</span><b>'+r[1]+'</b></li>'}).join("")+'</ul><button class="btn hot poproll" data-roll="'+roll+'">'+ic("die")+rollLabel+'</button></div></div>'}
 /* skill bonuses from what is worn right now, so taking the pelt off takes its +1 off */
 function gearSk(n){var r=[];S.inv.forEach(function(it){var D=ITEMDEF[it.k];if(it.g==="worn"&&D&&D.skb&&D.skb[n])r.push([D.sn||D.n,D.skb[n]])});return r}
 function gearSum(r){return r.reduce(function(t,x){return t+x[1]},0)}
@@ -886,7 +886,7 @@ var OLD=IART;IART=function(k){return D[k]?D[k]():OLD(k)};
 })();
 
 /* each trade as numbers and gems: what goes in, an arrow, what comes out. The sentence stays for screen readers. */
-function spAct(act,name,sub,eq,dis,ba){return '<button class="btn spa'+(act.indexOf("burn")===0?" ghost":"")+'" data-act="'+act+'" aria-label="'+name+". "+sub+'"'+(dis?" disabled":"")+tp(act)+'>'+(ba?'<svg class="ic tm BA" viewBox="0 0 24 24"><path d="M12 3l10 17H2z" fill="currentColor"/></svg>':'')+'<b class="spn">'+name+'</b><span class="speq">'+eq.map(function(x){return typeof x==="number"?'<b class="num">'+x+'</b>':x==="to"?'<i>→</i>':rico(x)}).join("")+'</span></button>'}
+function spAct(act,name,sub,eq,dis,ba){return '<button class="btn spa'+(act.indexOf("burn")===0?" ghost":"")+'" data-act="'+act+'" aria-label="'+name+". "+sub+'"'+(dis?" disabled":"")+tp(act)+'><b class="spn">'+(ba?'<svg class="ic tm BA" viewBox="0 0 24 24"><path d="M12 3l10 17H2z" fill="currentColor"/></svg>':'')+name+'</b><span class="speq">'+eq.map(function(x){return typeof x==="number"?'<b class="num">'+x+'</b>':x==="to"?'<i>→</i>':rico(x)}).join("")+'</span></button>'}
 /* ---------- ART3: painted (lit, textured) raster art for spells, items, dice and resources ---------- */
 var ART3=(function(){
 //@data spell_art
@@ -927,7 +927,7 @@ function doll(robe,holy){var s=DL["doll"+(robe?1:0)+(holy?1:0)];return s?url("dl
 return {art:art,has:function(id){return !!(SP[id]||LY[id])},item:item,die:die,res:res,ui:uiu,iurl:iurl,doll:doll}})();
 if(typeof IART!=="undefined"){var IART_OLD3=IART;IART=function(k){return ART3.item(k)||IART_OLD3(k)}}
 /* ---------- state ---------- */
-function fresh(){var f=freshBase();applyDefaultEquip(f);f.gear1=1;return f}
+function fresh(){var f=freshBase();applyDefaultEquip(f);f.gear1=1;f.freeFix=1;return f}
 function freshBase(){return {inv:defaultInv(),coins:{pp:0,gp:133,ep:0,sp:4,cp:93},charLvl:3,hp:20,temp:0,used:{1:0,2:0},extra:{1:0,2:0},sp:3,innate:2,innateOn:false,innRounds:0,free:{rebuke:1,cure:1},hd:3,insp:false,conc:null,burst:false,burstUsed:false,conds:[],death:{s:0,f:0},turn:{A:1,BA:1,R:1},round:1,log:[]}}
 /* D&D Beyond, December 25, 2026: a pelt, a straw doll and the real coin count. Adds only what is missing, and leaves coins alone if they were ever changed. */
 function addGear(){if(S.gear1)return;function has(k){return S.inv.some(function(it){return it.k===k})}
@@ -936,9 +936,25 @@ function addGear(){if(S.gear1)return;function has(k){return S.inv.some(function(
   var C=S.coins||{};if(!C.pp&&C.gp===133&&!C.ep&&C.sp===5&&!C.cp){C.sp=4;C.cp=93}
   S.gear1=1}
 var S=fresh(), hist=[], ui={casting:null,pendAtk:null,grip:"one",f:"all",cur:null,sel:{},mode:"n",crit:null,flash:{},lastDmg:null,d3:true,mm:{},pend:null,bel:"fire"};
-try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw),d=fresh();if(o.inv&&o.eqvDone===undefined)applyDefaultEquip(o);if(o.freeFix===undefined&&o.free&&o.free.cure===0&&!(o.log||[]).some(function(e){return e.title==="Cast Cure Wounds"&&/Free use/.test(e.brk||"")}))o.free.cure=1;o.freeFix=1;o.gear1=o.gear1||0;for(var k in d)if(o[k]===undefined)o[k]=d[k];S=o;addGear()}}catch(e){}
+/* a save from an older sheet, another tab or a bad write: fill what is missing, drop what can't be read, never reset the rest */
+function readSave(raw){var o;try{o=JSON.parse(raw)}catch(e){return null}if(!o||typeof o!=="object"||Array.isArray(o))return null;var d=fresh();
+  if(o.inv&&!Array.isArray(o.inv))o.inv=null;if(o.log&&!Array.isArray(o.log))o.log=null;
+  if(o.inv)o.inv=o.inv.filter(function(it){return it&&ITEMDEF[it.k]&&(it.g==="worn"?SLOTN[it.s]:GRIDS[it.g]&&it.x>=0&&it.y>=0)}).map(function(it){if(typeof it.q!=="number"||!(it.q>=0))it.q=1;return it});
+  if(o.log)o.log=o.log.filter(function(e){return e&&typeof e==="object"&&e.title!=null});
+  if(o.inv&&o.eqvDone==null)applyDefaultEquip(o);
+  if(o.freeFix==null&&o.free&&o.free.cure===0&&!(o.log||[]).some(function(e){return e.title==="Cast Cure Wounds"&&/Free use/.test(e.brk||"")}))o.free.cure=1;
+  o.freeFix=1;o.gear1=o.gear1||0;
+  function fill(to,from){for(var k in from){var a=to[k],b=from[k];if(b===null)continue;if(a==null||typeof a!==typeof b||Array.isArray(a)!==Array.isArray(b)||(typeof a==="number"&&!isFinite(a)))to[k]=b;else if(typeof b==="object"&&!Array.isArray(b))fill(a,b)}}
+  fill(o,d);if(o.conc===undefined)o.conc=null;o.conds=o.conds.filter(function(c){return typeof c==="string"});return o}
+var saved=null;
+try{var raw=localStorage.getItem(KEY),got=raw&&readSave(raw);if(got){S=got;addGear();saved=raw}}catch(e){}
 try{ui.d3=localStorage.getItem("tlecatl-d3")!=="off";ui.invAll=localStorage.getItem("tlecatl-list")==="on";ui.bel=localStorage.getItem("tlecatl-bel")||"fire"}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,saved=JSON.stringify(S))}catch(e){}}
+/* two open tabs share one sheet: a change in one shows in the other. Undo starts over there, because its old steps would erase the new change. */
+function catchUp(){var raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}if(!raw||raw===saved)return;var got=readSave(raw);if(!got)return;S=got;saved=raw;hist=[];histSave();ui.pend=ui.pendAtk=ui.lastDmg=ui.crit=ui.cl=null;idle();lvlUI();render();renderInv()}
+window.addEventListener("storage",function(e){if(e.key===KEY)catchUp()});
+window.addEventListener("pageshow",catchUp);window.addEventListener("focus",catchUp);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)catchUp()});
 /* history: every entry is {s:state, n:what changed}. The last ten survive a reload. */
 var HKEY="tlecatl-hist-v1";
 function histSave(){try{sessionStorage.setItem(HKEY,JSON.stringify(hist.slice(-10)))}catch(e){}}
@@ -1123,7 +1139,7 @@ function keepCardClear(){if(dockOn()||phoneOn()||document.body.classList.contain
   var fr=fl.getBoundingClientRect(),cr=c.getBoundingClientRect(),ac=c.querySelector(".cbody>.acts")||c,ab=ac.getBoundingClientRect().bottom,room=cr.top-(44+12)*(ui.zoom||1);if(ab>fr.top-12&&room>0)scrollBy({top:Math.min(ab-fr.top+16,room),behavior:RM?"auto":"smooth"})}
 function rayTotal(o,hits){var t=0;o.g.forEach(function(x,i){if(!hits||hits[i])t+=x.rolls.reduce(function(a,b){return a+b},0)});return t}
 function show(o,dice){var dec=(o.actions||[]).some(function(a){return /^Empower/.test(a.label)});placeResult(dec);setTimeout(resTimer,30);var lg=null;if(typeof o.total==="number"&&!o.nolog){lg={k:o.kind||"roll",icon:o.icon,title:o.title,total:o.total,brk:o.brk,note:o.note,cls:o.cls,col:o.col||o.dcol,el:o.el};log(lg);save()}var my=++rollTok,el=$("#result"),use3d=!!(dice&&dice.length&&ui.d3&&Dice);
-  var tparts=String(o.title).split(" · ");el.innerHTML='<div class="dwrap">'+ic("die")+'<i class="seal" aria-hidden="true"></i><div class="tot" id="tot"></div></div><div class="txt"><div class="ttl"></div>'+(tparts.length>1?'<div class="tsub"></div>':'')+'<div class="verdict" hidden></div><div class="brk"></div>'+(o.rays?'<div class="rays" id="rays" hidden></div>':'')+(o.emp?'<div class="epick" id="epick" hidden></div>':'')+'<div class="note"></div><div class="acts" id="ract"></div></div><button class="x" aria-label="Close result" id="rx">×</button>';
+  var tparts=String(o.title).split(" · ");el.innerHTML='<div class="dwrap">'+ic("die")+'<i class="seal" aria-hidden="true"></i><div class="tot" id="tot"></div></div><div class="txt"><div class="ttl"></div>'+(tparts.length>1?'<div class="tsub"></div>':'')+'<div class="verdict" hidden></div><div class="brk"></div>'+(o.rays?'<div class="rays" id="rays" hidden></div>':'')+(o.emp?'<div class="epick" id="epick" hidden></div>':'')+'<div class="note"></div><div class="acts" id="ract"></div></div><button class="x" aria-label="Close result" id="rx">'+ic("x")+'</button>';
   el.querySelector(".ttl").textContent=tparts[0];if(tparts.length>1)el.querySelector(".tsub").textContent=tparts.slice(1).join(", ");$("#rx").onclick=function(){if(document.body.classList.contains("decide"))keepRoll();else idle()};
   (o.actions||[]).forEach(function(a){var b=document.createElement("button");b.className="btn "+(a.cls||"");b.innerHTML=rt(a.label);b.onclick=function(){a.fn();if(!a.keep)idle()};$("#ract").appendChild(b)});
   /* a cast can be taken back right here, as long as nothing else has happened since. The Empower choice stays two buttons. */
@@ -1281,7 +1297,7 @@ function render(){
   h+='<div class="round"><button class="btn ghost" data-act="round1"'+tipAttr("Round counter","Reset to round 1.")+'>Round '+S.round+'</button><button class="btn hot" data-act="endTurn"'+tipAttr("End Turn","Refreshes your Action, Bonus Action and Reaction, and counts down anything with a duration.")+'>End Turn</button></div>';
   $("#turn").innerHTML=h;h="";
   h+='<div class="rbox'+(S.innateOn?" on":"")+'">'+rhead("inn","inn","Innate",S.innate+"/2")+'<div class="rbody">'+pips("innate","inn",2,2-S.innate)+'<div class="mini">'+(S.innateOn?'<button class="btn" data-act="innOff">End <b class="num">'+S.innRounds+'</b></button>':'<button class="btn hot" data-act="innOn"'+(S.innate<1?" disabled":"")+'>Activate</button>')+'</div></div></div>';
-  h+='<div class="rbox">'+rhead("hd","hd","Hit Dice",S.hd+"/3")+'<div class="rbody">'+pips("hd","hd",3,3-S.hd)+'<div class="mini"><button class="btn icon'+(S.insp?" hot":"")+'" data-act="insp" aria-label="Heroic Inspiration"'+tp("insp")+'>'+ic("star5")+(S.insp?"Insp":"")+'</button></div></div></div>';
+  h+='<div class="rbox">'+rhead("hd","hd","Hit Dice",S.hd+"/3")+'<div class="rbody">'+pips("hd","hd",3,3-S.hd)+'<div class="mini"><button class="btn icon'+(S.insp?" hot":"")+'" data-act="insp" aria-label="Heroic Inspiration"'+tp("insp")+'>'+ic("star5")+'Inspiration</button></div></div></div>';
   h='<div class="rbox wide">'+rhead("sp","sp","Sorcery Points",S.sp+"/"+MAXSP)+pips("sp","sp",MAXSP,MAXSP-S.sp)+'<div class="spacts"><div class="spgrp"><span class="spgl">Metamagic</span>'+
     spAct("emp","Empower","Reroll up to 4 spell damage dice for 1 point",[1,"sp"],S.sp<1)+spAct("trans","Transmute","Change the damage type for 1 point",[1,"sp"],S.sp<1)+
     '</div><div class="spgrp"><span class="spgl">Font of Magic</span>'+
@@ -1411,7 +1427,7 @@ function hud2Build(){var hud=document.querySelector("section.hud");if(!hud)retur
   hud.parentElement.insertBefore(el,hud);
   var M={id:N.id,orb:N.orb,death:N.death,rest:N.rest,facts:facts};Object.keys(M).forEach(function(k){var sl=el.querySelector('[data-slot="'+k+'"]');if(sl&&M[k])sl.appendChild(M[k])});
   hud2Sync()}
-function hud2Sync(){var el=document.getElementById("hud2");if(!el||!H2N)return;tomeEvenSoon();var box=el.querySelector("[data-stats]");if(!box)return;
+function hud2Sync(){var el=document.getElementById("hud2");if(!el||!H2N)return;var box=el.querySelector("[data-stats]");if(!box)return;
   var dex=ABC.DEX[3],cha=ABC.CHA[3],str=ABC.STR[3],inn=S.innateOn?1:0,sp=30,st=H2N.stats.querySelectorAll(".stat"),V=[].map.call(st,function(x){var b=x.querySelector("b");return b?b.textContent:""});sp=parseInt(V[2],10)||30;
   var T=[["ac","Armor Class","Armor Class","An attack has to roll this number or higher to hit you.\n* Base | 10\n* Dexterity modifier | "+sign(dex)+"\n* = Armor Class | "+V[0],null],
    ["init","Initiative","Initiative","Rolled when a fight starts to set the turn order. Tap to roll.\n* Dexterity modifier | "+sign(dex)+"\n* = Initiative | "+sign(dex),st[1]&&st[1].dataset.roll],
@@ -1426,7 +1442,7 @@ function hud2Sync(){var el=document.getElementById("hud2");if(!el||!H2N)return;t
   var pv=H2N.prev;H2N.prev={hp:S.hp,temp:S.temp};if(pv){if(S.hp<pv.hp||(S.temp<pv.temp&&S.hp===pv.hp))hpFx("dmg","\u2212"+((pv.hp-S.hp)+(pv.temp-S.temp>0?pv.temp-S.temp:0)));else if(S.hp>pv.hp)hpFx("heal","+"+(S.hp-pv.hp));else if(S.temp>pv.temp)hpFx("temp","+"+(S.temp-pv.temp))}}
 function hpFx(kind,txt){[].forEach.call(document.querySelectorAll("#hud2 .h2vital"),function(vt){vt.classList.remove("fx-dmg","fx-heal","fx-temp");void vt.offsetWidth;vt.classList.add("fx-"+kind);var f=document.createElement("span");f.className="hpfloat "+kind;f.textContent=txt;vt.appendChild(f);setTimeout(function(){f.remove();vt.classList.remove("fx-"+kind)},1100)})}
 function hpPanel(open){var el=document.getElementById("hud2");if(!el)return;var host=el.querySelector(".hppa");ui.hpOpen=!!open;if(!open){host.innerHTML="";hud2Sync();return}ui.abSel=ui.skSel=null;try{renderAbil();renderSkills()}catch(e){}tipHide();
-  host.innerHTML='<div class="pop hpp" role="dialog" aria-label="Hit points"><div class="poph"><b>Hit points</b><button class="popx" data-hpp="close" aria-label="Close">&times;</button></div>'+
+  host.innerHTML='<div class="pop hpp" role="dialog" aria-label="Hit points"><div class="poph"><b>Hit points</b><button class="popx" data-hpp="close" aria-label="Close">'+ic("x")+'</button></div>'+
    '<div class="h2vital big"><span class="wm">'+hi("hp")+'</span><div class="h2vn"><b class="hpn"></b><span class="hpm"></span><em class="hptmp"></em></div><div class="h2vb"><i class="fill"></i><i class="tfill"></i></div></div>'+
    '<div class="hpw"><div class="hpwheel" tabindex="0" role="spinbutton" aria-label="Amount. Roll up to heal, down for damage" aria-valuemin="-99" aria-valuemax="99" aria-valuenow="0"><div class="hpwl">'+(function(){var o="";for(var v=99;v>=-99;v--)o+='<div class="hpwi" data-n="'+v+'">'+(v>0?"+"+v:v<0?"\u2212"+(-v):"0")+'</div>';return o})()+'</div></div>'+
    '<div class="hpwside"><div class="hpwhint"><span class="up">\u25B2 Heal</span><span class="dn">\u25BC Damage</span></div><button class="ha apply" data-hpp="apply" disabled><span>'+hi("hp")+'</span><em>Roll the wheel</em></button><button class="ha temp" data-hpp="temp" disabled'+tipAttr("Temporary HP","A buffer that soaks damage first. It does not stack: new temporary HP replaces the old.")+'><span>'+hi("temp")+'</span><em>Set as temp HP</em></button>'+
@@ -1463,9 +1479,6 @@ function hudSwitch(){if(H2N)return;hud2Build()}
 /* HUD2 END */
 
 function tomeWrap(){var m=$("#gmenu");if(!m||m.closest(".tome"))return;var col=m.parentElement,t=document.createElement("div");t.className="tome";var pg=document.createElement("div");pg.className="tomepages";var n=m.nextSibling,mv=[];while(n){mv.push(n);n=n.nextSibling}col.insertBefore(t,m);t.appendChild(m);t.appendChild(pg);mv.forEach(function(x){pg.appendChild(x)})}
-function tomeEven(){var pg=$(".tomepages");if(!pg)return;var b=document.body,v=b.dataset.view;if(!v)return;pg.style.minHeight="";if(!window.matchMedia("(min-width:1181px)").matches)return;var mx=0,secs=pg.querySelectorAll("[data-v]"),was=[].map.call(secs,function(x){return x.classList.contains("von")});["combat","checks","inv","traits"].forEach(function(k){[].forEach.call(secs,function(x){x.classList.toggle("von",x.dataset.v.split(" ").indexOf(k)>=0)});mx=Math.max(mx,pg.offsetHeight)});[].forEach.call(secs,function(x,i){x.classList.toggle("von",was[i])});pg.style.minHeight=mx+"px"}
-var tomeEvenT=0;function tomeEvenSoon(){clearTimeout(tomeEvenT);tomeEvenT=setTimeout(tomeEven,60)}
-window.addEventListener("resize",tomeEvenSoon);
 function placeSide(){var pg=$(".tomepages"),side=$(".col.side");if(!pg||!side)return;side.classList.add("tomeside");var all=ui.view==="all",host=all?side:pg;Array.prototype.forEach.call(document.querySelectorAll('section.pan[data-v="checks all"],section.pan[data-v="traits all"]'),function(x){if(x.parentElement!==host)host.appendChild(x)});try{renderSkills()}catch(e){}}
 function renderMenu(){tomeWrap();hudSwitch();placeSide();var m=$("#gmenu");m.innerHTML='<div class="bmk">'+VIEWS.map(function(V,i){var BK={checks:"abil",combat:"combat",inv:"inv",traits:"traits",all:"all"}[V[0]],bu=ART3.iurl("ban_"+BK),bm=ART3.iurl("em_"+BK),TC={abil:"#66272a",combat:"#374166",inv:"#2e4e33",traits:"#6b4e1c",all:"#553762"}[BK],TX={abil:"#1e090a",combat:"#0c1124",inv:"#09170d",traits:"#1f1606",all:"#150b1c"}[BK];return '<button class="gm bm'+(ui.view===V[0]?" on":"")+'" style="--i:'+i+';--bc:'+TC+';--bx:'+TX+'" data-view="'+V[0]+'" aria-label="'+V[1]+'"><img class="bmside" alt="" src="'+bm[0]+'"><img class="bmtop" alt="" src="'+bu[0]+'"><span class="rbl">'+V[1]+'</span></button>'}).join("")+'</div>';
   /* on a phone the same four tabs sit in the tray, above the dice. Being part of it, everything that clears the tray clears them too. */
@@ -1477,7 +1490,7 @@ function setView(v,first){var pi=vIdx(ui.view),ni=vIdx(v);tipHide();clearTimeout
   if(!first&&v!==ui.view){if(v!=="combat"&&v!=="all"&&ui.cur){ui.cur=null;ui.casting=null;Array.prototype.forEach.call(document.querySelectorAll(".tile.sel"),function(x){x.classList.remove("sel")});renderDetail()}
     if(v!=="inv"&&v!=="all"&&(ui.invSel!=null||ui.slotSel)){ui.invSel=null;ui.slotSel=null;ui.invUse=null;renderInv()}
     if(v!=="checks"&&v!=="all"&&(ui.abSel||ui.skSel)){ui.abSel=ui.skSel=null;renderAbil();renderSkills()}}
-  ui.view=v;document.body.dataset.view=v;placeSide();tomeEvenSoon();try{localStorage.setItem("tlecatl-view",v)}catch(e){}
+  ui.view=v;document.body.dataset.view=v;placeSide();try{localStorage.setItem("tlecatl-view",v)}catch(e){}
   document.documentElement.style.setProperty("--dir",ni>=pi?1:-1);
   Array.prototype.forEach.call(document.querySelectorAll("[data-v]"),function(sec){var on=sec.dataset.v.split(" ").indexOf(v)>=0;sec.classList.toggle("von",on);sec.classList.remove("vin");if(on&&!first){void sec.offsetWidth;sec.classList.add("vin")}});
   Array.prototype.forEach.call(document.querySelectorAll(".gm"),function(b){b.classList.toggle("on",b.dataset.view===v)});Array.prototype.forEach.call(document.querySelectorAll(".pt"),function(b){var on=b.dataset.view===v;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});placeInk();
@@ -1495,7 +1508,7 @@ function fmtTip(t){var lines=String(t).split("\n"),h="",inList=false;lines.forEa
 var tipEl=$("#tip"),tipCur=null,tipTimer=0,tipPin=null;
 function Z(){return ui.zoom||1}
 var PROFTBL=[[1,4],[5,8],[9,12],[13,16],[17,20]].map(function(r,i){return "\n* "+(i+2===PB?"> ":"")+"Levels "+r[0]+" to "+r[1]+" | +"+(i+2)}).join("");
-function tipShow(el){if(dockOn()&&$("#dock").classList.contains("has-card")&&!el.closest("#dock,#floatres,#hud2,footer,.tray"))return;if(ui.hpOpen&&!el.closest(".hpp"))return;if(ui.abSel||ui.skSel||el.getAttribute("aria-expanded")==="true")return;var ii=el.getAttribute("data-itip");if(ii!=null&&S.inv[+ii]){tipEl.innerHTML=nd(itemTip(+ii));tipEl.classList.add("itip")}else{tipEl.classList.remove("itip");tipEl.innerHTML='<b></b><p></p>';tipEl.querySelector("b").innerHTML=rt(nd(el.getAttribute("data-tt")||""));tipEl.querySelector("p").innerHTML=fmtTip(nd(el.getAttribute("data-tip")))}tipEl.hidden=false;
+function tipShow(el){if(dockOn()&&$("#dock").classList.contains("has-card")&&!el.closest("#dock,#floatres,#hud2,footer,.tray"))return;if(ui.hpOpen&&!el.closest(".hpp"))return;if(!dockOn()&&(ui.slotSel||ui.invSel!=null)&&el.closest("#inv"))return;if(ui.abSel||ui.skSel||el.getAttribute("aria-expanded")==="true")return;var ii=el.getAttribute("data-itip");if(ii!=null&&S.inv[+ii]){tipEl.innerHTML=nd(itemTip(+ii));tipEl.classList.add("itip")}else{tipEl.classList.remove("itip");tipEl.innerHTML='<b></b><p></p>';tipEl.querySelector("b").innerHTML=rt(nd(el.getAttribute("data-tt")||""));tipEl.querySelector("p").innerHTML=fmtTip(nd(el.getAttribute("data-tip")))}tipEl.hidden=false;
   var b=el.getBoundingClientRect(),tr=tipEl.getBoundingClientRect(),tw=tr.width,th=tr.height,x=Math.min(innerWidth-tw-8,Math.max(8,b.left+b.width/2-tw/2)),y=b.top-th-8;if(y<8)y=b.bottom+8;
   tipEl.style.left=(x/Z())+"px";tipEl.style.top=(y/Z())+"px";tipEl.classList.remove("in");void tipEl.offsetWidth;tipEl.classList.add("in")}
 function tipHide(){tipEl.hidden=true;tipCur=null;if(tipPin){tipPin.classList.remove("on");tipPin=null}}

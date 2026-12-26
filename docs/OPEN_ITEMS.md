@@ -1,17 +1,10 @@
 # Open items
 
-Updated December 25, 2026.
+Updated December 26, 2026.
 
 ## Do first
 
 The fresh review is done (December 25, 2026). He tapped through every finding on the review page and marked them all "Fix". The first batch is built, see the end of this file. These are left. Reproduce each one before fixing it.
-
-**Saving and Undo**
-
-* Two open tabs erase each other's changes (`save`). Listen for the `storage` event.
-* Free Cure Wounds comes back after about 80 rolls and a reload. `fresh()` needs `freeFix:1`.
-* An empty or minus coin entry sets the coins to 0.
-* A damaged save with a null field breaks the page. Not on the review page, the sheet never writes one itself.
 
 **Rules**
 
@@ -25,22 +18,9 @@ The fresh review is done (December 25, 2026). He tapped through every finding on
 * Exhaustion, Petrified and Unconscious are missing from the conditions.
 * A torch can be equipped with 0 torches left.
 
-**Looks**
-
-* Long blank pages after visiting Inventory (`tomeEven`).
-* A strip of page shows above the stuck banners from 641 to 1180.
-* Action colors turn brown inside spell cards.
-* Skill bonuses are red and saves are gold. Both should be gold.
-* Traits tags: what is left and what it costs look the same.
-* Inventory boxes do not line up on the right.
-* "Lesser Restore" should be the full name on two lines.
-* Heroic Inspiration has no label.
-* A tooltip stays up on phones after tapping an empty slot.
-* The Free ribbon hides the spell level.
-* Small ones, not on the review page: "Initiative" touches its frame, tile names sit 4 px left, header label capitals, an attack card ignores Escape.
-
 **Keyboard**
 
+* An attack card ignores Escape.
 * Popups do not take focus, and Cast is 33 Tabs from its spell.
 * Tab can leave the Empower card, and Enter outside it can lose the choice.
 * Number keys switch tabs behind Hit Points.
@@ -80,7 +60,16 @@ He played ten ideas on a review page and picked these. All are built.
 
 He chose to keep these as they are, so do not suggest them again: **the top card on a phone** and **Traits with everything open**.
 
-Not answered: the seven small cleanups (labels on the rest buttons and Heroic Inspiration, gold skills, shorter hand notes, extra lines, empty space, room for Initiative).
+The seven small cleanups got a yes later that day and are built, see below.
+
+## Cleanup, saving and one look, December 26, 2026
+
+He asked for the small cleanups, the saving fixes and a consistency pass: "I noticed that we have fonts of all kinds. We have some icons that are bigger than others." All three are built.
+
+* **One look:** the rules are in CLAUDE.md, the roles are in `round39`, and `tests/consistency.py` guards them. The same test finds 933 odd spots in the version before it.
+* **Cleanups:** Short Rest and Long Rest have words, Heroic Inspiration has its name, trained skills are gold, the hand notes are three short labels, the extra line on Traits is gone, each page is only as tall as it needs, Initiative has room.
+* **Looks from the fresh review:** action colors stay the same on spell cards, trait tags say Costs, the bags end at the page edge, Lesser Restoration is spelled out, the Free ribbon no longer hides the level, tile names sit centered, no page shows above the stuck banners, the empty slot tip goes away on a phone.
+* **Saving:** two open tabs share changes (Undo starts over in the tab that catches up), the free Cure Wounds stays used, an empty or minus coin entry changes nothing, a damaged save opens with what can be read.
 
 ## Pinned emblem work
 

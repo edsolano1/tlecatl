@@ -24,7 +24,8 @@ Only `grimoire/` is being worked on. `a/`, `b/`, `forge/` and the root `index.ht
 ```
 python3 tools/build.py            # source/ to grimoire/index.html, stops on a syntax error
 npm install                       # once: local fonts and three.js for the tests
-python3 tests/behavior.py         # 93 checks, BAD must be 0
+python3 tests/behavior.py         # 111 checks, BAD must be 0. Name parts to run only those
+python3 tests/consistency.py      # every word and icon follows the one look, BAD must be 0
 python3 tests/cards.py            # every spell card fits, no BAD lines
 python3 tests/popups.py           # ability and skill popups stay on screen
 python3 tests/still.py            # nothing loops until a spell or skill is open, BAD must be 0
@@ -32,7 +33,7 @@ python3 tests/reduced_motion.py   # nothing loops with reduced motion on
 python3 tests/shots.py TAG        # screenshots of every tab at three widths, saved in .test/
 ```
 
-Always build before testing. Look at the screenshots, not only the numbers.
+Always build before testing. Look at the screenshots, not only the numbers. `behavior.py` takes about a minute in two windows side by side: `behavior.py cards tips items battle gear widths` and `behavior.py rolls fits strips picks saving`. Run it apart from the other suites, since a busy computer makes its timing checks miss.
 
 ## Running on Eddie's computer (Windows)
 
@@ -70,6 +71,7 @@ Line endings are set in `.gitattributes`. Always read and write files as UTF-8.
 * No dashes or hyphens in new visible text.
 * The Empower decision stays blocking, as in Baldur's Gate 3: Empower or Keep this roll. He taps which dice to reroll, and dice below average start picked.
 * The dice roll is the heart of it. Never hide the 3D dice or cover them before they can be read.
+* **One look everywhere** (he asked on December 26, 2026). Three fonts: Cinzel for names, titles and the big red Cast, Attack and End Turn. Alegreya Sans for every number, label, button and fact. Spectral italic only for quiet descriptions. Text sizes 12 14 16 18 22 28 40, weights 400 and 700, no extra letter spacing, no all capitals. Icons 12 16 20 24 32 40. Gaps 4 8 12 16 24. Anything new uses these, and `tests/consistency.py` fails when something doesn't.
 * Rules facts get checked against a source, not memory. Retrieve is real (Obojima: Tales from the Tall Grass). Spellfire Burst is once per turn, when a Sorcery Point is spent as part of a Magic action or Bonus Action.
 * Skill emblems are one ivory color on enamel, and never spill past the ring. No hand drawn fingers or figures: trace from real references.
 * Clicking outside any popup closes it, and so does Escape. Everything works from the keyboard.
@@ -79,7 +81,7 @@ Line endings are set in `.gitattributes`. Always read and write files as UTF-8.
 
 ## How the CSS works
 
-`page.html` has about 40 stacked `<style>` blocks, and later ones win. The newest is `round37`. Add to it or start `round38` right after it. Most older rules use `!important`, so selectors look like `html body:not(#z) #thing`. Collapsing these layers into one clean stylesheet is on the roadmap.
+`page.html` has about 40 stacked `<style>` blocks, and later ones win. The newest is `round39`, which holds the one look as a list of roles (`--h18` title, `--u14` label, `--r14` fact, `--n16` note). Change a role there, not in the older layers. New work goes in it or in a `round40` right after it. Most older rules use `!important`, so selectors look like `html body:not(#z) #thing`. Collapsing these layers into one clean stylesheet is on the roadmap.
 
 Widths: 641px and up has floating cards beside the pick, 1181px and up has side tabs, 1180px and down is one column with banners, 640px and down is the phone. The Abilities panels are 3 across from 1181px, 2 across from 901px and 1 across below that. Inventory uses container queries on `#invsec`.
 
@@ -92,5 +94,6 @@ Widths: 641px and up has floating cards beside the pick, 1181px and up has side 
 * `dockPlace()` positions the floating card between the health strip and the dice tray. `bringIntoView()` keeps popups clear of the tray.
 * `calcAC()` is the only place Armor Class is worked out.
 * `gearSk()` reads skill bonuses from worn items (`skb` in `ITEMDEF`), so the pelt's +1 comes and goes with the pelt.
+* `readSave()` opens every save: it fills what is missing, drops what can't be read and keeps the rest. `catchUp()` brings in changes made in another tab.
 * `addGear()` gives new items to a sheet that was saved before they existed. It never resets anything.
 * `FEATS` holds the Traits tab, in three groups by where each trait comes from. A tag that starts with `@` is a live count from `traitTag()`.

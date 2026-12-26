@@ -4,9 +4,7 @@ R = pathlib.Path(__file__).resolve().parent.parent
 OUT = R / ".test"
 OUT.mkdir(exist_ok=True)
 N = R / "node_modules"
-FONTS = [("Cinzel", "cinzel", [600, 700, 800], 0), ("Cinzel Decorative", "cinzel-decorative", [700, 900], 0),
-         ("Alegreya Sans", "alegreya-sans", [400, 500, 700, 800], 1), ("Spectral", "spectral", [400, 500, 600, 700], 1),
-         ("Alegreya Sans SC", "alegreya-sans-sc", [500, 700, 800], 0)]
+FONTS = [("Cinzel", "cinzel", [700], 0), ("Alegreya Sans", "alegreya-sans", [400, 700], 0), ("Spectral", "spectral", [400], 1)]
 def make():
     if not N.exists():
         raise SystemExit("run npm install first")

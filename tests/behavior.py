@@ -1,5 +1,5 @@
-"""Plays through the sheet and checks how it behaves. BAD must be 0. Nine parts run side by side, each on its own fresh sheet. About 45 seconds."""
-import asyncio,json
+"""Plays through the sheet and checks how it behaves. BAD must be 0. Eleven parts, each on its own fresh sheet. Name parts to run only those (behavior.py saving rolls), or split them over two windows."""
+import sys,time,asyncio,json
 from page import URL, OUT
 from playwright.async_api import async_playwright
 OUT_=str(OUT)+'/'
@@ -198,6 +198,29 @@ async def picks(pg,T,st,idle):
     await g.click('[data-die="20"]');await g.wait_for_timeout(500);T('a plain die has no Undo',await g.locator('.cundo').count()==0);await g.close()
     T('Sorcery Points fit on a 1500x950 screen',await pg.evaluate("(()=>{scrollTo(0,0);return document.querySelector('.rbox.wide').getBoundingClientRect().bottom<=document.querySelector('.tray').getBoundingClientRect().top})()"))
     T('points are numbers, no sentences',await pg.locator('.spa small').count()==0 and await pg.locator('.speq').count()==6)
+async def saving(pg,T,st,idle):
+    # two tabs, damaged saves, odd coin entries, and the small cleanups of December 26
+    K='tlecatl-sheet-v1'
+    async def coin(p,k,v):
+        await p.keyboard.press('3');await p.wait_for_timeout(500);e=p.locator(f'[data-coin={k}]');await e.fill(v);await e.dispatch_event('change');await p.wait_for_timeout(200);return await e.input_value()
+    b=await pg.context.new_page();await b.goto(URL);await b.wait_for_timeout(1300)
+    await coin(pg,'gp','150');await b.wait_for_timeout(400);await b.keyboard.press('3');await b.wait_for_timeout(500);T('a second tab picks up the change',await b.locator('[data-coin=gp]').input_value()=='150')
+    await coin(b,'sp','9');await pg.wait_for_timeout(400);a=await st(pg);T('two tabs keep both changes',a['coins']['gp']==150 and a['coins']['sp']==9 and await pg.locator('[data-coin=sp]').input_value()=='9',a['coins'])
+    await pg.click('#undo');await pg.wait_for_timeout(300);T('Undo never erases the other tab',(await st(pg))['coins']['sp']==9);await b.close();await idle(pg)
+    T('an empty coin entry changes nothing',await coin(pg,'gp','')=='150' and (await st(pg))['coins']['gp']==150);T('a minus coin entry changes nothing',await coin(pg,'gp','-5')=='150' and (await st(pg))['coins']['gp']==150)
+    T('coins can still go to 0',await coin(pg,'gp','0')=='0' and (await st(pg))['coins']['gp']==0)
+    await pg.evaluate("document.querySelector('#longRest').click()");await pg.click('#lrGo');await pg.wait_for_timeout(400);T('the free Cure Wounds repair runs only once',(await st(pg)).get('freeFix')==1)
+    for n,v in(('nulls','{"hp":null,"free":null,"turn":null,"inv":[null,{"k":"nope"}],"coins":{"gp":null,"sp":7},"log":[null],"conds":null,"used":null,"death":null}'),('wrong kinds','{"hp":"x","inv":{},"log":"a","coins":[1],"turn":3,"conds":{}}'),('not a sheet','[1,2]'),('half a file','{"hp":12,"inv":[')):
+        er=[];g=await pg.context.new_page();g.on('pageerror',lambda e:er.append(str(e)));await g.goto(URL);await g.evaluate("([k,v])=>localStorage.setItem(k,v)",[K,v]);await g.reload();await g.wait_for_timeout(1300);await g.keyboard.press('2');await g.wait_for_timeout(400);await g.keyboard.press('3');await g.wait_for_timeout(400)
+        T('a damaged save still opens: '+n,not er and await g.locator('.tile').count()>=15 and await g.locator('#hud2 .h2plate .hpn').inner_text()=='20',er[:1])
+        if n=='nulls':T('what can be read is kept',await g.locator('[data-coin=sp]').input_value()=='7')
+        await g.close()
+    await pg.evaluate("k=>localStorage.removeItem(k)",K);await pg.reload();await pg.wait_for_timeout(1300);await pg.set_viewport_size({'width':1500,'height':950});H={}
+    for k in '1234':
+        await pg.keyboard.press(k);await pg.wait_for_timeout(500);H[k]=await pg.evaluate("[...document.querySelectorAll('.tomepages>.von')].pop().getBoundingClientRect().height")
+    T('each page is only as tall as it needs',H['3']-H['1']>80,H);T('rest buttons have words',await pg.evaluate("['shortRest','longRest'].every(i=>{const e=document.getElementById(i);return parseFloat(getComputedStyle(e).fontSize)>=12&&/Rest/.test(e.innerText)})"))
+    await pg.keyboard.press('2');await pg.wait_for_timeout(400);T('Heroic Inspiration has its name','Inspiration' in await pg.inner_text('[data-act=insp]'));T('full spell name on the tile',await pg.inner_text('[data-tile=lresto] .tl')=='Lesser Restoration')
+    await pg.keyboard.press('3');await pg.wait_for_timeout(500);T('hand notes are short',await pg.evaluate("[...document.querySelectorAll('.pnotes li')].every(e=>e.innerText.length<20&&e.dataset.tip)"));T('bags end at the page edge',await pg.evaluate("Math.abs(document.querySelector('[data-grid=bp]').getBoundingClientRect().right-document.querySelector('.ivall').getBoundingClientRect().right)<2"))
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=["--use-gl=swiftshader"]);errs=[];ok=[];bad=[]
@@ -212,9 +235,13 @@ async def main():
                     try: await pg.locator('#rx').click(timeout=800)
                     except Exception: break
                 await pg.wait_for_timeout(120)
+        took={}
         async def part(f):
+            t0=time.time()
             try: await f(await new(),T,st,idle)
             except Exception as e: bad.append('STOPPED in '+f.__name__+': '+str(e)[:400])
-        await asyncio.gather(*[part(f) for f in (cards,tips,items,battle,gear,widths,rolls,fits,strips,picks)])
-        print('OK',len(ok));print('BAD',len(bad));[print('  x',x) for x in bad];print('errors',errs[:5]);await b.close()
+            took[f.__name__]=round(time.time()-t0)
+        # two waves, so the timing checks are not starved. Name parts to run only those: behavior.py saving rolls
+        for wave in ((cards,tips,items,battle,gear,widths),(rolls,fits,strips,picks,saving)):await asyncio.gather(*[part(f) for f in wave if not sys.argv[1:] or f.__name__ in sys.argv[1:]])
+        print('seconds',took);print('OK',len(ok));print('BAD',len(bad));[print('  x',x) for x in bad];print('errors',errs[:5]);await b.close()
 asyncio.run(main())

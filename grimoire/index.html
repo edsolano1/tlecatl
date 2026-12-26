@@ -5695,6 +5695,53 @@ html :is(#z#z#z#z#z#z#z#z,body){
   #hud2 .hpp .exb:focus-visible{outline:2px solid #ffd766;outline-offset:1px}
   .exht{grid-column:1/-1;font:var(--r14);color:#cdb98f}
 
+  /* the turn guide: tokens open a panel, chips say what is going on */
+  #turn .tok.MV{--t:#3fd0a2}
+  #turn .tok.wait{color:#c9b38c!important;box-shadow:inset 0 0 0 1px rgba(232,194,106,.35)!important;background:rgba(0,0,0,.28)!important}
+  #turn .tok.wait>svg{opacity:.55;filter:none!important}
+  #turn .round .btn.hot.mine{background:radial-gradient(circle at 50% 50%,transparent 52%,rgba(40,24,0,.45) 54%,transparent 58%),radial-gradient(ellipse 55% 50% at 36% 30%,rgba(255,240,190,.6),transparent 65%),radial-gradient(circle at 50% 60%,#c08a2a,#8d5f14 60%,#553605)!important;box-shadow:inset 0 3px 4px rgba(255,235,180,.45),inset 0 -5px 8px rgba(50,28,0,.6),0 4px 0 #3a2605,0 10px 18px rgba(0,0,0,.6)!important;color:#fff8e2!important}
+  .achips{display:flex;flex-wrap:wrap;gap:8px;order:9;width:100%}
+  .achip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 0 0 12px;border-radius:16px;font:var(--u14);color:#efe6ff;background:linear-gradient(180deg,#4a2f78,#2f1c52);box-shadow:inset 0 0 0 1px #9a78d8}
+  .achip>svg{width:16px!important;height:16px!important;flex:none}
+  .achg{all:unset;cursor:pointer;font:var(--u14);color:inherit;line-height:32px}
+  .achx{all:unset;box-sizing:border-box;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:16px;color:#cdb9f2}
+  .achx svg{width:12px!important;height:12px!important}
+  .achx:hover{color:#fff}.achx:focus-visible,.achg:focus-visible,.achip:focus-visible{outline:2px solid #ffd766;outline-offset:1px}
+  #rpop .rph{align-items:center}
+  .acg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .acg.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .acg.used .acb{opacity:.6}
+  .acg:not(.three)>.acb:first-child:nth-last-child(odd){grid-column:1/-1}
+  #rpop .acb{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 12px;align-items:center;align-content:center;min-height:52px;padding:4px 12px;border-radius:4px;color:var(--ink);background:rgba(255,250,230,.35);box-shadow:inset 0 0 0 1px rgba(74,48,32,.35)}
+  #rpop .acb:hover{background:rgba(255,250,230,.75)}
+  #rpop .acb:focus-visible{outline:2px solid #8e1912;outline-offset:1px}
+  #rpop .acb:disabled{opacity:.42;cursor:default}
+  #rpop .acb .aci{grid-row:1/3;color:#8e1912}
+  #rpop .acb .aci :is(svg,.coin){display:block;width:20px!important;height:20px!important}
+  #rpop .acb b{font:var(--u16);color:var(--ink);overflow-wrap:anywhere;line-height:1.15}
+  #rpop .acb small{font:var(--r14);color:var(--ink-2);line-height:1.2}
+  #rpop .three .acb{padding:4px 8px;gap:0 8px}#rpop .three .acb b{font:var(--u14)}#rpop .three .acb small{font:var(--r12)}
+  .acs{display:flex;align-items:center;gap:12px;margin-bottom:8px;font:var(--r14);color:var(--ink-2)}
+  .acs .btn{flex:none;min-height:36px}
+  .mvs{display:grid;grid-template-columns:56px 1fr 1fr;align-items:center;gap:8px;margin-bottom:12px}
+  .mvs .btn{min-height:44px;justify-content:center;padding:0 8px!important}
+  #rpop .mvn{text-align:center;color:var(--ink)}#rpop .mvn b{font:var(--u28)!important;color:var(--ink)!important}#rpop .mvn small{font:var(--r14)!important;margin-left:4px;color:var(--ink-2)}
+  .mvf{display:block;margin-top:12px;font:var(--r14);color:var(--ink-2)}
+  .slotn{margin:8px 0 0!important;font:var(--r14)!important;color:#8e1912!important}
+
+  /* the D&D Beyond list */
+  .ddbn{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;margin-left:4px;border-radius:10px;font:var(--u12);color:#fff;background:#a5261b}
+  .ddbl{display:grid;margin:12px 0 16px;border-top:1px solid rgba(74,48,32,.25)}
+  .ddbr{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:44px;padding:8px 4px;border-bottom:1px solid rgba(74,48,32,.25);color:var(--ink)}
+  .ddbr:hover{background:rgba(255,250,230,.5)}.ddbr:focus-visible{outline:2px solid #8e1912;outline-offset:-2px}
+  .ddbr b{font:var(--u16)!important;color:var(--ink)!important}
+  .ddbc{width:24px;height:24px;border-radius:4px;box-shadow:inset 0 0 0 2px rgba(74,48,32,.5);display:grid;place-items:center;color:#fff}
+  .ddbc svg{width:16px!important;height:16px!important}
+  .ddbr.done .ddbc{background:#1f6b4a;box-shadow:none}.ddbr.done b,.ddbr.done .ddbv{opacity:.5}
+  .ddbv{display:flex;align-items:center;justify-content:flex-end;gap:8px;text-align:right}
+  .ddbv small{font:var(--r14);color:var(--ink-2)}.ddbv svg{width:12px!important;height:12px!important;color:var(--ink-3);flex:none}
+  .ddbv em{font:var(--u18);font-style:normal;color:#8e1912}
+
   @media (max-width:640px){
     .hitp{left:0!important;right:0!important;top:auto!important;bottom:var(--trayhz);width:auto;border-radius:12px 12px 0 0;padding:12px 16px 16px;box-shadow:0 -4px 0 #b98a34,0 -18px 40px rgba(0,0,0,.75)}
     .hitp.in{animation:sheetup .3s ease-out}
@@ -5706,6 +5753,10 @@ html :is(#z#z#z#z#z#z#z#z,body){
     #hud2 .h2hp>.h2plate{grid-column:1}#hud2 .h2hp>.hitb{grid-column:2;height:auto;flex-direction:column;gap:4px;padding:0!important}
     #hud2 .hitb .hci,#hud2 .hitb .hci svg{width:20px!important;height:20px!important}
     #hud2 .hpp .exb{height:36px;line-height:34px!important}
+    #turn .tok.MV{grid-row:2;grid-column:3}
+    #turn .round .btn.ghost{grid-column:1/3!important}
+    .achips{grid-column:1/-1;grid-row:3}
+    #rpop{max-width:none}
     #vitals .hitb .lgl{display:none}#vitals .hitb .shl{display:inline}
     #vitals .vrow>.hitb{margin:0 0 0 auto!important}
   }
@@ -6647,7 +6698,7 @@ return {art:art,has:function(id){return !!(SP[id]||LY[id])},item:item,die:die,re
 if(typeof IART!=="undefined"){var IART_OLD3=IART;IART=function(k){return ART3.item(k)||IART_OLD3(k)}}
 /* ---------- state ---------- */
 function fresh(){var f=freshBase();applyDefaultEquip(f);f.gear1=1;f.freeFix=1;return f}
-function freshBase(){return {inv:defaultInv(),coins:{pp:0,gp:133,ep:0,sp:4,cp:93},charLvl:3,hp:20,temp:0,used:{1:0,2:0},extra:{1:0,2:0},sp:3,innate:2,innateOn:false,innRounds:0,free:{rebuke:1,cure:1},hd:3,insp:false,conc:null,burst:false,burstUsed:false,conds:[],exh:0,death:{s:0,f:0},turn:{A:1,BA:1,R:1},round:1,log:[]}}
+function freshBase(){return {inv:defaultInv(),coins:{pp:0,gp:133,ep:0,sp:4,cp:93},charLvl:3,hp:20,temp:0,used:{1:0,2:0},extra:{1:0,2:0},sp:3,innate:2,innateOn:false,innRounds:0,free:{rebuke:1,cure:1},hd:3,insp:false,conc:null,burst:false,burstUsed:false,conds:[],exh:0,death:{s:0,f:0},turn:{A:1,BA:1,R:1},round:1,mine:true,mv:0,dash:0,act:{},hid:0,ready:null,slotT:"",ddb:null,ddbLR:0,log:[]}}
 /* D&D Beyond, December 25, 2026: a pelt, a straw doll and the real coin count. Adds only what is missing, and leaves coins alone if they were ever changed. */
 function addGear(){if(S.gear1)return;function has(k){return S.inv.some(function(it){return it.k===k})}
   if(!has("pelt")){if(worn("cloak")<0)S.inv.push({k:"pelt",g:"worn",s:"cloak",q:1});else{var p=findSpot("pelt");if(!p)return;S.inv.push({k:"pelt",g:p.g,x:p.x,y:p.y,q:1})}}
@@ -6664,7 +6715,7 @@ function readSave(raw){var o;try{o=JSON.parse(raw)}catch(e){return null}if(!o||t
   if(o.freeFix==null&&o.free&&o.free.cure===0&&!(o.log||[]).some(function(e){return e.title==="Cast Cure Wounds"&&/Free use/.test(e.brk||"")}))o.free.cure=1;
   o.freeFix=1;o.gear1=o.gear1||0;
   function fill(to,from){for(var k in from){var a=to[k],b=from[k];if(b===null)continue;if(a==null||typeof a!==typeof b||Array.isArray(a)!==Array.isArray(b)||(typeof a==="number"&&!isFinite(a)))to[k]=b;else if(typeof b==="object"&&!Array.isArray(b))fill(a,b)}}
-  fill(o,d);if(o.conc===undefined)o.conc=null;o.conds=o.conds.filter(function(c){return typeof c==="string"});return o}
+  fill(o,d);if(o.conc===undefined)o.conc=null;if(o.ready===undefined)o.ready=null;if(o.ddb===undefined)o.ddb=null;o.conds=o.conds.filter(function(c){return typeof c==="string"});return o}
 var saved=null;
 try{var raw=localStorage.getItem(KEY),got=raw&&readSave(raw);if(got){S=got;addGear();saved=raw}}catch(e){}
 try{ui.d3=localStorage.getItem("tlecatl-d3")!=="off";ui.invAll=localStorage.getItem("tlecatl-list")==="on";ui.bel=localStorage.getItem("tlecatl-bel")||"fire"}catch(e){}
@@ -6680,10 +6731,10 @@ function histSave(){try{sessionStorage.setItem(HKEY,JSON.stringify(hist.slice(-1
 function remember(name){hist.push({s:JSON.stringify(S),n:name||""});if(hist.length>30)hist.shift();histSave()}
 try{var hraw=sessionStorage.getItem(HKEY);if(hraw)hist=JSON.parse(hraw)||[]}catch(e){}
 /* join: this change belongs to the step before it, so one Undo reverts both */
-function mut(fn,msg,join){if(!join)remember(typeof msg==="string"?msg:msg&&msg.title);fn();if(msg)log(msg);save();render()}
-function undo(){var h=hist.pop();if(!h){show({title:"Nothing to undo",total:"↶",brk:"",col:"#cdb07a"});return}undoN++;ui.castH=ui.pend=ui.pendAtk=ui.crit=ui.lastDmg=ui.cl=null;S=JSON.parse(h.s);addGear();histSave();save();render();lvlUI();renderInv();idle();show({title:"Undone",total:"↶",brk:h.n?h.n+".":"The last change was taken back.",col:"#cdb07a"})}
+function mut(fn,msg,join){if(!join)remember(typeof msg==="string"?msg:msg&&msg.title);fn();tidy();if(msg)log(msg);save();render()}
+function undo(){var h=hist.pop();if(!h){show({title:"Nothing to undo",total:"↶",brk:"",col:"#cdb07a"});return}undoN++;ui.castH=ui.pend=ui.pendAtk=ui.crit=ui.lastDmg=ui.cl=null;var kd=S.ddb;S=readSave(h.s)||S;S.ddb=kd;addGear();histSave();save();render();lvlUI();renderInv();idle();show({title:"Undone",total:"↶",brk:h.n?h.n+".":"The last change was taken back.",col:"#cdb07a"})}
 var undoN=0;
-function log(m){var e=typeof m==="string"?{k:"note",title:m}:m;e.r=S.round;e.t=Date.now();S.log.unshift(e);if(S.log.length>80)S.log.pop();if(typeof renderLog==="function"&&!$("#logd").hidden)renderLog()}
+function log(m){var e=typeof m==="string"?{k:"note",title:m}:m;e.r=Math.max(1,S.round);e.t=Date.now();S.log.unshift(e);if(S.log.length>80)S.log.pop();if(typeof renderLog==="function"&&!$("#logd").hidden)renderLog()}
 function left(l){return SLOTS[l]+S.extra[l]-S.used[l]}
 function dcFor(sp){return DC+(S.innateOn&&sp.sorc?1:0)}
 function sign(n){return (n>=0?"+":"")+n}
@@ -6696,6 +6747,7 @@ function andList(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and 
 function speedNow(){var stop=which(NOSPEED);return {v:stop.length?0:Math.max(0,30-5*S.exh),stop:stop}}
 /* why a d20 has Advantage or Disadvantage. k: atk, check, init, save or death. ab: the ability. sk: the skill */
 function rollWhy(k,ab,sk,adv){var A=(adv||[]).slice(),D=[],N=[],F=null,c=conds();function h(n){return c.indexOf(n)>=0}
+  if(k==="save"&&ab==="DEX"&&S.act.dodge)A.push("Dodge");
   if(k==="atk"){D=which(["Blinded","Frightened","Poisoned","Prone","Restrained"]);if(h("Invisible"))A.push("Invisible");if(h("Grappled"))N.push("Grappled: Disadvantage unless you attack the grappler");if(h("Charmed"))N.push("Charmed: you can't attack the charmer")}
   else if(k==="check"||k==="init"){D=which(["Frightened","Poisoned"]);if(k==="init"){D=D.concat(which(INCAP).slice(0,1));if(h("Invisible"))A.push("Invisible")}
     if(h("Blinded")&&/Perception|Investigation/.test(sk||""))N.push("Blinded: it fails if it needs sight");if(h("Deafened")&&sk==="Perception")N.push("Deafened: it fails if it needs hearing")}
@@ -6718,7 +6770,21 @@ function setExh(n){n=Math.max(0,Math.min(6,n));if(n===S.exh)n=n-1;mut(function()
 function exhText(n){return n?"\u2212"+2*n+" on every d20, Speed \u2212"+5*n+" ft":"\u22122 on every d20 and \u22125 ft of Speed for each level"}
 function r(n){return 1+Math.floor(Math.random()*n)}
 function byId(id){for(var i=0;i<SPELLS.length;i++)if(SPELLS[i].id===id)return SPELLS[i]}
-function useTok(t){if(S.turn[t]){S.turn[t]=0;ui.flash["tok"+t]=1}}
+/* things that end on their own: a readied spell when its Concentration ends, hiding when Invisible ends, Dodge when you can't move or act */
+function tidy(){if(S.ready&&S.ready.id&&byId(S.ready.id).lvl>=0&&S.conc!=="Readied "+S.ready.name)S.ready=null;if(S.hid&&S.conds.indexOf("Invisible")<0)S.hid=0;if(S.act.dodge&&(which(INCAP).length||speedNow().v===0))delete S.act.dodge}
+function moveMax(){return speedNow().v*(1+S.dash)}
+function moveLeft(){return Math.max(0,moveMax()-S.mv)}
+/* a new turn: the Reaction comes back, durations count down, and what lasts until your next turn ends. Runs inside a change. */
+function turnOn(){S.mine=true;S.turn={A:1,BA:1,R:1};S.round++;S.mv=S.dash=0;S.act={};S.slotT="";S.burst=S.burstUsed=false;ui.flash.tokA=ui.flash.tokBA=ui.flash.tokR=1;
+  if(S.ready){if(S.conc==="Readied "+S.ready.name){S.conc=null;S.concLeft=null}S.ready=null}
+  if(S.conc&&typeof S.concLeft==="number"){S.concLeft--;if(S.concLeft<=0){log(S.conc+" ended, its duration ran out");S.conc=null;S.concLeft=null}}
+  if(S.innateOn){S.innRounds--;if(S.innRounds<=0){S.innateOn=false;log("Innate Sorcery faded")}}}
+function myTurn(){if(S.mine)return;remember("My Turn");mut(turnOn,null,1);idle();FX.burst($("#turn"),"#ffc24a",22,5);if(S.hp===0&&S.death.s<3&&S.death.f<3)show({title:"Your turn",total:"!",brk:"You are at 0 HP, so roll a death save now.",cls:"fumble",actions:[{label:"Roll death save",cls:"hot",keep:1,fn:deathSave}]})}
+function endTurn(){remember("End Turn");mut(function(){S.mine=false;S.turn.A=S.turn.BA=1;S.mv=S.dash=0;S.slotT="";S.burst=S.burstUsed=false;delete S.act.dis;ui.flash.tokA=ui.flash.tokBA=1},null,1);FX.burst($("#turn"),"#ffc24a",22,5)}
+/* a fight starts: round 1, and the first turn waits for the My Turn button or the first Action */
+function newFight(){remember("New fight");mut(function(){S.round=0;S.mine=false;S.turn={A:1,BA:1,R:1};S.mv=S.dash=0;S.act={};S.slotT="";S.burst=S.burstUsed=false},null,1)}
+/* using your Action or Bonus Action while others play means your turn has started */
+function useTok(t){if(t!=="R"&&!S.mine)turnOn();if(S.turn[t]){S.turn[t]=0;ui.flash["tok"+t]=1}}
 
 /* ---------- particles ---------- */
 var FX=(function(){var c=$("#fx"),x=c.getContext("2d"),P=[],run=false,W,H;
@@ -6970,13 +7036,17 @@ function empower(){var L=ui.lastDmg;
 function cast(sp,force,rit){if(cant(function(){cast(sp,force,rit)}))return;if(sp.conc&&S.conc&&S.conc!==sp.name&&!force){concWarn(sp,rit);return}var v=rit?"ritual":sp.lvl>0?selLvl(sp):null,m=mmOf(sp.id),tm=canMM(sp)&&m.tm&&S.sp>=1?m.tm:null,emp=canMM(sp)&&m.emp;
   if(sp.lvl>0&&!rit&&v!=="free"&&left(v)<=0){show({title:"No level "+v+" slots left",total:"0",brk:"Spend Sorcery Points to make a slot, or pick another level.",cls:"fumble"});return}
   ui.cl={id:sp.id,l:+v||sp.lvl};ui.mm[sp.id]={emp:false,tm:null};ui.pend=canMM(sp)?{id:sp.id,emp:emp,tm:tm}:null;
-  mut(function(){if(sp.lvl>0&&!rit){if(v==="free")S.free[sp.free]--;else{S.used[v]++;ui.flash["slot"+v]=1}}if(tm){S.sp--;if(sp.time!=="R")armBurst();ui.flash.sp=1}afterCast(sp,rit)},
+  mut(function(){if(sp.lvl>0&&!rit){if(v==="free")S.free[sp.free]--;else{S.used[v]++;ui.flash["slot"+v]=1}}if(tm){S.sp--;if(sp.time!=="R")armBurst();ui.flash.sp=1}afterCast(sp,rit);if(sp.lvl>0&&!rit&&v!=="free"&&S.mine)S.slotT=S.slotT||sp.name},
     sp.lvl<0?null:{k:"cast",icon:sp.id,title:"Cast "+sp.name,brk:(rit?"Ritual · 10 min, no slot":v==="free"?"Free use":v?"Level "+v+" slot {l"+v+"}":"Cantrip")+(tm?" · Transmuted to "+tm+" {sp}":""),el:tm||sp.el});
   if(sp.lvl>0&&!rit)ui.sel[sp.id]=v==="free"?null:v;
   ui.castH=hist[hist.length-1];ui.castN=sp.name;
-  castFX(sp,sp.dmg?elOf(sp,{tm:tm}):null);
+  castFX(sp,sp.dmg?elOf(sp,{tm:tm}):null);var hid=S.hid;
   if(sp.atk!=null)attack(sp,{tm:tm});else if(sp.dmg)damage(sp);
-  else show({title:sp.name,total:"✦",brk:(rit?"Ritual done, no slot used. ":"")+(sp.conc?"Concentrating now.":"Cast."),note:TL[sp.id],col:COL[sp.t],actions:sp.util?[{label:"Roll "+sp.util,cls:"hot",keep:1,fn:function(){var o=rollExpr(sp.util);show({title:sp.name+" bonus",total:o.total,brk:o.brk,dcol:COL[sp.t],el:"radiant"},o.dice)}}]:null})}
+  else show({title:sp.name,total:"✦",brk:(rit?"Ritual done, no slot used. ":"")+(sp.conc?"Concentrating now.":"Cast."),note:TL[sp.id],col:COL[sp.t],actions:sp.util?[{label:"Roll "+sp.util,cls:"hot",keep:1,fn:function(){var o=rollExpr(sp.util);show({title:sp.name+" bonus",total:o.total,brk:o.brk,dcol:COL[sp.t],el:"radiant"},o.dice)}}]:null});
+  if(hid&&(sp.atk!=null||(sp.lvl>=0&&QUIET.indexOf(sp.id)<0&&sp.v!==false)))unhide(sp.atk!=null?"you attacked":"you spoke a spell")}
+/* hiding ends right after an attack roll or a spell with a Verbal component */
+var QUIET=["cflames","retrieve"];
+function unhide(why){if(!S.hid)return;mut(function(){S.conds=S.conds.filter(function(c){return c!=="Invisible"});S.hid=0},"No longer hidden: "+why,1);floatTxt($("#turn"),"No longer hidden","#d9c2ff")}
 function concWarn(sp,rit){modal('<h2>Already concentrating</h2><p>You are concentrating on <b>'+S.conc+'</b>. You can only hold one concentration spell, so casting <b>'+sp.name+'</b> will end '+S.conc+'.</p><div class="row"><button class="btn" data-close>Keep '+S.conc+'</button><button class="btn hot" id="concGo">Cast '+sp.name+' and drop '+S.conc+'</button></div>');var aw=ui.anyway;$("#concGo").onclick=function(){closeModal();ui.anyway=aw;try{cast(sp,true,rit)}finally{ui.anyway=false}}}
 var CDUR={bward:10,guidance:10,dmagic:100};
 function afterCast(sp,rit){if(!rit)useTok(sp.time);if(sp.conc){S.conc=sp.name;S.concMax=CDUR[sp.id]||10;S.concLeft=S.concMax}}
@@ -7008,8 +7078,8 @@ function useBurst(){S.burst=false;S.burstUsed=true}
 function spendSP(n,msg,noBurst){if(S.sp<n)return false;mut(function(){S.sp-=n;if(!noBurst)armBurst();ui.flash.sp=1},msg);FX.burst($("#res"),"#ffc24a",24,5);return true}
 function deathSave(){var p=r(20),pen=2*S.exh;mut(function(){if(p===20){S.hp=1;S.death={s:0,f:0}}else if(p===1)S.death.f=Math.min(3,S.death.f+2);else if(p-pen>=10)S.death.s=Math.min(3,S.death.s+1);else S.death.f=Math.min(3,S.death.f+1)});
   show({title:"Death save",total:p-pen,brk:(p===20?"Awake again with 1 HP, and still Prone.":p===1?"Two failures.":p-pen>=10?"Success.":"Failure.")+(pen?" d20 ["+p+"] − "+pen+" Exhaustion.":""),cls:p===20?"crit":p-pen<10?"fumble":"",dcol:"#6b6670"},[{s:20,v:p}])}
-function endTurn(){mut(function(){S.turn={A:1,BA:1,R:1};S.burst=false;S.burstUsed=false;S.round++;ui.flash={tokA:1,tokBA:1,tokR:1};if(S.conc&&typeof S.concLeft==="number"){S.concLeft--;if(S.concLeft<=0){log(S.conc+" ended, its duration ran out");S.conc=null;S.concLeft=null}}if(S.innateOn){S.innRounds--;if(S.innRounds<=0){S.innateOn=false;log("Innate Sorcery faded")}}});FX.burst($("#turn"),"#ffc24a",22,5)}
-function innOn(){if(S.innate<1||cant(innOn))return;mut(function(){S.innate--;S.innateOn=true;S.innRounds=10;useTok("BA");ui.flash.inn=1},"Innate Sorcery on");FX.rain("#a48cff");FX.burst($("#orb"),"#ffc24a",50,9)}
+function makeSlot(lv,from){var cost=lv+1;if(S.sp<cost)return;mut(function(){useTok("BA");S.sp-=cost;S.extra[lv]++;armBurst();ui.flash.sp=1;ui.flash["slot"+lv]=1},"Created a level "+lv+" slot (Bonus Action)");FX.burst(from,"#ffc24a",30,6)}
+function innOn(){if(S.innate<1||cant(innOn))return;mut(function(){useTok("BA");S.innate--;S.innateOn=true;S.innRounds=10;ui.flash.inn=1},"Innate Sorcery on");FX.rain("#a48cff");FX.burst($("#orb"),"#ffc24a",50,9)}
 
 /* ---------- render ---------- */
 var shownHP=S.hp;
@@ -7030,9 +7100,17 @@ mk1:["Create level 1 slot","Font of Magic. Costs your Bonus Action. 2 {sp} becom
 mk2:["Create level 2 slot","Font of Magic. Costs your Bonus Action. 3 {sp} become 1 {l2}. The slot vanishes when you finish a Long Rest."],
 burn1:["Convert level 1 slot","Font of Magic. No action needed. Spend 1 {l1} to gain 1 {sp}."],
 burn2:["Convert level 2 slot","Font of Magic. No action needed. Spend 1 {l2} to gain 2 {sp}."],
-A:["Action","* Attack, Dash, Disengage, Dodge, Help, Hide, Influence, Magic, Ready, Search, Study or Utilize\n* Casting a spell is the Magic action and spends this for you"],
-BA:["Bonus Action","* Only for things that say Bonus Action\n* Retrieve, Lesser Restoration, Innate Sorcery, creating a slot, drinking a potion"],
+A:["Action","* Attack, Dash, Disengage, Dodge, Help, Hide, Influence, Magic, Ready, Search, Study or Utilize\n* Casting a spell is the Magic action and spends this for you\n* Tap for Dodge, Dash, Hide and the rest"],
+BA:["Bonus Action","* Only for things that say Bonus Action\n* Retrieve, Lesser Restoration, Innate Sorcery, creating a slot, drinking a potion\n* Tap for all of them"],
+MV:["Movement","* 30 ft each turn, in pieces, before and after your Action\n* Dash adds your Speed again\n* Standing up costs half your Speed\n* Tap to count it"],
 R:["Reaction","* Works on other turns too\n* Back at the start of your turn\n* Tap for Hellish Rebuke and opportunity attacks"]};
+/* ---------- the turn guide: what each part of the turn can do ---------- */
+var DOIC={tick:'<path d="M5 13l5 5L20 7"/>',to:'<path d="M4 12h15M13 6l6 6-6 6"/>',attack:'<path d="M5 4l11 11M5 4v4M5 4h4M13 18l5-5M15 15l5 5"/>',dodge:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',dash:'<path d="M4 6l6 6-6 6M12 6l6 6-6 6"/>',disengage:'<path d="M14 4h6v16h-6M15 12H4M8 8l-4 4 4 4"/>',help:'<path d="M12 21V8M6 13l6-6 6 6M5 3h14"/>',hide:'<path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6zM4 4l16 16"/>',ready:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',search:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',study:'<path d="M12 6C10 4 7 4 4 5v13c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v13"/>',influence:'<path d="M4 5h16v11h-9l-5 4v-4H4z"/>',utilize:'<circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M17 17l2-2M14 14l2-2"/>',stand:'<path d="M12 18V5M6 11l6-6 6 6M4 21h16"/>',drop:'<path d="M12 4v13M6 11l6 6 6-6M4 21h16"/>',potion:'<path d="M9 3h6M10 3v5l-5 9a3 3 0 0 0 3 4h8a3 3 0 0 0 3-4l-5-9V3M7 15h10"/>'};
+function dic(k){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+DOIC[k]+'</svg>'}
+var DOTIP={dodge:"* Until your next turn, attacks against you have Disadvantage if you can see the attacker\n* You make DEX saves with Advantage\n* It ends if you are Incapacitated or your Speed is 0",dash:"* You gain extra movement this turn equal to your Speed",disengage:"* Your movement doesn't cause Opportunity Attacks for the rest of this turn",
+  help:"* An ally's next check with a skill you are proficient in has Advantage\n* Or an ally's next attack against an enemy within 5 ft of you has Advantage\n* Use it before your next turn starts",hide:"* You need to be Heavily Obscured, or behind Three Quarters or Total Cover, and out of every enemy's line of sight\n* DC 15 Dexterity (Stealth) check. On a success you are Invisible\n* Your total is the DC to find you",
+  ready:"* Pick what you wait for, and what you do then\n* It uses your Reaction, before your next turn starts\n* A readied spell uses its slot now and needs Concentration until you let it go",search:"* A Wisdom check to notice something\n* Insight, Medicine, Perception or Survival",study:"* An Intelligence check to recall or work out something\n* Arcana, History, Investigation, Nature or Religion",influence:"* A Charisma check to change a creature's attitude\n* Deception, Intimidation, Performance or Persuasion, or Animal Handling",utilize:"* Use an object that needs an Action\n* Opens your Inventory"};
+var SKSET={search:["Insight","Medicine","Perception","Survival"],study:["Arcana","History","Investigation","Nature","Religion"],influence:["Deception","Intimidation","Performance","Persuasion","Animal Handling"]};
 function tp(k){return tipAttr(TIPS[k][0],TIPS[k][1])}
 function rhead(k,res,label,count){return '<h2'+tp(k)+'>'+rico(res)+label+' '+eye()+'<em class="num">'+count+'</em></h2>'}
 function render(){
@@ -7047,8 +7125,15 @@ function render(){
     '<div class="stat"'+tipAttr("Spell attack","Proficiency 2 + Charisma 4.")+'>'+ic("target")+'<b>+6</b>Hit</div>';
   $("#cchips").innerHTML=condChips();
   var T={A:"Action",BA:"Bonus Action",R:"Reaction"},h="",stun=which(INCAP)[0];
-  ["A","BA","R"].forEach(function(k){h+='<button class="tok '+k+(S.turn[k]&&!stun?"":" spent")+(ui.flash["tok"+k]?" just":"")+'" '+(k==="R"?'data-react="open" id="rtok" aria-haspopup="dialog"':'data-tok="'+k+'" aria-pressed="'+!S.turn[k]+'"')+' aria-label="'+T[k]+(stun?", not while "+stun:S.turn[k]?", ready":", used")+'"'+tp(k)+'>'+ic(k)+(k==="BA"?'<span class="lgl">Bonus Action</span><span class="shl">Bonus</span>':T[k])+'</button>'});
-  h+='<div class="round"><button class="btn ghost" data-act="round1"'+tipAttr("Round counter","Tap to go back to round 1 when a new fight starts.")+'>Round '+S.round+'</button><button class="btn hot" data-act="endTurn"'+tipAttr("End Turn","Refreshes your Action, Bonus Action and Reaction, and counts down anything with a duration.")+'>End Turn</button></div>';
+  ["A","BA","R"].forEach(function(k){h+='<button class="tok '+k+(S.turn[k]&&!stun?"":" spent")+(S.mine||k==="R"?"":" wait")+(ui.flash["tok"+k]?" just":"")+'" '+(k==="R"?'data-react="open" id="rtok" aria-haspopup="dialog"':'data-tokp="'+k+'" aria-haspopup="dialog"')+' aria-label="'+T[k]+(stun?", not while "+stun:!S.mine&&k!=="R"?", on your next turn":S.turn[k]?", ready":", used")+'"'+tp(k)+'>'+ic(k)+(k==="BA"?'<span class="lgl">Bonus Action</span><span class="shl">Bonus</span>':T[k])+'</button>'});
+  h+='<button class="tok MV'+(moveLeft()&&!stun?"":" spent")+'" data-tokp="MV" aria-haspopup="dialog" aria-label="Movement, '+moveLeft()+' ft left"'+tp("MV")+'>'+hi("spd")+moveLeft()+' ft</button>';
+  h+='<div class="round"><button class="btn ghost" data-act="round1"'+tipAttr("Round counter","* Rolling Initiative starts a new fight at round 1\n* Tap to go back to round 1 yourself")+'>Round '+Math.max(1,S.round)+(S.mine?"":", others play")+'</button>'+
+    (S.mine?'<button class="btn hot" data-act="endTurn"'+tipAttr("End Turn","* Others play, and your Reaction still works\n* Tap My Turn when it comes back to you"):'<button class="btn hot mine" data-act="myTurn"'+tipAttr("My Turn","* Your Action, Bonus Action, Reaction and movement come back\n* Anything with a duration counts one round down\n* Using an Action starts your turn too"))+'>'+(S.mine?"End Turn":"My Turn")+'</button></div>';
+  (function(){var c=[],a=S.act;function chip(k,i,t,tt,tx,act){c.push('<span class="achip" tabindex="0"'+tipAttr(tt,tx)+'>'+i+(act?'<button class="achg" '+act+'>'+t+'</button>':t)+'<button class="achx" data-do="end:'+k+'" aria-label="End '+tt+'">'+ic("x")+'</button></span>')}
+    if(a.dodge)chip("dodge",dic("dodge"),"Dodging","Dodge",DOTIP.dodge);if(a.dis)chip("dis",dic("disengage"),"Disengaged","Disengage",DOTIP.disengage);if(a.help)chip("help",dic("help"),"Helping","Help",DOTIP.help);
+    if(S.hid)chip("hid",dic("hide"),"Hidden, DC "+S.hid,"Hidden","* You have the Invisible condition\n* A creature needs a Wisdom (Perception) check of "+S.hid+" to find you\n* It ends when you attack, make a loud sound or cast a spell with a Verbal component");
+    if(S.ready)chip("ready",dic("ready"),"Ready: "+S.ready.name,"Ready",DOTIP.ready,'data-react="open"');
+    if(c.length)h+='<div class="achips">'+c.join("")+'</div>'})();
   $("#turn").innerHTML=h;h="";
   h+='<div class="rbox'+(S.innateOn?" on":"")+'">'+rhead("inn","inn","Innate",S.innate+"/2")+'<div class="rbody">'+pips("innate","inn",2,2-S.innate)+'<div class="mini">'+(S.innateOn?'<button class="btn" data-act="innOff">End <b class="num">'+S.innRounds+'</b></button>':'<button class="btn hot" data-act="innOn"'+(S.innate<1?" disabled":"")+'>Activate</button>')+'</div></div></div>';
   h+='<div class="rbox">'+rhead("hd","hd","Hit Dice",S.hd+"/3")+'<div class="rbody">'+pips("hd","hd",3,3-S.hd)+'<div class="mini"><button class="btn icon'+(S.insp?" hot":"")+'" data-act="insp" aria-label="Heroic Inspiration"'+tp("insp")+'>'+ic("star5")+'Inspiration</button></div></div></div>';
@@ -7065,13 +7150,13 @@ function render(){
     st.textContent=cs?'html body #hot .tile[data-tile="'+cs.id+'"]{filter:drop-shadow(0 0 9px rgba(95,165,255,.95));outline:3px solid #5aa8ff!important;outline-offset:4px!important;z-index:3}':"";
     setTimeout(function(){document.querySelectorAll("#hot .cctile").forEach(function(e){e.remove()});if(!cs)return;var t=document.querySelector('#hot .tile[data-tile="'+cs.id+'"]');if(t){var g=document.createElement("i");g.className="cctile";g.textContent="Concentrating";t.appendChild(g)}},0)})();
   var b="";
-  if(S.conc){var csp=SPELLS.filter(function(x){return x.name===S.conc})[0],hasT=typeof S.concLeft==="number",sec=hasT?S.concLeft*6:0,mm_=Math.floor(sec/60),ss_=sec%60,tm=hasT?(mm_>0?mm_+" min"+(ss_?" "+ss_+" sec":""):ss_+" sec"):"";
-    b+='<div class="banner conc cc3"'+tipAttr(S.conc,(csp?csp.sum:"Concentration"))+'><i class="fog f1"></i><i class="fog f2"></i><i class="fog f3"></i><span class="cc3tag">'+ic("ring")+'Concentrating</span>'+(csp?'<button class="cc3name" data-act="concInfo" aria-label="Open '+S.conc+'">'+artFor(csp,baseTier(csp),"")+'<b>'+S.conc+'</b></button><span class="cc3sum">'+(TL[csp.id]||csp.sum)+'</span>':'<b class="cc3name">'+S.conc+'</b>')+(hasT?'<span class="cc3time"'+tipAttr("Time left","Each round is 6 seconds, so 10 rounds make a minute. End Turn counts one round down.")+'><b>'+S.concLeft+' '+(S.concLeft===1?"round":"rounds")+'</b> · '+tm+'</span>':'')+'<button class="btn" data-act="concEnd">End</button></div>';}
+  if(S.conc&&!(S.ready&&S.conc==="Readied "+S.ready.name)){var csp=SPELLS.filter(function(x){return x.name===S.conc})[0],hasT=typeof S.concLeft==="number",sec=hasT?S.concLeft*6:0,mm_=Math.floor(sec/60),ss_=sec%60,tm=hasT?(mm_>0?mm_+" min"+(ss_?" "+ss_+" sec":""):ss_+" sec"):"";
+    b+='<div class="banner conc cc3"'+tipAttr(S.conc,(csp?csp.sum:"Concentration"))+'><i class="fog f1"></i><i class="fog f2"></i><i class="fog f3"></i><span class="cc3tag">'+ic("ring")+'Concentrating</span>'+(csp?'<button class="cc3name" data-act="concInfo" aria-label="Open '+S.conc+'">'+artFor(csp,baseTier(csp),"")+'<b>'+S.conc+'</b></button><span class="cc3sum">'+(TL[csp.id]||csp.sum)+'</span>':'<b class="cc3name">'+S.conc+'</b>')+(hasT?'<span class="cc3time"'+tipAttr("Time left","Each round is 6 seconds, so 10 rounds make a minute. Each turn of yours counts one round down.")+'><b>'+S.concLeft+' '+(S.concLeft===1?"round":"rounds")+'</b> · '+tm+'</span>':'')+'<button class="btn" data-act="concEnd">End</button></div>';}
   if(S.burst)b+='<div class="banner burst"><div class="bhead">'+ic("sburst")+'<span><b>Spellfire Burst ready</b></span><button class="btn ghost" data-act="burstSkip">Skip</button></div><div class="bopts">'+
     '<button class="bopt" data-act="bolster" style="--e:#3fd0a2"><span class="bi">'+ART.art("flife",2)+'</span><span><b>Bolstering Flames</b><small>You or an ally within 30 ft gains 1d4 + 4 temp HP.</small></span></button>'+
     '<button class="bopt" data-act="radiant" style="--e:#ffd35a"><span class="bi">'+ART.art("sflame",2)+'</span><span><b>Radiant Fire</b><small>One creature within 30 ft takes 1d4 fire or radiant damage. No roll to hit.</small></span></button></div></div>';
   $("#banners").innerHTML=b;
-  renderHot();renderDetail();if(ui.view==="inv"||ui.view==="all")renderInv();renderVitals();ui.flash={};if(ui.hit)drawHit()}
+  renderHot();renderDetail();if(ui.view==="inv"||ui.view==="all")renderInv();renderVitals();ddbCount();ui.flash={};if(ui.hit)drawHit()}
 function renderHot(anim){var h="",i=0;GROUPS.forEach(function(G){var list=SPELLS.filter(function(s){return Math.max(s.lvl,0)===G[0]});if(!list.length)return;
     var lab='<b>'+G[1]+'</b>';if(G[0]>0){var tot=SLOTS[G[0]]+S.extra[G[0]];lab='<b'+tp("slot"+G[0])+'>'+G[1]+' <em class="num">'+left(G[0])+'/'+tot+'</em></b>'+pips("slot"+G[0],"l"+G[0],tot,S.used[G[0]],S.extra[G[0]])}
     var sides={def:"",off:""};
@@ -7109,14 +7194,14 @@ function optRows(sp){var mm=mmOf(sp.id),h="",ex="",innOK=sp.sorc&&(sp.atk!=null|
   if(mm.tm)h+=prow("Element",TMEL.map(function(e){return '<button class="elc'+(e===mm.tm?" on":"")+'" data-el="'+e+'" style="--e:'+ELEM[e]+'" aria-pressed="'+(e===mm.tm)+'">'+eico(e)+cap(e)+'</button>'}).join(""));
   return h?'<div class="prows">'+h+'</div>':""}
 function renderDetail(swap){var a=document.activeElement,q=null;if(a&&a.closest("#detail"))["sel","mm","el","grip","cast","act"].some(function(k){if(a.dataset[k]!=null){q='#detail [data-'+k+'="'+a.dataset[k]+'"]';return true}});drawDetail(swap);if(q){var f=document.querySelector(q);if(!f||f.disabled)f=document.querySelector("#detail .dx");if(f)f.focus({preventScroll:true})}}
-function drawDetail(swap){if(!ui.cur||!byId(ui.cur)){$("#detail").innerHTML="";dockState();return}var sp=byId(ui.cur)||SPELLS[0],l=sp.lvl>0?castLvl(sp):1,mm=mmOf(sp.id),el=elOf(sp,mm),open=ui.casting===sp.id,ch=[];
+function drawDetail(swap){if(!ui.cur||!byId(ui.cur)){$("#detail").innerHTML="";dockState();return}var sp=byId(ui.cur)||SPELLS[0],l=sp.lvl>0?castLvl(sp):1,mm=mmOf(sp.id),el=elOf(sp,mm),open=ui.casting===sp.id,ch=[],v0=sp.lvl>0?selLvl(sp):null;
   ch.push('<span class="dchip">'+ic(sp.time,sp.time)+TSHORT[sp.time]+'</span>');
   ch.push('<span class="dchip">'+ic("feet")+sp.range.replace("Melee or thrown ","")+'</span>');
   if(sp.atk!=null)ch.push('<span class="dchip">'+ic("target")+sign(sp.atk)+rollTag("atk",null,null,S.innateOn&&sp.sorc?["Innate Sorcery"]:[])+'</span>');
   if(sp.save)ch.push('<span class="dchip">'+ic("shield")+sp.save+' DC '+dcFor(sp)+'</span>');
   if(sp.dmg){var d1=(sp.rays?sp.rays(l)+" rays × ":"")+(sp.alt&&ui.grip==="two"?sp.alt:sp.dmg(l)).replace(/\+/g," + ");ch.push('<span class="dchip dmg" style="--e:'+(ELEM[el]||"#fff")+'">'+(el&&ICO["e_"+el]?eico(el):sp.heal||sp.tmp?ic("cure"):ic("sburst"))+d1+' '+(sp.heal?"heal":sp.tmp?"temp HP":dtypeOf(sp,mm))+'</span>')}
   var tags=(sp.lvl<0?"Weapon":sp.lvl===0?"Cantrip":"Level "+sp.lvl)+(sp.conc?'</span><span class="tag l c">Concentration':"")+(sp.ritual?'</span><span class="tag l r">Ritual':"");var ritNote=sp.ritual?'<div class="ritnote">'+'<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/><path d="M9.5 18.5h5l-2.5-2.5z" fill="currentColor"/></svg>'+'<span><b>Ritual option:</b> spend <b>10 minutes</b> plus '+(sp.time==="A"?"1 action":TIME[sp.time].toLowerCase())+' casting it and it costs <b>no spell slot</b>. Level '+sp.lvl+' only.</span></div>':"";
-  var a='<div class="acts"><button class="btn hot big charge" style="--ec:'+(ELEM[el]||COL[sp.t])+'" data-cast="go"'+(canCast(sp)?"":" disabled")+'>'+ic(sp.id)+(sp.lvl<0?"Attack":"Cast")+(castCost(sp)?' <span class="costv">'+castCost(sp)+'</span>':'')+'</button>';
+  var a=(sp.lvl>0&&S.mine&&S.slotT&&v0!=="free"?'<p class="slotn">You already used a slot for '+S.slotT+' this turn. The rules allow one.</p>':"")+'<div class="acts"><button class="btn hot big charge" style="--ec:'+(ELEM[el]||COL[sp.t])+'" data-cast="go"'+(canCast(sp)?"":" disabled")+'>'+ic(sp.id)+(sp.lvl<0?"Attack":"Cast")+(castCost(sp)?' <span class="costv">'+castCost(sp)+'</span>':'')+'</button>';
     if(sp.ritual)a+='<button class="btn ritual" data-cast="ritual"'+tipAttr("Cast as a ritual","* Takes 10 minutes plus the normal casting time ("+TIME[sp.time].toLowerCase()+")\n* Uses no spell slot\n* Always cast at level "+sp.lvl+", no upcasting\n* Too slow for combat, so it uses no action")+'>'+'<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/><path d="M9.5 18.5h5l-2.5-2.5z" fill="currentColor"/></svg>'+'Ritual <span class="costv">10 min · no slot</span></button>';
     if(ui.pendAtk===sp.id)a+='<button class="btn" data-cast="dmg">Roll damage</button>';
     if(sp.util)a+='<button class="btn ghost" data-cast="util">Roll '+sp.util+'</button>';
@@ -7137,18 +7222,69 @@ function renderStatic(){
   renderAbil();
   renderSkills();var fx=document.querySelector(".facts");if(fx){fx.innerHTML=factsHTML();var hud=document.querySelector("section.hud");if(hud&&fx.parentElement!==hud){fx.classList.add("hudfacts");hud.appendChild(fx)}}window.addEventListener("resize",function(){clearTimeout(window.__skT);window.__skT=setTimeout(function(){try{renderSkills()}catch(e){}},200)});
   renderTraits();
-  $("#tray").innerHTML=[4,6,8,10,12,20,100].map(function(n){return '<button class="die" data-die="'+n+'" aria-label="Roll d'+n+'">'+dieIco(n)+'<span>'+n+'</span></button>'}).join("")+'<button class="tmore" id="tmore" aria-label="More dice options" aria-expanded="false" aria-controls="traysp"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg><span class="tmode" id="tmode"></span></button><div class="sp" id="traysp"><div class="seg" id="mode"'+tipAttr("Advantage","Applies to every d20 roll until you switch back. Advantage rolls two and keeps the higher. Disadvantage keeps the lower.")+'><button data-m="n" class="on">Normal</button><button data-m="a">Adv</button><button data-m="d">Dis</button></div><button class="btn ghost" id="d3Btn"'+tipAttr("3D dice","Turn the tumbling dice on or off. Off shows results instantly.")+'>3D dice '+(ui.d3?"on":"off")+'</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="logBtn">Log</button><div class="seg zoomc"'+tipAttr("Size","Make everything bigger or smaller. Keyboard: + and −")+'><button id="zDn" aria-label="Smaller">A−</button><button id="zV" aria-label="Reset size">100%</button><button id="zUp" aria-label="Bigger">A+</button></div></div>'}
+  $("#tray").innerHTML=[4,6,8,10,12,20,100].map(function(n){return '<button class="die" data-die="'+n+'" aria-label="Roll d'+n+'">'+dieIco(n)+'<span>'+n+'</span></button>'}).join("")+'<button class="tmore" id="tmore" aria-label="More dice options" aria-expanded="false" aria-controls="traysp"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg><span class="tmode" id="tmode"></span></button><div class="sp" id="traysp"><div class="seg" id="mode"'+tipAttr("Advantage","Applies to every d20 roll until you switch back. Advantage rolls two and keeps the higher. Disadvantage keeps the lower.")+'><button data-m="n" class="on">Normal</button><button data-m="a">Adv</button><button data-m="d">Dis</button></div><button class="btn ghost" id="d3Btn"'+tipAttr("3D dice","Turn the tumbling dice on or off. Off shows results instantly.")+'>3D dice '+(ui.d3?"on":"off")+'</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="logBtn">Log</button><button class="btn ghost" id="ddbBtn"'+tipAttr("D&D Beyond","* What changed here since you last updated your page there\\n* Type it in after a session\\n* This sheet never changes anything on D&D Beyond")+'>D&D Beyond</button><div class="seg zoomc"'+tipAttr("Size","Make everything bigger or smaller. Keyboard: + and −")+'><button id="zDn" aria-label="Smaller">A−</button><button id="zV" aria-label="Reset size">100%</button><button id="zUp" aria-label="Bigger">A+</button></div></div>'}
 
 /* ---------- reaction panel ---------- */
 function rbOpts(){var rb=byId("rebuke"),fo=S.free.rebuke>0,h='<button class="slotc mini" data-rb="free"'+(fo?"":" disabled")+'><b>'+ic("star5")+'Free</b><small>'+(fo?rb.dmg(1)+" fire":"used")+'</small></button>';
   for(var x=1;x<=2;x++)h+='<button class="slotc mini'+(x>1?" upc":"")+'" data-rb="'+x+'"'+(left(x)>0?"":" disabled")+'><b>'+rico("l"+x)+'Level '+x+'</b><small>'+rb.dmg(x)+' fire</small></button>';return h}
-function openReact(){var p=$("#rpop"),rb=byId("rebuke"),h='<div class="rph"><b>'+ic("R","R")+'Reaction</b><span class="rst'+(S.turn.R?" ok":"")+'">'+(S.turn.R?"Ready":"Used this round")+'</span><button class="btn ghost" data-react="toggle">'+(S.turn.R?"Mark used":"Mark ready")+'</button></div>';
-  h+='<div class="rcard" style="--c:'+ELEM.fire+'"><div class="rci">'+ART.art("rebuke",1,null,"a-flick")+'</div><div class="rcb"><b>Hellish Rebuke</b><small>When a creature you can see within 60 ft damages you. DEX save DC 14, half on a success.</small><div class="rbtns">';
+function skOf(n){return SKILLS.filter(function(k){return k[0]===n})[0]}
+function acb(k,icon,name,sub,off,tip){return '<button class="acb" data-do="'+k+'"'+(off?" disabled":"")+(tip?tipAttr(name,tip):"")+'><span class="aci">'+icon+'</span><b>'+name+'</b><small>'+sub+'</small></button>'}
+function panelHead(k){var N={A:"Action",BA:"Bonus Action",R:"Reaction",MV:"Movement"},on=k==="MV"?moveLeft()>0:S.turn[k],st=k==="MV"?moveLeft()+" of "+moveMax()+" ft left":!S.mine&&k!=="R"?"On your next turn":on?"Ready":"Used";
+  return '<div class="rph"><b>'+(k==="MV"?hi("spd"):ic(k,k))+N[k]+'</b><span class="rst'+(on?" ok":"")+'">'+st+'</span>'+(k==="MV"?"":'<button class="btn ghost" '+(k==="R"?'data-react="toggle"':'data-do="tok:'+k+'"')+'>'+(on?"Mark used":"Mark ready")+'</button>')+'</div>'}
+function openReact(k){ui.rk=k||"R";ui.rs=null;drawPanel();FX.burst(document.querySelector("#turn .tok."+ui.rk),{A:"#ff6a2b",BA:"#ffc24a",R:"#a48cff",MV:"#3fd0a2"}[ui.rk],14,3)}
+function drawPanel(keep){var p=$("#rpop"),k=ui.rk,a=document.activeElement,fq=keep&&a&&p.contains(a)&&a.dataset.do?'[data-do="'+a.dataset.do+'"]':null,h=panelHead(k);p.setAttribute("aria-label",{A:"Action",BA:"Bonus Action",R:"Reactions",MV:"Movement"}[k]);
+  if(k==="R")h+=reactBody();else if(k==="A")h+=actionBody();else if(k==="BA")h+=bonusBody();else h+=moveBody();
+  p.innerHTML=h;p.hidden=false;placePanel(!keep);if(keep){var f=fq&&p.querySelector(fq);if(!f||f.disabled)f=p.querySelector(".acb:not([disabled]),button:not([disabled])");if(f&&(fq||ui.kbd))f.focus({preventScroll:true})}}
+function actionBody(){var rs=ui.rs,h="",used=S.turn.A?"":" used";
+  if(rs==="ready"){var L=SPELLS.filter(function(x){return x.time==="A"&&(x.lvl<0||(x.dmg&&canCast(x)))});
+    return '<div class="acs"><button class="btn ghost" data-do="back">Back</button><span>Ready what? A spell uses its slot now'+(S.conc?", and ends "+S.conc:" and needs Concentration")+'.</span></div><div class="acg three">'+L.map(function(x){var v=x.lvl>0?selLvl(x):0;return acb("ready:"+x.id,ic(x.id),x.short||x.name,x.lvl<0?"Attack":!x.lvl?"Cantrip":v==="free"?"Free":"Level "+v)}).join("")+acb("ready:move",hi("spd"),"Move","Up to "+speedNow().v+" ft")+acb("ready:other",dic("utilize"),"Other","Anything else")+'</div>'}
+  if(rs)return '<div class="acs"><button class="btn ghost" data-do="back">Back</button><span>'+{search:"Search with",study:"Study with",influence:"Influence with"}[rs]+'</span></div><div class="acg'+used+'">'+SKSET[rs].map(function(n){var x=skOf(n);return acb("sk:"+n,'<svg class="ic" viewBox="0 0 512 512"><path fill="currentColor" stroke="none" d="'+(SK_ICO[n]||"")+'"/></svg>',n,sign(x[2])+rollTag("check",x[1],n))}).join("")+'</div>';
+  var st=skOf("Stealth");
+  return '<div class="acg'+used+'">'+acb("filter:A",dic("attack"),"Attack or cast","Your Action spells",0)+acb("dodge",dic("dodge"),"Dodge","Harder to hit",speedNow().v===0,DOTIP.dodge)+acb("dash",dic("dash"),"Dash","+"+speedNow().v+" ft",speedNow().v===0,DOTIP.dash)+acb("disengage",dic("disengage"),"Disengage","Leave safely",0,DOTIP.disengage)+acb("help",dic("help"),"Help","An ally gets Adv",0,DOTIP.help)+acb("hide",dic("hide"),"Hide","Stealth "+sign(st[2])+", DC 15"+rollTag("check","DEX","Stealth"),0,DOTIP.hide)+acb("ready",dic("ready"),"Ready","Act on a trigger",0,DOTIP.ready)+acb("search",dic("search"),"Search","Wisdom check",0,DOTIP.search)+acb("study",dic("study"),"Study","Intelligence check",0,DOTIP.study)+acb("influence",dic("influence"),"Influence","Charisma check",0,DOTIP.influence)+acb("utilize",dic("utilize"),"Utilize","Use an item",0,DOTIP.utilize)+'</div>'}
+function bonusBody(){var pq=itemQty("potion"),dg=itemQty("dagger");
+  return '<div class="acg'+(S.turn.BA?"":" used")+'">'+acb("inn",ic("innate"),"Innate Sorcery",S.innateOn?"On, "+S.innRounds+" rounds left":S.innate+" of 2 left",S.innateOn||S.innate<1,TIPS.inn[1])+SPELLS.filter(function(x){return x.time==="BA"}).map(function(x){return acb("tile:"+x.id,ic(x.id),x.name,x.lvl?(canCast(x)?"Level "+x.lvl:"No slots left"):"Cantrip",!canCast(x))}).join("")+
+    acb("mk1",rico("l1"),"Make a slot","Level 1, "+"2 points",S.sp<2,TIPS.mk1[1])+acb("mk2",rico("l2"),"Make a slot","Level 2, 3 points",S.sp<3,TIPS.mk2[1])+acb("potion",dic("potion"),"Drink a potion",pq?"2d4 + 2 HP, "+pq+" left":"None left",!pq,"* You regain 2d4 + 2 HP\n* A Bonus Action")+acb("offhand",ic("swords"),"Off hand dagger",dg>1?"+3 to hit, 1d4":"Needs two daggers",dg<2,"* After the Attack action with a light weapon\n* +3 to hit, 1d4 piercing")+'</div>'}
+function itemQty(k){return S.inv.reduce(function(a,it){return a+(it.k===k?it.q:0)},0)}
+function moveBody(){var v=speedNow(),half=Math.floor(v.v/2),pr=S.conds.indexOf("Prone")>=0,le=moveLeft();
+  return '<div class="mvs"><button class="btn" data-do="mv:-5"'+(S.mv<=0?" disabled":"")+' aria-label="5 ft back">−5</button><span class="mvn"><b>'+le+'</b><small>'+(v.stop.length?"ft, "+andList(v.stop):"ft left")+'</small></span><button class="btn" data-do="mv:5"'+(le<=0?" disabled":"")+' aria-label="Move 5 ft">Move 5 ft</button></div>'+
+    '<div class="acg">'+(pr?acb("stand",dic("stand"),"Stand up",v.v?half+" ft":"Not at Speed 0",!v.v||le<half,"* Costs half your Speed\n* Ends Prone"):acb("drop",dic("drop"),"Drop Prone","0 ft",0,"* Costs no movement\n* Melee attacks against you have Advantage, ranged ones Disadvantage"))+acb("dash",dic("dash"),"Dash","Action, +"+v.v+" ft",v.v===0,DOTIP.dash)+'</div><small class="mvf">Climbing, swimming and crawling cost 1 extra ft per ft. Long jump 13 ft, high jump 4 ft, half of that standing still.</small>'}
+function doAct(k){var a=k.split(":"),f=a[0],x=a[1];
+  if(f==="end"){mut(function(){if(x==="hid"){S.hid=0;S.conds=S.conds.filter(function(c){return c!=="Invisible"})}else if(x==="ready"){if(S.conc==="Readied "+S.ready.name)S.conc=null;S.ready=null}else delete S.act[x]},{dodge:"Stopped dodging",dis:"Disengage ended",help:"Help ended",hid:"No longer hidden",ready:"Let the readied action go"}[x]);return}
+  if(f==="tok"){mut(function(){if(!S.mine)turnOn();S.turn[x]=S.turn[x]?0:1;ui.flash["tok"+x]=1});drawPanel(1);return}
+  if(f==="back"){ui.rs=null;drawPanel(1);return}
+  if(f==="search"||f==="study"||f==="influence"||k==="ready"){ui.rs=f;drawPanel(1);return}
+  if(f==="filter"){closeReact();var fb=document.querySelector('#filters [data-f="'+x+'"]');if(fb)fb.click();var ho=$("#hot");if(ho&&ho.getBoundingClientRect().top>innerHeight*.6)ho.scrollIntoView({block:"start",behavior:RM?"auto":"smooth"});return}
+  if(f==="utilize"){closeReact();setView("inv");return}
+  if(f==="tile"){closeReact();ui.casting=null;ui.cur=x;renderHot();renderDetail(1);bringIntoView(document.querySelector("#detail .detail"));return}
+  if(f==="mv"){mut(function(){if(!S.mine)turnOn();S.mv=Math.max(0,Math.min(moveMax(),S.mv+ +x))},null);drawPanel(1);return}
+  if(f==="drop"){setCond("Prone",true);drawPanel(1);return}
+  if(cant(function(){doAct(k)})){closeReact();return}
+  if(f==="stand"){var c=Math.floor(speedNow().v/2);mut(function(){if(!S.mine)turnOn();S.mv+=c;S.conds=S.conds.filter(function(n){return n!=="Prone"})},"Stood up, "+c+" ft");drawPanel(1);return}
+  closeReact();
+  if(f==="inn")innOn();
+  else if(f==="mk1"||f==="mk2")makeSlot(+f.slice(2),$("#turn"));
+  else if(f==="potion"||f==="offhand"){var it=-1;S.inv.forEach(function(q,i){if(q.k===(f==="potion"?"potion":"dagger")&&q.q>0)it=i});if(it>=0)iuRun(f==="potion"?"p:me":"w:dagO",it)}
+  else if(f==="dodge"){mut(function(){useTok("A");S.act.dodge=1},"Dodge")}
+  else if(f==="dash"){mut(function(){useTok("A");S.dash++},"Dash, "+speedNow().v+" ft more")}
+  else if(f==="disengage"){mut(function(){useTok("A");S.act.dis=1},"Disengage")}
+  else if(f==="help"){mut(function(){useTok("A");S.act.help=1},"Help")}
+  else if(f==="hide"){mut(function(){useTok("A")},"Hide");var st=skOf("Stealth");d20("Hide",st[2],{kind:"check",ab:"DEX",sk:"Stealth",col:"#a48cff",resolve:function(tot){return tot>=15?{verdict:"held",vlabel:"Hidden",vsub:"DC "+tot+" to find you",note:"You are Invisible until you attack, make a loud sound or speak a spell.",onReveal:function(){mut(function(){S.hid=tot;if(S.conds.indexOf("Invisible")<0)S.conds.push("Invisible")},"Hidden, DC "+tot+" to find you",1)}}:{verdict:"lost",vlabel:"Seen",vsub:tot+" vs DC 15",note:"They still see you."}}})}
+  else if(f==="sk"){var q=skOf(x);mut(function(){useTok("A")},{search:"Search",study:"Study",influence:"Influence"}[ui.rs]+" with "+x);d20(x,q[2],{kind:"check",ab:q[1],sk:x,col:"#ffc24a"})}
+  else if(f==="ready"){var sp=byId(x),v=sp&&sp.lvl>0?selLvl(sp):null,nm=sp?sp.name:x==="move"?"Move":"Something else";
+    mut(function(){useTok("A");if(v){if(v==="free")S.free[sp.free]--;else{S.used[v]++;S.slotT=S.slotT||sp.name;ui.flash["slot"+v]=1}}if(sp&&sp.lvl>=0){S.conc="Readied "+sp.name;S.concLeft=null;S.concMax=null}S.ready={id:sp?x:"",name:nm,lvl:v==="free"?sp.lvl:v||0}},"Ready: "+nm);if(sp&&sp.lvl>=0&&QUIET.indexOf(x)<0)unhide("you spoke a spell")}
+  if(k!=="hide"&&f!=="sk")FX.burst(document.querySelector("#turn .tok.A"),"#ff6a2b",14,3)}
+function fireReady(){if(!S.ready||cant(fireReady))return;var R=S.ready,sp=R.id&&byId(R.id);closeReact();mut(function(){useTok("R");if(S.conc==="Readied "+R.name)S.conc=null;S.ready=null},"Readied action: "+R.name);
+  if(!sp){show({title:"Readied action",total:"✦",brk:R.name==="Move"?"Move up to "+speedNow().v+" ft now.":"Do it now.",col:"#a48cff"});return}
+  ui.cl={id:sp.id,l:R.lvl||sp.lvl};ui.pend=null;ui.cur=sp.id;ui.casting=null;renderHot();renderDetail(1);castFX(sp,elOf(sp,null));if(sp.atk!=null){attack(sp,null);unhide("you attacked")}else damage(sp)}
+function reactBody(){var rb=byId("rebuke"),h="",R=S.ready,rs=R&&R.id&&byId(R.id);
+  if(R)h+='<div class="rcard" style="--c:#a48cff"><div class="rci">'+(rs?artFor(rs,1):dic("ready"))+'</div><div class="rcb"><b>Ready: '+R.name+'</b><small>When your trigger happens, before your next turn.</small><div class="rbtns"><button class="btn hot" data-do="fire">Do it now</button></div></div></div>';
+  h+='<div class="rcard" style="--c:'+ELEM.fire+'"><div class="rci">'+ART.art("rebuke",1,null,"a-flick")+'</div><div class="rcb"><b>Hellish Rebuke</b><small>When a creature you can see within 60 ft damages you. DEX save DC '+DC+', half on a success.</small><div class="rbtns">';
   h+=rbOpts();
   h+='</div></div></div>';
   h+='<div class="rcard" style="--c:#9fb2c4"><div class="rci">'+ART.art("spear",1,null,"a-swing")+'</div><div class="rcb"><b>Opportunity attack</b><small>When an enemy you can see leaves your reach.</small><div class="rbtns"><button class="btn" data-oa="spear">'+ic("spear")+'Spear +3</button><button class="btn" data-oa="unarmed">'+ic("unarmed")+'Unarmed +3</button></div></div></div>';
-  p.innerHTML=h;p.hidden=false;var b=$("#rtok").getBoundingClientRect(),w=p.getBoundingClientRect().width;p.style.left=(Math.max(8,Math.min(innerWidth-w-8,b.left))/Z())+"px";p.style.maxHeight="";p.classList.remove("tall");var tr=document.querySelector(".tray"),vt=$("#vitals"),lo=(tr?tr.getBoundingClientRect().top:innerHeight)-10,hi=Math.max(8,vt&&document.body.classList.contains("vit")?vt.getBoundingClientRect().bottom+8:8),ph=p.getBoundingClientRect().height,y=Math.max(hi,Math.min(b.bottom+8,lo-ph));if(ph>lo-hi){p.classList.add("tall");p.style.maxHeight=((lo-hi)/Z())+"px"}
-  p.style.top=(y/Z())+"px";p.classList.remove("in");void p.offsetWidth;p.classList.add("in");FX.burst($("#rtok"),"#a48cff",14,3)}
+  return h}
+function placePanel(anim){var p=$("#rpop"),b=(document.querySelector("#turn .tok."+ui.rk)||$("#rtok")).getBoundingClientRect(),w=p.getBoundingClientRect().width;p.style.left=(Math.max(8,Math.min(innerWidth-w-8,b.left))/Z())+"px";p.style.maxHeight="";p.classList.remove("tall");var tr=document.querySelector(".tray"),vt=$("#vitals"),lo=(tr?tr.getBoundingClientRect().top:innerHeight)-10,hi=Math.max(8,vt&&document.body.classList.contains("vit")?vt.getBoundingClientRect().bottom+8:8),ph=p.getBoundingClientRect().height,y=Math.max(hi,Math.min(b.bottom+8,lo-ph));if(ph>lo-hi){p.classList.add("tall");p.style.maxHeight=((lo-hi)/Z())+"px"}
+  p.style.top=(y/Z())+"px";if(anim){p.classList.remove("in");void p.offsetWidth;p.classList.add("in")}}
 function closeReact(){$("#rpop").hidden=true}
 function oppAttack(id){if(cant(function(){oppAttack(id)}))return;var sp=byId(id);mut(function(){useTok("R")},"Opportunity attack with "+sp.name);ui.cur=sp.id;attack(sp,null)}
 /* ---------- got hit: type the damage once, and everything it sets off is handled in one place ---------- */
@@ -7192,7 +7328,7 @@ document.addEventListener("keydown",function(e){var H=ui.hit;if(!H||H.r||e.ctrlK
 document.addEventListener("pointerdown",function(e){if(ui.hit&&!e.target.closest("#hitp,[data-act=hit],#floatres,.tray,#decideBg,#tip,#overlay,#logd"))closeHit()});
 var invFrom=null;
 function invShut(kb){var i=ui.invSel,sl=ui.slotSel,w=i!=null&&S.inv[i]&&S.inv[i].g==="worn"?S.inv[i].s:sl;ui.invSel=null;ui.slotSel=null;ui.invUse=null;renderInv();if(!kb)return;var e=(invFrom&&document.querySelector("#inv ."+invFrom+'[data-pick="'+i+'"]'))||(w&&document.querySelector('#inv .eslot[data-slot="'+w+'"]'))||document.querySelector('#inv .igrid .it[data-it="'+i+'"]');if(e)e.focus({preventScroll:true})}
-document.addEventListener("mousedown",function(e){var p=$("#rpop");if(!p.hidden&&!e.target.closest("#rpop")&&!e.target.closest("#rtok"))closeReact()});
+document.addEventListener("mousedown",function(e){var p=$("#rpop");if(!p.hidden&&!e.target.closest("#rpop")&&!e.target.closest("#turn .tok"))closeReact()});
 
 function closeDetail(){if(!ui.cur)return;var c=document.querySelector(".detail");ui.cur=null;ui.casting=null;Array.prototype.forEach.call(document.querySelectorAll(".tile.sel"),function(x){x.classList.remove("sel")});
   if(c&&!RM){c.classList.add("closing");setTimeout(renderDetail,180)}else renderDetail()}
@@ -7343,7 +7479,7 @@ document.addEventListener("click",function(e){
   if(tipPin)tipHide();
   if((ui.abSel||ui.skSel)&&!e.target.closest(".pop,.skinfo,[data-absel],[data-sk]")){ui.abSel=ui.skSel=null;renderAbil();renderSkills()}
   if((ui.invSel!=null||ui.slotSel)&&!e.target.closest(".idc,.it,.eslot,.igrid,[data-pick],#invd,#floatres,#result,#overlay,.tray,footer,#tip")){ui.invSel=null;ui.slotSel=null;ui.invUse=null;renderInv()}
-  var rp0=document.querySelector("#rpop");if(rp0&&!rp0.hidden&&!e.target.closest("#rpop,[data-react]")){try{closeReact()}catch(_){}}
+  var rp0=document.querySelector("#rpop");if(rp0&&!rp0.hidden&&!e.target.closest("#rpop,[data-react],[data-tokp],#tip")){try{closeReact()}catch(_){}}
   var es0=e.target.closest(".eslot");if(es0&&!e.target.closest(".it")){invFrom=null;var sl0=es0.dataset.slot;ui.slotSel=ui.slotSel===sl0&&ui.invSel==null?null:sl0;ui.invSel=null;ui.invUse=null;renderInv();bringIntoView(document.querySelector("#invd .idc"));return}
   var tq=e.target.closest("[data-tip]");if(tq&&!e.target.closest("button,input,label,a,.it,.eslot,.h2plate,#tip")){if(tipPin===tq){tipHide();return}tipHide();tipShow(tq);if(!tipEl.hidden){tipPin=tq;tq.classList.add("on")}return}
   var t=e.target.closest("button");if(!t)return;var d=t.dataset;tipEl.hidden=true;clearTimeout(tipTimer);
@@ -7352,14 +7488,15 @@ document.addEventListener("click",function(e){
   if(d.tile){if(ui.cur===d.tile){closeDetail();return}ui.casting=null;ui.cur=d.tile;Array.prototype.forEach.call(document.querySelectorAll(".tile"),function(x){x.classList.toggle("sel",x===t)});renderDetail(1);FX.burst(t,COL[byId(d.tile).t],8,3);bringIntoView(document.querySelector("#detail .detail"));if(e.detail===0)kbTo("#detail .dx");return}
   if(d.absel){ui.abSel=ui.abSel===d.absel?null:d.absel;ui.skSel=null;renderAbil();renderSkills();bringIntoView(document.querySelector("#abil .pop"));if(e.detail===0)kbTo(ui.abSel?"#abil .poproll":'[data-absel="'+d.absel+'"]');return}
   if(d.sk){ui.skSel=ui.skSel===d.sk?null:d.sk;ui.abSel=null;renderAbil();renderSkills();bringIntoView(document.querySelector("#skl .pop"));if(e.detail===0)kbTo(ui.skSel?"#skl .poproll,#skl .skinfo .btn.hot":'#skl [data-sk="'+d.sk+'"]');var si=document.querySelector(".skinfo");if(si){FX.burst(si,getComputedStyle(si).getPropertyValue("--c")||"#ffc24a",8,2);bringIntoView(si,1)}return}
-  if(d.roll){var p=d.roll.split("|");d20(p[0],+p[1],{col:p[2],icon:p[3],kind:p[4],ab:p[5],sk:p[6]});return}
+  if(d.roll){var p=d.roll.split("|");d20(p[0],+p[1],{col:p[2],icon:p[3],kind:p[4],ab:p[5],sk:p[6]});if(p[0]==="Initiative")newFight();return}
   if(d.die){var n=+d.die,v,dice;if(n===100){var a=r(10),c=r(10);v=((a%10)*10+(c%10))||100;dice=[{s:10,v:a,tens:1},{s:10,v:c}]}else{v=r(n);dice=[{s:n,v:v}]}
     show({icon:"die",title:"d"+n,total:v,brk:n===100?"Tens and ones":"",cls:n===20?(v===20?"crit":v===1?"fumble":""):""},dice);save();return}
   if(d.hp){var amt=parseInt($("#amt").value,10);if(isNaN(amt)){$("#amt").focus();return}$("#amt").value="";if(d.hp==="dmg")hurt(amt);else if(d.hp==="fire")hurt(amt,true);else if(d.hp==="heal")heal(amt);else setTemp(amt);return}
-  if(d.react){if(d.react==="open"){if($("#rpop").hidden){openReact();if(e.detail===0)kbTo("#rpop button:not([disabled])")}else closeReact()}else if(d.react==="toggle"){mut(function(){S.turn.R=S.turn.R?0:1;ui.flash.tokR=1});openReact()}return}
+  if(d.react){if(d.react==="open"){if($("#rpop").hidden||ui.rk!=="R"){openReact();if(e.detail===0)kbTo("#rpop button:not([disabled])")}else closeReact()}else if(d.react==="toggle"){mut(function(){S.turn.R=S.turn.R?0:1;ui.flash.tokR=1});drawPanel(1)}return}
   if(d.rb){closeReact();var rsp=byId("rebuke");ui.sel.rebuke=d.rb==="free"?"free":+d.rb;ui.casting=null;if(ui.hit){cast(rsp);if(ui.hit&&!(ui.hit.r&&ui.hit.r.dc&&!ui.hit.save))closeHit();return}ui.cur="rebuke";cast(rsp);return}
   if(d.oa){closeReact();oppAttack(d.oa);return}
-  if(d.tok){mut(function(){S.turn[d.tok]=S.turn[d.tok]?0:1;ui.flash["tok"+d.tok]=1});return}
+  if(d.tokp){if($("#rpop").hidden||ui.rk!==d.tokp){openReact(d.tokp);if(e.detail===0)kbTo("#rpop .acb:not([disabled])")}else closeReact();return}
+  if(d.do){ui.kbd=e.detail===0;if(d.do==="fire")fireReady();else doAct(d.do);return}
   if(d.pip){var k=d.pip,u=d.u==="1";mut(function(){ui.flash[k]=1;if(k==="sp")S.sp+=u?1:-1;else if(k==="innate")S.innate+=u?1:-1;else if(k==="hd")S.hd+=u?1:-1;else{var l=+k.slice(4);S.used[l]+=u?-1:1}});return}
   if(d.cond){if(S.conds.indexOf(d.cond)<0&&conds().indexOf(d.cond)>=0)return;setCond(d.cond,S.conds.indexOf(d.cond)<0);t.classList.toggle("on",S.conds.indexOf(d.cond)>=0);return}
   if(d.exh){setExh(+d.exh);return}
@@ -7391,12 +7528,13 @@ document.addEventListener("click",function(e){
   if(a2==="invClose"){invShut(e.detail===0);return}
   if(a2==="closeDetail"){closeDetail();return}
   if(a2==="endTurn")endTurn();
-  else if(a2==="round1"){mut(function(){S.round=1;S.turn={A:1,BA:1,R:1};S.burst=false;S.burstUsed=false},"Back to round 1")}
+  else if(a2==="myTurn")myTurn();
+  else if(a2==="round1"){mut(function(){S.round=1;S.mine=true;S.turn={A:1,BA:1,R:1};S.mv=S.dash=0;S.act={};S.slotT="";S.burst=S.burstUsed=false},"Back to round 1")}
   else if(a2==="burn1"||a2==="burn2"){var l2=+a2.slice(4);mut(function(){S.used[l2]++;S.sp=Math.min(MAXSP,S.sp+l2);ui.flash.sp=1;ui.flash["slot"+l2]=1},"Converted a level "+l2+" slot to Sorcery Points");FX.burst(t,"#ff6a2b",24,5)}
   else if(a2==="emp")empower();
   else if(a2==="trans"){var cs=byId(ui.cur);if(cs&&canTM(cs)){var mt=mmOf(cs.id);if(!mt.tm)mt.tm=TMEL.filter(function(x){return x!==cs.el})[1];renderDetail(1)}
     else show({title:"Transmuted Spell",total:"✦",brk:"Select a spell that deals acid, cold, fire, lightning, poison or thunder damage, then turn on Transmute in its options.",note:"Costs 1 {sp} when you cast.",col:"#ffc24a"})}
-  else if(a2==="mk1"||a2==="mk2"){var lv=+a2.slice(2),cost=lv+1;if(S.sp>=cost){mut(function(){S.sp-=cost;S.extra[lv]++;armBurst();useTok("BA");ui.flash.sp=1;ui.flash["slot"+lv]=1},"Created a level "+lv+" slot (Bonus Action)");FX.burst(t,"#ffc24a",30,6)}}
+  else if(a2==="mk1"||a2==="mk2"){makeSlot(+a2.slice(2),t)}
   else if(a2==="innOn")innOn();
   else if(a2==="innOff"){mut(function(){S.innateOn=false},"Innate Sorcery ended")}
   else if(a2==="insp"){mut(function(){S.insp=!S.insp});if(S.insp)FX.burst(t,"#ffc24a",26,5)}
@@ -7415,7 +7553,7 @@ $("#overlay").addEventListener("click",function(e){if(e.target.id==="overlay"||e
 /* Escape closes the top thing only: a window, then a roll, then the card under it. Focus goes back to what opened it. */
 function rollOpen(){var r=$("#result");return !!(r&&!r.classList.contains("idle")&&r.parentNode&&r.parentNode.id==="floatres")}
 function kbTo(q){var e=document.querySelector(q);if(e)e.focus({preventScroll:true})}
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(e.defaultPrevented){tipHide();return}if(!$("#overlay").hidden||!$("#rpop").hidden){var rin=$("#rpop").contains(document.activeElement);closeModal();closeReact();if(rin)kbTo("#rtok")}else if(document.body.classList.contains("decide"))keepRoll();else if(rollOpen())idle();else if(ui.hit)closeHit(true);else if(!$("#logd").hidden)closeLog();else if(ui.invSel!=null||ui.slotSel)invShut(true);else if(ui.abSel||ui.skSel){var pq=ui.abSel?'[data-absel="'+ui.abSel+'"]':'#skl [data-sk="'+ui.skSel+'"]';ui.abSel=ui.skSel=null;renderAbil();renderSkills();kbTo(pq)}else if(ui.cur){var cq='#hot [data-tile="'+ui.cur+'"]',ci=!!document.activeElement.closest("#detail");closeDetail();if(ci)kbTo(cq)}tipHide()}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(e.defaultPrevented){tipHide();return}if(!$("#overlay").hidden||!$("#rpop").hidden){var rin=$("#rpop").contains(document.activeElement);closeModal();closeReact();if(rin)kbTo("#turn .tok."+ui.rk)}else if(document.body.classList.contains("decide"))keepRoll();else if(rollOpen())idle();else if(ui.hit)closeHit(true);else if(!$("#logd").hidden)closeLog();else if(ui.invSel!=null||ui.slotSel)invShut(true);else if(ui.abSel||ui.skSel){var pq=ui.abSel?'[data-absel="'+ui.abSel+'"]':'#skl [data-sk="'+ui.skSel+'"]';ui.abSel=ui.skSel=null;renderAbil();renderSkills();kbTo(pq)}else if(ui.cur){var cq='#hot [data-tile="'+ui.cur+'"]',ci=!!document.activeElement.closest("#detail");closeDetail();if(ci)kbTo(cq)}tipHide()}
   /* the Empower choice holds the keyboard until it is made */
   if(document.body.classList.contains("decide")&&(e.key==="Tab"||((e.key==="Enter"||e.key===" ")&&!$("#result").contains(document.activeElement)))){var db=[].slice.call($("#result").querySelectorAll("button:not([disabled])"));if(!db.length)return;e.preventDefault();e.stopPropagation();var di=db.indexOf(document.activeElement);if(e.key==="Tab"&&di>=0)db[(di+(e.shiftKey?db.length-1:1))%db.length].focus();else($("#ract .btn.hot:not([disabled])")||db[0]).focus()}});
 renderStatic();
@@ -7447,7 +7585,7 @@ document.addEventListener("click",function(e){var f=e.target.closest("[data-logf
   if(!$("#logd").hidden&&$("#logd").classList.contains("open")&&document.contains(e.target)&&!e.target.closest("#logd,#logBtn,.tray,#floatres,#result,#tip"))closeLog()});
 $("#condBtn").onclick=function(){modal('<h2>Conditions</h2><p>Tap to toggle. Active ones show next to your health.</p><div class="row">'+CONDS.map(function(c){return '<button class="cond'+(S.conds.indexOf(c)>=0?" on":"")+'" data-cond="'+c+'"'+tipAttr(c,CONDTIP[c]||"")+'><span class="cci">'+hi("c_"+c)+'</span>'+c+'</button>'}).join("")+'</div><div class="row"><button class="btn" data-close>Done</button></div>')};
 /* an hour passes: everything that lasts a minute or so is over, and the next turn starts fresh */
-function hourPassed(){if(S.conc&&(S.concMax||0)<=600){S.conc=null;S.concLeft=null}S.innateOn=false;S.innRounds=0;S.burst=false;S.burstUsed=false;S.turn={A:1,BA:1,R:1};S.round=1}
+function hourPassed(){if(S.conc&&(S.concMax||0)<=600){S.conc=null;S.concLeft=null}S.innateOn=false;S.innRounds=0;S.burst=false;S.burstUsed=false;S.turn={A:1,BA:1,R:1};S.round=1;S.mine=true;S.mv=S.dash=0;S.act={};S.slotT="";S.ready=null}
 function needHP(what){if(S.hp>0)return false;modal('<h2>'+what+'</h2><p>You need at least 1 HP to start a '+what+'.</p><div class="row"><button class="btn" data-close>Close</button></div>');return true}
 function shortRest(out){if(needHP("Short Rest"))return;var ends=[S.innateOn?"Innate Sorcery":"",S.conc||""].filter(Boolean);
   modal('<h2>Short Rest</h2><p>Spend Hit Dice '+rico("hd")+' to heal. Each one is 1d6 + 2. You have <b>'+S.hd+'</b> left and <b>'+S.hp+' / '+MAXHP+'</b> HP.</p>'+(ends.length?'<p>'+andList(ends)+(ends.length>1?" end":" ends")+' during the hour.</p>':'')+'<div class="row"><button class="btn'+(S.hd<1||S.hp>=MAXHP?"":" hot")+'" id="hdRoll"'+(S.hd<1||S.hp>=MAXHP?" disabled":"")+'>Spend a Hit Die</button><button class="btn'+(S.hd<1||S.hp>=MAXHP?" hot":"")+'" id="srGo">Finish the rest</button></div><p id="hdOut"></p>');
@@ -7455,13 +7593,31 @@ function shortRest(out){if(needHP("Short Rest"))return;var ends=[S.innateOn?"Inn
   $("#hdRoll").onclick=function(){var o=rollExpr("1d6+2");mut(function(){S.hd--;S.hp=Math.min(MAXHP,S.hp+Math.max(1,o.total));S.death={s:0,f:0};ui.flash.hd=1},"Hit Die: healed "+o.total);bump("mend");FX.rise($("#orb"),"#3fd0a2",26);shortRest("Rolled "+o.brk+" and healed "+o.total+".")};
   $("#srGo").onclick=function(){closeModal();mut(hourPassed,{k:"rest",title:"Short Rest",brk:"HP "+S.hp+" / "+MAXHP});idle()}}
 $("#shortRest").onclick=function(){shortRest()};
+/* ---------- D&D Beyond: what to type in there. S.ddb is what his page showed at the last catch up, S.ddbLR a Long Rest since then ---------- */
+var CONAME={pp:"Platinum",gp:"Gold",ep:"Electrum",sp:"Silver",cp:"Copper"};
+function ddbOf(s,rest){var o={lvl:s.charLvl,hp:s.hp,temp:s.temp,death:s.hp>0||rest?"None":s.death.s+" saved, "+s.death.f+" failed",insp:s.insp?"On":"Off",conds:s.conds.filter(function(c){return !(c==="Invisible"&&s.hid)}).slice().sort().join(", ")||"None",exh:s.exh};
+  for(var l in SLOTS)o["s"+l]=Math.max(0,s.used[l]-s.extra[l]);o.sp=MAXSP-s.sp;o.innate=2-s.innate;o.rebuke=1-s.free.rebuke;o.cure=1-s.free.cure;o.hd=s.charLvl-s.hd;for(var c in CONAME)o["c_"+c]=s.coins[c];
+  s.inv.forEach(function(it){o["i_"+it.k]=(o["i_"+it.k]||0)+it.q});return o}
+var DDBN={lvl:"Level",hp:"Hit Points",temp:"Temp HP",death:"Death Saves",insp:"Heroic Inspiration",conds:"Conditions",exh:"Exhaustion",sp:"Sorcery Points used",innate:"Innate Sorcery used",rebuke:"Hellish Rebuke used",cure:"Cure Wounds used",hd:"Hit Dice used"};
+function ddbName(k){return DDBN[k]||(/^s\d$/.test(k)?"Level "+k[1]+" slots used":k.indexOf("c_")===0?CONAME[k.slice(2)]:(ITEMDEF[k.slice(2)]||{n:k}).n)}
+function ddbBase(){if(!S.ddb){var f=fresh();["pelt","sdoll"].forEach(function(k){if(!f.inv.some(function(i){return i.k===k}))f.inv.push({k:k,q:1})});return ddbOf(f)}
+  return S.ddb}
+function ddbRested(b){var o={};for(var k in b)o[k]=b[k];o.hp=MAXHP;o.temp=0;o.death="None";o.exh=Math.max(0,(+b.exh||0)-1);["sp","innate","rebuke","cure","hd"].forEach(function(k){o[k]=0});for(var l in SLOTS)o["s"+l]=0;return o}
+function ddbRows(){var now=ddbOf(S),b=ddbBase(),L=[];if(S.ddbLR){L.push(["LR","Long Rest","","Take it there first"]);b=ddbRested(b)}for(var k in now){var w=b[k]==null?0:b[k];if(String(w)!==String(now[k]))L.push([k,ddbName(k),w,now[k]])}
+  for(var q in b)if(now[q]==null&&q.indexOf("i_")===0&&b[q])L.push([q,ddbName(q),b[q],0]);return L}
+function ddbTick(k){var b=ddbBase();if(k==="LR"){S.ddb=ddbRested(b);S.ddbLR=0}else{var n={},m;for(m in b)n[m]=b[m];n[k]=ddbOf(S)[k]||0;S.ddb=n}save();ddbCount()}
+function ddbModal(){ui.ddbDone={};ui.ddbL=ddbRows();drawDdb()}
+function drawDdb(){var L=ui.ddbL,left=L.filter(function(r){return !ui.ddbDone[r[0]]}).length;
+  modal('<h2>D&D Beyond</h2>'+(L.length?'<p>Type these in there. Tap each one as you go.</p><div class="ddbl">'+L.map(function(r){var d=ui.ddbDone[r[0]];return '<button class="ddbr'+(d?" done":"")+'" data-ddb="'+r[0]+'" aria-pressed="'+!!d+'"><span class="ddbc">'+(d?dic("tick"):"")+'</span><b>'+r[1]+'</b><span class="ddbv">'+(r[2]===""?"":'<small>'+r[2]+'</small>'+dic("to"))+'<em>'+r[3]+'</em></span></button>'}).join("")+'</div>':'<p>Everything there matches this sheet.</p>')+'<div class="row">'+(left?'<button class="btn hot" data-ddb="all">All of it is in</button>':"")+'<button class="btn" data-close>'+(left?"Later":"Done")+'</button></div>')}
+function ddbCount(){var b=$("#ddbBtn"),n=ddbRows().length;if(b)b.innerHTML='D&D Beyond'+(n?' <span class="ddbn">'+n+'</span>':"")}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-ddb]");if(!b)return;var k=b.dataset.ddb;if(k==="all")ui.ddbL.forEach(function(r){if(!ui.ddbDone[r[0]]){ddbTick(r[0]);ui.ddbDone[r[0]]=1}});else if(ui.ddbDone[k])return;else{ddbTick(k);ui.ddbDone[k]=1}drawDdb();var f=document.querySelector('#sheet [data-ddb="'+k+'"]')||document.querySelector("#sheet [data-close]");if(f)f.focus({preventScroll:true})});
 function lvlUI(){$("#lvlNum").textContent=S.charLvl}
 function lvlModal(){modal('<h2>Character level</h2><p>Damage cantrips (Fire Bolt, Sorcerous Burst, Sacred Flame) grow on their own at levels 5, 11 and 17. Hit points, spell slots, Sorcery Points and proficiency still show level 3 numbers until the full level up is built.</p><div class="row" style="align-items:center"><button class="btn" id="lvDn">−</button><b class="num" style="font-size:28px;min-width:44px;text-align:center" id="lvV">'+S.charLvl+'</b><button class="btn" id="lvUp">+</button><button class="btn hot" data-close style="margin-left:auto">Done</button></div>');
   function set(n){n=Math.max(1,Math.min(20,n));mut(function(){S.charLvl=n},"Character level "+n);$("#lvV").textContent=n;lvlUI()}
   $("#lvDn").onclick=function(){set(S.charLvl-1)};$("#lvUp").onclick=function(){set(S.charLvl+1)}}
 $("#lvlBtn").onclick=lvlModal;lvlUI();
 $("#longRest").onclick=function(){if(needHP("Long Rest"))return;modal('<h2>Long Rest</h2><p>Back to full HP with all spell slots, Sorcery Points, Innate Sorcery, free castings and Hit Dice. Temporary HP, made slots and Concentration end.'+(S.exh?" Exhaustion goes down to "+(S.exh-1)+".":"")+'</p><div class="row"><button class="btn hot" id="lrGo">Take the Long Rest</button><button class="btn" data-close>Cancel</button></div>');
-  $("#lrGo").onclick=function(){closeModal();mut(function(){log({k:"rest",title:"Long Rest",brk:"Everything refilled"});var keep={log:S.log,insp:S.insp,conds:S.conds.filter(function(c){return c!=="Unconscious"&&c!=="Prone"}),exh:Math.max(0,S.exh-1),charLvl:S.charLvl,inv:S.inv,coins:S.coins};S=fresh();S.charLvl=keep.charLvl;S.inv=keep.inv;S.eqvDone=1;S.coins=keep.coins;S.temp=0;S.free.cure=1;S.log=keep.log;S.insp=keep.insp;S.conds=keep.conds;S.exh=keep.exh;ui.sel={};ui.mm={};ui.pend=ui.pendAtk=ui.crit=ui.cl=null;ui.flash={slot1:1,slot2:1,sp:1,innate:1,hd:1}});if(hist.length){hist[hist.length-1].n="Long Rest";histSave()}var d=document.createElement("div");d.className="dawn";document.body.appendChild(d);setTimeout(function(){d.remove()},1600);FX.rain("#ffc24a");renderHot(1)}};
+  $("#lrGo").onclick=function(){closeModal();mut(function(){log({k:"rest",title:"Long Rest",brk:"Everything refilled"});var keep={log:S.log,insp:S.insp,conds:S.conds.filter(function(c){return c!=="Unconscious"&&c!=="Prone"}),exh:Math.max(0,S.exh-1),charLvl:S.charLvl,inv:S.inv,coins:S.coins,ddb:S.ddb};S=fresh();S.ddb=keep.ddb;S.ddbLR=1;S.charLvl=keep.charLvl;S.inv=keep.inv;S.eqvDone=1;S.coins=keep.coins;S.temp=0;S.free.cure=1;S.log=keep.log;S.insp=keep.insp;S.conds=keep.conds;S.exh=keep.exh;ui.sel={};ui.mm={};ui.pend=ui.pendAtk=ui.crit=ui.cl=null;ui.flash={slot1:1,slot2:1,sp:1,innate:1,hd:1}});if(hist.length){hist[hist.length-1].n="Long Rest";histSave()}var d=document.createElement("div");d.className="dawn";document.body.appendChild(d);setTimeout(function(){d.remove()},1600);FX.rain("#ffc24a");renderHot(1)}};
 
 /* ---------- Version A: right dock, phone sheets, vitals strip, tray drawer ---------- */
 var INVD=document.createElement("div");INVD.id="invd";INVD.className="invd";
@@ -7495,7 +7651,7 @@ function modeUI(){var m=$("#tmode"),tr=document.querySelector(".tray");if(m)m.te
 function closeTray(){var tr=document.querySelector(".tray");if(!tr)return;tr.classList.remove("open");var b=$("#tmore");if(b)b.setAttribute("aria-expanded","false")}
 $("#tmore").onclick=function(){var tr=document.querySelector(".tray"),o=!tr.classList.contains("open");tr.classList.toggle("open",o);this.setAttribute("aria-expanded",String(o))};
 document.addEventListener("pointerdown",function(e){var tr=document.querySelector(".tray");if(tr&&tr.classList.contains("open")&&!e.target.closest(".tray"))closeTray()});
-$("#logBtn").addEventListener("click",closeTray);
+$("#logBtn").addEventListener("click",closeTray);$("#ddbBtn").addEventListener("click",function(){closeTray();ddbModal()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeTray()});
 document.addEventListener("click",function(e){var vt=e.target.closest('[data-act="vtop"]');if(vt){scrollTo({top:0,behavior:RM?"auto":"smooth"});if(!phoneOn())setTimeout(function(){$("#amt").focus({preventScroll:true})},350);return}
   if(e.target.closest("#vitals .vconc")&&ui.view!=="combat"&&ui.view!=="all"){setView("combat");bringIntoView(document.querySelector("#detail .detail"))}});

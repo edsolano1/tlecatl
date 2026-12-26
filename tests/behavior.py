@@ -1,4 +1,4 @@
-"""Plays through the sheet and checks how it behaves. BAD must be 0. Sixteen parts, each on its own fresh sheet. Name parts to run only those (behavior.py saving rolls), or split them over three windows."""
+"""Plays through the sheet and checks how it behaves. BAD must be 0. Eighteen parts, each on its own fresh sheet. Name parts to run only those (behavior.py saving rolls), or split them over three windows."""
 import sys,time,asyncio,json
 from page import URL, OUT
 from playwright.async_api import async_playwright
@@ -300,6 +300,39 @@ async def keys(pg,T,st,idle):
         for _ in range(6): await pg.keyboard.press('Tab')
         T('the Empower choice holds the keyboard',await A('#result'));await pg.keyboard.press('Escape');await pg.wait_for_timeout(300);T('Escape keeps the roll',await pg.locator('body.decide').count()==0)
     else: T('the Empower choice came up',False)
+async def turn(pg,T,st,idle):
+    # the turn guide: every part of the turn opens what it can do, and other players' turns count
+    FRESH=dict(hp=20,conds=[],exh=0,conc=None,turn={'A':1,'BA':1,'R':1},round=1,mine=True,act={},ready=None,hid=0,mv=0,dash=0,slotT='')
+    tok=lambda k:pg.click('#turn .tok.'+k);do=lambda k:pg.click('#rpop [data-do="%s"]'%k)
+    async def act(k): await idle(pg);await tok('A');await pg.wait_for_timeout(200);await do(k);await pg.wait_for_timeout(400)
+    await load(pg,**FRESH);await tok('A');await pg.wait_for_timeout(250);n=await pg.inner_text('#rpop');T('the Action panel lists what an Action can do',all(x in n for x in ('Dodge','Dash','Disengage','Help','Hide','Ready','Search','Study','Influence','Utilize')),n)
+    await do('dodge');await pg.wait_for_timeout(300);s=await st(pg);T('Dodge uses the Action and shows',s['turn']['A']==0 and s['act'].get('dodge')==1 and 'Dodging' in await pg.inner_text('#turn'))
+    await pg.keyboard.press('1');await pg.wait_for_timeout(700);await pg.click('[data-absel="DEX:save"]');await pg.wait_for_timeout(300);T('Dodge gives DEX saves Advantage','Adv' in await pg.inner_text('#abil .poproll'));await pg.keyboard.press('Escape');await pg.keyboard.press('2');await pg.wait_for_timeout(700)
+    await pg.click('[data-act=endTurn]');await pg.wait_for_timeout(300);s=await st(pg);T('End Turn waits for the others, and Dodge lasts',not s['mine'] and s['round']==1 and s['act'].get('dodge')==1 and await pg.locator('[data-act=myTurn]').count()==1,(s['mine'],s['round'],s['act']))
+    await load(pg,turn={'A':1,'BA':1,'R':0},conc='Guidance',concLeft=6,concMax=10,innateOn=True,innRounds=4);await pg.click('[data-act=myTurn]');await pg.wait_for_timeout(300);s=await st(pg);T('My Turn brings the Reaction back and counts one round',s['mine'] and s['round']==2 and s['turn']['R']==1 and s['concLeft']==5 and s['innRounds']==3 and not s['act'],(s['round'],s['turn'],s['concLeft'],s['innRounds'],s['act']))
+    await pg.click('#undo');await pg.wait_for_timeout(300);s=await st(pg);T('Undo takes the turn back',not s['mine'] and s['round']==1 and s['concLeft']==6);await idle(pg)
+    await pg.click('[data-tile=firebolt]');await pg.wait_for_timeout(300);await pg.click('[data-cast=go]');await pg.wait_for_timeout(700);s=await st(pg);T('using an Action starts your turn by itself',s['mine'] and s['round']==2 and s['turn']['A']==0,(s['mine'],s['round'],s['turn']));await idle(pg)
+    await load(pg,**dict(FRESH,innateOn=False));await act('dash');s=await st(pg);T('Dash adds 30 ft','60 ft' in await pg.inner_text('.tok.MV') and s['turn']['A']==0,await pg.inner_text('.tok.MV'))
+    await tok('MV');await pg.wait_for_timeout(200);await do('mv:5');await do('mv:5');T('movement counts down','50' in await pg.inner_text('.mvn'),await pg.inner_text('.mvn'));await do('drop');await pg.wait_for_timeout(200);await do('stand');await pg.wait_for_timeout(200);s=await st(pg);T('standing up costs half the Speed',s['mv']==25 and 'Prone' not in s['conds'],(s['mv'],s['conds']));await pg.keyboard.press('Escape')
+    await load(pg,**FRESH);await tok('A');await do('ready');await pg.wait_for_timeout(200);await do('ready:gbolt');await pg.wait_for_timeout(300);s=await st(pg);T('a readied spell spends its slot and Concentrates',s['used']['1']==1 and s['conc']=='Readied Guiding Bolt' and s['ready']['name']=='Guiding Bolt' and s['turn']['A']==0,(s['used'],s['conc'],s['ready']))
+    await pg.click('[data-act=endTurn]');await pg.wait_for_timeout(200);await pg.click('#rtok');await pg.wait_for_timeout(200);await do('fire');await pg.wait_for_timeout(800);s=await st(pg);tx=await pg.inner_text('#result');T('letting it go uses the Reaction, not another slot',s['turn']['R']==0 and s['used']['1']==1 and s['conc'] is None and s['ready'] is None and 'Guiding Bolt' in tx.replace('GUIDING BOLT','Guiding Bolt'),(s['turn'],s['used'],s['conc'],tx));await idle(pg)
+    await load(pg,**dict(FRESH,used={'1':0,'2':0}));await tok('A');await do('ready');await do('ready:firebolt');await pg.wait_for_timeout(200);await pg.click('[data-act=endTurn]');await pg.wait_for_timeout(200);await pg.click('[data-act=myTurn]');await pg.wait_for_timeout(200);s=await st(pg);T('a readied spell fades when your turn starts',s['ready'] is None and s['conc'] is None)
+    await load(pg,**dict(FRESH,hid=17,conds=['Invisible']));T('hiding shows its DC','Hidden, DC 17' in await pg.inner_text('#turn'));await pg.click('[data-tile=firebolt]');await pg.wait_for_timeout(300);await pg.click('[data-cast=go]');await pg.wait_for_timeout(800);s=await st(pg);tx=await pg.inner_text('#result');T('attacking from hiding has Advantage, then you are seen','Advantage from Invisible' in tx and s['hid']==0 and s['conds']==[],(tx,s['hid'],s['conds']));await idle(pg)
+    await load(pg,**FRESH);await act('hide');await pg.wait_for_timeout(700);s=await st(pg);tx=await pg.inner_text('#result');T('Hide rolls Stealth against DC 15',('hidden' in tx.lower())==(s['hid']>=15) and ('Invisible' in s['conds'])==(s['hid']>0),(tx,s['hid']));await idle(pg)
+    await load(pg,**FRESH);await tok('A');await do('search');await pg.wait_for_timeout(200);await do('sk:Perception');await pg.wait_for_timeout(700);T('Search rolls the skill you pick','perception' in (await pg.inner_text('#result')).lower() and (await st(pg))['turn']['A']==0);await idle(pg)
+    await load(pg,**dict(FRESH,innate=2,innateOn=False,sp=3));await tok('BA');await pg.wait_for_timeout(200);await do('inn');await pg.wait_for_timeout(300);s=await st(pg);T('Innate Sorcery turns on from the Bonus Action',s['innateOn'] and s['turn']['BA']==0)
+    await load(pg,**dict(FRESH,innateOn=False));await pg.click('[data-tile=bhands]');await pg.wait_for_timeout(300);await pg.click('[data-cast=go]');await pg.wait_for_timeout(900)
+    if await pg.locator('body.decide').count(): await pg.keyboard.press('Escape');await pg.wait_for_timeout(300)
+    await pg.keyboard.press('Escape');await idle(pg);await pg.click('[data-tile=lresto]');await pg.wait_for_timeout(400);T('a second slot this turn is pointed out','already used a slot for Burning Hands' in await pg.inner_text('#detail'),await pg.inner_text('#detail'));await pg.keyboard.press('Escape')
+    await load(pg,**dict(FRESH,round=7,used={'1':0,'2':0}));await pg.click('#hud2 .k-init, #hud2 [data-roll^="Initiative"]');await pg.wait_for_timeout(600);s=await st(pg);T('Initiative starts a new fight',s['round']==0 and not s['mine'] and 'Round 1' in await pg.inner_text('#turn'),(s['round'],s['mine']));await idle(pg)
+    await load(pg,**dict(FRESH,hp=0,mine=False,death={'s':0,'f':0}));await pg.click('[data-act=myTurn]');await pg.wait_for_timeout(300);T('at 0 HP your turn asks for the death save',await pg.locator('#ract .btn',has_text='Roll death save').count()==1);await idle(pg)
+async def ddb(pg,T,st,idle):
+    # what to type in on D&D Beyond
+    R=lambda:pg.evaluate("[...document.querySelectorAll('.ddbr')].map(e=>[e.dataset.ddb,e.querySelector('.ddbv').innerText.replace(/\\s+/g,' ').trim()])")
+    T('nothing to type in on a fresh sheet',await pg.locator('.ddbn').count()==0)
+    await load(pg,hp=14,used={'1':1,'2':0},coins={'pp':0,'gp':158,'ep':0,'sp':4,'cp':93});T('the button counts the changes','3' in await pg.inner_text('#ddbBtn'),await pg.inner_text('#ddbBtn'));await pg.click('#ddbBtn');await pg.wait_for_timeout(250);r=dict(await R());T('the list says from what to what',r=={'hp':'20 14','s1':'0 1','c_gp':'133 158'},r)
+    await pg.click('.ddbr[data-ddb=hp]');await pg.wait_for_timeout(200);T('tapping one ticks it',await pg.locator('.ddbr.done').count()==1 and '2' in await pg.inner_text('#ddbBtn'));await pg.click('[data-ddb=all]');await pg.wait_for_timeout(200);await pg.keyboard.press('Escape');T('all in: nothing left',await pg.locator('.ddbn').count()==0);await pg.reload();await pg.wait_for_timeout(1000);T('and it remembers',await pg.locator('.ddbn').count()==0)
+    await pg.click('#longRest');await pg.click('#lrGo');await pg.wait_for_timeout(500);await pg.click('#ddbBtn');await pg.wait_for_timeout(250);r=[x[0] for x in await R()];T('after a Long Rest the list is one line',r==['LR'],r);await pg.click('.ddbr');await pg.wait_for_timeout(200);T('and one tap settles it',await pg.locator('.ddbn').count()==0)
 async def touch(pg,T,st,idle):
     # press and hold on a phone shows the tip and does nothing else. A tap does its job and leaves no tip behind.
     ctx=await pg.context.browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True);g=await ctx.new_page();await g.goto(URL);await g.wait_for_timeout(1300);cdp=await ctx.new_cdp_session(g)
@@ -333,6 +366,6 @@ async def main():
             except Exception as e: bad.append('STOPPED in '+f.__name__+': '+str(e)[:400])
             took[f.__name__]=round(time.time()-t0)
         # two waves, so the timing checks are not starved. Name parts to run only those: behavior.py saving rolls
-        for wave in ((cards,tips,items,battle,gear,widths),(rolls,fits,strips,picks,saving,hints),(hits,states,keys,touch)):await asyncio.gather(*[part(f) for f in wave if not sys.argv[1:] or f.__name__ in sys.argv[1:]])
+        for wave in ((cards,tips,items,battle,gear,widths),(rolls,fits,strips,picks,saving,hints),(hits,states,keys,touch),(turn,ddb)):await asyncio.gather(*[part(f) for f in wave if not sys.argv[1:] or f.__name__ in sys.argv[1:]])
         print('seconds',took);print('OK',len(ok));print('BAD',len(bad));[print('  x',x) for x in bad];print('errors',errs[:5]);await b.close()
 asyncio.run(main())

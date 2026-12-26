@@ -54,10 +54,15 @@ async def main():
                         await tap('[data-tile=firebolt]');await g.wait_for_timeout(250);await tap('[data-cast=go]');await look('attack roll');await tap('#ract .btn');await look('Empower');await tap('#ract .btn:last-child');await look('damage');await esc();await tap('#rx')
                     await tap('#rtok');await look('Reaction');await esc()
                     await tap('#hud2 .h2plate');await look('Hit points');await esc()
+                    if state!='down':
+                        await tap('#hud2 .hitb');await tap('[data-hk="9"]');await look('Got hit');await tap('#hitp [data-hit="dmg"]');await look('after the hit');await esc()
+                    if not state:
+                        for t in('A','BA','MV'):await tap('#turn .tok.'+t);await look(t+' panel');await esc()
+                        await tap('#turn .tok.A');await tap('[data-do=search]');await look('Search');await tap('[data-do=back]');await tap('[data-do=ready]');await look('Ready');await tap('[data-do="ready:firebolt"]');await look('readied');await tap('[data-act=endTurn]');await look('others play');await tap('[data-act=myTurn]')
                 if v=='Inventory' and not state:
                     await tap('#inv .qk:nth-child(3)');await look('item');await tap('#invd .uchip');await look('item use');await esc();await tap('.eslot:not(.full)');await look('empty slot');await esc();await tap('.ivall');await look('list')
             if state:return
-            for q,x in(('#shortRest','Short Rest'),('#longRest','Long Rest'),('#lvlBtn','level'),('#logBtn','log')):
+            for q,x in(('#shortRest','Short Rest'),('#longRest','Long Rest'),('#lvlBtn','level'),('#logBtn','log'),('#ddbBtn','D&D Beyond')):
                 await tap(q);await look(x);await esc()
         await asyncio.gather(*[one(n,w,h,t,s) for n,w,h,t in(('computer',1500,950,False),('tablet',900,1100,False),('phone',390,844,True)) for s in STATES])
         await b.close()

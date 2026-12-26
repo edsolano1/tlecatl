@@ -734,7 +734,7 @@ body.decide #floatres::before{content:"Your call";position:absolute;top:-24px;le
 </style>
 <div id="decideBg" aria-hidden="true"></div>
 <div id="floatres"><div class="tbar"><i></i></div></div>
-<footer class="tray"><div class="in" id="tray"></div></footer>
+<footer class="tray"><div class="pool" id="pool" role="group" aria-label="Dice to roll" hidden></div><div class="in" id="tray"></div></footer>
 <div class="tip" id="tip" hidden></div>
 <div class="rpop" id="rpop" hidden role="dialog" aria-label="Reactions"></div>
 <div class="hitp" id="hitp" hidden tabindex="-1" role="dialog" aria-label="Got hit"></div>
@@ -5728,6 +5728,43 @@ html :is(#z#z#z#z#z#z#z#z,body){
   .mvs .btn{min-height:44px;justify-content:center;padding:0 8px!important}
   #rpop .mvn{text-align:center;color:var(--ink)}#rpop .mvn b{font:700 28px/1 var(--f-ui)!important;color:var(--ink)!important}#rpop .mvn small{font:var(--r14)!important;margin-left:4px;color:var(--ink-2)}
   .mvf{display:block;margin-top:12px;font:var(--r14);color:var(--ink-2)}
+  /* the first tap explains, the red button does it */
+  .ask{display:grid;gap:12px;color:var(--ink)}
+  .askh{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:12px}
+  .aski{color:#8e1912}.aski :is(svg,.coin){display:block;width:24px!important;height:24px!important}
+  #rpop .askh b{font:var(--h22)!important;color:var(--ink)!important}
+  .askc{display:inline-flex;align-items:center;gap:8px;font:var(--u14);color:var(--ink-2)}.askc svg{width:12px!important;height:12px!important}
+  .askc.no{color:#8e1912}
+  #rpop .askw{margin:0;font:var(--n16)!important;color:var(--ink)!important}
+  .askd{font:var(--r14);color:var(--ink)}.askd ul{margin:0!important;padding-left:16px!important}.askd li{margin:4px 0!important;font:var(--r14)!important}.askd>span{display:block;font:var(--r14)}
+  .askb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+  .askb .btn{min-height:44px;justify-content:center;padding:0 16px!important}
+  :is(.askb,.pool,#sheet,.rbtns,#banners) .btn.hot>svg.ic{width:20px!important;height:20px!important;flex:none}
+  .rbtns .rbgo{grid-column:1/-1;flex:1 0 100%;min-height:44px;justify-content:center}
+  .slotc.mini.on{outline:2px solid #ffd766!important;outline-offset:-2px}
+  .bopt.on{outline:2px solid #ffd766!important;outline-offset:-2px}
+  .bgo{width:100%;min-height:44px;margin-top:8px!important;justify-content:center}
+
+  /* the dice tray builds a roll first */
+  .pool{position:absolute;left:0;right:0;bottom:100%;z-index:3;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"c c x" "m g g";align-items:center;gap:8px 12px;width:min(420px,100%);margin:0 auto;padding:12px 16px;border-radius:8px 8px 0 0;color:#f1e2bf;background:var(--tx-leather),linear-gradient(180deg,#33170f,#180b08);background-size:260px 260px,auto;box-shadow:0 -4px 0 #b98a34,0 -12px 32px rgba(0,0,0,.6)}
+  .pool[hidden]{display:none}
+  @media (min-width:641px){.pool{left:8px;right:auto;width:400px;margin:0;border-radius:8px 8px 0 0}}
+  .pchips{grid-area:c;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pchip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:18px;color:#fff0d6;background:linear-gradient(180deg,#8c2318,#5a120c);box-shadow:inset 0 0 0 1px #d8785f}
+  .pchip b{font:var(--u16)}.pchip svg{width:12px!important;height:12px!important;opacity:.8}
+  .pfull{font:var(--r14);color:#ffb8a4}
+  .pool .poolx{all:unset;box-sizing:border-box;cursor:pointer;grid-area:x;width:44px;height:36px;margin-right:-12px;display:grid;place-items:center;color:#f1e2bf!important;background:none!important}
+  .pool .poolx svg{width:16px!important;height:16px!important}
+  .pmod{grid-area:m;display:grid;grid-template-columns:40px 40px 40px;align-items:center;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(232,194,106,.35);background:rgba(0,0,0,.28)}
+  .pmod button{all:unset;cursor:pointer;height:44px;text-align:center;font:var(--u22);color:#fff0d6}.pmod b{font:var(--u18);text-align:center;color:#fff0d6}
+  .pool .btn.hot{grid-area:g;min-height:44px;justify-content:center;padding:0 12px!important;color:#fff4e4!important;border:0!important;border-radius:6px!important;background:linear-gradient(180deg,#c23a2a,#8c1c12)!important;box-shadow:inset 0 0 0 1px #e8937a,0 2px 6px rgba(0,0,0,.4)!important}
+  .pool .btn.hot:hover{filter:brightness(1.15)}
+  .pool :is(button,.pchip):focus-visible{outline:2px solid #ffd766!important;outline-offset:2px!important}
+  .tray .die{position:relative}
+  .dcnt{position:absolute;right:0;top:0;min-width:20px;height:20px;box-sizing:border-box;padding:0 4px;border-radius:10px;font:var(--u12)!important;line-height:20px!important;font-style:normal!important;text-align:center;color:#2a1206;background:#ffd766;box-shadow:0 0 0 2px #1a0a06}
+  .dcnt[hidden]{display:none}
+
+  .hgo.half{--b:#b98a34;grid-column:1/-1;min-height:44px;background:linear-gradient(180deg,#4a2618,#2c150d)}
   .slotn{margin:8px 0 0!important;font:var(--r14)!important;color:#8e1912!important}
 
   /* the D&D Beyond list */
@@ -5743,6 +5780,12 @@ html :is(#z#z#z#z#z#z#z#z,body){
   .ddbv small{font:var(--r14);color:var(--ink-2)}.ddbv svg{width:12px!important;height:12px!important;color:var(--ink-3);flex:none}
   .ddbv em{font:var(--u18);font-style:normal;color:#8e1912}
 
+  .ddbs{display:block;margin-top:4px;font:var(--u14)!important;color:var(--ink-2)!important}
+  .ddbh{margin:16px 0 0!important;font:var(--h18)!important;color:var(--ink)!important}
+  .ddbh+.ddbl{margin-top:8px}.ddbl:has(+.ddbh){margin-bottom:0}
+  .ddbr:disabled{cursor:default;background:none}
+  .ivcarry .bagh{display:flex!important;align-items:center;justify-content:space-between;gap:12px}
+  .addit.btn{min-height:32px;padding:0 12px!important}
   @media (max-width:640px){
     .hitp{left:0!important;right:0!important;top:auto!important;bottom:var(--trayhz);width:auto;border-radius:12px 12px 0 0;padding:12px 16px 16px;box-shadow:0 -4px 0 #b98a34,0 -18px 40px rgba(0,0,0,.75)}
     .hitp.in{animation:sheetup .3s ease-out}
@@ -5785,6 +5828,7 @@ html :is(#z#z#z#z#z#z#z#z,body){
   .luf :is(input,select,textarea){box-sizing:border-box;width:100%;min-height:40px;padding:8px 12px;border:1px solid rgba(74,42,18,.55);border-radius:6px;background:rgba(255,250,236,.75);color:var(--ink);font:var(--r16);letter-spacing:0}
   .luf textarea{resize:none}.luf :is(input,select,textarea):focus-visible{outline:2px solid #a3281c;outline-offset:1px}
   .lufs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:379px){.lufs select{padding-left:8px!important;padding-right:4px!important;font:var(--u14)!important}}
   .luerr{color:#8f1d12!important}.luerr:empty{display:none}
   .lul{display:grid;gap:8px;align-content:start;max-height:min(46vh,420px);overflow:auto;overscroll-behavior:contain;padding:4px;margin:0 -4px}
   .lui{border-radius:8px;background:rgba(255,250,236,.5);box-shadow:inset 0 0 0 1px rgba(74,42,18,.28)}
@@ -5798,7 +5842,7 @@ html :is(#z#z#z#z#z#z#z#z,body){
   .lud{display:grid;gap:8px;padding:0 12px 12px}.lud p{margin:0!important;font:var(--n16)!important;color:var(--ink)!important}.lud .btn{justify-content:center}
   .lusm .btn{flex:1 1 auto;justify-content:center;padding:0 12px!important}
   .lug+.row .btn{flex:1;justify-content:center}
-  .lunav{justify-content:space-between}.lunav .btn{flex:1;justify-content:center;min-height:44px}
+  .lunav{justify-content:space-between}.lunav .btn{flex:1;justify-content:center;min-height:44px}.lunav .btn[data-init]{flex:2;white-space:nowrap}
   #sheet .row{margin:0}
   /* gems for level 3 slots and up, by turning the ruby's hue */
   .gem3{filter:hue-rotate(-75deg)!important}.gem4{filter:hue-rotate(-120deg)!important}.gem5{filter:hue-rotate(175deg)!important}.gem6{filter:hue-rotate(130deg)!important}.gem7{filter:hue-rotate(60deg) brightness(1.3)!important}.gem8{filter:saturate(.2) brightness(1.5)!important}.gem9{filter:saturate(.3) brightness(.7)!important}

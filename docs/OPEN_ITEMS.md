@@ -4,7 +4,7 @@ Updated December 26, 2026.
 
 ## Next
 
-* **Roll20 link** is offered and waits for his yes. See "Roll20" below for what was found.
+* **Roll20 link** is parked. December 26, 2026: "We can do this later we won't set this up yet until we have our sheet fleshed out." Do not bring it up again until the sheet is done. See "Roll20" below for what was found.
 * **His D&D Beyond list** is in the sheet (the D&D Beyond button by the dice). He types it in there himself after a session.
 
 The rules and keyboard lists from the fresh review are all built (December 26, 2026).
@@ -33,6 +33,19 @@ Known limits:
 * The Spellfire spells and features past level 3 were read on a fan wiki (dnd2024.wikidot.com), since the free rules don't have that subclass. Check them in his book when he gets there.
 * The shared save was tested for real from his computer, and with a stand in for the phone. Two devices changing it in the same second: the later one wins.
 
+## His notes on the upgrade, December 26, 2026
+
+* **"Every roll button should be initialized."** Nothing rolls or spends on the first tap now. The turn guide explains each action and what it costs, then its button does it. Hellish Rebuke and Spellfire Burst: pick, then Cast or Roll. Initiative asks. The dice by the tray collect into a roll with a modifier, and Roll throws them.
+* **Other elements:** Fire has its own button because a Tiefling resists it. "Other type" is full damage. "Half" is for Resistance from a spell or potion.
+* **Check in at the end of a session:** the D&D Beyond window lists what changed since the last End session, in two groups, and what he already ticked during play. A wrong tick comes off again. The best way for him: tick during play when it is handy, finish the rest at the end.
+* **New items:** Add item in Inventory (name, what it does, kind, where it goes, how many, weight). Edit and Remove on the card, with Undo. A name the sheet knows joins that stack.
+* **Sync:** GitHub keeps the code and shows the page, and has no place to save his numbers. The same page inside Claude saves to his private storage, so that is the one that matches on every device. A public page that syncs would need a storage account he makes himself. Not planned.
+
+Known limits:
+
+* A new item's bonuses (such as +1 AC) don't change the numbers by themselves. Only the built in gear does that.
+* Damage that is reduced in another way (Vulnerability, Heavy Armor Master) is typed in as the final number.
+
 ## D&D Beyond
 
 There is no official way in, and its terms ban bots and scripts. He read them and decided on December 26, 2026: **reading is fine, never write there.** The list above is how the two stay in line.
@@ -46,7 +59,7 @@ His group plays and rolls on Roll20. Looked up December 26, 2026, when he asked 
 * Roll20's own scripts need a Pro subscription, held by whoever runs the game.
 * Not settled: if Roll20 shows the total from here or rolls again, and how it treats a phone. The full terms page refuses automated reading, so he should skim it.
 
-Plan if he says yes: a "Copy for Roll20" button on every roll card, then "Send to Roll20" when Beyond20 is there.
+Plan for when he brings it back: a "Copy for Roll20" button on every roll card, then "Send to Roll20" when Beyond20 is there.
 
 ## Checked on D&D Beyond, December 25, 2026
 

@@ -24,7 +24,7 @@ Only `grimoire/` is being worked on. `a/`, `b/`, `forge/` and the root `index.ht
 ```
 python3 tools/build.py            # source/ to grimoire/index.html, stops on a syntax error
 npm install                       # once: local fonts and three.js for the tests
-python3 tests/behavior.py         # 263 checks, BAD must be 0. Name parts to run only those
+python3 tests/behavior.py         # 300 or so checks, BAD must be 0. Name parts to run only those
 python3 tests/consistency.py      # every word and icon follows the one look, BAD must be 0
 python3 tests/cards.py            # every spell card fits, also at level 9 and on a phone, no BAD lines
 python3 tests/popups.py           # ability and skill popups stay on screen
@@ -33,7 +33,7 @@ python3 tests/reduced_motion.py   # nothing loops with reduced motion on
 python3 tests/shots.py TAG        # screenshots of every tab at three widths, saved in .test/
 ```
 
-Always build before testing. Look at the screenshots, not only the numbers. `behavior.py` is best run in groups of three windows, each under a minute: `cards tips items gear widths`, `rolls picks saving hints` and `states fits`, then `turn`, `ddb battle strips` and `hits keys touch`, then `level`, `book` and `sync`. Run it apart from the other suites, since a busy computer makes its timing checks miss.
+Always build before testing. Look at the screenshots, not only the numbers. `behavior.py` is best run in groups of three windows, each under a minute: `cards tips items gear widths`, `rolls picks saving hints` and `states fits`, then `turn`, `ddb battle strips` and `hits keys touch`, then `level`, `book` and `sync`, then `tray finds`. Run it apart from the other suites, since a busy computer makes its timing checks miss.
 
 ## Running on Eddie's computer (Windows)
 
@@ -72,6 +72,7 @@ Line endings are set in `.gitattributes`. Always read and write files as UTF-8.
 * Official D&D names and labels never change. Standard rules wording in tooltips.
 * No dashes or hyphens in new visible text.
 * The Empower decision stays blocking, as in Baldur's Gate 3: Empower or Keep this roll. He taps which dice to reroll, and dice below average start picked.
+* **Nothing rolls on the first tap** (he asked on December 26, 2026). A tap picks or explains, and only a button that says Roll, Cast or Attack throws dice or spends anything. `tests/behavior.py tray` taps every tile once to prove it.
 * The dice roll is the heart of it. Never hide the 3D dice or cover them before they can be read.
 * **One look everywhere** (he asked on December 26, 2026). Three fonts: Cinzel for names, titles and the big red Cast, Attack and End Turn. Alegreya Sans for every number, label, button and fact. Spectral italic only for quiet descriptions. Text sizes 12 14 16 18 22 28 40, weights 400 and 700, no extra letter spacing, no all capitals. Icons 12 16 20 24 32 40. Gaps 4 8 12 16 24. Anything new uses these, and `tests/consistency.py` fails when something doesn't.
 * Rules facts get checked against a source, not memory. Retrieve is real (Obojima: Tales from the Tall Grass). Spellfire Burst is once per turn, when a Sorcery Point is spent as part of a Magic action or Bonus Action.
@@ -101,8 +102,10 @@ Widths: 641px and up has floating cards beside the pick, 1181px and up has side 
 * `derive()` works out every number from the level: `S.ups` (one record per level after 3), `S.learn`, `S.drop` and `S.mms` go in, `LV`, `PB`, `CHA`, `DC`, `HIT`, `MAXHP`, `SLOTS`, `SPELLS`, tips and traits come out. Never write a level number anywhere else. The guide is `lvlModal()` and the `lu…` functions, its draft is `ui.lu`.
 * `mkSpell(row)` turns a row from `spellbook.js`, or one he wrote in, into a spell. The row format is explained at the top of that file.
 * `takeHit()` and the `#hitp` window are Got hit. `CONDS`, `CONDTIP`, `which()` and `speedNow()` hold what conditions change.
-* `drawPanel()` and `doAct()` run the turn guide in `#rpop`.
-* `ddbRows()` lists what differs from D&D Beyond since `S.ddb`, the last time he ticked it off.
+* `drawPanel()` and `doAct()` run the turn guide in `#rpop`. A tap on a tile sets `ui.rq` and shows `askBody()`, what it does and what it costs. Its button calls `runAct()`.
+* The dice tray fills `ui.pool`, `drawPool()` shows it and `poolRoll()` throws it.
+* `S.own` holds items he found and wrote in. `ownReg()` adds them to `ITEMDEF`, and strips anything that could be markup.
+* `ddbRows()` lists what differs from D&D Beyond since `S.ddb`, the last time he ticked it off. `S.ses` is where the last End session left off, so lines ticked during play still show as done.
 * `save()` ends in `sySaved()`. The shared save (`SY`, `sy…`) only runs where `window.claude` exists, so inside his artifact. It is one document, `sheet/tlecatl`, that only he can read or write. `swapSheet()` changes the whole sheet at once.
 * `addGear()` gives new items to a sheet that was saved before they existed. It never resets anything.
 * `FEATS` holds the Traits tab, in three groups by where each trait comes from. A tag that starts with `@` is a live count from `traitTag()`.

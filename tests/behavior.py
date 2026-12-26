@@ -11,7 +11,7 @@ async def cards(pg,T,st,idle):
         await pg.set_viewport_size({'width':w,'height':h});await pg.keyboard.press('3');await pg.wait_for_timeout(700)
         for nm,use in (('Dagger','Off hand strike'),('Spear','Two handed stab'),('Torch','Burning club'),("Calligrapher's Supplies",'Forge proof writing')):
             await pg.locator('#inv .lrow',has_text=nm).first.click();await pg.wait_for_timeout(350)
-            await pg.locator('.idc .uchip',has_text=use).first.click();await pg.wait_for_timeout(700)
+            await pg.locator('.idc .uchip',has_text=use).first.click();await pg.wait_for_timeout(1200)  # the card glides for about half a second
             r=await pg.evaluate("(()=>{const c=document.querySelector('#dock .idc').getBoundingClientRect(),t=document.querySelector('.tray').getBoundingClientRect(),b=document.querySelector('.ubox .btn').getBoundingClientRect(),x=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);return [c.top,c.bottom,t.top,b.top,b.bottom,!!(x&&x.closest('.ubox'))]})()")
             T('card fits %dx%d %s'%(w,h,nm),r[0]>=0 and r[1]<=r[2]+1 and r[5],r)
             await pg.keyboard.press('Escape');await pg.wait_for_timeout(200)
@@ -185,7 +185,11 @@ async def picks(pg,T,st,idle):
     T('phone tabs sit right above the dice',await g.evaluate("(()=>{const a=document.querySelector('#ptabs').getBoundingClientRect(),b=document.querySelector('.die').getBoundingClientRect();return a.top>600&&a.bottom<=b.top&&!document.querySelector('#gmenu').offsetWidth})()"))
     await g.click('.pt >> nth=2');await g.wait_for_timeout(500);T('phone tab switches the page',await g.evaluate("document.body.dataset.view==='inv'&&document.querySelector('.pt.on').dataset.view==='inv'&&document.querySelectorAll('.pt[aria-current]').length===1"))
     await g.click('.ivall');T('item list closes from its button',await g.locator('#inv .lrow').count()==0 and 'Show all 21 items' in await g.inner_text('.ivall'));await g.click('.ivall');T('item list opens again',await g.locator('#inv .lrow').count()==21)
-    await g.click('.pt >> nth=1');await g.wait_for_timeout(1600);T('a phone tab opens at its own top',await g.evaluate("(()=>{const y=document.querySelector('.tome').getBoundingClientRect().top;return y>0&&y<450})()"));q=await g.evaluate("(()=>{const y=[...document.querySelectorAll('#hot .tile')].map(e=>Math.round(e.getBoundingClientRect().top));return y.slice(0,7)})()");T('five spells across on a phone',q.count(q[0])==5,q)
+    await g.click('.pt >> nth=1');await g.wait_for_timeout(1600);T('a phone tab opens at its own top',await g.evaluate("(()=>{const y=document.querySelector('.tome').getBoundingClientRect().top;return y>0&&y<450})()"));five=[]
+    for w in (360,375,390,412):
+        await g.set_viewport_size({'width':w,'height':780});await g.wait_for_timeout(300);q=await g.evaluate("(()=>{const r=[...document.querySelectorAll('#hot .hg:not(.hhead) .tile')].map(e=>e.getBoundingClientRect()),n=r.filter(v=>Math.abs(v.top-r[0].top)<2).length;return [n,Math.round(r[4].right-document.querySelector('#hot').getBoundingClientRect().right)]})()")
+        if q[0]!=5 or q[1]>1: five.append((w,q))
+    T('five spells across on 4 phone widths',not five,five);await g.set_viewport_size({'width':390,'height':780})
     await g.click('[data-tile=cure]');await g.wait_for_timeout(300);await g.click('[data-cast=go]');await g.wait_for_timeout(700)
     T('Undo is on the roll card',await g.locator('#ract .cundo').count()==1);T('Action spells step back after a cast',await g.evaluate("+getComputedStyle(document.querySelector('[data-tile=firebolt]')).opacity")<.5 and await g.evaluate("+getComputedStyle(document.querySelector('[data-tile=retrieve]')).opacity")==1)
     await g.click('.cundo');await g.wait_for_timeout(500);a=await st(g);T('Undo on the card takes the cast back',a['free']['cure']==1 and a['turn']['A']==1 and 'Undone' in await g.inner_text('#result') and await g.locator('.cundo').count()==0,(a['free'],a['turn']))

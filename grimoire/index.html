@@ -5428,12 +5428,14 @@ html body:not(#z):not(#y):not(#w) .ivall{display:block;width:100%;min-height:48p
   .pt.on{color:#fff;background:var(--tc);box-shadow:inset 0 3px 0 #e8c26a}.pt.on img{opacity:1;transform:scale(1.18)}
   .pt:focus-visible{outline:2px solid #ffe9a8;outline-offset:-3px}
   /* spells across the whole page: defense first, then offense in red */
-  html body:not(#z):not(#y):not(#w) #hot .hg:not(.hhead){display:flex!important;flex-wrap:wrap!important;gap:8px 5px!important}
-  html body:not(#z):not(#y):not(#w) #hot .hgl{width:100%!important;flex:none!important;padding:0!important;margin:0!important}
+  html body:not(#z):not(#y):not(#w) #hot .hg:not(.hhead){display:grid!important;grid-template-columns:repeat(5,minmax(0,60px))!important;justify-content:space-between;gap:8px 2px!important}
+  html body:not(#z):not(#y):not(#w) #hot .tile{width:100%!important;min-width:0}
+  html body:not(#z):not(#y):not(#w) #hot .hgl{grid-column:1/-1!important;width:100%!important;padding:0!important;margin:0!important}
   html body:not(#z):not(#y):not(#w) #hot .hgt{display:contents!important}
   html body:not(#z):not(#y):not(#w) #hot .hgt::before,html body:not(#z):not(#y):not(#w) #hot .hgt::after,html body:not(#z):not(#y):not(#w) #hot .hnone{display:none!important}
   html body:not(#z):not(#y):not(#w) #hot .hgt.off .tl{color:#9c1d17!important}
 }
+@media (max-width:345px){html body:not(#z):not(#y):not(#w) #hot .hg:not(.hhead){grid-template-columns:repeat(4,minmax(0,60px))!important}}
 /* pages are shorter now, so an open ability or skill needs room below it to scroll clear of the tray */
 @media (min-width:1400px){html body:not(#z):not(#y):not(.has-sheet):has(:is(#skl,#abil) :is(.skinfo,.pop)) .layout{padding-bottom:calc(var(--trayhz,var(--trayh,64px)) + 240px)!important}}
 /* Battle on one computer screen */

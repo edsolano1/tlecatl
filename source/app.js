@@ -156,7 +156,7 @@ var SPELLS=[
 {id:"sray",rays:function(l){return 3+(l-2)},name:"Scorching Ray",short:"Scorch&shy;ing Ray",lvl:2,time:"A",range:"120 ft",sorc:1,atk:HIT,dmg:function(){return "2d6"},dtype:"fire",el:"fire",t:"fire",an:"a-pulse",sum:"Three rays. Roll a separate attack for each and aim them at one target or several."},
 {id:"lresto",name:"Lesser Restoration",short:"Lesser Restore",lvl:2,time:"BA",range:"Touch",sorc:1,t:"heal",an:"a-bob",sum:"End one condition on a creature: Blinded, Deafened, Paralyzed or Poisoned."}
 ];
-var GROUPS=[[-1,"Weapons"],[0,"Cantrips"],[1,"Level 1"],[2,"Level 2"]];
+var GROUPS=[[0,"Weapons and cantrips"],[1,"Level 1"],[2,"Level 2"]];
 /* Traits, in three columns by where they come from. tg are the small tags: an @ name is a live count from traitTag(). */
 var FEATS=[
 {g:"Sorcerer",from:"class",list:[
@@ -379,8 +379,8 @@ function renderInv(){var box=$("#inv");if(!box)return;var tot=Math.round((invWei
     S.inv.forEach(function(it,i){if(it.g!==g)return;var d=ITEMDEF[it.k];h+='<div class="it'+(ui.invSel===i?" sel":"")+(d.use&&it.q>0?" usable":"")+(it.q<1?" none":"")+'" tabindex="0" role="button" aria-label="'+esc(d.n)+(it.q!==1?", "+it.q:"")+'" data-it="'+i+'" data-itip="'+i+'" style="grid-column:'+(it.x+1)+' / span '+d.w+';grid-row:'+(it.y+1)+' / span '+d.h+'"'+tipAttr(d.n,d.t+(it.q>1?", ×"+it.q:"")+"\n"+d.d)+'>'+IART(it.k)+(it.q!==1?'<b class="iq">'+it.q+'</b>':'')+'</div>'});
     h+='</div></div>'});h+='</div>';
   var LG=[["worn","Equipped"],["eq","On your person"],["bp","Backpack"]],n=S.inv.filter(function(it){return it.q>0}).length;
-  h+='<div class="ivl"><div class="bagh ivh sub"><b'+tipAttr("Everything you carry","Every item by name, sorted by where it is. Pick one to open it.")+'>'+ic("book")+'Everything you carry</b><em>'+n+' items</em></div><div class="ivlc">'+LG.map(function(g){var R=[];S.inv.forEach(function(it,i){if(it.g===g[0])R.push(i)});if(!R.length)return "";R.sort(function(x,y){return ITEMDEF[S.inv[x].k].n<ITEMDEF[S.inv[y].k].n?-1:1});
-    return '<div class="ivlg"><h4>'+g[1]+'</h4>'+R.map(function(i){var it=S.inv[i],D=ITEMDEF[it.k],w=Math.round(D.wt*it.q*10)/10;return '<button class="lrow'+(ui.invSel===i?" sel":"")+(it.q<1?" none":"")+'" data-pick="'+i+'" aria-pressed="'+(ui.invSel===i)+'"><span class="lmi">'+IART(it.k)+'</span><span class="ln">'+esc(D.sn||D.n)+(g[0]==="worn"?' <i>'+SLOTN[it.s][1]+'</i>':'')+'</span>'+(it.q<1?'<span class="lq">None left</span>':it.q>1?'<span class="lq">×'+it.q+'</span>':'')+'<span class="lw">'+w+' lb</span></button>'}).join("")+'</div>'}).join("")+'</div></div>';
+  h+='<div class="ivl"><div class="bagh ivh sub"><b'+tipAttr("Everything you carry","Every item by name, sorted by where it is. Pick one to open it.")+'>'+ic("book")+'Everything you carry</b><em>'+n+' items</em></div>'+(!ui.invAll?"":'<div class="ivlc" id="ivlc">'+LG.map(function(g){var R=[];S.inv.forEach(function(it,i){if(it.g===g[0])R.push(i)});if(!R.length)return "";R.sort(function(x,y){return ITEMDEF[S.inv[x].k].n<ITEMDEF[S.inv[y].k].n?-1:1});
+    return '<div class="ivlg"><h4>'+g[1]+'</h4>'+R.map(function(i){var it=S.inv[i],D=ITEMDEF[it.k],w=Math.round(D.wt*it.q*10)/10;return '<button class="lrow'+(ui.invSel===i?" sel":"")+(it.q<1?" none":"")+'" data-pick="'+i+'" aria-pressed="'+(ui.invSel===i)+'"><span class="lmi">'+IART(it.k)+'</span><span class="ln">'+esc(D.sn||D.n)+(g[0]==="worn"?' <i>'+SLOTN[it.s][1]+'</i>':'')+'</span>'+(it.q<1?'<span class="lq">None left</span>':it.q>1?'<span class="lq">×'+it.q+'</span>':'')+'<span class="lw">'+w+' lb</span></button>'}).join("")+'</div>'}).join("")+'</div>')+'<button class="btn ivall" data-act="invAll" aria-expanded="'+!!ui.invAll+'">'+(ui.invAll?"Close the list":"Show all "+n+" items")+'</button></div>';
   h+='</div></div>';
   box.innerHTML=h;if(!dockOn())box.appendChild(INVD);renderInvDetail();invFocusBack(fk)}
 function bagIcon(){return '<svg class="ic" viewBox="0 0 24 24"><path d="M8 8a4 4 0 0 1 8 0"/><rect x="4" y="8" width="16" height="13" rx="3"/><path d="M4 13h16M10 13v3h4v-3"/></svg>'}
@@ -885,15 +885,8 @@ D.waterskin=function(){return sv(24,48,'<path d="M10 3H14V9C21 13 21 20 20 30 19
 var OLD=IART;IART=function(k){return D[k]?D[k]():OLD(k)};
 })();
 
-function spCoins(n){var h="";for(var k=0;k<n;k++)h+='<i class="sxc" style="--k:'+(k-(n-1)/2)+'">'+rico("sp")+'</i>';return h}
-function spScene(act){
-  if(act==="emp"){var v=["5","1","4","2","6","3"],hi={1:"6",3:"5"},P=[[15,14,-12],[43,12,9],[71,15,-7],[23,41,11],[51,43,-15],[77,41,6]],h='<svg class="sx sx-emp2" viewBox="0 0 92 56" aria-hidden="true">';
-    for(var k=0;k<6;k++){var lo=hi[k]!=null;h+='<g transform="translate('+P[k][0]+' '+P[k][1]+') rotate('+P[k][2]+')"><g class="sxd'+(lo?" lo":"")+'" style="--k:'+k+'"><rect x="-10" y="-10" width="20" height="20" rx="4.2"/><rect class="sh" x="-8.4" y="-8.6" width="16.8" height="7" rx="3"/>'+(lo?'<text class="n0" x="0" y="0">'+v[k]+'</text><text class="n1" x="0" y="0">'+hi[k]+'</text>':'<text x="0" y="0">'+v[k]+'</text>')+'</g></g>'}
-    return h+'</svg>'}
-  if(act==="trans"){var EL=["lightning","fire","ice","acid","poison","thunder"],ht='<span class="sx sx-tr3" aria-hidden="true">';EL.forEach(function(e,k){ht+='<span class="sxe3" style="animation-delay:'+(k*2.6-15.6).toFixed(1)+'s">'+ART3.art("el_"+e,1,null,"")+'</span>'});return ht+'</span>'}
-  var n=act==="mk1"?2:act==="mk2"?3:act==="burn1"?1:2,gem=act.slice(-1)==="1"?"l1":"l2";
-  return '<span class="sx sx-'+(act.indexOf("mk")===0?"mk":"bn")+'" aria-hidden="true">'+spCoins(n)+'<i class="sxf"></i><i class="sxg">'+rico(gem)+'</i></span>'}
-function spAct(act,icn,name,sub,cost,dis,ba){return '<button class="btn spa'+(act.indexOf("burn")===0?" ghost":"")+'" data-act="'+act+'"'+(dis?" disabled":"")+tp(act)+'>'+(ba?'<svg class="ic tm BA" viewBox="0 0 24 24"><path d="M12 3l10 17H2z" fill="currentColor"/></svg>':'')+'<span class="spq">'+spScene(act)+'</span><span class="spt"><b>'+name+'</b><small>'+sub+'</small></span>'+(cost?'<span class="spc"><b class="num">'+cost+'</b>'+rico("sp")+'</span>':'')+'</button>'}
+/* each trade as numbers and gems: what goes in, an arrow, what comes out. The sentence stays for screen readers. */
+function spAct(act,name,sub,eq,dis,ba){return '<button class="btn spa'+(act.indexOf("burn")===0?" ghost":"")+'" data-act="'+act+'" aria-label="'+name+". "+sub+'"'+(dis?" disabled":"")+tp(act)+'>'+(ba?'<svg class="ic tm BA" viewBox="0 0 24 24"><path d="M12 3l10 17H2z" fill="currentColor"/></svg>':'')+'<b class="spn">'+name+'</b><span class="speq">'+eq.map(function(x){return typeof x==="number"?'<b class="num">'+x+'</b>':x==="to"?'<i>→</i>':rico(x)}).join("")+'</span></button>'}
 /* ---------- ART3: painted (lit, textured) raster art for spells, items, dice and resources ---------- */
 var ART3=(function(){
 //@data spell_art
@@ -944,7 +937,7 @@ function addGear(){if(S.gear1)return;function has(k){return S.inv.some(function(
   S.gear1=1}
 var S=fresh(), hist=[], ui={casting:null,pendAtk:null,grip:"one",f:"all",cur:null,sel:{},mode:"n",crit:null,flash:{},lastDmg:null,d3:true,mm:{},pend:null,bel:"fire"};
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw),d=fresh();if(o.inv&&o.eqvDone===undefined)applyDefaultEquip(o);if(o.freeFix===undefined&&o.free&&o.free.cure===0&&!(o.log||[]).some(function(e){return e.title==="Cast Cure Wounds"&&/Free use/.test(e.brk||"")}))o.free.cure=1;o.freeFix=1;o.gear1=o.gear1||0;for(var k in d)if(o[k]===undefined)o[k]=d[k];S=o;addGear()}}catch(e){}
-try{ui.d3=localStorage.getItem("tlecatl-d3")!=="off";ui.bel=localStorage.getItem("tlecatl-bel")||"fire"}catch(e){}
+try{ui.d3=localStorage.getItem("tlecatl-d3")!=="off";ui.invAll=localStorage.getItem("tlecatl-list")==="on";ui.bel=localStorage.getItem("tlecatl-bel")||"fire"}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* history: every entry is {s:state, n:what changed}. The last ten survive a reload. */
 var HKEY="tlecatl-hist-v1";
@@ -953,7 +946,7 @@ function remember(name){hist.push({s:JSON.stringify(S),n:name||""});if(hist.leng
 try{var hraw=sessionStorage.getItem(HKEY);if(hraw)hist=JSON.parse(hraw)||[]}catch(e){}
 /* join: this change belongs to the step before it, so one Undo reverts both */
 function mut(fn,msg,join){if(!join)remember(typeof msg==="string"?msg:msg&&msg.title);fn();if(msg)log(msg);save();render()}
-function undo(){var h=hist.pop();if(!h){show({title:"Nothing to undo",total:"↶",brk:"",col:"#cdb07a"});return}undoN++;S=JSON.parse(h.s);addGear();histSave();save();render();renderInv();idle();show({title:"Undone",total:"↶",brk:h.n?h.n+".":"The last change was taken back.",col:"#cdb07a"})}
+function undo(){var h=hist.pop();if(!h){show({title:"Nothing to undo",total:"↶",brk:"",col:"#cdb07a"});return}undoN++;ui.castH=ui.pend=ui.pendAtk=ui.crit=ui.lastDmg=ui.cl=null;S=JSON.parse(h.s);addGear();histSave();save();render();lvlUI();renderInv();idle();show({title:"Undone",total:"↶",brk:h.n?h.n+".":"The last change was taken back.",col:"#cdb07a"})}
 var undoN=0;
 function log(m){var e=typeof m==="string"?{k:"note",title:m}:m;e.r=S.round;e.t=Date.now();S.log.unshift(e);if(S.log.length>80)S.log.pop();if(typeof renderLog==="function"&&!$("#logd").hidden)renderLog()}
 function left(l){return SLOTS[l]+S.extra[l]-S.used[l]}
@@ -1120,7 +1113,7 @@ function resTimer(){var el=$("#result"),host=el&&el.parentNode;clearTimeout(RT.t
   if(el.classList.contains("rolling")){RT.t=setTimeout(resTimer,150);return}
   var dec=host.id==="floatres"&&Array.prototype.some.call(el.querySelectorAll(".acts button"),function(b){return /^Empower/.test(b.textContent.trim())});document.body.classList.toggle("decide",dec);
   if(dec){var eb=el.querySelector(".acts .btn.hot");if(eb)try{eb.focus({preventScroll:true})}catch(x){}}
-  if(el.querySelector(".acts button")){host.classList.add("hold");return}host.classList.remove("hold");
+  if(el.querySelector(".acts button:not(.cundo)")){host.classList.add("hold");return}host.classList.remove("hold");
   void host.offsetWidth;host.classList.add("timing");RT.on=true;RT.left=10000;RT.start=Date.now();RT.t=setTimeout(resDone,10000)}
 function resDone(){var el=$("#result"),host=el&&el.parentNode;RT.on=false;if(host&&host.classList)host.classList.remove("timing","paused");if(host&&host.id==="dockres"&&!el.classList.contains("idle")){el.classList.add("settled");dockState();return}idle()}
 /* Keep this roll: in the dock the kept roll stays as the latest result, elsewhere the card closes */
@@ -1133,6 +1126,8 @@ function show(o,dice){var dec=(o.actions||[]).some(function(a){return /^Empower/
   var tparts=String(o.title).split(" · ");el.innerHTML='<div class="dwrap">'+ic("die")+'<i class="seal" aria-hidden="true"></i><div class="tot" id="tot"></div></div><div class="txt"><div class="ttl"></div>'+(tparts.length>1?'<div class="tsub"></div>':'')+'<div class="verdict" hidden></div><div class="brk"></div>'+(o.rays?'<div class="rays" id="rays" hidden></div>':'')+(o.emp?'<div class="epick" id="epick" hidden></div>':'')+'<div class="note"></div><div class="acts" id="ract"></div></div><button class="x" aria-label="Close result" id="rx">×</button>';
   el.querySelector(".ttl").textContent=tparts[0];if(tparts.length>1)el.querySelector(".tsub").textContent=tparts.slice(1).join(", ");$("#rx").onclick=function(){if(document.body.classList.contains("decide"))keepRoll();else idle()};
   (o.actions||[]).forEach(function(a){var b=document.createElement("button");b.className="btn "+(a.cls||"");b.innerHTML=rt(a.label);b.onclick=function(){a.fn();if(!a.keep)idle()};$("#ract").appendChild(b)});
+  /* a cast can be taken back right here, as long as nothing else has happened since. The Empower choice stays two buttons. */
+  if(!dec&&ui.castH&&hist[hist.length-1]===ui.castH&&String(o.title).indexOf(ui.castN)===0){var cu=document.createElement("button");cu.className="btn ghost cundo";cu.textContent="Undo";cu.setAttribute("aria-label","Undo "+ui.castN);cu.onclick=undo;$("#ract").appendChild(cu)}
   var fired=false;function fire(){if(fired||!o.onReveal)return;fired=true;o.onReveal()}if(o.onReveal&&use3d)setTimeout(fire,3500);
   function drawRays(){var R=o.rays,box=el.querySelector(".rays");if(!R||!box)return;box.hidden=false;
     box.innerHTML=R.list.map(function(x,i){var on=!!R.hits[i];return '<button class="ray'+(on?" hit":" miss")+(x.crit?" crit":"")+(x.nat1?" nat1":"")+'" data-ray="'+i+'" aria-pressed="'+on+'"'+tipAttr("Ray "+(i+1),x.why)+'><span class="rl">Ray '+(i+1)+'</span><b class="num">'+x.v+'</b><em>'+(on?"Hit":"Miss")+'</em></button>'}).join("");
@@ -1214,6 +1209,7 @@ function cast(sp,force,rit){if(sp.conc&&S.conc&&S.conc!==sp.name&&!force){concWa
   mut(function(){if(sp.lvl>0&&!rit){if(v==="free")S.free[sp.free]--;else{S.used[v]++;ui.flash["slot"+v]=1}}if(tm){S.sp--;if(sp.time!=="R")armBurst();ui.flash.sp=1}afterCast(sp,rit)},
     sp.lvl<0?null:{k:"cast",icon:sp.id,title:"Cast "+sp.name,brk:(rit?"Ritual · 10 min, no slot":v==="free"?"Free use":v?"Level "+v+" slot {l"+v+"}":"Cantrip")+(tm?" · Transmuted to "+tm+" {sp}":""),el:tm||sp.el});
   if(sp.lvl>0&&!rit)ui.sel[sp.id]=v==="free"?null:v;
+  ui.castH=hist[hist.length-1];ui.castN=sp.name;
   castFX(sp,sp.dmg?elOf(sp,{tm:tm}):null);
   if(sp.atk!=null)attack(sp,{tm:tm});else if(sp.dmg)damage(sp);
   else show({title:sp.name,total:"✦",brk:(rit?"Ritual done, no slot used. ":"")+(sp.conc?"Concentrating now.":"Cast."),note:TL[sp.id],col:COL[sp.t],actions:sp.util?[{label:"Roll "+sp.util,cls:"hot",keep:1,fn:function(){var o=rollExpr(sp.util);show({title:sp.name+" bonus",total:o.total,brk:o.brk,dcol:COL[sp.t],el:"radiant"},o.dice)}}]:null})}
@@ -1287,12 +1283,12 @@ function render(){
   h+='<div class="rbox'+(S.innateOn?" on":"")+'">'+rhead("inn","inn","Innate",S.innate+"/2")+'<div class="rbody">'+pips("innate","inn",2,2-S.innate)+'<div class="mini">'+(S.innateOn?'<button class="btn" data-act="innOff">End <b class="num">'+S.innRounds+'</b></button>':'<button class="btn hot" data-act="innOn"'+(S.innate<1?" disabled":"")+'>Activate</button>')+'</div></div></div>';
   h+='<div class="rbox">'+rhead("hd","hd","Hit Dice",S.hd+"/3")+'<div class="rbody">'+pips("hd","hd",3,3-S.hd)+'<div class="mini"><button class="btn icon'+(S.insp?" hot":"")+'" data-act="insp" aria-label="Heroic Inspiration"'+tp("insp")+'>'+ic("star5")+(S.insp?"Insp":"")+'</button></div></div></div>';
   h='<div class="rbox wide">'+rhead("sp","sp","Sorcery Points",S.sp+"/"+MAXSP)+pips("sp","sp",MAXSP,MAXSP-S.sp)+'<div class="spacts"><div class="spgrp"><span class="spgl">Metamagic</span>'+
-    spAct("emp",null,"Empower","Reroll up to 4 spell damage dice",1,S.sp<1,0)+spAct("trans",null,"Transmute","Change the damage type",1,S.sp<1,0)+
+    spAct("emp","Empower","Reroll up to 4 spell damage dice for 1 point",[1,"sp"],S.sp<1)+spAct("trans","Transmute","Change the damage type for 1 point",[1,"sp"],S.sp<1)+
     '</div><div class="spgrp"><span class="spgl">Font of Magic</span>'+
-    spAct("mk1",null,"Create level 1 slot","2 points become a slot",2,S.sp<2,1)+
-    spAct("mk2",null,"Create level 2 slot","3 points become a slot",3,S.sp<3,1)+
-    spAct("burn1",null,"Convert level 1 slot","Gain 1 point",0,left(1)<=0||S.sp>=MAXSP,0)+
-    spAct("burn2",null,"Convert level 2 slot",MAXSP-S.sp===1?"Gain only 1, you cap at "+MAXSP:"Gain 2 points",0,left(2)<=0||S.sp>=MAXSP,0)+'</div></div></div>'+h;
+    spAct("mk1","Create level 1 slot","2 points become a slot",[2,"sp","to","l1"],S.sp<2,1)+
+    spAct("mk2","Create level 2 slot","3 points become a slot",[3,"sp","to","l2"],S.sp<3,1)+
+    spAct("burn1","Convert level 1 slot","Gain 1 point",["l1","to",1,"sp"],left(1)<=0||S.sp>=MAXSP)+
+    spAct("burn2","Convert level 2 slot",MAXSP-S.sp===1?"Gain only 1, you cap at "+MAXSP:"Gain 2 points",["l2","to",MAXSP-S.sp===1?1:2,"sp"],left(2)<=0||S.sp>=MAXSP)+'</div></div></div>'+h;
   $("#res").innerHTML=h;
   document.body.classList.toggle("concentrating",!!S.conc);
   (function(){var st=document.getElementById("concStyle");if(!st){st=document.createElement("style");st.id="concStyle";document.head.appendChild(st)}var cs=S.conc?SPELLS.filter(function(x){return x.name===S.conc})[0]:null;
@@ -1306,7 +1302,7 @@ function render(){
     '<button class="bopt" data-act="radiant" style="--e:#ffd35a"><span class="bi">'+ART.art("sflame",2)+'</span><span><b>Radiant Fire</b><small>One creature within 30 ft takes 1d4 fire or radiant damage. No roll to hit.</small></span></button></div></div>';
   $("#banners").innerHTML=b;
   renderHot();renderDetail();if(ui.view==="inv"||ui.view==="all")renderInv();renderVitals();ui.flash={}}
-function renderHot(anim){var h="",i=0;GROUPS.forEach(function(G){var list=SPELLS.filter(function(s){return s.lvl===G[0]});if(!list.length)return;
+function renderHot(anim){var h="",i=0;GROUPS.forEach(function(G){var list=SPELLS.filter(function(s){return Math.max(s.lvl,0)===G[0]});if(!list.length)return;
     var lab='<b>'+G[1]+'</b>';if(G[0]>0){var tot=SLOTS[G[0]]+S.extra[G[0]];lab='<b'+tp("slot"+G[0])+'>'+G[1]+' <em class="num">'+left(G[0])+'/'+tot+'</em></b>'+pips("slot"+G[0],"l"+G[0],tot,S.used[G[0]],S.extra[G[0]])}
     var sides={def:"",off:""};
     list.forEach(function(sp){var h="";var dim=ui.f!=="all"&&sp.time!==ui.f;
@@ -1471,7 +1467,10 @@ function tomeEven(){var pg=$(".tomepages");if(!pg)return;var b=document.body,v=b
 var tomeEvenT=0;function tomeEvenSoon(){clearTimeout(tomeEvenT);tomeEvenT=setTimeout(tomeEven,60)}
 window.addEventListener("resize",tomeEvenSoon);
 function placeSide(){var pg=$(".tomepages"),side=$(".col.side");if(!pg||!side)return;side.classList.add("tomeside");var all=ui.view==="all",host=all?side:pg;Array.prototype.forEach.call(document.querySelectorAll('section.pan[data-v="checks all"],section.pan[data-v="traits all"]'),function(x){if(x.parentElement!==host)host.appendChild(x)});try{renderSkills()}catch(e){}}
-function renderMenu(){tomeWrap();hudSwitch();placeSide();var m=$("#gmenu");m.innerHTML='<div class="bmk">'+VIEWS.map(function(V,i){var BK={checks:"abil",combat:"combat",inv:"inv",traits:"traits",all:"all"}[V[0]],bu=ART3.iurl("ban_"+BK),bm=ART3.iurl("em_"+BK),TC={abil:"#66272a",combat:"#374166",inv:"#2e4e33",traits:"#6b4e1c",all:"#553762"}[BK],TX={abil:"#1e090a",combat:"#0c1124",inv:"#09170d",traits:"#1f1606",all:"#150b1c"}[BK];return '<button class="gm bm'+(ui.view===V[0]?" on":"")+'" style="--i:'+i+';--bc:'+TC+';--bx:'+TX+'" data-view="'+V[0]+'" aria-label="'+V[1]+'"><img class="bmside" alt="" src="'+bm[0]+'"><img class="bmtop" alt="" src="'+bu[0]+'"><span class="rbl">'+V[1]+'</span></button>'}).join("")+'</div>'}
+function renderMenu(){tomeWrap();hudSwitch();placeSide();var m=$("#gmenu");m.innerHTML='<div class="bmk">'+VIEWS.map(function(V,i){var BK={checks:"abil",combat:"combat",inv:"inv",traits:"traits",all:"all"}[V[0]],bu=ART3.iurl("ban_"+BK),bm=ART3.iurl("em_"+BK),TC={abil:"#66272a",combat:"#374166",inv:"#2e4e33",traits:"#6b4e1c",all:"#553762"}[BK],TX={abil:"#1e090a",combat:"#0c1124",inv:"#09170d",traits:"#1f1606",all:"#150b1c"}[BK];return '<button class="gm bm'+(ui.view===V[0]?" on":"")+'" style="--i:'+i+';--bc:'+TC+';--bx:'+TX+'" data-view="'+V[0]+'" aria-label="'+V[1]+'"><img class="bmside" alt="" src="'+bm[0]+'"><img class="bmtop" alt="" src="'+bu[0]+'"><span class="rbl">'+V[1]+'</span></button>'}).join("")+'</div>';
+  /* on a phone the same four tabs sit in the tray, above the dice. Being part of it, everything that clears the tray clears them too. */
+  var f=document.querySelector(".tray"),pn=$("#ptabs");if(!pn){pn=document.createElement("nav");pn.id="ptabs";pn.setAttribute("aria-label","Tabs");f.insertBefore(pn,f.firstChild)}
+  pn.innerHTML=VIEWS.map(function(V){var K={checks:"abil",combat:"combat",inv:"inv",traits:"traits"}[V[0]],on=ui.view===V[0];return '<button class="pt'+(on?" on":"")+'" data-view="'+V[0]+'"'+(on?' aria-current="page"':"")+' style="--tc:'+{abil:"#6b1a24",combat:"#22356b",inv:"#1d5136",traits:"#6a4d12"}[K]+'"><img alt="" src="'+ART3.iurl("em_"+K)[0]+'"><span>'+V[1]+'</span></button>'}).join("")}
 function placeInk(){var on=document.querySelector(".gm.on"),k=$("#gmink");if(on&&k){k.style.left=on.offsetLeft+"px";k.style.width=on.offsetWidth+"px"}}
 function setView(v,first){var pi=vIdx(ui.view),ni=vIdx(v);tipHide();clearTimeout(tipTimer);
   /* cards belong to one tab: leaving it closes them */
@@ -1481,10 +1480,12 @@ function setView(v,first){var pi=vIdx(ui.view),ni=vIdx(v);tipHide();clearTimeout
   ui.view=v;document.body.dataset.view=v;placeSide();tomeEvenSoon();try{localStorage.setItem("tlecatl-view",v)}catch(e){}
   document.documentElement.style.setProperty("--dir",ni>=pi?1:-1);
   Array.prototype.forEach.call(document.querySelectorAll("[data-v]"),function(sec){var on=sec.dataset.v.split(" ").indexOf(v)>=0;sec.classList.toggle("von",on);sec.classList.remove("vin");if(on&&!first){void sec.offsetWidth;sec.classList.add("vin")}});
-  Array.prototype.forEach.call(document.querySelectorAll(".gm"),function(b){b.classList.toggle("on",b.dataset.view===v)});placeInk();
+  Array.prototype.forEach.call(document.querySelectorAll(".gm"),function(b){b.classList.toggle("on",b.dataset.view===v)});Array.prototype.forEach.call(document.querySelectorAll(".pt"),function(b){var on=b.dataset.view===v;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});placeInk();
   if(v==="inv"||v==="all")renderInv();
   setTimeout(placeCards,0);
-  if(!first){var ob=document.querySelector(".gm.on");if(ob)FX.burst(ob,"#ff8a3a",12,3)}}
+  /* the phone tabs are always in reach, so a tab picked from deep in a page opens at its own top */
+  if(!first&&phoneOn()){var tm=document.querySelector(".tome"),ty=tm?tm.getBoundingClientRect().top-50:0;if(ty<0)scrollBy({top:ty,behavior:"instant"})}
+  if(!first){var ob=document.querySelector(phoneOn()?".pt.on":".gm.on");if(ob)FX.burst(ob,"#ff8a3a",12,3)}}
 document.addEventListener("keydown",function(e){var tg=e.target;if(tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"))return;if(!$("#overlay").hidden)return;var n=+e.key;if(n>=1&&n<=VIEWS.length){setView(VIEWS[n-1][0]);return}
   if(e.key==="q"||e.key==="e"){var i=vIdx(ui.view)+(e.key==="e"?1:-1);i=(i+VIEWS.length)%VIEWS.length;setView(VIEWS[i][0])}});
 addEventListener("resize",placeInk);
@@ -1551,6 +1552,7 @@ document.addEventListener("click",function(e){
   if(d.iq){var pq=d.iq.split("|"),qi=+pq[0];var qit=S.inv[qi],nq=Math.max(0,qit.q+(+pq[1]));mut(function(){qit.q=nq;if(nq===0&&qit.g==="worn"){S.inv.splice(qi,1);ui.invSel=null;ui.invUse=null}},{k:"note",icon:"item:"+qit.k,title:ITEMDEF[qit.k].n+": "+nq});renderInv();return}
   var a2=d.act;if(!a2)return;
   if(a2==="resClose"){idle();return}
+  if(a2==="invAll"){ui.invAll=!ui.invAll;try{localStorage.setItem("tlecatl-list",ui.invAll?"on":"off")}catch(x){}renderInv();var ab=$("#inv .ivall");if(ab)ab.focus({preventScroll:true});return}
   if(a2==="invClose"){invShut(e.detail===0);return}
   if(a2==="closeDetail"){closeDetail();return}
   if(a2==="endTurn")endTurn();

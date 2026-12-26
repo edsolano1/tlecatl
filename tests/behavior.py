@@ -178,13 +178,29 @@ async def strips(pg,T,st,idle):
         await pg.set_viewport_size({'width':w,'height':h});await pg.wait_for_timeout(400);q=await pg.evaluate("Math.min(...[...document.querySelectorAll('.gm.bm')].map(t=>{const i=t.querySelector('.bmside'),b=t.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(t.querySelector('.rbl'));const q=r.getBoundingClientRect();return Math.min(q.top-(i.offsetWidth?i.getBoundingClientRect().bottom:b.top),b.bottom-q.bottom)}))")
         if q<4: bad.append((w,h,round(q)))
     T('side tab names fit at 5 sizes',not bad,bad)
+async def picks(pg,T,st,idle):
+    # what Eddie picked in the UX review on December 26
+    await pg.set_viewport_size({'width':1500,'height':950});await pg.keyboard.press('2');await pg.wait_for_timeout(700)
+    g=await pg.context.new_page();await g.set_viewport_size({'width':390,'height':780});await g.goto(URL);await g.wait_for_timeout(1300);await g.keyboard.press('2');await g.wait_for_timeout(700)
+    T('phone tabs sit right above the dice',await g.evaluate("(()=>{const a=document.querySelector('#ptabs').getBoundingClientRect(),b=document.querySelector('.die').getBoundingClientRect();return a.top>600&&a.bottom<=b.top&&!document.querySelector('#gmenu').offsetWidth})()"))
+    await g.click('.pt >> nth=2');await g.wait_for_timeout(500);T('phone tab switches the page',await g.evaluate("document.body.dataset.view==='inv'&&document.querySelector('.pt.on').dataset.view==='inv'&&document.querySelectorAll('.pt[aria-current]').length===1"))
+    await g.click('.ivall');T('item list closes from its button',await g.locator('#inv .lrow').count()==0 and 'Show all 21 items' in await g.inner_text('.ivall'));await g.click('.ivall');T('item list opens again',await g.locator('#inv .lrow').count()==21)
+    await g.click('.pt >> nth=1');await g.wait_for_timeout(1600);T('a phone tab opens at its own top',await g.evaluate("(()=>{const y=document.querySelector('.tome').getBoundingClientRect().top;return y>0&&y<450})()"));q=await g.evaluate("(()=>{const y=[...document.querySelectorAll('#hot .tile')].map(e=>Math.round(e.getBoundingClientRect().top));return y.slice(0,7)})()");T('five spells across on a phone',q.count(q[0])==5,q)
+    await g.click('[data-tile=cure]');await g.wait_for_timeout(300);await g.click('[data-cast=go]');await g.wait_for_timeout(700)
+    T('Undo is on the roll card',await g.locator('#ract .cundo').count()==1);T('Action spells step back after a cast',await g.evaluate("+getComputedStyle(document.querySelector('[data-tile=firebolt]')).opacity")<.5 and await g.evaluate("+getComputedStyle(document.querySelector('[data-tile=retrieve]')).opacity")==1)
+    await g.click('.cundo');await g.wait_for_timeout(500);a=await st(g);T('Undo on the card takes the cast back',a['free']['cure']==1 and a['turn']['A']==1 and 'Undone' in await g.inner_text('#result') and await g.locator('.cundo').count()==0,(a['free'],a['turn']))
+    await g.click('#rx');await g.evaluate("document.querySelector('#detail .dx')?.click()");await g.click('[data-tile=firebolt]');await g.wait_for_timeout(300);await g.click('[data-cast=go]');await g.wait_for_timeout(700);await g.click('.cundo');await g.wait_for_timeout(500)
+    T('Undo leaves no free damage roll',await g.locator('#detail button',has_text='Roll damage').count()==0);await g.click('#rx')
+    await g.click('[data-die="20"]');await g.wait_for_timeout(500);T('a plain die has no Undo',await g.locator('.cundo').count()==0);await g.close()
+    T('Sorcery Points fit on a 1500x950 screen',await pg.evaluate("(()=>{scrollTo(0,0);return document.querySelector('.rbox.wide').getBoundingClientRect().bottom<=document.querySelector('.tray').getBoundingClientRect().top})()"))
+    T('points are numbers, no sentences',await pg.locator('.spa small').count()==0 and await pg.locator('.speq').count()==6)
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=["--use-gl=swiftshader"]);errs=[];ok=[];bad=[]
         def T(n,c,x=''): (ok if c else bad).append(n+('' if c else '  -> '+str(x)))
         async def new(w=1500,h=950,**k):
             ctx=await b.new_context(viewport={'width':w,'height':h},**k);pg=await ctx.new_page();pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append('C:'+m.text) if m.type=='error' and 'net::' not in m.text else None)
-            await pg.goto(URL);await pg.wait_for_timeout(1200);await pg.evaluate("localStorage.setItem('tlecatl-d3','off')");await pg.reload();await pg.wait_for_timeout(1200);return pg
+            await pg.goto(URL);await pg.wait_for_timeout(1200);await pg.evaluate("localStorage.setItem('tlecatl-d3','off');localStorage.setItem('tlecatl-list','on')");await pg.reload();await pg.wait_for_timeout(1200);return pg
         async def st(pg): return json.loads(await pg.evaluate("localStorage.getItem('%s')||'null'"%KEY) or 'null')
         async def idle(pg):
             for _ in range(3):
@@ -195,6 +211,6 @@ async def main():
         async def part(f):
             try: await f(await new(),T,st,idle)
             except Exception as e: bad.append('STOPPED in '+f.__name__+': '+str(e)[:400])
-        await asyncio.gather(*[part(f) for f in (cards,tips,items,battle,gear,widths,rolls,fits,strips)])
+        await asyncio.gather(*[part(f) for f in (cards,tips,items,battle,gear,widths,rolls,fits,strips,picks)])
         print('OK',len(ok));print('BAD',len(bad));[print('  x',x) for x in bad];print('errors',errs[:5]);await b.close()
 asyncio.run(main())

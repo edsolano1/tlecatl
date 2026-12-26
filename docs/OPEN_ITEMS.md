@@ -10,8 +10,6 @@ The fresh review is done (December 25, 2026). He tapped through every finding on
 
 * Two open tabs erase each other's changes (`save`). Listen for the `storage` event.
 * Free Cure Wounds comes back after about 80 rolls and a reload. `fresh()` needs `freeFix:1`.
-* Undo leaves "Roll damage" behind, so the damage is free (`undo` should clear `ui.pendAtk`, `ui.pend`, `ui.crit`).
-* Undo misses the level badge (`lvlUI`).
 * An empty or minus coin entry sets the coins to 0.
 * A damaged save with a null field breaks the page. Not on the review page, the sheet never writes one itself.
 
@@ -67,6 +65,22 @@ Read from his own character there. These are settled, so don't ask him again.
 * **Animations:** stop them all, and play a spell only while it is selected.
 * **Abilities as six panels:** yes. Built.
 * **Traits in three columns:** yes, he compared both and kept it. The original is gone.
+
+## UX review, December 26, 2026
+
+He played ten ideas on a review page and picked these. All are built.
+
+* **Spells on a phone:** five across, defense first, then offense in red.
+* **After you act:** what needs the spent Action fades, and what is left comes forward.
+* **Tabs on a phone:** at the bottom, right above the dice (`#ptabs`, inside the tray).
+* **Undo:** on the roll card, for the cast it belongs to. Not on the Empower choice, which stays two buttons.
+* **Sorcery Points:** numbers and gems, no sentences.
+* **Battle on a computer:** weapons and cantrips share a row, so the points fit on a 1500 by 950 screen.
+* **Inventory:** the bags stay, and the full list opens from a button. The sheet remembers which way he left it.
+
+He chose to keep these as they are, so do not suggest them again: **the top card on a phone** and **Traits with everything open**.
+
+Not answered: the seven small cleanups (labels on the rest buttons and Heroic Inspiration, gold skills, shorter hand notes, extra lines, empty space, room for Initiative).
 
 ## Pinned emblem work
 

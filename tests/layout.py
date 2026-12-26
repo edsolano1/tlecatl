@@ -7,7 +7,7 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=["--use-gl=swiftshader"]);errs=[]
         async def mk(w,h,**k):
-            c=await b.new_context(viewport={'width':w,'height':h},**k);pg=await c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)));await pg.goto(URL);await pg.wait_for_timeout(1200);return pg
+            c=await b.new_context(viewport={'width':w,'height':h},**k);pg=await c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)));await pg.add_init_script("localStorage.setItem('tlecatl-list','on')");await pg.goto(URL);await pg.wait_for_timeout(1200);return pg
         pg=await mk(1500,950)
         await pg.keyboard.press('1');await pg.wait_for_timeout(900);await pg.click('#abil .ab >> nth=0');await pg.wait_for_timeout(500);await pg.screenshot(path=OUT_+'pp1.png')
         await pg.keyboard.press('Escape');await pg.click('#skl [data-sk="Insight"]');await pg.wait_for_timeout(500);await pg.screenshot(path=OUT_+'pp2.png')

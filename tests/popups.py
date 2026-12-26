@@ -8,7 +8,7 @@ async def main():
         b=await p.chromium.launch();errs=[]
         async def size(w,h,k):
             c=await b.new_context(viewport={'width':w,'height':h},**k);pg=await c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
-            await pg.goto(URL);await pg.wait_for_timeout(1000);await pg.keyboard.press('1');await pg.wait_for_timeout(900);bad=[];n=0
+            await pg.add_init_script("localStorage.setItem('tlecatl-list','on')");await pg.goto(URL);await pg.wait_for_timeout(1000);await pg.keyboard.press('1');await pg.wait_for_timeout(900);bad=[];n=0
             for sel in ('#abil [data-absel]','#skl [data-sk]'):
                 for i in range(0,await pg.locator(sel).count(),3 ):
                     await pg.evaluate("([s,i])=>{const e=document.querySelectorAll(s)[i];e.scrollIntoView({block:'nearest',behavior:'instant'});e.click()}",[sel,i])

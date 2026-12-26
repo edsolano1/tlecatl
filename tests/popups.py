@@ -1,4 +1,4 @@
-"""Opens ability and skill popups at four window sizes. Each list must be empty: on screen, above the dice tray, button clickable."""
+"""Opens ability and skill popups at six window sizes. Each list must be empty: on screen, above the dice tray, button clickable."""
 import asyncio
 from page import URL, OUT
 from playwright.async_api import async_playwright
@@ -22,7 +22,7 @@ async def main():
             if w==390:
                 await pg.keyboard.press('3');await pg.wait_for_timeout(900);await pg.locator('#inv .lrow',has_text='Calli').click();await pg.wait_for_timeout(700);await pg.screenshot(path=OUT_+'cs.png')
                 await pg.keyboard.press('Escape');await pg.keyboard.press('2');await pg.wait_for_timeout(1500);await pg.evaluate("scrollTo({top:280,behavior:'instant'})");await pg.wait_for_timeout(500);await pg.screenshot(path=OUT_+'ct.png')
-        # the four sizes run side by side
-        await asyncio.gather(*[size(*a) for a in ((1500,800,{}),(1280,720,{}),(1024,768,{}),(390,844,dict(is_mobile=True,has_touch=True)))])
+        # the sizes run side by side
+        await asyncio.gather(*[size(*a) for a in ((1500,800,{}),(1280,720,{}),(1024,768,{}),(948,1100,{}),(768,1024,{}),(390,844,dict(is_mobile=True,has_touch=True)))])
         print(errs);await b.close()
 asyncio.run(main())

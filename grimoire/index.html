@@ -5275,7 +5275,7 @@ html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome :is(#abil.abil .a
   html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome :is(#abil .ab,#skl .skcol):is(:nth-child(5),:nth-child(6)){grid-row:4}
   html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome #skl.skcols .skcol:nth-child(2n) .pop{left:auto;right:0;transform-origin:calc(100% - 24px) 18px}
 }
-@media (max-width:760px){
+@media (max-width:900px){
   html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome .pan[data-v="checks all"].von{--cw:min(132px,38vw);--pg:0px;grid-template-columns:var(--cw) minmax(0,1fr);row-gap:20px}
   html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome #abil .ab:nth-child(n){grid-column:1}html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome #skl .skcol:nth-child(n){grid-column:2;margin-right:0;padding-left:8px!important}
   html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome #skl.skcols .rowb{gap:9px!important;font-size:16px!important;min-height:50px!important}
@@ -5288,10 +5288,33 @@ html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome :is(#abil.abil .a
   html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome :is(#abil .ab,#skl .skcol):nth-child(6):nth-child(n){grid-row:7}
   html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome #skl.skcols .skcol:nth-child(n) .pop{left:auto;right:0;transform-origin:calc(100% - 24px) 18px}
 }
+@media (min-width:641px) and (max-width:900px){
+  /* one across with room to spare: bigger card, skills in two columns */
+  html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome .pan[data-v="checks all"].von{--cw:188px}
+  html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome #skl.skcols .skcol:nth-child(n){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 22px!important;padding-left:18px!important}
+  html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome #skl.skcols .sknone{grid-column:1/-1}
+}
+@media (min-width:641px) and (max-width:740px){
+  html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome .pan[data-v="checks all"].von{--cw:132px}
+  html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome #skl.skcols .rowb .skico.skg2{width:38px!important;height:38px!important;min-width:38px;flex-basis:38px!important}
+}
+@media (min-width:901px) and (max-width:1040px){
+  /* a narrow window: smaller cards, so names clear their numbers, and both halves the same width */
+  html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome .pan[data-v="checks all"].von{--cw:150px;--pg:18px;grid-template-columns:var(--cw) calc(50% - var(--cw) + var(--pg)/2) var(--cw) minmax(0,1fr)}
+  html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome #skl.skcols .skcol{padding-left:10px!important}
+  html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome #skl.skcols .rowb{gap:8px!important;font-size:15.5px!important}
+}
+@media (min-width:1181px) and (max-width:1260px){
+  html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome .pan[data-v="checks all"].von{--cw:138px;--pg:14px}
+  html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome #skl.skcols .rowb .skico.skg2{width:40px!important;height:40px!important;min-width:40px;flex-basis:40px!important}
+}
 @media (max-width:385px){
   html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome .pan[data-v="checks all"].von{--cw:108px}
   html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome #skl.skcols .rowb{gap:7px!important;font-size:15px!important}
   html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome #skl.skcols .rowb .skico.skg2{width:38px!important;height:38px!important;min-width:38px;flex-basis:38px!important}
+}
+@media (max-width:350px){
+  html body:not([data-view="all"]):not(#z):not(#y):not(#x) .tome .pan[data-v="checks all"].von{--cw:100px}
 }
 /* a long item name still sits beside its picture */
 html body:not(#z):not(#y) #invd .idc .ibody>h3.lng{font-size:22px!important;line-height:1.14!important}

@@ -99,6 +99,14 @@ async def gear(pg,T,st,idle):
     cells=[(i['g'],i.get('x'),i.get('y')) for i in s['inv'] if i['g']!='worn'];T('nothing overlaps',len(cells)==len(set(cells)),cells)
     await pg.click('#undo');await pg.wait_for_timeout(300);await pg.click('#undo');await pg.wait_for_timeout(300);s=await st(pg);T('Undo to an old step keeps the new gear',sum(i['k'] in('pelt','sdoll') for i in s['inv'])==2,[i['k'] for i in s['inv']])
     s=await load(90,5);T('changed coins are left alone',(s['coins']['gp'],s['coins']['sp'],s['coins']['cp'])==(90,5,0),s['coins'])
+async def widths(pg,T,st,idle):
+    # Abilities: every skill name stays clear of its number, and nothing scrolls sideways, at the awkward window widths
+    js="""()=>[Math.min(...[...document.querySelectorAll('#skl .rowb')].map(r=>{const g=document.createRange();g.selectNodeContents(r.querySelector(':scope>span:not(.skico)'));return r.querySelector('b').getBoundingClientRect().left-Math.max(...[...g.getClientRects()].map(q=>q.right))})),document.documentElement.scrollWidth-innerWidth]"""
+    await pg.keyboard.press('1');bad=[]
+    for w in (360,390,645,740,768,901,948,1041,1181,1261,1400,1920):
+        await pg.set_viewport_size({'width':w,'height':950});await pg.wait_for_timeout(350);g,s=await pg.evaluate(js)
+        if g<5 or s>0: bad.append((w,round(g),s))
+    T('skill names clear their numbers at 12 widths',not bad,bad)
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=["--use-gl=swiftshader"]);errs=[];ok=[];bad=[]
@@ -116,6 +124,6 @@ async def main():
         async def part(f):
             try: await f(await new(),T,st,idle)
             except Exception as e: bad.append('STOPPED in '+f.__name__+': '+str(e)[:400])
-        await asyncio.gather(*[part(f) for f in (cards,tips,items,battle,gear)])
+        await asyncio.gather(*[part(f) for f in (cards,tips,items,battle,gear,widths)])
         print('OK',len(ok));print('BAD',len(bad));[print('  x',x) for x in bad];print('errors',errs[:5]);await b.close()
 asyncio.run(main())

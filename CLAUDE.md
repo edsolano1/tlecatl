@@ -24,7 +24,7 @@ Only `grimoire/` is being worked on. `a/`, `b/`, `forge/` and the root `index.ht
 ```
 python3 tools/build.py            # source/ to grimoire/index.html, stops on a syntax error
 npm install                       # once: local fonts and three.js for the tests
-python3 tests/behavior.py         # 63 checks, BAD must be 0
+python3 tests/behavior.py         # 64 checks, BAD must be 0
 python3 tests/cards.py            # every spell card fits, no BAD lines
 python3 tests/popups.py           # ability and skill popups stay on screen
 python3 tests/reduced_motion.py   # nothing loops with reduced motion on
@@ -78,7 +78,7 @@ Line endings are set in `.gitattributes`. Always read and write files as UTF-8.
 
 `page.html` has about 40 stacked `<style>` blocks, and later ones win. The newest is `round35`. Add to it or start `round36` right after it. Most older rules use `!important`, so selectors look like `html body:not(#z) #thing`. Collapsing these layers into one clean stylesheet is on the roadmap.
 
-Widths: 1400px and up has floating cards beside the pick, 1181px and up has side tabs, 1180px and down is one column with banners, 640px and down is the phone. Inventory uses container queries on `#invsec`.
+Widths: 1400px and up has floating cards beside the pick, 1181px and up has side tabs, 1180px and down is one column with banners, 640px and down is the phone. The Abilities panels are 3 across from 1181px, 2 across from 901px and 1 across below that. Inventory uses container queries on `#invsec`.
 
 ## How the script works
 

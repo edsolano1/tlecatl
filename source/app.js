@@ -314,6 +314,8 @@ setInterval(function(){if(RM||document.hidden)return;Array.prototype.forEach.cal
 var ITEMDEF={
 spear:{sl:"hand",n:"Spear",t:"Simple weapon",w:1,h:4,wt:3,c:"1 gp",d:"1d6 + 1 piercing, or 1d8 + 1 with two hands. Thrown 20/60 ft.",act:"spear"},
 dagger:{sl:"hand",n:"Dagger",t:"Simple weapon",w:1,h:2,wt:1,c:"2 gp",d:"1d4 + 1 piercing. Finesse, light, thrown 20/60 ft.",act:"dagger"},
+pelt:{sl:"cloak",n:"Coyote Pelt of Survival",sn:"Coyote Pelt",t:"Custom item",w:2,h:2,wt:0,c:"",skb:{Survival:1},d:"+1 to Survival while you wear it. Smells like wet dog if you get wet."},
+sdoll:{n:"Straw doll that looks like me",sn:"Straw doll",t:"Custom item",w:1,h:2,wt:0,c:"",d:"A little straw doll made to look just like you. A keepsake with no effect in play."},
 robe:{sl:"body",n:"Robe",t:"Clothing",w:2,h:3,wt:4,c:"1 gp",d:"Acolyte vestments of the Twin Gods."},
 book:{n:"Book",t:"Adventuring gear",w:2,h:2,wt:5,c:"25 gp",d:"A book of lore or scripture."},
 callig:{n:"Calligrapher's Supplies",sn:"Calligrapher's Supplies",t:"Tools · proficient",w:2,h:2,wt:5,c:"10 gp",d:"Ink, quills and parchment for fine lettering."},
@@ -332,9 +334,9 @@ torch:{sl:"hand",n:"Torch",t:"Adventuring gear",w:1,h:2,wt:1,c:"1 cp each",d:"Bu
 waterskin:{n:"Waterskin",t:"Adventuring gear",w:1,h:2,wt:5,c:"2 sp",d:"Holds 4 pints of water."}};
 var GRIDS={eq:{cols:7,rows:5,name:"On your person",to:"To your person"},bp:{cols:8,rows:5,name:"Backpack",to:"To your backpack",cap:30}};
 function defaultInv(){return [
-{k:"spear",g:"eq",x:0,y:0,q:1},{k:"dagger",g:"eq",x:1,y:0,q:1},{k:"dagger",g:"eq",x:1,y:2,q:1},{k:"robe",g:"eq",x:2,y:0,q:1},{k:"book",g:"eq",x:4,y:0,q:1},{k:"callig",g:"eq",x:4,y:2,q:1},
+{k:"spear",g:"eq",x:0,y:0,q:1},{k:"dagger",g:"eq",x:1,y:0,q:1},{k:"dagger",g:"eq",x:1,y:2,q:1},{k:"robe",g:"eq",x:2,y:0,q:1},{k:"pelt",g:"worn",s:"cloak",q:1},{k:"book",g:"eq",x:4,y:0,q:1},{k:"callig",g:"eq",x:4,y:2,q:1},
 {k:"crystal",g:"eq",x:6,y:0,q:1},{k:"holy",g:"eq",x:6,y:1,q:1},{k:"potion",g:"eq",x:6,y:2,q:2},{k:"pepper",g:"eq",x:6,y:3,q:1},{k:"parch",g:"eq",x:2,y:3,q:10},
-{k:"rope",g:"bp",x:0,y:0,q:1},{k:"crowbar",g:"bp",x:2,y:0,q:1},{k:"rations",g:"bp",x:3,y:0,q:10},{k:"torch",g:"bp",x:5,y:0,q:10},{k:"waterskin",g:"bp",x:6,y:0,q:1},{k:"caltrops",g:"bp",x:7,y:0,q:20},{k:"oil",g:"bp",x:7,y:1,q:2},{k:"tinder",g:"bp",x:3,y:1,q:1}]}
+{k:"rope",g:"bp",x:0,y:0,q:1},{k:"crowbar",g:"bp",x:2,y:0,q:1},{k:"rations",g:"bp",x:3,y:0,q:10},{k:"torch",g:"bp",x:5,y:0,q:10},{k:"waterskin",g:"bp",x:6,y:0,q:1},{k:"caltrops",g:"bp",x:7,y:0,q:20},{k:"oil",g:"bp",x:7,y:1,q:2},{k:"tinder",g:"bp",x:3,y:1,q:1},{k:"sdoll",g:"bp",x:4,y:1,q:1}]}
 var IART=(function(){var H=ART.h;
 function sv(W,Hh,inner){return '<svg class="iart" viewBox="0 0 '+W+' '+Hh+'" preserveAspectRatio="xMidYMid meet">'+inner+'</svg>'}
 var D={
@@ -388,7 +390,7 @@ function drawInvDetail(d){if(ui.slotSel&&ui.invSel==null){renderSlotDetail(d);do
   if(it.g==="worn")a+='<button class="btn" data-uneq="'+i+'">'+ic("x")+'Unequip ('+SLOTN[it.s][1].toLowerCase()+')</button>';
   else if(D.sl){if(D.sl==="hand"){a+='<button class="btn hot" data-eq="'+i+'|main">'+sIco("hand")+'Equip (main hand)</button><button class="btn" data-eq="'+i+'|off">Equip (off hand)</button>'}else{var tsl=SLOTS_EQ.filter(function(x){return x[2]===D.sl})[0][0];a+='<button class="btn hot" data-eq="'+i+'|'+tsl+'">'+sIco(D.sl)+'Equip ('+SLOTN[tsl][1].toLowerCase()+')</button>'}}
   if(D.stack)a+='<div class="seg qty"><button data-iq="'+i+'|-1" aria-label="One less">−</button><span class="num">'+it.q+'</span><button data-iq="'+i+'|1" aria-label="One more">+</button></div>';
-  d.innerHTML=nd('<div class="idc"><span class="grab" aria-hidden="true"></span><button class="dx" data-act="invClose" aria-label="Close item">'+ic("x")+'</button><div class="ibody"><div class="ibig">'+IART(it.k)+'</div><h3>'+esc(D.n)+(it.q>1?' <span class="tag l">×'+it.q+'</span>':'')+'</h3><div class="dchips"><span class="dchip">'+D.t+'</span><span class="dchip">'+ic("str")+(Math.round(D.wt*it.q*10)/10)+' lb</span>'+(D.c?'<span class="dchip">'+coinSvg("#ffc24a")+D.c+'</span>':'')+'<span class="dchip">'+(it.g==="worn"?"Equipped: "+SLOTN[it.s][1]:it.g==="bp"?"In backpack":"On your person")+'</span></div><p class="sum">'+esc(D.d)+'</p>'+cmpHTML(i)+(a?'<div class="acts">'+a+'</div>':'')+(uh?'<div class="uses">'+uh+'</div>'+ux:'')+'</div></div>');dockState()}
+  d.innerHTML=nd('<div class="idc"><span class="grab" aria-hidden="true"></span><button class="dx" data-act="invClose" aria-label="Close item">'+ic("x")+'</button><div class="ibody"><div class="ibig">'+IART(it.k)+'</div><h3'+(D.n.length>24?' class="lng"':'')+'>'+esc(D.n)+(it.q>1?' <span class="tag l">×'+it.q+'</span>':'')+'</h3><div class="dchips"><span class="dchip">'+D.t+'</span><span class="dchip">'+ic("str")+(Math.round(D.wt*it.q*10)/10)+' lb</span>'+(D.c?'<span class="dchip">'+coinSvg("#ffc24a")+D.c+'</span>':'')+'<span class="dchip">'+(it.g==="worn"?"Equipped: "+SLOTN[it.s][1]:it.g==="bp"?"In backpack":"On your person")+'</span></div><p class="sum">'+esc(D.d)+'</p>'+cmpHTML(i)+(a?'<div class="acts">'+a+'</div>':'')+(uh?'<div class="uses">'+uh+'</div>'+ux:'')+'</div></div>');dockState()}
 var drag=null;
 document.addEventListener("pointerdown",function(e){var el=e.target.closest(".it");if(!el||e.button>0||el.classList.contains("ghost"))return;var i=+el.dataset.it,r=el.getBoundingClientRect();
   if(el.classList.contains("worn")){var ig=document.querySelector(".igrid"),cl=ig?ig.getBoundingClientRect().width/+ig.dataset.cols:44,DD=ITEMDEF[S.inv[i].k];
@@ -439,7 +441,7 @@ function equip(i,sl){var it=S.inv[i];if(!it||!accepts(sl,it.k)){toastMsg("That d
   mut(function(){if(it.q>1&&ITEMDEF[it.k].stack&&from.g!=="worn"){it.q--;it={k:it.k,g:"none",q:1};S.inv.push(it);i=S.inv.length-1;from={g:"none"}}
     if(j>=0){var o=S.inv[j];if(from.g==="worn"&&accepts(from.s,o.k)){o.s=from.s}else if(from.g!=="worn"&&from.g!=="none"&&fits(from.g,from.x,from.y,ITEMDEF[o.k].w,ITEMDEF[o.k].h,i)){o.g=from.g;o.x=from.x;o.y=from.y;delete o.s}else if(stackHome(o)){}else{var sp=findSpot(o.k,i);if(!sp){ok=false;return}o.g=sp.g;o.x=sp.x;o.y=sp.y;delete o.s}}
     if(ok){it.g="worn";it.s=sl;S.inv=S.inv.filter(function(z){return z.g!=="gone"});ui.invSel=S.inv.indexOf(it);ui.slotSel=null}},{k:"note",icon:"item:"+it.k,title:"Equipped "+ITEMDEF[it.k].n,brk:SLOTN[sl][1]});
-  if(!ok){var hb=hist.pop();if(hb){S=JSON.parse(hb.s);histSave();save();render()}toastMsg("No room in your bags to swap that out")}
+  if(!ok){var hb=hist.pop();if(hb){S=JSON.parse(hb.s);addGear();histSave();save();render()}toastMsg("No room in your bags to swap that out")}
   renderInv();var se=document.querySelector('.eslot[data-slot="'+sl+'"]');if(se){se.classList.add("pulse");FX.burst(se,"#ffc24a",16,3)}return ok}
 /* a stackable item goes back to its stack if there is one */
 function stackHome(o){if(!ITEMDEF[o.k].stack)return false;var h=S.inv.filter(function(z){return z!==o&&z.k===o.k&&(z.g==="eq"||z.g==="bp")})[0];if(!h)return false;h.q+=o.q;o.g="gone";return h}
@@ -494,7 +496,7 @@ var IST={spear:{dmg:"1d6+1",dt:"piercing",vers:"1d8+1",thr:"20/60",hit:3,props:[
   dagger:{dmg:"1d4+1",dt:"piercing",thr:"20/60",hit:3,props:["Finesse","Light","Thrown"],pref:"main"},
   torch:{dmg:"1",dt:"fire",hit:3,light:1,props:["Light source","Burns 1 hour"],pref:"off"},
   crystal:{focus:1,props:["Arcane focus"],pref:"off"},
-  robe:{ac:0,props:["Ceremonial"]},holy:{props:["Holy symbol"]},
+  robe:{ac:0,props:["Ceremonial"]},pelt:{props:["Smells like wet dog when wet"]},sdoll:{props:["Keepsake"]},holy:{props:["Holy symbol"]},
   potion:{heal:"2d4+2"},pepper:{dmg:"2d6",dt:"fire",save:"DC 15, half on success"},oil:{save:"DC 11 DEX",extra:"+5 fire if lit"}};
 function avgOf(x){if(!x)return 0;var m=/^(\d+)d(\d+)([+-]\d+)?$/.exec(x);if(!m)return +x||0;return +m[1]*(+m[2]+1)/2+(+(m[3]||0))}
 function fmtD(x){return x.replace(/\+/g," + ")}
@@ -510,13 +512,14 @@ function cmpFor(i){var it=S.inv[i],D=ITEMDEF[it.k],T=IST[it.k]||{};if(!D.sl)retu
     if(T.light&&!C.light)line(1,"Lights 20 ft bright, 20 ft dim");if(!T.light&&C.light)line(0,"Lose your light source");
     if(T.dmg&&!C.dmg)line(1,"Can attack with it ("+fmtD(T.dmg)+" "+T.dt+")")}
   if(sl==="body"){var ac0=calcAC().ac,ac1=10+1+(T.ac||0);if(ac1!==ac0)line(ac1>ac0,(ac1>ac0?"+":"")+(ac1-ac0)+" AC")}
+  for(var sb in D.skb||{})line(1,sign(D.skb[sb])+" "+sb);
   return {sl:sl,ck:ck,lines:L}}
 function cmpHTML(i){var c=cmpFor(i);if(!c)return "";if(c.worn)return '<div class="icmp eqd">Equipped: '+SLOTN[S.inv[i].s][1]+'</div>';
   return '<div class="icmp"><span>vs '+(c.ck?ITEMDEF[c.ck].n:(c.sl==="main"?"Unarmed Strike":"an empty slot"))+' in '+SLOTN[c.sl][1].toLowerCase()+'</span>'+(c.lines.length?'<ul>'+c.lines.map(function(l){return '<li class="'+l[0]+'"><i>'+(l[0]==="up"?"▲":"▼")+'</i>'+l[1]+'</li>'}).join("")+'</ul>':'<em class="same">No change to your stats</em>')+'</div>'}
 function itemTip(i){var it=S.inv[i],D=ITEMDEF[it.k],T=IST[it.k]||{},st=[];
   if(T.dmg&&T.hit)st.push(['Damage',fmtD(T.dmg)+' '+T.dt]);if(T.vers)st.push(['Two hands',fmtD(T.vers)]);if(T.hit)st.push(['To hit','+'+T.hit]);if(T.thr)st.push(['Thrown',T.thr+' ft']);
   if(T.heal)st.push(['Heals',fmtD(T.heal)+' HP']);if(T.dmg&&!T.hit)st.push(['Damage',fmtD(T.dmg)+' '+T.dt]);if(T.save)st.push(['Save',T.save]);if(T.extra)st.push(['Bonus',T.extra]);
-  if(T.focus)st.push(['Focus','Covers material components']);if(T.light)st.push(['Light','20 ft bright + 20 ft dim']);if(D.sl==="body")st.push(['Armor','+'+(T.ac||0)+' AC']);
+  if(T.focus)st.push(['Focus','Covers material components']);if(T.light)st.push(['Light','20 ft bright + 20 ft dim']);for(var sb in D.skb||{})st.push([sb,sign(D.skb[sb])+' while worn']);if(D.sl==="body")st.push(['Armor','+'+(T.ac||0)+' AC']);
   var U=(IUSE[it.k]||[]).map(function(u){return u.n});
   return '<div class="ith"><b>'+esc(D.n)+(it.q>1?' <small>×'+it.q+'</small>':'')+'</b><span>'+D.t+(D.r?', '+D.r.toLowerCase():'')+'</span></div>'+
     (st.length?'<div class="ist">'+st.map(function(r){return '<div><em>'+r[0]+'</em><span>'+r[1]+'</span></div>'}).join("")+'</div>':'')+
@@ -539,6 +542,10 @@ dagger:[
  {c:0,n:"Utility blade",t:"free",d:"* Small enough to hide in a sleeve or boot\n* Cut rope, carve marks, pry small things"}],
 robe:[
  {c:0,n:"Ceremonial access",t:"free",d:"* A robe has ceremonial meaning\n* Some temples and events only admit people in the right robes\n* Leans into your Acolyte of the Twin Gods story"}],
+pelt:[
+ {c:0,n:"Out in the wild",t:"free",d:"* +1 to Survival checks while it is on: tracking, foraging, finding your way\n* Smells like wet dog if you get wet",b:[["Roll Survival","k:pelt"]]}],
+sdoll:[
+ {c:0,n:"Keepsake",t:"free",d:"* It looks just like you\n* No effect in play"}],
 book:[
  {c:0,n:"Research",t:"time",tl:"Minutes",d:"* Consulting an accurate nonfiction book about its topic gives +5 to Intelligence checks about that topic\n* If it's scripture of the Twin Gods: Religion +3, +5 from the book = +8\n* Takes time, so not for combat",b:[["Roll Religion +8","k:book"]]}],
 callig:[
@@ -592,7 +599,7 @@ function useCost(u){return u.t==="A"||u.t==="BA"||u.t==="R"?ic(u.t,"tm "+u.t)+TI
 function iuRun(key,i){var it=S.inv[i],D=ITEMDEF[it.k],k=key.split(":"),ty=k[0],a=k[1];
   if(ty==="w"){var w=WPN[a];mut(function(){useTok(w[5])});var p=d20(w[0]+" attack",w[1],{icon:"item:"+w[4],attack:1,col:w[3]==="fire"?"#ff6a2b":"#c9d3dc",el:w[3]==="fire"?"fire":"phys",note:a.slice(-1)==="T"?"Disadvantage past 20 ft":"",
     actions:[{label:"Roll damage",cls:"hot",keep:1,fn:function(){var o=w[2]==="1"?{total:1,brk:"1 fire"+(p===20?". Only dice double on a critical hit":""),dice:[]}:rollExpr(w[2],p===20);show({icon:"item:"+w[4],kind:"dmg",title:w[0]+" "+w[3]+" damage",total:o.total,brk:o.brk,note:p===20?"Critical hit":"",cls:p===20?"crit":"",col:w[3]==="fire"?"#ff6a2b":"#c9d3dc",dcol:"#9aa9bc",el:w[3]==="fire"?"fire":"phys"},o.dice)}}]});return}
-  if(ty==="k"){var c={book:["Religion with the book",8,{}],callig:["Calligrapher's Supplies",3,{note:"DC 15 for forge proof work"}],pry:["Pry with crowbar (Athletics)",1,{adv:true,advWhy:"Advantage from the crowbar"}],knot:["Tie a knot (Sleight of Hand)",1,{note:"DC 10"}]}[a];
+  if(ty==="k"){var c={book:["Religion with the book",8,{}],callig:["Calligrapher's Supplies",3,{note:"DC 15 for forge proof work"}],pry:["Pry with crowbar (Athletics)",1,{adv:true,advWhy:"Advantage from the crowbar"}],knot:["Tie a knot (Sleight of Hand)",1,{note:"DC 10"}],pelt:["Survival",ABC.WIS[3]+PB+gearSum(gearSk("Survival")),{note:it.g==="worn"?"Coyote Pelt +1 included":"Wear the pelt for +1"}]}[a];
     c[2].icon="item:"+it.k;c[2].col="#ffc24a";d20(c[0],c[1],c[2]);return}
   if(ty==="q"){if(it.q<1)return;var msg={parch:"Used a sheet of parchment",rations:"Ate a ration",torch:"Lit a torch · 1 hour of light"}[a];if(a==="torch"&&it.g==="worn"){log({k:"note",icon:"item:torch",title:"Lit the torch in your hand",brk:"Burns for 1 hour"});save();show({icon:"item:torch",title:"Lit the torch in your hand",total:"✓",brk:"Burns for 1 hour. Tap − on its card when it goes out.",col:"#ffc24a"});return}mut(function(){it.q--},{k:"note",icon:"item:"+it.k,title:msg,brk:it.q-1+" left"});
     show({icon:"item:"+it.k,title:msg,total:"✓",brk:(it.q)+" left",col:"#ffc24a"});if(a==="torch")FX.rise(document.querySelector('.it[data-it="'+i+'"]'),"#ffb347",16);renderInv();return}
@@ -617,14 +624,23 @@ function popCover(){Array.prototype.forEach.call(document.querySelectorAll(".pop
   var c=document.querySelector("#skl .skinfo"),sk=document.querySelector("#skl .rowb.on"),host=document.getElementById("skl");if(c&&sk&&host&&!c.classList.contains("cover")){var hr=host.getBoundingClientRect(),rr=sk.getBoundingClientRect(),w=Math.min(hr.width,Math.max(rr.width,340)),l=rr.left-hr.left;if(l+w>hr.width)l=hr.width-w;c.classList.add("cover");c.style.top=(rr.top-hr.top-3)+"px";c.style.left=l+"px";c.style.width=w+"px"}}
 (function(){var mo=new MutationObserver(function(){popCover()});function go(){["#abil","#skl"].forEach(function(q){var e=document.querySelector(q);if(e)mo.observe(e,{childList:true,subtree:true})});popCover()}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else setTimeout(go,0)})();
 function popH(title,col,desc,rows,roll,rollLabel,closeAttr){return '<div class="popa"><div class="pop" style="--c:'+col+'" role="dialog" aria-label="'+esc(title)+'"><div class="poph"><b>'+title+'</b><button class="popx" '+closeAttr+' aria-label="Close">&times;</button></div><p>'+desc+'</p><ul class="popm">'+rows.map(function(r){return '<li><span>'+r[0]+'</span><b>'+r[1]+'</b></li>'}).join("")+'</ul><button class="btn hot poproll" data-roll="'+roll+'">'+ic("die")+rollLabel+'</button></div></div>'}
-function renderAbil(){var el=$("#abil");if(!el)return;el.innerHTML=AB.map(function(a){return '<div class="ab ab2 ab3" style="--c:'+a[6]+'"><span class="abwm" aria-hidden="true"><svg viewBox="0 0 512 512"><path fill="currentColor" d="'+AB_WM[a[0]]+'"/></svg></span><button class="chk ab2main" data-absel="'+a[0]+':check" aria-expanded="'+(ui.abSel===a[0]+":check")+'"'+tipAttr(a[1]+" "+a[2],ABDESC[a[0]]+"\n* Score | "+a[2]+"\n* Minus 10 | "+(a[2]-10)+"\n* Halved, rounded down | "+a[3]+"\n* = Modifier | "+sign(a[3]))+'><span class="ab2mod">'+a[2]+'</span><span class="ab2name">'+a[1]+'</span><span class="ab3row"><i>Modifier</i><b>'+sign(a[3])+'</b></span></button>'+(ui.abSel===a[0]+":check"?popH(a[1]+" check",a[6],ABDESC[a[0]],[["Score",a[2]],["Minus 10",a[2]-10],["Halved, rounded down",a[3]],[a[1]+" modifier",sign(a[3])]],a[1]+" check|"+a[3]+"|"+a[6]+"|"+a[7],"Roll "+a[1]+" "+sign(a[3]),'data-absel="'+a[0]+':check"'):"")+'<button class="sv ab2save'+(a[5]?" p":"")+'" data-absel="'+a[0]+':save" aria-expanded="'+(ui.abSel===a[0]+":save")+'"'+tipAttr(a[1]+" save "+sign(a[4]),SVDESC[a[0]]+"\n* "+a[1]+" modifier | "+sign(a[3])+"\n* "+(a[5]?"Proficiency | +"+PB:"No proficiency | +0")+"\n* = Save | "+sign(a[4]))+'><span class="ab3row"><i>Save</i><b>'+sign(a[4])+'</b></span>'+(a[5]?'<em class="profp"'+tipAttr("Proficient","You are proficient in "+a[1]+" saves, so your +"+PB+" proficiency bonus is added to this save. The bonus grows with your level."+PROFTBL)+'>P</em>':'')+'</button>'+(ui.abSel===a[0]+":save"?popH(a[1]+" save",a[6],SVDESC[a[0]],[[a[1]+" modifier",sign(a[3])],[a[5]?"Proficiency":"No proficiency",a[5]?"+"+PB:"+0"],[a[1]+" save",sign(a[4])]],a[1]+" save|"+a[4]+"|"+a[6]+"|shield","Roll "+a[1]+" save "+sign(a[4]),'data-absel="'+a[0]+':save"'):"")+'</div>'}).join("");}
-function renderSkills(){var el=$("#skl");if(!el)return;var colMode=!!(window.matchMedia&&window.matchMedia("(min-width:1181px)").matches&&ui.view!=="all"&&el.closest(".tomepages"));el.classList.toggle("skcols",colMode);var h="",R=[],sel=ui.skSel,cols=Math.max(1,(getComputedStyle(el).gridTemplateColumns||"x").split(" ").length),si=-1,card="";var n=SKILLS.length,rows=Math.ceil(n/cols),ORD=[];for(var r0=0;r0<rows;r0++)for(var c0=0;c0<cols;c0++){var ix=c0*rows+r0;if(ix<n)ORD.push(SKILLS[ix])}if(colMode){ORD=[];AB.forEach(function(a){SKILLS.forEach(function(k){if(k[1]===a[0])ORD.push(k)})})}ORD.forEach(function(s,i){if(s[0]===sel)si=i});var at=si<0?-1:Math.min(ORD.length-1,si-si%cols+cols-1);
-  ORD.forEach(function(s,i){var a=ABC[s[1]],on=sel===s[0];R[i]='<button class="rowb'+(s[3]?" p":"")+(on?" on":"")+'" data-sk="'+s[0]+'" aria-expanded="'+on+'" style="--c:'+a[6]+'"'+tipAttr(s[0]+" "+sign(s[2]),SKDESC[s[0]]+"\n* "+a[1]+" modifier | "+sign(a[3])+"\n* "+(s[3]?"Proficiency | "+sign(s[2]-a[3]):"No proficiency | +0")+"\n* = "+s[0]+" | "+sign(s[2]))+'>'+skIco(s[0],s[1])+'<span>'+s[0]+'<i class="skab2">'+s[1]+'</i>'+(s[3]?'<em class="profp"'+tipAttr("Proficient","You are proficient in "+s[0]+", so your +"+PB+" proficiency bonus is added to it. The bonus grows with your level."+PROFTBL)+'>P</em>':'')+'</span><b>'+sign(s[2])+'</b></button>';
-    if(on){var mod=s[2]-(s[3]?PB:0);card='<div class="skinfo" style="--c:'+a[6]+'"><div class="skh">'+skIco(s[0],s[1],"big")+'<b>'+s[0]+'</b><span class="skab">'+a[1]+'</span>'+(s[3]?'<span class="skp">Proficient</span>':'')+'</div><p>'+SKDESC[s[0]]+'</p>'+
-      '<div class="skmath"><span>'+a[1]+' modifier '+sign(mod)+'</span>'+(s[3]?'<span class="pb">+ proficiency '+sign(PB)+'</span>':'<span class="np">+ no proficiency +0</span>')+'<span class="eq">= <b>'+sign(s[2])+'</b></span></div>'+
+/* skill bonuses from what is worn right now, so taking the pelt off takes its +1 off */
+function gearSk(n){var r=[];S.inv.forEach(function(it){var D=ITEMDEF[it.k];if(it.g==="worn"&&D&&D.skb&&D.skb[n])r.push([D.sn||D.n,D.skb[n]])});return r}
+function gearSum(r){return r.reduce(function(t,x){return t+x[1]},0)}
+function gearSig(){return SKILLS.map(function(k){return gearSum(gearSk(k[0]))}).join()}
+/* why a skill is proficient, when it isn't obvious */
+var SKWHY={"Survival":"Your proficiency comes from Acolyte. It gives Religion, which you already had from Sorcerer, so you chose Survival instead."};
+function skText(n){return SKDESC[n]+(SKWHY[n]?"\n"+SKWHY[n]:"")}
+/* reading order of the six panels: the three with the most skills on top */
+var PANELS=["CHA","WIS","INT","DEX","STR","CON"].map(function(k){return ABC[k]});
+function renderAbil(){var el=$("#abil");if(!el)return;el.innerHTML=PANELS.map(function(a){return '<div class="ab ab2 ab3" style="--c:'+a[6]+'"><span class="abwm" aria-hidden="true"><svg viewBox="0 0 512 512"><path fill="currentColor" d="'+AB_WM[a[0]]+'"/></svg></span><button class="chk ab2main" data-absel="'+a[0]+':check" aria-expanded="'+(ui.abSel===a[0]+":check")+'"'+tipAttr(a[1]+" "+a[2],ABDESC[a[0]]+"\n* Score | "+a[2]+"\n* Minus 10 | "+(a[2]-10)+"\n* Halved, rounded down | "+a[3]+"\n* = Modifier | "+sign(a[3]))+'><span class="ab2mod">'+a[2]+'</span><span class="ab2name">'+a[1]+'</span><span class="ab3row"><i>Modifier</i><b>'+sign(a[3])+'</b></span></button>'+(ui.abSel===a[0]+":check"?popH(a[1]+" check",a[6],ABDESC[a[0]],[["Score",a[2]],["Minus 10",a[2]-10],["Halved, rounded down",a[3]],[a[1]+" modifier",sign(a[3])]],a[1]+" check|"+a[3]+"|"+a[6]+"|"+a[7],"Roll "+a[1]+" "+sign(a[3]),'data-absel="'+a[0]+':check"'):"")+'<button class="sv ab2save'+(a[5]?" p":"")+'" data-absel="'+a[0]+':save" aria-expanded="'+(ui.abSel===a[0]+":save")+'"'+tipAttr(a[1]+" save "+sign(a[4]),SVDESC[a[0]]+"\n* "+a[1]+" modifier | "+sign(a[3])+"\n* "+(a[5]?"Proficiency | +"+PB:"No proficiency | +0")+"\n* = Save | "+sign(a[4]))+'><span class="ab3row"><i>Save</i><b>'+sign(a[4])+'</b></span>'+(a[5]?'<em class="profp"'+tipAttr("Proficient","You are proficient in "+a[1]+" saves, so your +"+PB+" proficiency bonus is added to this save. The bonus grows with your level."+PROFTBL)+'>P</em>':'')+'</button>'+(ui.abSel===a[0]+":save"?popH(a[1]+" save",a[6],SVDESC[a[0]],[[a[1]+" modifier",sign(a[3])],[a[5]?"Proficiency":"No proficiency",a[5]?"+"+PB:"+0"],[a[1]+" save",sign(a[4])]],a[1]+" save|"+a[4]+"|"+a[6]+"|shield","Roll "+a[1]+" save "+sign(a[4]),'data-absel="'+a[0]+':save"'):"")+'</div>'}).join("");}
+function renderSkills(){var el=$("#skl");if(!el)return;var colMode=!!(ui.view!=="all"&&el.closest(".tomepages")),SK=SKILLS.map(function(k){var g=gearSk(k[0]);return g.length?[k[0],k[1],k[2]+gearSum(g),k[3],g]:k});ui.gearSig=gearSig();el.classList.toggle("skcols",colMode);var h="",R=[],sel=ui.skSel,cols=Math.max(1,(getComputedStyle(el).gridTemplateColumns||"x").split(" ").length),si=-1,card="";var n=SK.length,rows=Math.ceil(n/cols),ORD=[];for(var r0=0;r0<rows;r0++)for(var c0=0;c0<cols;c0++){var ix=c0*rows+r0;if(ix<n)ORD.push(SK[ix])}if(colMode){ORD=[];PANELS.forEach(function(a){SK.forEach(function(k){if(k[1]===a[0])ORD.push(k)})})}ORD.forEach(function(s,i){if(s[0]===sel)si=i});var at=si<0?-1:Math.min(ORD.length-1,si-si%cols+cols-1);
+  ORD.forEach(function(s,i){var a=ABC[s[1]],on=sel===s[0];R[i]='<button class="rowb'+(s[3]?" p":"")+(on?" on":"")+'" data-sk="'+s[0]+'" aria-expanded="'+on+'" style="--c:'+a[6]+'"'+tipAttr(s[0]+" "+sign(s[2]),skText(s[0])+"\n* "+a[1]+" modifier | "+sign(a[3])+"\n* "+(s[3]?"Proficiency | "+sign(s[2]-a[3]-gearSum(s[4]||[])):"No proficiency | +0")+(s[4]||[]).map(function(g){return "\n* "+g[0]+" | "+sign(g[1])}).join("")+"\n* = "+s[0]+" | "+sign(s[2]))+'>'+skIco(s[0],s[1])+'<span>'+s[0]+'<i class="skab2">'+s[1]+'</i>'+(s[3]?'<em class="profp"'+tipAttr("Proficient","You are proficient in "+s[0]+", so your +"+PB+" proficiency bonus is added to it. The bonus grows with your level."+PROFTBL)+'>P</em>':'')+'</span><b>'+sign(s[2])+'</b></button>';
+    if(on){var mod=a[3];card='<div class="skinfo" style="--c:'+a[6]+'"><div class="skh">'+skIco(s[0],s[1],"big")+'<b>'+s[0]+'</b><span class="skab">'+a[1]+'</span>'+(s[3]?'<span class="skp">Proficient</span>':'')+'</div><p>'+skText(s[0]).replace("\n"," ")+'</p>'+
+      '<div class="skmath"><span>'+a[1]+' modifier '+sign(mod)+'</span>'+(s[3]?'<span class="pb">+ proficiency '+sign(PB)+'</span>':'<span class="np">+ no proficiency +0</span>')+(s[4]||[]).map(function(g){return '<span class="pb">+ '+g[0]+' '+sign(g[1])+'</span>'}).join("")+'<span class="eq">= <b>'+sign(s[2])+'</b></span></div>'+
       '<div class="acts"><button class="btn hot" data-roll="'+s[0]+'|'+s[2]+'|'+a[6]+'|'+a[7]+'">'+ic("die")+'Roll '+s[0]+' '+sign(s[2])+'</button><button class="btn ghost" data-sk="'+s[0]+'">Close</button></div></div>'}
     if(!colMode){h+=R[i];if(i===ORD.length-1)h+=card}});
-  if(colMode){h=AB.map(function(a){var c="";ORD.forEach(function(k,i){if(k[1]===a[0]){c+=R[i];if(k[0]===sel)c+=popH(k[0],a[6],SKDESC[k[0]],[[a[1]+" modifier",sign(a[3])],[k[3]?"Proficiency":"No proficiency",k[3]?sign(k[2]-a[3]):"+0"],[k[0],sign(k[2])]],k[0]+"|"+k[2]+"|"+a[6]+"|"+a[7],"Roll "+k[0]+" "+sign(k[2]),'data-sk="'+k[0]+'"')}});return '<div class="skcol" style="--c:'+a[6]+'">'+(c||'<span class="sknone">No skills</span>')+'</div>'}).join("")}
+  if(colMode){h=PANELS.map(function(a){var c="";ORD.forEach(function(k,i){if(k[1]===a[0]){c+=R[i];if(k[0]===sel)c+=popH(k[0],a[6],skText(k[0]).replace("\n"," "),[[a[1]+" modifier",sign(a[3])],[k[3]?"Proficiency":"No proficiency",k[3]?sign(k[2]-a[3]-gearSum(k[4]||[])):"+0"]].concat((k[4]||[]).map(function(g){return [g[0],sign(g[1])]}),[[k[0],sign(k[2])]]),k[0]+"|"+k[2]+"|"+a[6]+"|"+a[7],"Roll "+k[0]+" "+sign(k[2]),'data-sk="'+k[0]+'"')}});return '<div class="skcol" style="--c:'+a[6]+'">'+(c||'<span class="sknone">No skills. Concentration uses the '+sign(a[4])+' save.</span>')+'</div>'}).join("")}
   el.innerHTML=h}
 ["#floatres","#dockres"].forEach(function(q){var fl=$(q);if(!fl)return;
   fl.addEventListener("mouseenter",function(){if(!RT.on||fl.classList.contains("paused")||!fl.contains($("#result")))return;clearTimeout(RT.t);RT.left-=Date.now()-RT.start;fl.classList.add("paused")});
@@ -915,10 +931,16 @@ function doll(robe,holy){var s=DL["doll"+(robe?1:0)+(holy?1:0)];return s?url("dl
 return {art:art,has:function(id){return !!(SP[id]||LY[id])},item:item,die:die,res:res,ui:uiu,iurl:iurl,doll:doll}})();
 if(typeof IART!=="undefined"){var IART_OLD3=IART;IART=function(k){return ART3.item(k)||IART_OLD3(k)}}
 /* ---------- state ---------- */
-function fresh(){var f=freshBase();applyDefaultEquip(f);return f}
-function freshBase(){return {inv:defaultInv(),coins:{pp:0,gp:133,ep:0,sp:5,cp:0},charLvl:3,hp:20,temp:0,used:{1:0,2:0},extra:{1:0,2:0},sp:3,innate:2,innateOn:false,innRounds:0,free:{rebuke:1,cure:1},hd:3,insp:false,conc:null,burst:false,burstUsed:false,conds:[],death:{s:0,f:0},turn:{A:1,BA:1,R:1},round:1,log:[]}}
+function fresh(){var f=freshBase();applyDefaultEquip(f);f.gear1=1;return f}
+function freshBase(){return {inv:defaultInv(),coins:{pp:0,gp:133,ep:0,sp:4,cp:93},charLvl:3,hp:20,temp:0,used:{1:0,2:0},extra:{1:0,2:0},sp:3,innate:2,innateOn:false,innRounds:0,free:{rebuke:1,cure:1},hd:3,insp:false,conc:null,burst:false,burstUsed:false,conds:[],death:{s:0,f:0},turn:{A:1,BA:1,R:1},round:1,log:[]}}
+/* D&D Beyond, December 25, 2026: a pelt, a straw doll and the real coin count. Adds only what is missing, and leaves coins alone if they were ever changed. */
+function addGear(){if(S.gear1)return;function has(k){return S.inv.some(function(it){return it.k===k})}
+  if(!has("pelt")){if(worn("cloak")<0)S.inv.push({k:"pelt",g:"worn",s:"cloak",q:1});else{var p=findSpot("pelt");if(!p)return;S.inv.push({k:"pelt",g:p.g,x:p.x,y:p.y,q:1})}}
+  if(!has("sdoll")){var D=ITEMDEF.sdoll,G=GRIDS.bp,q=null;for(var y=0;y<G.rows&&!q;y++)for(var x=0;x<G.cols&&!q;x++)if(fits("bp",x,y,D.w,D.h))q={g:"bp",x:x,y:y};q=q||findSpot("sdoll");if(!q)return;S.inv.push({k:"sdoll",g:q.g,x:q.x,y:q.y,q:1})}
+  var C=S.coins||{};if(!C.pp&&C.gp===133&&!C.ep&&C.sp===5&&!C.cp){C.sp=4;C.cp=93}
+  S.gear1=1}
 var S=fresh(), hist=[], ui={casting:null,pendAtk:null,grip:"one",f:"all",cur:null,sel:{},mode:"n",crit:null,flash:{},lastDmg:null,d3:true,mm:{},pend:null,bel:"fire"};
-try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw),d=fresh();if(o.inv&&o.eqvDone===undefined)applyDefaultEquip(o);if(o.freeFix===undefined&&o.free&&o.free.cure===0&&!(o.log||[]).some(function(e){return e.title==="Cast Cure Wounds"&&/Free use/.test(e.brk||"")}))o.free.cure=1;o.freeFix=1;for(var k in d)if(o[k]===undefined)o[k]=d[k];S=o}}catch(e){}
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw),d=fresh();if(o.inv&&o.eqvDone===undefined)applyDefaultEquip(o);if(o.freeFix===undefined&&o.free&&o.free.cure===0&&!(o.log||[]).some(function(e){return e.title==="Cast Cure Wounds"&&/Free use/.test(e.brk||"")}))o.free.cure=1;o.freeFix=1;o.gear1=o.gear1||0;for(var k in d)if(o[k]===undefined)o[k]=d[k];S=o;addGear()}}catch(e){}
 try{ui.d3=localStorage.getItem("tlecatl-d3")!=="off";ui.bel=localStorage.getItem("tlecatl-bel")||"fire"}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* history: every entry is {s:state, n:what changed}. The last ten survive a reload. */
@@ -928,7 +950,7 @@ function remember(name){hist.push({s:JSON.stringify(S),n:name||""});if(hist.leng
 try{var hraw=sessionStorage.getItem(HKEY);if(hraw)hist=JSON.parse(hraw)||[]}catch(e){}
 /* join: this change belongs to the step before it, so one Undo reverts both */
 function mut(fn,msg,join){if(!join)remember(typeof msg==="string"?msg:msg&&msg.title);fn();if(msg)log(msg);save();render()}
-function undo(){var h=hist.pop();if(!h){show({title:"Nothing to undo",total:"↶",brk:"",col:"#cdb07a"});return}undoN++;S=JSON.parse(h.s);histSave();save();render();renderInv();idle();show({title:"Undone",total:"↶",brk:h.n?h.n+".":"The last change was taken back.",col:"#cdb07a"})}
+function undo(){var h=hist.pop();if(!h){show({title:"Nothing to undo",total:"↶",brk:"",col:"#cdb07a"});return}undoN++;S=JSON.parse(h.s);addGear();histSave();save();render();renderInv();idle();show({title:"Undone",total:"↶",brk:h.n?h.n+".":"The last change was taken back.",col:"#cdb07a"})}
 var undoN=0;
 function log(m){var e=typeof m==="string"?{k:"note",title:m}:m;e.r=S.round;e.t=Date.now();S.log.unshift(e);if(S.log.length>80)S.log.pop();if(typeof renderLog==="function"&&!$("#logd").hidden)renderLog()}
 function left(l){return SLOTS[l]+S.extra[l]-S.used[l]}
@@ -1232,6 +1254,7 @@ R:["Reaction","Hellish Rebuke and opportunity attacks."]};
 function tp(k){return tipAttr(TIPS[k][0],TIPS[k][1])}
 function rhead(k,res,label,count){return '<h2'+tp(k)+'>'+rico(res)+label+' '+eye()+'<em class="num">'+count+'</em></h2>'}
 function render(){
+  if(ui.gearSig!=null&&ui.gearSig!==gearSig())renderSkills();if(TRAITS_NEW)traitTags();
   tweenHP();var orb=$("#orb");orb.style.setProperty("--p",(S.hp/MAXHP*100)+"%");orb.classList.toggle("low",S.hp>0&&S.hp<=5);orb.classList.toggle("temp",S.temp>0);
   $("#tempTxt").textContent=S.temp?"+"+S.temp:"";(function(){var o=$("#orb");if(o){o.style.setProperty("--tp",Math.min(100,S.temp/MAXHP*100)+"%");o.classList.toggle("hastemp",S.temp>0);var tt=$("#tempTxt");if(tt)tt.setAttribute("title",S.temp+" temporary HP")}})();
   var de=$("#death");de.hidden=S.hp>0;if(S.hp===0){var over_=S.death.s>=3||S.death.f>=3;de.innerHTML=(over_?'':'<button class="btn hot" id="dsave">Roll death save</button>')+'<span>Successes '+S.death.s+' of 3</span><span>Failures '+S.death.f+' of 3</span>'+(S.death.s>=3?'<b>Stable</b>':S.death.f>=3?'<b>Dead. Talk to your DM.</b>':'');if(!over_)$("#dsave").onclick=deathSave}
@@ -1322,11 +1345,32 @@ function renderDetail(swap){if(!ui.cur||!byId(ui.cur)){$("#detail").innerHTML=""
     up='<div class="upcast"><span class="ol">Cast at</span>'+cc+'</div>'}
   var ox=optRows(sp);$("#detail").innerHTML='<article class="detail card'+(swap?" swap":"")+'" data-id="'+sp.id+'" style="--c:'+c+'"><span class="grab" aria-hidden="true"></span><button class="dx" data-act="closeDetail" aria-label="Close spell">'+ic("x")+'</button><div class="cbody"><div class="dico t'+tier+'">'+artFor(sp,sp.lvl===0?cdice():tier,sp.an)+(tier>1?'<span class="tierb">'+(tier===2?"II":tier===3?"III":"IV")+'</span>':'')+'</div><h3>'+sp.name+' <span class="tag l">'+tags+'</span>'+(tier>1?' <span class="tag up">Upcast to level '+l+'</span>':'')+(sp.sorc&&S.innateOn&&(sp.atk!=null||sp.save)?' <span class="tag s">Innate boosted</span>':'')+'</h3><div class="dchips">'+ch.join("")+'</div><p class="sum"'+tipAttr(sp.name,sp.sum)+'>'+TL[sp.id]+' '+eye()+'</p>'+ritNote+((up||ox)?'<div class="castopts">'+up+ox+'</div>':'')+a+'</div></article>';dockState()}
 
+/* Traits in three columns, on trial beside the original. Open the sheet with ?traits=new to see it. */
+var TRAITS_NEW=/[?&]traits=new\b/.test(location.search);
+var TR3=[
+["Sorcerer","class",[
+ ["Innate Sorcery",["Bonus Action","@innate"],"* 2 per Long Rest {inn}\n* Lasts 10 rounds\n* +1 spell save DC for Sorcerer spells\n* Advantage on Sorcerer spell attacks"],
+ ["Font of Magic",["@sp"],"* 3 Sorcery Points {sp} per Long Rest\n* 2 {sp} creates a level 1 slot {l1} (Bonus Action)\n* 3 {sp} creates a level 2 slot {l2} (Bonus Action)\n* Convert a slot to {sp} equal to its level (no action)"],
+ ["Empowered Spell",["1 {sp}"],"* Reroll up to 4 damage dice\n* Offered right after a damage roll, once per roll"],
+ ["Transmuted Spell",["1 {sp}"],"* Swap damage to acid, cold, fire, lightning, poison or thunder\n* Great when an enemy resists fire"]]],
+["Spellfire","subclass",[
+ ["Spellfire Burst",["@burst"],"* When you spend {sp} on your turn as part of a Magic action or Bonus Action, choose one:\n* Bolstering Flames: you or an ally gains 1d4 + 4 temp HP\n* Radiant Fire: one creature takes 1d4 fire or radiant"],
+ ["Spellfire Spells",["Always prepared"],"* Cure Wounds\n* Guiding Bolt\n* Lesser Restoration\n* Scorching Ray"]]],
+["Tiefling and feats","species, origin",[
+ ["Infernal Legacy",["@rebuke"],"* Fire damage to you is halved\n* Fire Bolt at will\n* Hellish Rebuke free once per Long Rest"],
+ ["Otherworldly Presence",["At will"],"* You know Thaumaturgy\n* It uses Charisma"],
+ ["Darkvision",["60 ft"],"* Darkness looks like dim light, in shades of gray"],
+ ["Magic Initiate (Cleric)",["@cure"],"* Guidance and Sacred Flame at will\n* Cure Wounds free once per Long Rest\n* All use Charisma"]]]];
+function traitTag(t){return {"@innate":S.innate+"/2 {inn}","@sp":S.sp+"/"+MAXSP+" {sp}","@burst":S.burstUsed?"Used this turn":"Free, once per turn","@rebuke":"Free "+(S.free.rebuke?1:0)+"/1","@cure":"Free "+(S.free.cure?1:0)+"/1"}[t]||t}
+function traitTags(){Array.prototype.forEach.call(document.querySelectorAll("#feats [data-tg]"),function(e){var t=traitTag(e.dataset.tg);if(e.__t!==t){e.__t=t;e.innerHTML=rt(t)}})}
+function renderTraits3(){document.body.classList.add("traits3");var by={};FEATS.forEach(function(f){by[f.n]=f});var r=document.querySelector(".pan[data-v~='traits'] .forref");if(r)r.textContent="(for reference, counts follow Battle)";
+  $("#feats").innerHTML=TR3.map(function(g){return '<section class="tr3" aria-label="'+g[0]+'"><h3 class="tr3h"><span>'+g[0]+'</span><small>'+g[1]+'</small></h3>'+g[2].map(function(x){var f=by[x[0]];return '<div class="frow" style="--c:'+COL[f.t]+'"><span class="fic">'+ic(f.i,f.an)+'</span><div class="fn"><b>'+f.n+'</b><span class="tgs">'+x[1].map(function(t){return '<i class="tg" data-tg="'+t+'"></i>'}).join("")+'</span></div><div class="fd">'+fmtTip(x[2])+'</div></div>'}).join("")+'</section>'}).join("");traitTags()}
+
 function renderStatic(){
   $("#filters").innerHTML='<button class="chip on" data-f="all">All</button><button class="chip" data-f="A">'+ic("A","A")+'Action</button><button class="chip" data-f="BA">'+ic("BA","BA")+'Bonus</button><button class="chip" data-f="R">'+ic("R","R")+'Reaction</button>';
   renderAbil();
   renderSkills();var fx=document.querySelector(".facts");if(fx){fx.innerHTML=factsHTML();var hud=document.querySelector("section.hud");if(hud&&fx.parentElement!==hud){fx.classList.add("hudfacts");hud.appendChild(fx)}}window.addEventListener("resize",function(){clearTimeout(window.__skT);window.__skT=setTimeout(function(){try{renderSkills()}catch(e){}},200)});
-  $("#feats").innerHTML=FEATS.map(function(f){return '<div class="frow" style="--c:'+COL[f.t]+'"><span class="fic">'+ic(f.i,f.an)+'</span><span class="fn"><b>'+f.n+'</b><small>'+f.src+'</small></span><div class="fd">'+fmtTip(f.d)+'</div></div>'}).join("");
+  if(TRAITS_NEW)renderTraits3();else $("#feats").innerHTML=FEATS.map(function(f){return '<div class="frow" style="--c:'+COL[f.t]+'"><span class="fic">'+ic(f.i,f.an)+'</span><span class="fn"><b>'+f.n+'</b><small>'+f.src+'</small></span><div class="fd">'+fmtTip(f.d)+'</div></div>'}).join("");
   $("#tray").innerHTML=[4,6,8,10,12,20,100].map(function(n){return '<button class="die" data-die="'+n+'" aria-label="Roll d'+n+'">'+dieIco(n)+'<span>'+n+'</span></button>'}).join("")+'<button class="tmore" id="tmore" aria-label="More dice options" aria-expanded="false" aria-controls="traysp"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg><span class="tmode" id="tmode"></span></button><div class="sp" id="traysp"><div class="seg" id="mode"'+tipAttr("Advantage","Applies to every d20 roll until you switch back. Advantage rolls two and keeps the higher. Disadvantage keeps the lower.")+'><button data-m="n" class="on">Normal</button><button data-m="a">Adv</button><button data-m="d">Dis</button></div><button class="btn ghost" id="d3Btn"'+tipAttr("3D dice","Turn the tumbling dice on or off. Off shows results instantly.")+'>3D dice '+(ui.d3?"on":"off")+'</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="logBtn">Log</button><div class="seg zoomc"'+tipAttr("Size","Make everything bigger or smaller. Keyboard: + and −")+'><button id="zDn" aria-label="Smaller">A−</button><button id="zV" aria-label="Reset size">100%</button><button id="zUp" aria-label="Bigger">A+</button></div></div>'}
 
 /* ---------- reaction panel ---------- */

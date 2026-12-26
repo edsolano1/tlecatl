@@ -14,6 +14,7 @@ Only `grimoire/` is being worked on. `a/`, `b/`, `forge/` and the root `index.ht
 | `source/data/*.js` | Embedded art, one huge line per file. Never print these, they are up to 4 MB. |
 | `grimoire/index.html` | Built output, 6.8 MB. Never edit or print it. |
 | `emblems/generate.py` | Rebuilds the 18 skill emblems into `source/`. |
+| `emblems/items/` | Draws the pelt and the straw doll into `source/data/item_art.js`. |
 | `emblems/tracing/` | How Persuasion, Sleight of Hand and Athletics were traced. Reference only, the source frames are not in the repo. |
 | `tests/` | Browser tests (Python and Playwright). |
 | `docs/OPEN_ITEMS.md` | What is left, pinned or waiting on Eddie. Read it before starting. |
@@ -23,7 +24,7 @@ Only `grimoire/` is being worked on. `a/`, `b/`, `forge/` and the root `index.ht
 ```
 python3 tools/build.py            # source/ to grimoire/index.html, stops on a syntax error
 npm install                       # once: local fonts and three.js for the tests
-python3 tests/behavior.py         # 51 checks, BAD must be 0
+python3 tests/behavior.py         # 63 checks, BAD must be 0
 python3 tests/cards.py            # every spell card fits, no BAD lines
 python3 tests/popups.py           # ability and skill popups stay on screen
 python3 tests/reduced_motion.py   # nothing loops with reduced motion on
@@ -75,7 +76,7 @@ Line endings are set in `.gitattributes`. Always read and write files as UTF-8.
 
 ## How the CSS works
 
-`page.html` has about 40 stacked `<style>` blocks, and later ones win. The newest is `round34`. Add to it or start `round35` right after it. Most older rules use `!important`, so selectors look like `html body:not(#z) #thing`. Collapsing these layers into one clean stylesheet is on the roadmap.
+`page.html` has about 40 stacked `<style>` blocks, and later ones win. The newest is `round35`. Add to it or start `round36` right after it. Most older rules use `!important`, so selectors look like `html body:not(#z) #thing`. Collapsing these layers into one clean stylesheet is on the roadmap.
 
 Widths: 1400px and up has floating cards beside the pick, 1181px and up has side tabs, 1180px and down is one column with banners, 640px and down is the phone. Inventory uses container queries on `#invsec`.
 
@@ -85,3 +86,6 @@ Widths: 1400px and up has floating cards beside the pick, 1181px and up has side
 * `renderHot` draws Battle, `renderInv` Inventory, `renderAbil` and `renderSkills` Abilities.
 * `dockPlace()` positions the floating card between the health strip and the dice tray. `bringIntoView()` keeps popups clear of the tray.
 * `calcAC()` is the only place Armor Class is worked out.
+* `gearSk()` reads skill bonuses from worn items (`skb` in `ITEMDEF`), so the pelt's +1 comes and goes with the pelt.
+* `addGear()` gives new items to a sheet that was saved before they existed. It never resets anything.
+* `?traits=new` shows Traits in three columns. It is on trial beside the original until Eddie picks one; then remove the other.

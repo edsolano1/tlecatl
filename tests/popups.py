@@ -6,7 +6,7 @@ OUT_=str(OUT)+'/'
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch();errs=[]
-        for w,h,k in ((1500,800,{}),(1280,720,{}),(1024,768,{}),(390,844,dict(is_mobile=True,has_touch=True))):
+        async def size(w,h,k):
             c=await b.new_context(viewport={'width':w,'height':h},**k);pg=await c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.goto(URL);await pg.wait_for_timeout(1000);await pg.keyboard.press('1');await pg.wait_for_timeout(900);bad=[];n=0
             for sel in ('#abil [data-absel]','#skl [data-sk]'):
@@ -22,5 +22,7 @@ async def main():
             if w==390:
                 await pg.keyboard.press('3');await pg.wait_for_timeout(900);await pg.locator('#inv .lrow',has_text='Calli').click();await pg.wait_for_timeout(700);await pg.screenshot(path=OUT_+'cs.png')
                 await pg.keyboard.press('Escape');await pg.keyboard.press('2');await pg.wait_for_timeout(1500);await pg.evaluate("scrollTo({top:280,behavior:'instant'})");await pg.wait_for_timeout(500);await pg.screenshot(path=OUT_+'ct.png')
+        # the four sizes run side by side
+        await asyncio.gather(*[size(*a) for a in ((1500,800,{}),(1280,720,{}),(1024,768,{}),(390,844,dict(is_mobile=True,has_touch=True)))])
         print(errs);await b.close()
 asyncio.run(main())

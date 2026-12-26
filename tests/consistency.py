@@ -27,7 +27,8 @@ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let t;whil
  if(why.length)bad.push(at(e)+' "'+s.slice(0,22)+'": '+why.join(', '))}
 document.querySelectorAll('svg').forEach(e=>{if(e.parentElement.closest('svg')||e.closest(ART)||!see(e))return;const r=e.getBoundingClientRect(),z=Math.round(parseFloat(getComputedStyle(e).width)*10)/10;if(r.width<1)return;n++;if(!ICON.includes(z))bad.push(at(e.parentElement)+' icon '+z)});
 return [n,bad]}"""
-STATES={'':None,'hurt':{'hp':12,'temp':5,'conds':['Prone','Poisoned'],'conc':'Guidance','concLeft':7,'burst':True,'innateOn':True,'innRounds':8},'down':{'hp':0,'death':{'s':1,'f':2}}}
+STATES={'':None,'hurt':{'hp':12,'temp':5,'conds':['Prone','Poisoned'],'conc':'Guidance','concLeft':7,'burst':True,'innateOn':True,'innRounds':8},'down':{'hp':0,'death':{'s':1,'f':2}},
+ 'grown':{'ups':[{'hp':4,'how':'avg','ab':['CHA','CHA']}]+[{'hp':4,'how':'avg'}]*4,'learn':[{'lv':4,'n':x} for x in('Mage Armor','Shield','Flaming Sphere','Chromatic Orb','Fireball')],'hp':40,'mage':1,'act':{'shield':1}}}
 async def main():
     B=collections.OrderedDict();count=[0];errs=[]
     async with async_playwright() as p:
@@ -61,7 +62,10 @@ async def main():
                         await tap('#turn .tok.A');await tap('[data-do=search]');await look('Search');await tap('[data-do=back]');await tap('[data-do=ready]');await look('Ready');await tap('[data-do="ready:firebolt"]');await look('readied');await tap('[data-act=endTurn]');await look('others play');await tap('[data-act=myTurn]')
                 if v=='Inventory' and not state:
                     await tap('#inv .qk:nth-child(3)');await look('item');await tap('#invd .uchip');await look('item use');await esc();await tap('.eslot:not(.full)');await look('empty slot');await esc();await tap('.ivall');await look('list')
+            if state=='grown':
+                await tap('[data-tile=b_flamingsphere]');await look('new spell card');await esc();await tap('#lvlBtn');await look('level, grown');await esc();await tap('#turn .tok.R');await look('Reaction, grown');await esc()
             if state:return
+            await tap('#lvlBtn');await tap('[data-lu=start]');await look('level up HP');await tap('[data-lu="hp:avg"]');await tap('[data-lu=next]');await tap('[data-lu="ab:CHA"]');await look('level up scores');await tap('[data-lu="mode:feat"]');await look('level up feat');await tap('[data-lu="mode:two"]');await tap('[data-lu="ab:CHA"]');await tap('[data-lu=next]');await tap('#sheet [data-li]');await look('level up cantrip');await tap('[data-lu=next]');await look('level up spells');await tap('[data-lu=own]');await look('write one in');await tap('[data-lu=back]');await tap('[data-lu="swap:p"]');await look('trade');await tap('[data-lu=back]');await tap('[data-lu=next]');await look('level up end');await esc()
             for q,x in(('#shortRest','Short Rest'),('#longRest','Long Rest'),('#lvlBtn','level'),('#logBtn','log'),('#ddbBtn','D&D Beyond')):
                 await tap(q);await look(x);await esc()
         await asyncio.gather(*[one(n,w,h,t,s) for n,w,h,t in(('computer',1500,950,False),('tablet',900,1100,False),('phone',390,844,True)) for s in STATES])

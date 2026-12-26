@@ -62,7 +62,7 @@ var BOOK=[
 ["Clairvoyance",3,"Divination","10 min","1 mile","VC",100,{cost:"a focus worth 100 gp"},"An unseen sensor lets you see or hear a place for up to 10 minutes. A Bonus Action switches between the two."],
 ["Counterspell",3,"Abjuration","R","60 ft","",0,{s:"CON"},"When a creature within 60 ft casts a spell: it makes a CON save, and on a failure the spell fizzles."],
 ["Daylight",3,"Evocation","A","60 ft","V",600,{},"Sunlight in a 60 ft radius, and 60 ft more of dim light, for 1 hour."],
-["Dispel Magic",3,"Abjuration","A","120 ft","V",0,{},"Ends spells of level 3 or lower on one target. For a stronger one roll 1d20 + 4 against DC 10 plus its level. A higher slot ends spells up to that level."],
+["Dispel Magic",3,"Abjuration","A","120 ft","V",0,{chk:1},"Ends spells of level 3 or lower on one target. For a stronger one roll 1d20 plus Charisma against DC 10 plus its level. A higher slot ends spells up to that level."],
 ["Fear",3,"Illusion","A","30 ft cone","VC",10,{s:"WIS"},"A WIS save or drop what you hold and run, Frightened, for up to 1 minute."],
 ["Fireball",3,"Evocation","A","150 ft","V",0,{s:"DEX",h:1,d:"8d6",u:"1d6",e:"fire"},"A 20 ft radius of flame. Loose flammable objects start burning."],
 ["Fly",3,"Transmutation","A","Touch","VC",100,{},"A willing creature flies 60 ft a round and can hover, for up to 10 minutes. One more creature per slot level above 3."],

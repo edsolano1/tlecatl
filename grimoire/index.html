@@ -154,7 +154,7 @@ button.stat:hover{border-color:var(--ember);transform:translateY(-2px)}
   <div class="orb" id="orb" aria-label="Hit points"><div class="liq"></div><div class="v"><b id="hpCur">20</b><span>/ 20 HP</span><em id="tempTxt"></em></div></div>
   <div class="hudR">
     <div class="idrow">
-      <div><h1>Tlecatl</h1><div class="sub"><span><u tabindex="0" data-tt="Tiefling" data-tip="Your species, with the Infernal legacy. It gives you Darkvision, Resistance to fire, the Fire Bolt and Thaumaturgy cantrips, and Hellish Rebuke once per Long Rest from level 3.">Tiefling</u></span> <span><u tabindex="0" data-tt="Spellfire Sorcerer" data-tip="Your class and subclass. A sorcerer casts innate magic with Charisma and reshapes spells with Sorcery Points and Metamagic. Spellfire adds its own spells and features, listed on the Traits page.">Spellfire Sorcerer</u> <button class="lvlb" id="lvlBtn" data-tt="Character level" data-tip="Tap to change your level when Tlecatl levels up. Cantrip damage updates on its own."><span id="lvlNum">3</span></button></span> <span><u tabindex="0" data-tt="Acolyte of the Twin Gods" data-tip="Your background: you served in a temple of the Twin Gods. Acolyte gives you proficiency in Insight and Religion, Calligrapher&#39;s Supplies, and the Magic Initiate (Cleric) feat.">Acolyte of the Twin Gods</u></span></div></div>
+      <div><h1>Tlecatl</h1><div class="sub"><span><u tabindex="0" data-tt="Tiefling" data-tip="Your species, with the Infernal legacy. It gives you Darkvision, Resistance to fire, the Fire Bolt and Thaumaturgy cantrips, and Hellish Rebuke once per Long Rest from level 3.">Tiefling</u></span> <span><u tabindex="0" data-tt="Spellfire Sorcerer" data-tip="Your class and subclass. A sorcerer casts innate magic with Charisma and reshapes spells with Sorcery Points and Metamagic. Spellfire adds its own spells and features, listed on the Traits page.">Spellfire Sorcerer</u> <button class="lvlb" id="lvlBtn" data-tt="Character level" data-tip="Tap to see what the next level brings, and to level up."><span id="lvlNum">3</span></button></span> <span><u tabindex="0" data-tt="Acolyte of the Twin Gods" data-tip="Your background: you served in a temple of the Twin Gods. Acolyte gives you proficiency in Insight and Religion, Calligrapher&#39;s Supplies, and the Magic Initiate (Cleric) feat.">Acolyte of the Twin Gods</u></span></div></div>
       <div class="rests"><button class="btn" id="shortRest" data-tt="Short Rest" data-tip="About an hour of downtime. Spend Hit Dice to heal. Nothing else refills for you at level 3."><svg class="ic" viewBox="0 0 24 24"><path d="M12 4c1 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1.5-3 2-5 1 1 1.5 1.5 2 1.5.5-2 .5-3.5 1-5.5z"/><path d="M5 21h14"/></svg>Short Rest</button><button class="btn" id="longRest" data-tt="Long Rest" data-tip="8 hours. Refills HP, spell slots, Sorcery Points, Innate Sorcery, free castings and Hit Dice."><svg class="ic" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></svg>Long Rest</button></div>
     </div>
     <div class="hpctl">
@@ -442,6 +442,7 @@ body:not([data-view="all"]) .mtitle{display:flex}.mtitle{display:none}
 <section class="pan" data-v="traits all">
   <h2 class="sh"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M12 7c.4 1.6 3 2.5 3 5a3 3 0 0 1-6 0c0-1.8 2-3 3-5z" fill="currentColor"/></svg><span class="shT">Features and traits</span> </h2>
   <div id="feats"></div>
+  <p class="credit">Includes material from the System Reference Document 5.2.1 by Wizards of the Coast LLC, available at <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener">dndbeyond.com/srd</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener">CC BY 4.0</a>. Emblems from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</p>
 </section>
 
 </div>
@@ -2345,7 +2346,7 @@ html .tmore{display:none}
   /* cards open as bottom sheets above the tray */
   html body #detail .detail,html body #invd .idc{
     position:fixed;left:0;right:0;bottom:var(--trayhz);z-index:40;margin:0;
-    max-height:min(70dvh,calc(var(--vhz) * .7));overflow-y:auto;overscroll-behavior:contain;
+    max-height:min(80dvh,calc(var(--vhz) * .8));overflow-y:auto;overscroll-behavior:contain;
     border-radius:14px 14px 0 0!important;border-bottom:0!important;padding-top:26px!important;
     box-shadow:0 -18px 40px rgba(0,0,0,.75),0 -1px 0 var(--ui-edge-3)!important;
     animation:sheetup .3s var(--ui-ease);
@@ -3461,7 +3462,7 @@ html body svg.n3.a-flick,html body svg.n3.a-pulse,html body svg.n3.a-bob,html bo
 html body .tile .art3d{animation:none!important}
 html body .tile .art3d svg.n3{--artS:1.5!important;overflow:hidden!important;border-radius:3px}
 html body .tile.tilt .art3d svg.n3{--artS:1.5!important}
-html body .tile .aura{opacity:.35!important;transform:scale(.85)}
+html body .tile .aura{opacity:.35!important;transform:translate(-50%,-50%) scale(.85)}
 /* Sacred Flame: radiant fire drops onto the target, flares, fades, repeats */
 html body svg.sf3 .sfcol,html body svg.sf3 .sfhit,html body svg.sf3 .sflash{transform-box:view-box;transform-origin:32px 60px}
 html body svg.sf3 .sfcol{mix-blend-mode:screen;animation:sfDrop 2.6s cubic-bezier(.5,0,.3,1) infinite}
@@ -5725,7 +5726,7 @@ html :is(#z#z#z#z#z#z#z#z,body){
   .acs .btn{flex:none;min-height:36px}
   .mvs{display:grid;grid-template-columns:56px 1fr 1fr;align-items:center;gap:8px;margin-bottom:12px}
   .mvs .btn{min-height:44px;justify-content:center;padding:0 8px!important}
-  #rpop .mvn{text-align:center;color:var(--ink)}#rpop .mvn b{font:var(--u28)!important;color:var(--ink)!important}#rpop .mvn small{font:var(--r14)!important;margin-left:4px;color:var(--ink-2)}
+  #rpop .mvn{text-align:center;color:var(--ink)}#rpop .mvn b{font:700 28px/1 var(--f-ui)!important;color:var(--ink)!important}#rpop .mvn small{font:var(--r14)!important;margin-left:4px;color:var(--ink-2)}
   .mvf{display:block;margin-top:12px;font:var(--r14);color:var(--ink-2)}
   .slotn{margin:8px 0 0!important;font:var(--r14)!important;color:#8e1912!important}
 
@@ -5763,7 +5764,58 @@ html :is(#z#z#z#z#z#z#z#z,body){
   @media (max-width:359px){#hud2 .hpconds .cond,#hud2 .hpconds .cond:nth-child(n+13){grid-column:span 3}#hud2 .hpconds{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
   @media (hover:none){[data-tip]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
   @media (prefers-reduced-motion:reduce){.hitp.in{animation:none}}
+  /* the level window and its guide */
+  .lu{display:flex;flex-direction:column;gap:12px;min-height:0}
+  .lu h3.lut{margin:0!important;font:var(--h18)!important;color:var(--ink)!important}
+  .lup{display:flex;gap:4px}.lup i{flex:1;height:4px;border-radius:2px;background:rgba(74,42,18,.2)}.lup i.on{background:#a3281c}
+  .lus{margin:0!important;font:var(--r14)!important;color:var(--ink-2)!important}.lus b{color:var(--ink)}
+  .lug{display:grid;gap:0}.luh{font:var(--u14);color:var(--ink-2);padding-bottom:4px}
+  .lur{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;font:var(--r16);color:var(--ink);box-shadow:0 1px 0 rgba(74,42,18,.18)}
+  .lur b{display:flex;align-items:center;gap:8px;font:var(--u16);text-align:right}.lur small{font:var(--r14);color:var(--ink-2)}.lur svg{width:12px!important;height:12px!important;color:var(--ink-2)}
+  .lu2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .lub.btn{display:grid!important;justify-items:center;align-content:center;gap:4px;height:auto!important;min-height:0;padding:12px!important;white-space:normal!important;text-align:center}
+  .lub b,.lut1 b{color:var(--ink)!important}.lub.on.btn:disabled{opacity:1!important;filter:none!important}
+  .lub b{font:var(--u16)}.lub small{font:var(--r14)}
+  .luic{display:grid;place-items:center;width:40px;height:40px}.luic svg{width:40px!important;height:40px!important}.lun{font:700 40px/40px var(--f-ui)!important}
+  .lub.on.btn{background:linear-gradient(180deg,#a3281c,#6b140d)!important;color:#fff4e4!important;box-shadow:inset 0 0 0 2px #e8c26a!important}.lub.on *{color:inherit!important}
+  .lueq{margin:0!important;text-align:center;font:var(--r16)!important;color:var(--ink)!important}.lueq b{font:var(--u22)}
+  .lum{display:flex;flex-wrap:wrap;gap:8px}.lum .btn{flex:1 1 auto;justify-content:center;padding:0 12px!important}.lum .btn.on{background:linear-gradient(180deg,#a3281c,#6b140d)!important;color:#fff4e4!important;box-shadow:inset 0 0 0 2px #e8c26a!important}
+  .lua{display:grid;grid-template-columns:1fr 1fr;gap:8px}.luv{display:flex;align-items:center;gap:8px;font:var(--u22)}.luv svg{width:16px!important;height:16px!important}
+  .luf{display:grid;gap:4px;font:var(--u14);color:var(--ink-2)}
+  .luf :is(input,select,textarea){box-sizing:border-box;width:100%;min-height:40px;padding:8px 12px;border:1px solid rgba(74,42,18,.55);border-radius:6px;background:rgba(255,250,236,.75);color:var(--ink);font:var(--r16);letter-spacing:0}
+  .luf textarea{resize:none}.luf :is(input,select,textarea):focus-visible{outline:2px solid #a3281c;outline-offset:1px}
+  .lufs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .luerr{color:#8f1d12!important}.luerr:empty{display:none}
+  .lul{display:grid;gap:8px;align-content:start;max-height:min(46vh,420px);overflow:auto;overscroll-behavior:contain;padding:4px;margin:0 -4px}
+  .lui{border-radius:8px;background:rgba(255,250,236,.5);box-shadow:inset 0 0 0 1px rgba(74,42,18,.28)}
+  .lui.on{background:rgba(255,236,190,.95);box-shadow:inset 0 0 0 2px #a3281c}
+  .lut1{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;align-items:center;width:100%;min-height:56px;padding:8px 12px}
+  .lut1.pl{grid-template-columns:minmax(0,1fr)}.lut1:disabled{opacity:.5;cursor:default}
+  .lut1:focus-visible{outline:2px solid #a3281c;outline-offset:1px;border-radius:8px}
+  .luar{grid-row:1/3;width:40px;height:40px}.luar svg{width:40px!important;height:40px!important;display:block}
+  .lut1 b{display:flex;align-items:center;gap:8px;font:var(--u16);color:var(--ink)}.lut1 small{font:var(--r14);color:var(--ink-2)}
+  .luok,.luok svg{display:block;width:16px!important;height:16px!important;color:#a3281c}
+  .lud{display:grid;gap:8px;padding:0 12px 12px}.lud p{margin:0!important;font:var(--n16)!important;color:var(--ink)!important}.lud .btn{justify-content:center}
+  .lusm .btn{flex:1 1 auto;justify-content:center;padding:0 12px!important}
+  .lug+.row .btn{flex:1;justify-content:center}
+  .lunav{justify-content:space-between}.lunav .btn{flex:1;justify-content:center;min-height:44px}
+  #sheet .row{margin:0}
+  /* gems for level 3 slots and up, by turning the ruby's hue */
+  .gem3{filter:hue-rotate(-75deg)!important}.gem4{filter:hue-rotate(-120deg)!important}.gem5{filter:hue-rotate(175deg)!important}.gem6{filter:hue-rotate(130deg)!important}.gem7{filter:hue-rotate(60deg) brightness(1.3)!important}.gem8{filter:saturate(.2) brightness(1.5)!important}.gem9{filter:saturate(.3) brightness(.7)!important}
+  #hot .tile[data-tile^=b_] .tl{hyphenate-character:""}
+  .acg.rx{margin:8px 0}
+  @media (max-width:379px){.tray .die{flex:1 1 0!important;width:auto!important;min-width:0!important}}
+  #detail .slotc.mini b{white-space:nowrap}
+  #detail .upcast:has(button:nth-of-type(4)){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+  #detail .upcast:has(button:nth-of-type(4)) .ol{grid-column:1/-1}
+  .credit{font:var(--r12)!important;color:var(--ink-2)!important;margin:24px 0 0!important;text-align:center}.credit a{color:inherit!important;text-decoration:underline;text-underline-offset:2px}
+  /* many levels in: points and Hit Dice wrap instead of running off the side */
+  #res .pips{flex-wrap:wrap!important;row-gap:8px!important;min-width:0}
+  #res .rbox{min-width:0;max-width:100%}
+  @media (max-width:700px){#res .rbox.wide{grid-template-columns:minmax(0,1fr)!important}}
+  @media (max-width:640px){#res .rbox:not(.wide):has(.pip.hd){grid-template-columns:minmax(0,1fr) auto!important}#res .rbox:not(.wide):has(.pip.hd) h2{grid-column:1/-1}}
 }
+html{overflow-x:clip}
 @keyframes hitin{from{opacity:0;transform:translateY(-8px)}}
 </style>
 <script>
@@ -5897,12 +5949,12 @@ sp:{g:"gGold",c:"#ffe7a8",p:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5a4.5
 inn:{g:"gViolet",c:"#e2d8ff",p:'<path d="M12 1.5l2.4 8.100L22.5 12l-8.100 2.400L12 22.5l-2.400-8.100L1.5 12l8.100-2.400z"/>'},
 hd:{g:"gJade",c:"#c9fbe8",p:'<rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M12 7v10M7 12h10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>'}};
 function ic(n,cls){return '<svg class="ic '+(cls||"")+'" viewBox="0 0 24 24" aria-hidden="true">'+ICO[n]+'</svg>'}
-function rico(k,cls){if(typeof ART3!=="undefined"){var r3=ART3.res(k,cls);if(r3)return r3}var R=RES[k];return '<svg class="ic ri '+(cls||"")+'" viewBox="0 0 24 24" style="fill:url(#'+R.g+');color:'+R.c+'">'+R.p+'</svg>'}
+function rico(k,cls){var hg=/^l([3-9])$/.exec(k);if(hg){k="l2";cls=(cls?cls+" ":"")+"gem"+hg[1]}if(typeof ART3!=="undefined"){var r3=ART3.res(k,cls);if(r3)return r3}var R=RES[k];return '<svg class="ic ri '+(cls||"")+'" viewBox="0 0 24 24" style="fill:url(#'+R.g+');color:'+R.c+'">'+R.p+'</svg>'}
 function eico(e){return '<svg class="ic" viewBox="0 0 24 24">'+(ICO["e_"+e]||ICO.sburst)+'</svg>'}
 function nd(s){return String(s).replace(/ · /g,", ")}
 function sj(a){return a.filter(Boolean).map(function(x){x=String(x).trim();return /[.!?)]$/.test(x)?x:x+"."}).join(" ")}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
-function rt(s){return esc(s).replace(/\{(l1|l2|sp|inn|hd)\}/g,function(m,k){return rico(k)})}
+function rt(s){return esc(s).replace(/\{(l[1-9]|sp|inn|hd)\}/g,function(m,k){return rico(k)})}
 function eye(){return '<span class="eye" tabindex="0" role="button" aria-label="More info">'+ic("eye")+'</span>'}
 var SPELLS=[
 {id:"spear",name:"Spear",lvl:-1,time:"A",range:"Melee or thrown 20/60 ft",atk:3,dmg:function(){return "1d6+1"},alt:"1d8+1",dtype:"piercing",el:"phys",t:"weapon",an:"a-swing",sum:"Simple weapon, 1d6 + 1 piercing. Pick the Two hands grip to use both hands for 1d8 + 1."},
@@ -5925,7 +5977,7 @@ var SPELLS=[
 {id:"sray",rays:function(l){return 3+(l-2)},name:"Scorching Ray",short:"Scorch&shy;ing Ray",lvl:2,time:"A",range:"120 ft",sorc:1,atk:HIT,dmg:function(){return "2d6"},dtype:"fire",el:"fire",t:"fire",an:"a-pulse",sum:"Three rays. Roll a separate attack for each and aim them at one target or several."},
 {id:"lresto",name:"Lesser Restoration",lvl:2,time:"BA",range:"Touch",sorc:1,t:"heal",an:"a-bob",sum:"End one condition on a creature: Blinded, Deafened, Paralyzed or Poisoned."}
 ];
-var GROUPS=[[0,"Weapons and cantrips"],[1,"Level 1"],[2,"Level 2"]];
+var GROUPS=[[0,"Weapons and cantrips"]];for(var gl=1;gl<=9;gl++)GROUPS.push([gl,"Level "+gl]);
 /* Traits, in three columns by where they come from. tg are the small tags: an @ name is a live count from traitTag(). */
 var FEATS=[
 {g:"Sorcerer",from:"class",list:[
@@ -6077,7 +6129,7 @@ function art(id,T,col,cls){T=Math.max(1,Math.min(4,T||1));if(typeof ART3!=="unde
   return '<svg class="art '+(cls||"")+'" viewBox="0 0 48 48" aria-hidden="true">'+f(TIERED[id]?T:1,col)+'</svg>'}
 return {art:art,defs:DEFS,has:function(id){return !!A[id]},tiered:TIERED,h:{flames:flames,star:star,glow:glow,emb:emb}}})();
 
-function artFor(sp,T,cls){var col=sp.special==="burst"?ELEM[ui.bel]:null;return ART.art(sp.id,T,col,cls)||'<svg class="ic '+(cls||"")+'" viewBox="0 0 24 24">'+ICO[sp.id]+'</svg>'}
+function artFor(sp,T,cls){if(sp.book)return bookArt(sp,cls);var col=sp.special==="burst"?ELEM[ui.bel]:null;return ART.art(sp.id,T,col,cls)||'<svg class="ic '+(cls||"")+'" viewBox="0 0 24 24">'+ICO[sp.id]+'</svg>'}
 function baseTier(sp){return sp.lvl===0?cdice():1}
 (function(){var d=document.querySelector("svg defs");if(d)d.insertAdjacentHTML("beforeend",ART.defs)})();
 
@@ -6209,7 +6261,7 @@ function applyDefaultEquip(st){var want={main:"spear",off:"crystal",body:"robe",
 function worn(sl){for(var i=0;i<S.inv.length;i++)if(S.inv[i].g==="worn"&&S.inv[i].s===sl)return i;return -1}
 function accepts(sl,k){var D=ITEMDEF[k];return !!(D&&D.sl&&D.sl===SLOTN[sl][2])}
 function findSpot(k,ex){var D=ITEMDEF[k];var gs=["eq","bp"];for(var a=0;a<2;a++){var G=GRIDS[gs[a]];for(var y=0;y<G.rows;y++)for(var x=0;x<G.cols;x++)if(fits(gs[a],x,y,D.w,D.h,ex))return {g:gs[a],x:x,y:y}}return null}
-function calcAC(){var b=worn("body"),D=b>=0?ITEMDEF[S.inv[b].k]:null;var dex=1;if(D&&D.ac)return {ac:D.ac+Math.min(dex,D.dexMax==null?99:D.dexMax),why:D.n+" "+D.ac+" + "+Math.min(dex,D.dexMax==null?99:D.dexMax)+" DEX"};return {ac:10+dex,why:"10 + "+dex+" DEX, no armor"}}
+function calcAC(){var b=worn("body"),D=b>=0?ITEMDEF[S.inv[b].k]:null,dex=ABC.DEX[3],sh=S.act.shield?5:0,st=sh?" + 5 Shield":"";if(D&&D.ac){var dx=Math.min(dex,D.dexMax==null?99:D.dexMax);return {ac:D.ac+dx+sh,base:D.ac,from:D.n,dex:dx,sh:sh,why:D.n+" "+D.ac+" + "+dx+" DEX"+st}}var ba=S.mage?13:10;return {ac:ba+dex+sh,base:ba,from:S.mage?"Mage Armor":"Base",dex:dex,sh:sh,why:ba+" + "+dex+" DEX, "+(S.mage?"Mage Armor":"no armor")+st}}
 function equip(i,sl){var it=S.inv[i];if(!it||!accepts(sl,it.k)){toastMsg("That doesn't go in the "+SLOTN[sl][1].toLowerCase()+" slot");return false}
   var j=worn(sl);if(j===i)return true;if(it.q<1){toastMsg("No "+ITEMDEF[it.k].n.toLowerCase()+" left");return false}var from={g:it.g,x:it.x,y:it.y,s:it.s},ok=true;
   mut(function(){if(it.q>1&&ITEMDEF[it.k].stack&&from.g!=="worn"){it.q--;it={k:it.k,g:"none",q:1};S.inv.push(it);i=S.inv.length-1;from={g:"none"}}
@@ -6373,7 +6425,7 @@ function useCost(u){return u.t==="A"||u.t==="BA"||u.t==="R"?ic(u.t,"tm "+u.t)+TI
 function iuRun(key,i){if(/^(w|p|pep|x)\b/.test(key)&&cant(function(){iuRun(key,i)}))return;var it=S.inv[i],D=ITEMDEF[it.k],k=key.split(":"),ty=k[0],a=k[1];
   if(ty==="w"){var w=WPN[a];mut(function(){useTok(w[5])});var p=d20(w[0]+" attack",w[1],{icon:"item:"+w[4],attack:1,col:w[3]==="fire"?"#ff6a2b":"#c9d3dc",el:w[3]==="fire"?"fire":"phys",note:a.slice(-1)==="T"?"Disadvantage past 20 ft":"",
     actions:[{label:"Roll damage",cls:"hot",keep:1,fn:function(){var o=w[2]==="1"?{total:1,brk:"1 fire"+(p===20?". Only dice double on a critical hit":""),dice:[]}:rollExpr(w[2],p===20);show({icon:"item:"+w[4],kind:"dmg",title:w[0]+" "+w[3]+" damage",total:o.total,brk:o.brk,note:p===20?"Critical hit":"",cls:p===20?"crit":"",col:w[3]==="fire"?"#ff6a2b":"#c9d3dc",dcol:"#9aa9bc",el:w[3]==="fire"?"fire":"phys"},o.dice)}}]});return}
-  if(ty==="k"){var c={book:["Religion with the book",8,{}],callig:["Calligrapher's Supplies",3,{note:"DC 15 for forge proof work"}],pry:["Pry with crowbar (Athletics)",1,{adv:true,advWhy:"the crowbar",ab:"STR",sk:"Athletics"}],knot:["Tie a knot (Sleight of Hand)",1,{note:"DC 10"}],pelt:["Survival",ABC.WIS[3]+PB+gearSum(gearSk("Survival")),{note:it.g==="worn"?"Coyote Pelt +1 included":"Wear the pelt for +1"}]}[a];
+  if(ty==="k"){var c={book:["Religion with the book",skOf("Religion")[2]+5,{}],callig:["Calligrapher's Supplies",ABC.DEX[3]+PB,{note:"DC 15 for forge proof work"}],pry:["Pry with crowbar (Athletics)",skOf("Athletics")[2],{adv:true,advWhy:"the crowbar",ab:"STR",sk:"Athletics"}],knot:["Tie a knot (Sleight of Hand)",skOf("Sleight of Hand")[2],{note:"DC 10"}],pelt:["Survival",ABC.WIS[3]+PB+gearSum(gearSk("Survival")),{note:it.g==="worn"?"Coyote Pelt +1 included":"Wear the pelt for +1"}]}[a];
     c[2].icon="item:"+it.k;c[2].col="#ffc24a";c[2].kind="check";d20(c[0],c[1],c[2]);return}
   if(ty==="q"){if(it.q<1)return;var msg={parch:"Used a sheet of parchment",rations:"Ate a ration",torch:"Lit a torch · 1 hour of light"}[a];if(a==="torch"&&it.g==="worn"){log({k:"note",icon:"item:torch",title:"Lit the torch in your hand",brk:"Burns for 1 hour"});save();show({icon:"item:torch",title:"Lit the torch in your hand",total:"✓",brk:"Burns for 1 hour. Tap − on its card when it goes out.",col:"#ffc24a"});return}mut(function(){it.q--},{k:"note",icon:"item:"+it.k,title:msg,brk:it.q-1+" left"});
     show({icon:"item:"+it.k,title:msg,total:"✓",brk:(it.q)+" left",col:"#ffc24a"});if(a==="torch")FX.rise(document.querySelector('.it[data-it="'+i+'"]'),"#ffb347",16);renderInv();return}
@@ -6385,9 +6437,9 @@ function iuRun(key,i){if(/^(w|p|pep|x)\b/.test(key)&&cant(function(){iuRun(key,i
   if(key==="pep"){var pe=rollExpr("2d6");show({icon:"item:pepper",kind:"dmg",title:"Flame Thrower Pepper Powder",total:pe.total,brk:pe.brk,note:"30 ft line · DC 15 save for half",col:"#ff6a2b",dcol:"#ff6a2b",el:"fire"},pe.dice);return}
   if(ty==="x"){var X={calt:["A","Scattered caltrops","DC 15","5 ft square within 5 ft. A creature entering it makes a DC 15 DEX save or takes 1 piercing and its Speed drops to 0.",20],
       calup:[null,"Picked up caltrops","+20","That took 10 minutes.",-20],
-      oilT:["A","Threw oil","DC 11","Target makes a DC 11 DEX save or is covered in oil. Fire damage before it dries adds 5 fire.",1],
+      oilT:["A","Threw oil","DC "+(8+PB+ABC.DEX[3]),"Target makes a DC "+(8+PB+ABC.DEX[3])+" DEX save or is covered in oil. Fire damage before it dries adds 5 fire.",1],
       oilP:["A","Poured an oil trap","5 fire","5 ft square. Once lit it burns about 2 rounds, 5 fire to anyone entering or ending a turn there.",1],
-      grap:["A","Grapple","DC 11","Target makes a STR or DEX save (its choice) vs DC 11. On a fail it is Grappled. You need a free hand.",0],
+      grap:["A","Grapple","DC "+(8+PB+ABC.STR[3]),"Target makes a STR or DEX save (its choice) vs DC "+(8+PB+ABC.STR[3])+". On a fail it is Grappled. You need a free hand.",0],
       light:["BA","Lit it","🔥","Torch, candle, lamp or exposed fuel catches.",0]}[a];
     if(X[4]>0&&it.q<1)return;if(a==="calup"&&!(it.out>0)){show({title:"Nothing to pick up",total:"0",brk:"You have no caltrops scattered right now.",col:"#ffc24a"});return}
     mut(function(){if(X[0])useTok(X[0]);if(a==="calt"){var cn=Math.min(20,it.q);it.q-=cn;it.out=(it.out||0)+cn}else if(a==="calup"){var cu=Math.min(20,it.out);it.out-=cu;it.q+=cu}else if(X[4])it.q--},{k:"note",icon:"item:"+it.k,title:X[1],brk:X[3]});
@@ -6698,14 +6750,14 @@ return {art:art,has:function(id){return !!(SP[id]||LY[id])},item:item,die:die,re
 if(typeof IART!=="undefined"){var IART_OLD3=IART;IART=function(k){return ART3.item(k)||IART_OLD3(k)}}
 /* ---------- state ---------- */
 function fresh(){var f=freshBase();applyDefaultEquip(f);f.gear1=1;f.freeFix=1;return f}
-function freshBase(){return {inv:defaultInv(),coins:{pp:0,gp:133,ep:0,sp:4,cp:93},charLvl:3,hp:20,temp:0,used:{1:0,2:0},extra:{1:0,2:0},sp:3,innate:2,innateOn:false,innRounds:0,free:{rebuke:1,cure:1},hd:3,insp:false,conc:null,burst:false,burstUsed:false,conds:[],exh:0,death:{s:0,f:0},turn:{A:1,BA:1,R:1},round:1,mine:true,mv:0,dash:0,act:{},hid:0,ready:null,slotT:"",ddb:null,ddbLR:0,log:[]}}
+function freshBase(){return {inv:defaultInv(),coins:{pp:0,gp:133,ep:0,sp:4,cp:93},charLvl:3,hp:20,temp:0,used:{1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0},extra:{1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0},sp:3,innate:2,innateOn:false,innRounds:0,free:{rebuke:1,cure:1,dark:1},hd:3,insp:false,conc:null,burst:false,burstUsed:false,conds:[],exh:0,death:{s:0,f:0},turn:{A:1,BA:1,R:1},round:1,mine:true,mv:0,dash:0,act:{},hid:0,ready:null,slotT:"",ddb:null,ddbLR:0,ups:[],learn:[],drop:[],mms:[],rest5:0,mage:0,concLvl:0,log:[]}}
 /* D&D Beyond, December 25, 2026: a pelt, a straw doll and the real coin count. Adds only what is missing, and leaves coins alone if they were ever changed. */
 function addGear(){if(S.gear1)return;function has(k){return S.inv.some(function(it){return it.k===k})}
   if(!has("pelt")){if(worn("cloak")<0)S.inv.push({k:"pelt",g:"worn",s:"cloak",q:1});else{var p=findSpot("pelt");if(!p)return;S.inv.push({k:"pelt",g:p.g,x:p.x,y:p.y,q:1})}}
   if(!has("sdoll")){var D=ITEMDEF.sdoll,G=GRIDS.bp,q=null;for(var y=0;y<G.rows&&!q;y++)for(var x=0;x<G.cols&&!q;x++)if(fits("bp",x,y,D.w,D.h))q={g:"bp",x:x,y:y};q=q||findSpot("sdoll");if(!q)return;S.inv.push({k:"sdoll",g:q.g,x:q.x,y:q.y,q:1})}
   var C=S.coins||{};if(!C.pp&&C.gp===133&&!C.ep&&C.sp===5&&!C.cp){C.sp=4;C.cp=93}
   S.gear1=1}
-var S=fresh(), hist=[], ui={casting:null,pendAtk:null,grip:"one",f:"all",cur:null,sel:{},mode:"n",crit:null,flash:{},lastDmg:null,d3:true,mm:{},pend:null,bel:"fire"};
+var S=fresh(), hist=[], ui={pk:{},casting:null,pendAtk:null,grip:"one",f:"all",cur:null,sel:{},mode:"n",crit:null,flash:{},lastDmg:null,d3:true,mm:{},pend:null,bel:"fire"};
 /* a save from an older sheet, another tab or a bad write: fill what is missing, drop what can't be read, never reset the rest */
 function readSave(raw){var o;try{o=JSON.parse(raw)}catch(e){return null}if(!o||typeof o!=="object"||Array.isArray(o))return null;var d=fresh();
   if(o.inv&&!Array.isArray(o.inv))o.inv=null;if(o.log&&!Array.isArray(o.log))o.log=null;
@@ -6715,13 +6767,13 @@ function readSave(raw){var o;try{o=JSON.parse(raw)}catch(e){return null}if(!o||t
   if(o.freeFix==null&&o.free&&o.free.cure===0&&!(o.log||[]).some(function(e){return e.title==="Cast Cure Wounds"&&/Free use/.test(e.brk||"")}))o.free.cure=1;
   o.freeFix=1;o.gear1=o.gear1||0;
   function fill(to,from){for(var k in from){var a=to[k],b=from[k];if(b===null)continue;if(a==null||typeof a!==typeof b||Array.isArray(a)!==Array.isArray(b)||(typeof a==="number"&&!isFinite(a)))to[k]=b;else if(typeof b==="object"&&!Array.isArray(b))fill(a,b)}}
-  fill(o,d);if(o.conc===undefined)o.conc=null;if(o.ready===undefined)o.ready=null;if(o.ddb===undefined)o.ddb=null;o.conds=o.conds.filter(function(c){return typeof c==="string"});return o}
+  fill(o,d);if(o.conc===undefined)o.conc=null;if(o.ready===undefined)o.ready=null;if(o.ddb===undefined)o.ddb=null;o.conds=o.conds.filter(function(c){return typeof c==="string"});["ups","learn","drop","mms"].forEach(function(k){o[k]=o[k].filter(function(x){return x&&typeof x==="object"})});if(o.ups.length>17)o.ups.length=17;return o}
 var saved=null;
 try{var raw=localStorage.getItem(KEY),got=raw&&readSave(raw);if(got){S=got;addGear();saved=raw}}catch(e){}
 try{ui.d3=localStorage.getItem("tlecatl-d3")!=="off";ui.invAll=localStorage.getItem("tlecatl-list")==="on";ui.bel=localStorage.getItem("tlecatl-bel")||"fire"}catch(e){}
 function save(){try{localStorage.setItem(KEY,saved=JSON.stringify(S))}catch(e){}}
 /* two open tabs share one sheet: a change in one shows in the other. Undo starts over there, because its old steps would erase the new change. */
-function catchUp(){var raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}if(!raw||raw===saved)return;var got=readSave(raw);if(!got)return;S=got;saved=raw;hist=[];histSave();ui.pend=ui.pendAtk=ui.lastDmg=ui.crit=ui.cl=null;idle();lvlUI();render();renderInv()}
+function catchUp(){var raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}if(!raw||raw===saved)return;var got=readSave(raw);if(!got)return;S=got;saved=raw;derive();hist=[];histSave();ui.pend=ui.pendAtk=ui.lastDmg=ui.crit=ui.cl=null;idle();lvlUI();render();renderInv()}
 window.addEventListener("storage",function(e){if(e.key===KEY)catchUp()});
 window.addEventListener("pageshow",catchUp);window.addEventListener("focus",catchUp);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)catchUp()});
@@ -6731,11 +6783,11 @@ function histSave(){try{sessionStorage.setItem(HKEY,JSON.stringify(hist.slice(-1
 function remember(name){hist.push({s:JSON.stringify(S),n:name||""});if(hist.length>30)hist.shift();histSave()}
 try{var hraw=sessionStorage.getItem(HKEY);if(hraw)hist=JSON.parse(hraw)||[]}catch(e){}
 /* join: this change belongs to the step before it, so one Undo reverts both */
-function mut(fn,msg,join){if(!join)remember(typeof msg==="string"?msg:msg&&msg.title);fn();tidy();if(msg)log(msg);save();render()}
-function undo(){var h=hist.pop();if(!h){show({title:"Nothing to undo",total:"↶",brk:"",col:"#cdb07a"});return}undoN++;ui.castH=ui.pend=ui.pendAtk=ui.crit=ui.lastDmg=ui.cl=null;var kd=S.ddb;S=readSave(h.s)||S;S.ddb=kd;addGear();histSave();save();render();lvlUI();renderInv();idle();show({title:"Undone",total:"↶",brk:h.n?h.n+".":"The last change was taken back.",col:"#cdb07a"})}
+function mut(fn,msg,join){if(!join)remember(typeof msg==="string"?msg:msg&&msg.title);fn();derive();tidy();if(msg)log(msg);save();render()}
+function undo(){var h=hist.pop();if(!h){show({title:"Nothing to undo",total:"↶",brk:"",col:"#cdb07a"});return}undoN++;ui.castH=ui.pend=ui.pendAtk=ui.crit=ui.lastDmg=ui.cl=null;var kd=S.ddb;S=readSave(h.s)||S;S.ddb=kd;derive();addGear();histSave();save();render();lvlUI();renderInv();idle();show({title:"Undone",total:"↶",brk:h.n?h.n+".":"The last change was taken back.",col:"#cdb07a"})}
 var undoN=0;
 function log(m){var e=typeof m==="string"?{k:"note",title:m}:m;e.r=Math.max(1,S.round);e.t=Date.now();S.log.unshift(e);if(S.log.length>80)S.log.pop();if(typeof renderLog==="function"&&!$("#logd").hidden)renderLog()}
-function left(l){return SLOTS[l]+S.extra[l]-S.used[l]}
+function left(l){return (SLOTS[l]||0)+(S.extra[l]||0)-(S.used[l]||0)}
 function dcFor(sp){return DC+(S.innateOn&&sp.sorc?1:0)}
 function sign(n){return (n>=0?"+":"")+n}
 /* ---------- what conditions do, all in one place. Checked on the 2024 rules glossary, December 26, 2026 ---------- */
@@ -6784,7 +6836,7 @@ function endTurn(){remember("End Turn");mut(function(){S.mine=false;S.turn.A=S.t
 /* a fight starts: round 1, and the first turn waits for the My Turn button or the first Action */
 function newFight(){remember("New fight");mut(function(){S.round=0;S.mine=false;S.turn={A:1,BA:1,R:1};S.mv=S.dash=0;S.act={};S.slotT="";S.burst=S.burstUsed=false},null,1)}
 /* using your Action or Bonus Action while others play means your turn has started */
-function useTok(t){if(t!=="R"&&!S.mine)turnOn();if(S.turn[t]){S.turn[t]=0;ui.flash["tok"+t]=1}}
+function useTok(t){if(t==="L")return;if(t!=="R"&&!S.mine)turnOn();if(S.turn[t]){S.turn[t]=0;ui.flash["tok"+t]=1}}
 
 /* ---------- particles ---------- */
 var FX=(function(){var c=$("#fx"),x=c.getContext("2d"),P=[],run=false,W,H;
@@ -6910,7 +6962,7 @@ function rollExpr(expr,crit){var g=[],mod=0,re=/([+-]?)(\d+)d(\d+)|([+-])?(\d+)/
   while((m=re.exec(expr))){if(m[3]){var n=+m[2]*(crit?2:1),rs=[];for(var i=0;i<n;i++)rs.push(r(+m[3]));g.push({s:+m[3],rolls:rs,neg:m[1]==="-"})}else mod+=(m[4]==="-"?-1:1)*(+m[5])}
   return calc(g,mod)}
 function rerollLow(o,mask){var all=[];o.g.forEach(function(x,gi){if(!x.neg&&(!mask||mask[gi]))x.rolls.forEach(function(v,ri){all.push({gi:gi,ri:ri,q:v/x.s})})});
-  all.sort(function(a,b){return a.q-b.q});var pick=all.slice(0,4);pick.forEach(function(p){var x=o.g[p.gi];x.rolls[p.ri]=r(x.s)});return {o:calc(o.g,o.mod),n:pick.length}}
+  all.sort(function(a,b){return a.q-b.q});var pick=all.slice(0,CHA);pick.forEach(function(p){var x=o.g[p.gi];x.rolls[p.ri]=r(x.s)});return {o:calc(o.g,o.mod),n:pick.length}}
 /* Empowered Spell: reroll up to CHA of the damage dice, and the player picks which. Dice below average start picked. */
 function empDice(L){var out=[];L.o.g.forEach(function(x,gi){if(x.neg||(L.hits&&!L.hits[gi]))return;x.rolls.forEach(function(v,ri){out.push({k:gi+"_"+ri,gi:gi,ri:ri,s:x.s,v:v})})});return out}
 function empAuto(L){var g=L.o.g,twin=L.sp.special==="chaos"&&g[0].rolls[0]===g[0].rolls[1],p={};empDice(L).filter(function(d){return d.v<(d.s+1)/2&&!(twin&&d.gi===0)}).sort(function(a,b){return a.v/a.s-b.v/b.s}).slice(0,CHA).forEach(function(d){p[d.k]=1});return p}
@@ -6974,19 +7026,20 @@ function show(o,dice){var dec=(o.actions||[]).some(function(a){return /^Empower/
   if(use3d){el.className="result rolling";el.querySelector(".brk").textContent="Rolling…";Dice.roll(dice,o.dcol,el.querySelector(".dwrap"),o.el).then(reveal)}else reveal()}
 
 /* ---------- spell logic ---------- */
-var FREESRC={rebuke:"Fiendish Legacy (Tiefling)",cure:"Magic Initiate"};
+var FREESRC={dark:"Fiendish Legacy (Tiefling)",rebuke:"Fiendish Legacy (Tiefling)",cure:"Magic Initiate"};
 function freeOK(sp){return !!(sp.free&&S.free[sp.free]>0)}
 function selLvl(sp){var v=ui.sel[sp.id];if(v==="free"&&!(sp.free&&S.free[sp.free]>0))v=null;if(v&&v!=="free"&&left(v)<=0)v=null;
-  if(!v){if(sp.free&&S.free[sp.free]>0)v="free";else{v=sp.lvl;if(left(v)<=0&&left(2)>0)v=2}}return v}
+  if(!v){if(sp.free&&S.free[sp.free]>0)v="free";else{v=sp.lvl;while(left(v)<=0&&v<MAXSL)v++;if(left(v)<=0)v=sp.lvl}}return v}
 function castLvl(sp){var v=selLvl(sp);return v==="free"?sp.lvl:v}
 /* the level of the slot that was just spent. Asking castLvl again after the cast gives the next slot, not this one. */
 function rollLvl(sp){return ui.cl&&ui.cl.id===sp.id?ui.cl.l:castLvl(sp)}
-function canCast(sp){if(sp.lvl<=0)return true;if(sp.free&&S.free[sp.free]>0)return true;for(var l=sp.lvl;l<=2;l++)if(left(l)>0)return true;return false}
+function canCast(sp){if(sp.lvl<=0)return true;if(sp.free&&S.free[sp.free]>0)return true;for(var l=sp.lvl;l<=MAXSL;l++)if(left(l)>0)return true;return false}
 function mmOf(id){var m=ui.mm[id]||(ui.mm[id]={emp:false,tm:null});if(S.sp<1&&(m.tm||m.emp)&&!(ui.pend&&ui.pend.id===id)){m.tm=null;m.emp=false}return m}
 function canMM(sp){return sp.lvl>=0&&!!sp.dmg&&!sp.heal&&!sp.tmp}
-function canTM(sp){return canMM(sp)&&sp.special!=="burst"&&(sp.special==="chaos"||TMEL.indexOf(sp.el)>=0)}
-function elOf(sp,mm){if(mm&&mm.tm)return mm.tm;if(sp.special==="burst")return ui.bel;return sp.el}
-function dtypeOf(sp,mm){if(mm&&mm.tm)return mm.tm;if(sp.special==="burst")return ui.bel;return sp.dtype}
+function canTM(sp){return canMM(sp)&&!sp.pick&&sp.special!=="burst"&&(sp.special==="chaos"||TMEL.indexOf(sp.el)>=0)}
+function elOf(sp,mm){if(mm&&mm.tm)return mm.tm;if(sp.special==="burst")return ui.bel;if(sp.pick)return pickOf(sp);return sp.el}
+function pickOf(sp){return ui.pk[sp.id]||sp.pick[0]}
+function dtypeOf(sp,mm){if(mm&&mm.tm)return mm.tm;if(sp.special==="burst")return ui.bel;if(sp.pick)return pickOf(sp);return sp.dtype}
 function castFX(sp,el){var t=document.querySelector('[data-tile="'+sp.id+'"]');if(t){t.classList.remove("cast");void t.offsetWidth;t.classList.add("cast");var c=center(t);if(el)FX.elem(el,c[0],c[1],.6);else FX.burst(t,COL[sp.t],sp.lvl>0?46:26,sp.lvl>0?8:5)}}
 function rayAttack(sp,mm){var l=rollLvl(sp),n=sp.rays(l),adv=!!(S.innateOn&&sp.sorc),W=rollWhy("atk",null,null,adv?["Innate Sorcery"]:[]),M=rollMode(W),mode=M.m,why=M.why?M.why+". ":"",hit=sp.atk-W.pen,el=elOf(sp,mm),dice=[],lines=[],crits=[],list=[],anyCrit=false;
   if(W.pen)why+="Exhaustion "+S.exh+": \u2212"+W.pen+" on each. ";if(W.N.length)why+=W.N.join(". ")+". ";
@@ -6999,7 +7052,14 @@ function rayAttack(sp,mm){var l=rollLvl(sp),n=sp.rays(l),adv=!!(S.innateOn&&sp.s
   ui.pendAtk=sp.id;renderDetail()}
 function rayList(o,crits){return o.g.map(function(x,i){var c=x.rolls.length>2;return {v:x.rolls.reduce(function(a,b){return a+b},0),crit:c,why:x.rolls.length+"d6 ["+x.rolls.join(", ")+"]"+(c?"\n* Critical hit, dice doubled":"")}})}
 function rayBrkOf(o,hits){var on=[],off=[];o.g.forEach(function(x,i){(hits[i]?on:off).push(i+1)});return (on.length?(on.length>1?"Rays ":"Ray ")+(on.length>1?on.slice(0,-1).join(", ")+" and "+on[on.length-1]:on[0])+" hit for "+rayTotal(o,hits)+".":"Every ray missed.")}
-function attack(sp,mm){if(sp.rays)return rayAttack(sp,mm);var adv=!!(S.innateOn&&sp.sorc),el=elOf(sp,mm);var p=d20(sp.name+" attack",sp.atk,{icon:sp.id,attack:1,adv:adv,advWhy:"Innate Sorcery",col:ELEM[el]||COL[sp.t],el:el,actions:[{label:"Roll damage",cls:"hot",keep:1,fn:function(){damage(sp,sp.alt&&ui.grip==="two"?sp.alt:null)}}]});ui.crit=p===20?sp.id:null;ui.pendAtk=sp.id;renderDetail()}
+function attack(sp,mm){if(sp.rays)return rayAttack(sp,mm);var adv=!!(S.innateOn&&sp.sorc),el=elOf(sp,mm);var p=d20(sp.name+" attack",sp.atk,{icon:sp.id,attack:1,adv:adv,advWhy:"Innate Sorcery",col:ELEM[el]||COL[sp.t],el:el,actions:[{label:"Roll damage",cls:"hot",keep:1,fn:function(){damage(sp,sp.alt&&ui.grip==="two"?sp.alt:null)}}].concat(sp.x?[{label:"Roll "+sp.x.n,keep:1,fn:function(){xRoll(sp)}}]:[])});ui.crit=p===20?sp.id:null;ui.pendAtk=sp.id;renderDetail()}
+/* a second roll some spells have, hit or miss */
+function xRoll(sp){var x=sp.x,o=rollExpr(addDice(x.d,x.u,rollLvl(sp)-sp.lvl));show({icon:sp.id,kind:"dmg",title:x.n+" "+x.e+" damage",total:o.total,brk:o.brk,note:x.s+" save DC "+dcFor(sp)+", nothing on a success. Hit or miss.",col:ELEM[x.e],dcol:ELEM[x.e],el:x.e},o.dice)}
+/* the turns after the cast: the same roll again, at the level it was cast */
+function againLvl(sp){return S.conc===sp.name&&S.concLvl?S.concLvl:sp.lvl>0?castLvl(sp):1}
+function again(sp){ui.cl={id:sp.id,l:againLvl(sp)};ui.pend=null;if(sp.atk!=null)attack(sp,null);else damage(sp)}
+function againTxt(sp){return sp.atk!=null?"Attack with it":"Roll "+fmtD(sp.dmg(againLvl(sp)))}
+function leapNote(sp,g){if(sp.name!=="Chromatic Orb")return "";var v=g[0].rolls;return v.some(function(x,i){return v.indexOf(x)!==i})?"Two dice match, so it can leap to a new target within 30 ft. ":""}
 function chaosType(g){var a=CHAOS[g[0].rolls[0]-1],b=CHAOS[g[0].rolls[1]-1];return a===b?a:a+" or "+b}
 function chaosNote(g){var a=g[0].rolls[0],b=g[0].rolls[1];return a===b?cap(CHAOS[a-1])+" damage. Doubles, so the bolt leaps to a new target within 30 ft.":"Choose "+cap(CHAOS[a-1])+" or "+cap(CHAOS[b-1])+" damage."}
 function damage(sp,alt){if(ui.pendAtk===sp.id){ui.pendAtk=null;setTimeout(renderDetail,0)}var l=sp.lvl>0?rollLvl(sp):1,crit=ui.crit===sp.id;ui.crit=null;var o,g=null,note="",acts=[];
@@ -7017,6 +7077,7 @@ function damage(sp,alt){if(ui.pendAtk===sp.id){ui.pendAtk=null;setTimeout(render
   else if(mm&&mm.tm)note=(note?note+" ":"")+"Transmuted to "+mm.tm+".";
   if(sp.save)note=sp.save+" save DC "+dcFor(sp)+(sp.half?", half on a success. ":", nothing on a success. ")+note;
   if(crit)note="Critical hit. "+note;
+  note=leapNote(sp,o.g)+note;
   var wild=sp.special==="chaos"&&!(mm&&mm.tm);function mkTtl(o){return sp.name+(sp.lvl>0&&sp.up?" (level "+l+")":"")+(sp.rays?" · "+sp.rays(l)+" rays":"")+(sp.heal?" healing":sp.tmp?" temp HP":" "+(wild?chaosType(o.g):dtypeOf(sp,mm))+" damage")}
   var ttl=mkTtl(o),L=null;
   if(sp.heal)acts.push({label:"Heal me",cls:"heal",fn:function(){heal(o.total)}});
@@ -7030,7 +7091,7 @@ function empower(){var L=ui.lastDmg;
   var picked=L.pick?empPicked(L):[];if(S.sp<1||!picked.length)return;var old=L.o.total,was=[],o,dice;
   picked.forEach(function(d){var x=L.o.g[d.gi],v=r(d.s);x.rolls[d.ri]=v;was.push(v===d.v?d.v+" came up "+v+" again":d.v+" became "+v)});o=calc(L.o.g,L.o.mod);dice=picked.map(function(d){return {s:d.s,v:o.g[d.gi].rolls[d.ri]}});
   if(L.sp.rays){o.total=rayTotal(o,L.hits);o.brk=rayBrkOf(o,L.hits)}L.o=o;L.emp=1;if(L.wild)L.el=CHAOS[o.g[0].rolls[0]-1];spendSP(1,"Empowered "+L.sp.name,L.sp.time==="R");
-  var note=(L.wild?chaosNote(o.g)+" ":"")+was.join(", ")+". The total was "+old+". Spent 1 {sp}"+(L.sp.time==="R"?" (Reactions don't trigger Spellfire Burst).":S.burst?", so Spellfire Burst is ready.":". Spellfire Burst was already used this turn.");
+  var note=(L.wild?chaosNote(o.g)+" ":"")+leapNote(L.sp,o.g)+was.join(", ")+". The total was "+old+". Spent 1 {sp}"+(L.sp.time==="R"?" (Reactions don't trigger Spellfire Burst).":S.burst?", so Spellfire Burst is ready.":". Spellfire Burst was already used this turn.");
   if(L.sp.save)note+=" "+L.sp.save+" save DC "+dcFor(L.sp)+".";
   show({icon:L.sp.id,kind:"dmg",title:L.mkTtl(o)+" · Empowered",total:o.total,brk:o.brk,note:note,col:"#ffc24a",dcol:ELEM[L.el],el:L.el,rays:L.hits?rayRes(o,L.hits):null},dice)}
 function cast(sp,force,rit){if(cant(function(){cast(sp,force,rit)}))return;if(sp.conc&&S.conc&&S.conc!==sp.name&&!force){concWarn(sp,rit);return}var v=rit?"ritual":sp.lvl>0?selLvl(sp):null,m=mmOf(sp.id),tm=canMM(sp)&&m.tm&&S.sp>=1?m.tm:null,emp=canMM(sp)&&m.emp;
@@ -7041,15 +7102,17 @@ function cast(sp,force,rit){if(cant(function(){cast(sp,force,rit)}))return;if(sp
   if(sp.lvl>0&&!rit)ui.sel[sp.id]=v==="free"?null:v;
   ui.castH=hist[hist.length-1];ui.castN=sp.name;
   castFX(sp,sp.dmg?elOf(sp,{tm:tm}):null);var hid=S.hid;
-  if(sp.atk!=null)attack(sp,{tm:tm});else if(sp.dmg)damage(sp);
-  else show({title:sp.name,total:"✦",brk:(rit?"Ritual done, no slot used. ":"")+(sp.conc?"Concentrating now.":"Cast."),note:TL[sp.id],col:COL[sp.t],actions:sp.util?[{label:"Roll "+sp.util,cls:"hot",keep:1,fn:function(){var o=rollExpr(sp.util);show({title:sp.name+" bonus",total:o.total,brk:o.brk,dcol:COL[sp.t],el:"radiant"},o.dice)}}]:null});
+  var fails=sp.name==="Counterspell"&&LV>=6;
+  if(sp.later)show({title:sp.name,total:"✦",brk:sp.conc?"Concentrating now.":"Cast.",note:TL[sp.id],col:COL[sp.t],actions:[{label:againTxt(sp),cls:"hot",keep:1,fn:function(){again(sp)}}]});
+  else if(sp.atk!=null)attack(sp,{tm:tm});else if(sp.dmg)damage(sp);
+  else show({title:sp.name,total:"✦",brk:(rit?"Ritual done, no slot used. ":"")+(sp.save?"Its "+sp.save+" save is against DC "+dcFor(sp)+". ":"")+(sp.conc?"Concentrating now.":"Cast."),note:TL[sp.id],col:COL[sp.t],actions:fails?[{label:"Its save failed: regain 1d4 {sp}",cls:"hot",fn:function(){var v=r(4);mut(function(){S.sp=Math.min(MAXSP,S.sp+v);ui.flash.sp=1},"Absorb Spells: "+v+" Sorcery Points")}}]:sp.util?[{label:"Roll "+sp.util,cls:"hot",keep:1,fn:function(){var o=rollExpr(sp.util);show({title:sp.name+" bonus",total:o.total,brk:o.brk,dcol:COL[sp.t],el:"radiant"},o.dice)}}]:null});
   if(hid&&(sp.atk!=null||(sp.lvl>=0&&QUIET.indexOf(sp.id)<0&&sp.v!==false)))unhide(sp.atk!=null?"you attacked":"you spoke a spell")}
 /* hiding ends right after an attack roll or a spell with a Verbal component */
 var QUIET=["cflames","retrieve"];
 function unhide(why){if(!S.hid)return;mut(function(){S.conds=S.conds.filter(function(c){return c!=="Invisible"});S.hid=0},"No longer hidden: "+why,1);floatTxt($("#turn"),"No longer hidden","#d9c2ff")}
 function concWarn(sp,rit){modal('<h2>Already concentrating</h2><p>You are concentrating on <b>'+S.conc+'</b>. You can only hold one concentration spell, so casting <b>'+sp.name+'</b> will end '+S.conc+'.</p><div class="row"><button class="btn" data-close>Keep '+S.conc+'</button><button class="btn hot" id="concGo">Cast '+sp.name+' and drop '+S.conc+'</button></div>');var aw=ui.anyway;$("#concGo").onclick=function(){closeModal();ui.anyway=aw;try{cast(sp,true,rit)}finally{ui.anyway=false}}}
 var CDUR={bward:10,guidance:10,dmagic:100};
-function afterCast(sp,rit){if(!rit)useTok(sp.time);if(sp.conc){S.conc=sp.name;S.concMax=CDUR[sp.id]||10;S.concLeft=S.concMax}}
+function afterCast(sp,rit){if(!rit)useTok(sp.time);if(sp.conc){S.conc=sp.name;S.concMax=CDUR[sp.id]||10;S.concLeft=S.concMax;S.concLvl=ui.cl&&ui.cl.id===sp.id?ui.cl.l:sp.lvl}if(sp.name==="Mage Armor")S.mage=1;if(sp.name==="Shield")S.act.shield=1}
 /* takes the damage and says what came of it. hurt() shows cards for it, the Got hit window shows it in place */
 function takeHit(n,o){o=o||{};var raw=n;if(o.half)n=Math.floor(n/2);var conc=S.conc,was=S.hp,tw=S.temp,t0=Math.min(tw,n),through=n-t0,over=through-was,dead=over>=MAXHP&&(was>0||through>=MAXHP),dying=was===0&&(through>0||!!o.fail),down=was>0&&through>=was;
   mut(function(){S.temp-=t0;S.hp=Math.max(0,S.hp-through);if(S.hp===0){S.conc=null;S.concLeft=null;if(down&&S.conds.indexOf("Prone")<0)S.conds.push("Prone")}
@@ -7078,8 +7141,8 @@ function useBurst(){S.burst=false;S.burstUsed=true}
 function spendSP(n,msg,noBurst){if(S.sp<n)return false;mut(function(){S.sp-=n;if(!noBurst)armBurst();ui.flash.sp=1},msg);FX.burst($("#res"),"#ffc24a",24,5);return true}
 function deathSave(){var p=r(20),pen=2*S.exh;mut(function(){if(p===20){S.hp=1;S.death={s:0,f:0}}else if(p===1)S.death.f=Math.min(3,S.death.f+2);else if(p-pen>=10)S.death.s=Math.min(3,S.death.s+1);else S.death.f=Math.min(3,S.death.f+1)});
   show({title:"Death save",total:p-pen,brk:(p===20?"Awake again with 1 HP, and still Prone.":p===1?"Two failures.":p-pen>=10?"Success.":"Failure.")+(pen?" d20 ["+p+"] − "+pen+" Exhaustion.":""),cls:p===20?"crit":p-pen<10?"fumble":"",dcol:"#6b6670"},[{s:20,v:p}])}
-function makeSlot(lv,from){var cost=lv+1;if(S.sp<cost)return;mut(function(){useTok("BA");S.sp-=cost;S.extra[lv]++;armBurst();ui.flash.sp=1;ui.flash["slot"+lv]=1},"Created a level "+lv+" slot (Bonus Action)");FX.burst(from,"#ffc24a",30,6)}
-function innOn(){if(S.innate<1||cant(innOn))return;mut(function(){useTok("BA");S.innate--;S.innateOn=true;S.innRounds=10;ui.flash.inn=1},"Innate Sorcery on");FX.rain("#a48cff");FX.burst($("#orb"),"#ffc24a",50,9)}
+function makeSlot(lv,from){var cost=MKCOST[lv];if(S.sp<cost)return;mut(function(){useTok("BA");S.sp-=cost;S.extra[lv]++;armBurst();ui.flash.sp=1;ui.flash["slot"+lv]=1},"Created a level "+lv+" slot (Bonus Action)");FX.burst(from,"#ffc24a",30,6)}
+function innOn(){if(!innCan()||cant(innOn))return;var pay=S.innate<1;mut(function(){useTok("BA");if(pay){S.sp-=2;armBurst();ui.flash.sp=1}else S.innate--;S.innateOn=true;S.innRounds=10;ui.flash.inn=1},"Innate Sorcery on");FX.rain("#a48cff");FX.burst($("#orb"),"#ffc24a",50,9)}
 
 /* ---------- render ---------- */
 var shownHP=S.hp;
@@ -7113,16 +7176,16 @@ var DOTIP={dodge:"* Until your next turn, attacks against you have Disadvantage 
 var SKSET={search:["Insight","Medicine","Perception","Survival"],study:["Arcana","History","Investigation","Nature","Religion"],influence:["Deception","Intimidation","Performance","Persuasion","Animal Handling"]};
 function tp(k){return tipAttr(TIPS[k][0],TIPS[k][1])}
 function rhead(k,res,label,count){return '<h2'+tp(k)+'>'+rico(res)+label+' '+eye()+'<em class="num">'+count+'</em></h2>'}
-function render(){
+function render(){derive();lvlRedraw();
   if(ui.gearSig!=null&&ui.gearSig!==gearSig())renderSkills();traitTags();
   tweenHP();var orb=$("#orb");orb.style.setProperty("--p",(S.hp/MAXHP*100)+"%");orb.classList.toggle("low",S.hp>0&&S.hp<=5);orb.classList.toggle("temp",S.temp>0);
   $("#tempTxt").textContent=S.temp?"+"+S.temp:"";(function(){var o=$("#orb");if(o){o.style.setProperty("--tp",Math.min(100,S.temp/MAXHP*100)+"%");o.classList.toggle("hastemp",S.temp>0);var tt=$("#tempTxt");if(tt)tt.setAttribute("title",S.temp+" temporary HP")}})();
   var de=$("#death");de.hidden=S.hp>0;if(S.hp===0){var over_=S.death.s>=3||S.death.f>=3;de.innerHTML=(over_?'':'<button class="btn hot" id="dsave">Roll death save</button>')+'<span>Successes '+S.death.s+' of 3</span><span>Failures '+S.death.f+' of 3</span>'+(S.death.s>=3?'<b>Stable</b>':S.death.f>=3?'<b>Dead. Talk to your DM.</b>':'');if(!over_)$("#dsave").onclick=deathSave}
   $("#stats").innerHTML='<div class="stat"'+tipAttr("Armor Class",calcAC().why)+'>'+ic("shield")+'<b>'+calcAC().ac+'</b>AC</div>'+
-    '<button class="stat" data-roll="Initiative|1|'+ABC.DEX[6]+'|bolt|init|DEX"'+tipAttr("Initiative","Roll when combat starts.")+'>'+ic("bolt")+'<b>+1</b>Init</button>'+
+    '<button class="stat" data-roll="Initiative|'+ABC.DEX[3]+'|'+ABC.DEX[6]+'|bolt|init|DEX"'+tipAttr("Initiative","Roll when combat starts.")+'>'+ic("bolt")+'<b>'+sign(ABC.DEX[3])+'</b>Init</button>'+
     '<div class="stat">'+ic("feet")+'<b>'+speedNow().v+'</b>ft</div>'+
-    '<div class="stat'+(S.innateOn?" up":"")+'"'+tipAttr("Spell save DC","8 + proficiency 2 + Charisma 4. Innate Sorcery {inn} adds 1.")+'>'+ic("star")+'<b>'+(DC+(S.innateOn?1:0))+'</b>DC</div>'+
-    '<div class="stat"'+tipAttr("Spell attack","Proficiency 2 + Charisma 4.")+'>'+ic("target")+'<b>+6</b>Hit</div>';
+    '<div class="stat'+(S.innateOn?" up":"")+'"'+tipAttr("Spell save DC","8 + proficiency "+PB+" + Charisma "+CHA+". Innate Sorcery {inn} adds 1.")+'>'+ic("star")+'<b>'+(DC+(S.innateOn?1:0))+'</b>DC</div>'+
+    '<div class="stat"'+tipAttr("Spell attack","Proficiency "+PB+" + Charisma "+CHA+".")+'>'+ic("target")+'<b>'+sign(HIT)+'</b>Hit</div>';
   $("#cchips").innerHTML=condChips();
   var T={A:"Action",BA:"Bonus Action",R:"Reaction"},h="",stun=which(INCAP)[0];
   ["A","BA","R"].forEach(function(k){h+='<button class="tok '+k+(S.turn[k]&&!stun?"":" spent")+(S.mine||k==="R"?"":" wait")+(ui.flash["tok"+k]?" just":"")+'" '+(k==="R"?'data-react="open" id="rtok" aria-haspopup="dialog"':'data-tokp="'+k+'" aria-haspopup="dialog"')+' aria-label="'+T[k]+(stun?", not while "+stun:!S.mine&&k!=="R"?", on your next turn":S.turn[k]?", ready":", used")+'"'+tp(k)+'>'+ic(k)+(k==="BA"?'<span class="lgl">Bonus Action</span><span class="shl">Bonus</span>':T[k])+'</button>'});
@@ -7132,36 +7195,36 @@ function render(){
   (function(){var c=[],a=S.act;function chip(k,i,t,tt,tx,act){c.push('<span class="achip" tabindex="0"'+tipAttr(tt,tx)+'>'+i+(act?'<button class="achg" '+act+'>'+t+'</button>':t)+'<button class="achx" data-do="end:'+k+'" aria-label="End '+tt+'">'+ic("x")+'</button></span>')}
     if(a.dodge)chip("dodge",dic("dodge"),"Dodging","Dodge",DOTIP.dodge);if(a.dis)chip("dis",dic("disengage"),"Disengaged","Disengage",DOTIP.disengage);if(a.help)chip("help",dic("help"),"Helping","Help",DOTIP.help);
     if(S.hid)chip("hid",dic("hide"),"Hidden, DC "+S.hid,"Hidden","* You have the Invisible condition\n* A creature needs a Wisdom (Perception) check of "+S.hid+" to find you\n* It ends when you attack, make a loud sound or cast a spell with a Verbal component");
+    if(a.shield)chip("shield",ic("shield"),"Shield, AC +5","Shield","* +5 AC until your next turn starts\n* Magic Missile can't hurt you");if(S.mage)chip("mage",ic("shield"),"Mage Armor","Mage Armor","* AC is 13 + Dexterity for 8 hours\n* It ends if you put on armor");
     if(S.ready)chip("ready",dic("ready"),"Ready: "+S.ready.name,"Ready",DOTIP.ready,'data-react="open"');
     if(c.length)h+='<div class="achips">'+c.join("")+'</div>'})();
   $("#turn").innerHTML=h;h="";
-  h+='<div class="rbox'+(S.innateOn?" on":"")+'">'+rhead("inn","inn","Innate",S.innate+"/2")+'<div class="rbody">'+pips("innate","inn",2,2-S.innate)+'<div class="mini">'+(S.innateOn?'<button class="btn" data-act="innOff">End <b class="num">'+S.innRounds+'</b></button>':'<button class="btn hot" data-act="innOn"'+(S.innate<1?" disabled":"")+'>Activate</button>')+'</div></div></div>';
-  h+='<div class="rbox">'+rhead("hd","hd","Hit Dice",S.hd+"/3")+'<div class="rbody">'+pips("hd","hd",3,3-S.hd)+'<div class="mini"><button class="btn icon'+(S.insp?" hot":"")+'" data-act="insp" aria-label="Heroic Inspiration"'+tp("insp")+'>'+ic("star5")+'Inspiration</button></div></div></div>';
+  h+='<div class="rbox'+(S.innateOn?" on":"")+'">'+rhead("inn","inn","Innate",S.innate+"/2")+'<div class="rbody">'+pips("innate","inn",2,2-S.innate)+'<div class="mini">'+(S.innateOn?'<button class="btn" data-act="innOff">End <b class="num">'+S.innRounds+'</b></button>':'<button class="btn hot" data-act="innOn"'+(innCan()?"":" disabled")+'>Activate'+(S.innate<1&&innCan()?" <b class=\"num\">2</b>"+rico("sp"):"")+'</button>')+'</div></div></div>';
+  h+='<div class="rbox">'+rhead("hd","hd","Hit Dice",S.hd+"/"+LV)+'<div class="rbody">'+pips("hd","hd",LV,LV-S.hd)+'<div class="mini"><button class="btn icon'+(S.insp?" hot":"")+'" data-act="insp" aria-label="Heroic Inspiration"'+tp("insp")+'>'+ic("star5")+'Inspiration</button></div></div></div>';
   h='<div class="rbox wide">'+rhead("sp","sp","Sorcery Points",S.sp+"/"+MAXSP)+pips("sp","sp",MAXSP,MAXSP-S.sp)+'<div class="spacts"><div class="spgrp"><span class="spgl">Metamagic</span>'+
-    spAct("emp","Empower","Reroll up to 4 spell damage dice for 1 point",[1,"sp"],S.sp<1)+spAct("trans","Transmute","Change the damage type for 1 point",[1,"sp"],S.sp<1)+
-    '</div><div class="spgrp"><span class="spgl">Font of Magic</span>'+
-    spAct("mk1","Create level 1 slot","2 points become a slot",[2,"sp","to","l1"],S.sp<2,1)+
-    spAct("mk2","Create level 2 slot","3 points become a slot",[3,"sp","to","l2"],S.sp<3,1)+
-    spAct("burn1","Convert level 1 slot","Gain 1 point",["l1","to",1,"sp"],left(1)<=0||S.sp>=MAXSP)+
-    spAct("burn2","Convert level 2 slot",MAXSP-S.sp===1?"Gain only 1, you cap at "+MAXSP:"Gain 2 points",["l2","to",MAXSP-S.sp===1?1:2,"sp"],left(2)<=0||S.sp>=MAXSP)+'</div></div></div>'+h;
+    spAct("emp","Empower","Reroll up to "+CHA+" spell damage dice for 1 point",[1,"sp"],S.sp<1)+spAct("trans","Transmute","Change the damage type for 1 point",[1,"sp"],S.sp<1)+
+    S.mms.map(function(m){var ix=MMS.map(function(x){return x[0]}).indexOf(m.n),x=MMS[ix];if(!x)return "";TIPS["mm_"+ix]=[x[0]+" {sp}",x[2]];return spAct("mm_"+ix,x[0].replace(" Spell",""),x[2],[x[1],"sp"],S.sp<x[1])}).join("")+
+    '</div><div class="spgrp'+(MAXSL>2?" many":"")+'"><span class="spgl">Font of Magic</span>'+
+    Object.keys(SLOTS).filter(function(l){return l<6}).map(function(l){return spAct("mk"+l,"Create level "+l+" slot",MKCOST[l]+" points become a slot",[MKCOST[l],"sp","to","l"+l],S.sp<MKCOST[l],1)}).join("")+
+    Object.keys(SLOTS).map(function(l){var g=Math.min(+l,MAXSP-S.sp);return spAct("burn"+l,"Convert level "+l+" slot",g>0&&g<l?"Gain only "+g+", you cap at "+MAXSP:"Gain "+l+(l>1?" points":" point"),["l"+l,"to",g>0?g:+l,"sp"],left(l)<=0||S.sp>=MAXSP)}).join("")+'</div></div></div>'+h;
   $("#res").innerHTML=h;
   document.body.classList.toggle("concentrating",!!S.conc);
   (function(){var st=document.getElementById("concStyle");if(!st){st=document.createElement("style");st.id="concStyle";document.head.appendChild(st)}var cs=S.conc?SPELLS.filter(function(x){return x.name===S.conc})[0]:null;
     st.textContent=cs?'html body #hot .tile[data-tile="'+cs.id+'"]{filter:drop-shadow(0 0 9px rgba(95,165,255,.95));outline:3px solid #5aa8ff!important;outline-offset:4px!important;z-index:3}':"";
     setTimeout(function(){document.querySelectorAll("#hot .cctile").forEach(function(e){e.remove()});if(!cs)return;var t=document.querySelector('#hot .tile[data-tile="'+cs.id+'"]');if(t){var g=document.createElement("i");g.className="cctile";g.textContent="Concentrating";t.appendChild(g)}},0)})();
   var b="";
-  if(S.conc&&!(S.ready&&S.conc==="Readied "+S.ready.name)){var csp=SPELLS.filter(function(x){return x.name===S.conc})[0],hasT=typeof S.concLeft==="number",sec=hasT?S.concLeft*6:0,mm_=Math.floor(sec/60),ss_=sec%60,tm=hasT?(mm_>0?mm_+" min"+(ss_?" "+ss_+" sec":""):ss_+" sec"):"";
+  if(S.conc&&!(S.ready&&S.conc==="Readied "+S.ready.name)){var csp=SPELLS.filter(function(x){return x.name===S.conc})[0],hasT=typeof S.concLeft==="number",sec=hasT?S.concLeft*6:0,mm_=Math.floor(sec/60),ss_=sec%60,tm=hasT?(mm_>=60?Math.round(mm_/6)/10+" h":mm_>0?mm_+" min"+(ss_?" "+ss_+" sec":""):ss_+" sec"):"";
     b+='<div class="banner conc cc3"'+tipAttr(S.conc,(csp?csp.sum:"Concentration"))+'><i class="fog f1"></i><i class="fog f2"></i><i class="fog f3"></i><span class="cc3tag">'+ic("ring")+'Concentrating</span>'+(csp?'<button class="cc3name" data-act="concInfo" aria-label="Open '+S.conc+'">'+artFor(csp,baseTier(csp),"")+'<b>'+S.conc+'</b></button><span class="cc3sum">'+(TL[csp.id]||csp.sum)+'</span>':'<b class="cc3name">'+S.conc+'</b>')+(hasT?'<span class="cc3time"'+tipAttr("Time left","Each round is 6 seconds, so 10 rounds make a minute. Each turn of yours counts one round down.")+'><b>'+S.concLeft+' '+(S.concLeft===1?"round":"rounds")+'</b> · '+tm+'</span>':'')+'<button class="btn" data-act="concEnd">End</button></div>';}
   if(S.burst)b+='<div class="banner burst"><div class="bhead">'+ic("sburst")+'<span><b>Spellfire Burst ready</b></span><button class="btn ghost" data-act="burstSkip">Skip</button></div><div class="bopts">'+
-    '<button class="bopt" data-act="bolster" style="--e:#3fd0a2"><span class="bi">'+ART.art("flife",2)+'</span><span><b>Bolstering Flames</b><small>You or an ally within 30 ft gains 1d4 + 4 temp HP.</small></span></button>'+
-    '<button class="bopt" data-act="radiant" style="--e:#ffd35a"><span class="bi">'+ART.art("sflame",2)+'</span><span><b>Radiant Fire</b><small>One creature within 30 ft takes 1d4 fire or radiant damage. No roll to hit.</small></span></button></div></div>';
+    '<button class="bopt" data-act="bolster" style="--e:#3fd0a2"><span class="bi">'+ART.art("flife",2)+'</span><span><b>Bolstering Flames</b><small>You or an ally within 30 ft gains '+fmtD(bolD())+' temp HP.</small></span></button>'+
+    '<button class="bopt" data-act="radiant" style="--e:#ffd35a"><span class="bi">'+ART.art("sflame",2)+'</span><span><b>Radiant Fire</b><small>One creature within 30 ft takes '+radD()+' fire or radiant damage. No roll to hit.</small></span></button></div></div>';
   $("#banners").innerHTML=b;
   renderHot();renderDetail();if(ui.view==="inv"||ui.view==="all")renderInv();renderVitals();ddbCount();ui.flash={};if(ui.hit)drawHit()}
-function renderHot(anim){var h="",i=0;GROUPS.forEach(function(G){var list=SPELLS.filter(function(s){return Math.max(s.lvl,0)===G[0]});if(!list.length)return;
-    var lab='<b>'+G[1]+'</b>';if(G[0]>0){var tot=SLOTS[G[0]]+S.extra[G[0]];lab='<b'+tp("slot"+G[0])+'>'+G[1]+' <em class="num">'+left(G[0])+'/'+tot+'</em></b>'+pips("slot"+G[0],"l"+G[0],tot,S.used[G[0]],S.extra[G[0]])}
+function renderHot(anim){var h="",i=0;GROUPS.forEach(function(G){var list=SPELLS.filter(function(s){return Math.max(s.lvl,0)===G[0]});if(!list.length&&!SLOTS[G[0]])return;
+    var lab='<b>'+G[1]+'</b>';if(G[0]>0){var tot=(SLOTS[G[0]]||0)+(S.extra[G[0]]||0);lab='<b'+tp("slot"+G[0])+'>'+G[1]+' <em class="num">'+left(G[0])+'/'+tot+'</em></b>'+pips("slot"+G[0],"l"+G[0],tot,S.used[G[0]],S.extra[G[0]])}
     var sides={def:"",off:""};
     list.forEach(function(sp){var h="";var dim=ui.f!=="all"&&sp.time!==ui.f;
-      h+='<button class="tile'+(freeOK(sp)?" free":"")+(sp.id===ui.cur?" sel":"")+(dim?" dim":"")+(canCast(sp)?"":" out")+'" data-tile="'+sp.id+'" style="--c:'+COL[sp.t]+';'+(anim?"animation-delay:"+(i*28)+"ms":"animation:none")+'"'+tipAttr(sp.name,sp.sum+(freeOK(sp)?"\n* Free cast ready: "+FREESRC[sp.free]+", once per Long Rest, no slot":""))+'>'+(freeOK(sp)?'<span class="freet" aria-label="Free cast ready">Free</span>':'')+ic(sp.time,"tm "+sp.time)+(sp.lvl>0?'<i class="lv">'+(sp.lvl===1?"I":"II")+'</i>':"")+'<span class="artw"><span class="aura"></span><span class="art3d" style="--sd:-'+(i*0.53%6).toFixed(2)+'s">'+artFor(sp,baseTier(sp),"big "+sp.an).replace('<svg ','<svg style="animation-delay:-'+(i*0.37%2).toFixed(2)+'s" ')+'</span></span>'+'<span class="tl">'+(sp.short||sp.name)+'</span></button>';i++;
+      h+='<button class="tile'+(freeOK(sp)?" free":"")+(sp.id===ui.cur?" sel":"")+(dim?" dim":"")+(canCast(sp)?"":" out")+'" data-tile="'+sp.id+'" style="--c:'+COL[sp.t]+';'+(anim?"animation-delay:"+(i*28)+"ms":"animation:none")+'"'+tipAttr(sp.name,sp.sum+(freeOK(sp)?"\n* Free cast ready: "+FREESRC[sp.free]+", once per Long Rest, no slot":""))+'>'+(freeOK(sp)?'<span class="freet" aria-label="Free cast ready">Free</span>':'')+ic(sp.time,"tm "+sp.time)+(sp.lvl>0?'<i class="lv">'+ROM[sp.lvl]+'</i>':"")+'<span class="artw"><span class="aura"></span><span class="art3d" style="--sd:-'+(i*0.53%6).toFixed(2)+'s">'+artFor(sp,baseTier(sp),"big "+sp.an).replace('<svg ','<svg style="animation-delay:-'+(i*0.37%2).toFixed(2)+'s" ')+'</span></span>'+'<span class="tl">'+tlName(sp)+'</span></button>';i++;
     sides[OFF[sp.id]?"off":"def"]+=h});
     h+='<div class="hg"><div class="hgl">'+lab+'</div><div class="hgt def">'+(sides.def||'<span class="hnone">·</span>')+'</div><div class="hgt off">'+(sides.off||'<span class="hnone">·</span>')+'</div></div>'});
   $("#hot").innerHTML='<div class="hg hhead"><div></div><div class="hside def">'+ic("shield")+'Defense and utility</div><div class="hside off">'+ic("swords")+'Offense</div></div>'+h}
@@ -7170,7 +7233,7 @@ var TIME={A:"Action",BA:"Bonus Action",R:"Reaction"};
 function opt(key,on,ok,inner,cost,tt,tip){return '<button class="opt'+(on?" on":"")+'" aria-pressed="'+!!on+'" data-mm="'+key+'"'+(ok?"":" disabled")+tipAttr(tt,tip)+'>'+inner+(cost?'<span class="cost">'+cost+'</span>':'')+'</button>'}
 var TL={spear:"Thrust or hurl it. Grip it two handed to bite deeper.",unarmed:"A burning fist for 2, or seize and shove instead.",sburst:"Choose your element. Every 8 erupts into another die.",firebolt:"Hurl a mote of flame. Loose kindling catches.",sflame:"Radiance falls from above. DEX save, and cover won't help them.",bward:"Steel falters. Attackers subtract 1d4 against you.",guidance:"Whisper favor. An ally adds 1d4 to one skill.",cflames:"Bend a small fire: grow it, spread it, snuff it.",thaum:"Small wonders: a thundering voice, tremors, guttering flames.",retrieve:"Call a light object (10 lb or less) to your hand.",bhands:"Fire pours from your fingers. 15 ft cone, DEX save for half.",cbolt:"Raw chaos. The d8s choose the element, and doubles arc to a new foe.",gbolt:"A lance of light. On a hit, the next attack against them has Advantage.",cure:"Lay a hand and knit the flesh back together.",flife:"Cheat death a little. Gain temporary HP.",dmagic:"Sense the weave within 30 ft for 10 minutes.",rebuke:"Struck? Answer in hellfire. DEX save for half.",sray:"Three searing rays, plus one per level above 2. Each rolls its own attack and 2d6.",lresto:"Purge blindness, deafness, paralysis or poison."};
 var TSHORT={A:"Action",BA:"Bonus",R:"Reaction"};
-function hasChoices(sp){return canTM(sp)||(sp.sorc&&(sp.atk!=null||sp.save)&&!S.innateOn&&S.innate>0)||sp.special==="burst"||!!sp.alt}
+function hasChoices(sp){return !!sp.pick||canTM(sp)||(sp.sorc&&(sp.atk!=null||sp.save)&&!S.innateOn&&innCan())||sp.special==="burst"||!!sp.alt}
 function castCost(sp){var v=sp.lvl>0?selLvl(sp):null,mm=mmOf(sp.id),c=(canMM(sp)&&mm.emp?1:0)+(canMM(sp)&&mm.tm?1:0),s="";
   if(sp.lvl>0)s+=v==="free"?"free":rico("l"+v);if(c){s+=(s?" + ":"")+(c>1?rico("sp")+rico("sp"):rico("sp"))}return s}
 function prow(label,inner){return '<div class="prow"><span class="ol">'+label+'</span><div class="pchoices">'+inner+'</div></div>'}
@@ -7185,8 +7248,9 @@ function castPanel(sp){var v=sp.lvl>0?selLvl(sp):null,mm=mmOf(sp.id),cost=(mm.em
   var ok=sp.lvl<=0||canCast(sp);
   h+='</div><div class="pfoot"><button class="btn ghost" data-cast="cancel">Cancel</button><button class="btn hot big charge" style="--ec:'+(ELEM[elOf(sp,mmOf(sp.id))]||COL[sp.t])+'" data-cast="go"'+(ok?"":" disabled")+'>'+ic(sp.id)+(sp.lvl<0?"Attack":"Cast")+(castCost(sp)?' <span class="costv">'+castCost(sp)+'</span>':"")+'</button></div>';
   return '<div class="cpanel">'+h+'</div>'}
-function optRows(sp){var mm=mmOf(sp.id),h="",ex="",innOK=sp.sorc&&(sp.atk!=null||sp.save)&&(S.innateOn||S.innate>0);
+function optRows(sp){var mm=mmOf(sp.id),h="",ex="",innOK=sp.sorc&&(sp.atk!=null||sp.save)&&(S.innateOn||innCan());
   if(sp.special==="burst")h+=prow("Element",BEL.map(function(e){return '<button class="elc'+(e===ui.bel?" on":"")+'" data-el="'+e+'" style="--e:'+ELEM[e]+'" aria-pressed="'+(e===ui.bel)+'">'+eico(e)+cap(e)+'</button>'}).join(""));
+  if(sp.pick)h+=prow("Element",sp.pick.map(function(e){var on=e===pickOf(sp);return '<button class="elc'+(on?" on":"")+'" data-el="'+e+'" style="--e:'+ELEM[e]+'" aria-pressed="'+on+'">'+eico(e)+cap(e)+'</button>'}).join(""));
   if(sp.alt)h+=prow("Grip",'<button class="slotc mini'+(ui.grip!=="two"?" on":"")+'" data-grip="one"><b>One hand</b><small>'+sp.dmg(1).replace(/\+/g," + ")+'</small></button><button class="slotc mini'+(ui.grip==="two"?" on":"")+'" data-grip="two"><b>Two hands</b><small>'+sp.alt.replace(/\+/g," + ")+'</small></button>');
   if(canTM(sp))ex+=opt("tm",!!mm.tm,!!mm.tm||S.sp>=1,ic("transmute")+"Transmute",rico("sp"),"Transmuted Spell {sp}","Acid, cold, fire, lightning, poison or thunder.");
   if(innOK)ex+=opt("inn",S.innateOn,true,rico("inn")+"Innate Sorcery",S.innateOn?S.innRounds+(S.innRounds===1?" round":" rounds"):"BA","Innate Sorcery {inn}",S.innateOn?S.innRounds+" rounds left.":"Bonus Action. For 10 rounds: +1 spell save DC and Advantage on attacks with your Sorcerer spells.");
@@ -7195,7 +7259,7 @@ function optRows(sp){var mm=mmOf(sp.id),h="",ex="",innOK=sp.sorc&&(sp.atk!=null|
   return h?'<div class="prows">'+h+'</div>':""}
 function renderDetail(swap){var a=document.activeElement,q=null;if(a&&a.closest("#detail"))["sel","mm","el","grip","cast","act"].some(function(k){if(a.dataset[k]!=null){q='#detail [data-'+k+'="'+a.dataset[k]+'"]';return true}});drawDetail(swap);if(q){var f=document.querySelector(q);if(!f||f.disabled)f=document.querySelector("#detail .dx");if(f)f.focus({preventScroll:true})}}
 function drawDetail(swap){if(!ui.cur||!byId(ui.cur)){$("#detail").innerHTML="";dockState();return}var sp=byId(ui.cur)||SPELLS[0],l=sp.lvl>0?castLvl(sp):1,mm=mmOf(sp.id),el=elOf(sp,mm),open=ui.casting===sp.id,ch=[],v0=sp.lvl>0?selLvl(sp):null;
-  ch.push('<span class="dchip">'+ic(sp.time,sp.time)+TSHORT[sp.time]+'</span>');
+  ch.push('<span class="dchip">'+ic(sp.time,sp.time)+(TSHORT[sp.time]||sp.tl)+'</span>');
   ch.push('<span class="dchip">'+ic("feet")+sp.range.replace("Melee or thrown ","")+'</span>');
   if(sp.atk!=null)ch.push('<span class="dchip">'+ic("target")+sign(sp.atk)+rollTag("atk",null,null,S.innateOn&&sp.sorc?["Innate Sorcery"]:[])+'</span>');
   if(sp.save)ch.push('<span class="dchip">'+ic("shield")+sp.save+' DC '+dcFor(sp)+'</span>');
@@ -7204,16 +7268,17 @@ function drawDetail(swap){if(!ui.cur||!byId(ui.cur)){$("#detail").innerHTML="";d
   var a=(sp.lvl>0&&S.mine&&S.slotT&&v0!=="free"?'<p class="slotn">You already used a slot for '+S.slotT+' this turn. The rules allow one.</p>':"")+'<div class="acts"><button class="btn hot big charge" style="--ec:'+(ELEM[el]||COL[sp.t])+'" data-cast="go"'+(canCast(sp)?"":" disabled")+'>'+ic(sp.id)+(sp.lvl<0?"Attack":"Cast")+(castCost(sp)?' <span class="costv">'+castCost(sp)+'</span>':'')+'</button>';
     if(sp.ritual)a+='<button class="btn ritual" data-cast="ritual"'+tipAttr("Cast as a ritual","* Takes 10 minutes plus the normal casting time ("+TIME[sp.time].toLowerCase()+")\n* Uses no spell slot\n* Always cast at level "+sp.lvl+", no upcasting\n* Too slow for combat, so it uses no action")+'>'+'<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/><path d="M9.5 18.5h5l-2.5-2.5z" fill="currentColor"/></svg>'+'Ritual <span class="costv">10 min · no slot</span></button>';
     if(ui.pendAtk===sp.id)a+='<button class="btn" data-cast="dmg">Roll damage</button>';
+    if(sp.x)a+='<button class="btn ghost" data-cast="x">Roll '+sp.x.n+'</button>';if(sp.dmg&&ui.pendAtk!==sp.id&&(sp.later||(sp.conc&&S.conc===sp.name)))a+='<button class="btn" data-cast="again">'+againTxt(sp)+'</button>';
     if(sp.util)a+='<button class="btn ghost" data-cast="util">Roll '+sp.util+'</button>';
     a+='</div>';
   var c=sp.dmg&&ELEM[el]?ELEM[el]:COL[sp.t],v=sp.lvl>0?selLvl(sp):null,tier=sp.lvl>0?l-sp.lvl+1:1,up="";
   if(sp.lvl>0){var cc="";
     if(sp.free){var fo=S.free[sp.free]>0;cc+='<button class="slotc mini'+(v==="free"?" on":"")+'" data-sel="free"'+(fo?"":" disabled")+tipAttr("Free use","Once per Long Rest without a slot. Casts at level "+sp.lvl+".")+'><b>'+ic("star5")+'Free</b><small>'+(fo?(sp.dmg?fmtD(sp.dmg(sp.lvl)):"1 left"):"used")+'</small></button>'}
-    for(var x=sp.lvl;x<=2;x++){var lf=left(x);if(!sp.up&&x>sp.lvl&&left(sp.lvl)>0)continue;cc+='<button class="slotc mini'+(v===x?" on":"")+(x>sp.lvl?" upc":"")+'" data-sel="'+x+'"'+(lf>0?"":" disabled")+tipAttr("Level "+x+(x>sp.lvl?" · upcast":""),lf+" slot"+(lf===1?"":"s")+" left."+(x>sp.lvl&&sp.dmg?" Stronger: "+sp.dmg(x).replace(/\+/g," + ")+" instead of "+sp.dmg(sp.lvl).replace(/\+/g," + ")+".":""))+'><b>'+rico("l"+x)+'Level '+x+'</b><small>'+(sp.dmg?sp.dmg(x).replace(/\+/g," + "):lf+" left")+'</small></button>'}
+    for(var x=sp.lvl;x<=Math.max(MAXSL,sp.lvl);x++){var lf=left(x);if(!sp.up&&x>sp.lvl&&left(sp.lvl)>0)continue;cc+='<button class="slotc mini'+(v===x?" on":"")+(x>sp.lvl?" upc":"")+'" data-sel="'+x+'"'+(lf>0?"":" disabled")+tipAttr("Level "+x+(x>sp.lvl?" · upcast":""),lf+" slot"+(lf===1?"":"s")+" left."+(x>sp.lvl&&sp.dmg?" Stronger: "+sp.dmg(x).replace(/\+/g," + ")+" instead of "+sp.dmg(sp.lvl).replace(/\+/g," + ")+".":""))+'><b>'+rico("l"+x)+'Level '+x+'</b><small>'+(sp.dmg?sp.dmg(x).replace(/\+/g," + "):lf+" left")+'</small></button>'}
     up='<div class="upcast"><span class="ol">Cast at</span>'+cc+'</div>'}
-  var ox=optRows(sp);$("#detail").innerHTML='<article class="detail card'+(swap?" swap":"")+'" data-id="'+sp.id+'" style="--c:'+c+'"><span class="grab" aria-hidden="true"></span><button class="dx" data-act="closeDetail" aria-label="Close spell">'+ic("x")+'</button><div class="cbody"><div class="dico t'+tier+'">'+artFor(sp,sp.lvl===0?cdice():tier,sp.an)+(tier>1?'<span class="tierb">'+(tier===2?"II":tier===3?"III":"IV")+'</span>':'')+'</div><h3>'+sp.name+' <span class="tag l">'+tags+'</span>'+(tier>1?' <span class="tag up">Upcast to level '+l+'</span>':'')+(sp.sorc&&S.innateOn&&(sp.atk!=null||sp.save)?' <span class="tag s">Innate boosted</span>':'')+'</h3><div class="dchips">'+ch.join("")+'</div><p class="sum"'+tipAttr(sp.name,sp.sum)+'>'+TL[sp.id]+' '+eye()+'</p>'+ritNote+((up||ox)?'<div class="castopts">'+up+ox+'</div>':'')+a+'</div></article>';dockState()}
+  var ox=optRows(sp);$("#detail").innerHTML='<article class="detail card'+(swap?" swap":"")+'" data-id="'+sp.id+'" style="--c:'+c+'"><span class="grab" aria-hidden="true"></span><button class="dx" data-act="closeDetail" aria-label="Close spell">'+ic("x")+'</button><div class="cbody"><div class="dico t'+tier+'">'+artFor(sp,sp.lvl===0?cdice():tier,sp.an)+(tier>1?'<span class="tierb">'+ROM[Math.min(9,tier)]+'</span>':'')+'</div><h3>'+sp.name+' <span class="tag l">'+tags+'</span>'+(tier>1?' <span class="tag up">Upcast to level '+l+'</span>':'')+(sp.sorc&&S.innateOn&&(sp.atk!=null||sp.save)?' <span class="tag s">Innate boosted</span>':'')+'</h3><div class="dchips">'+ch.join("")+'</div><p class="sum"'+tipAttr(sp.name,sp.sum)+'>'+(TL[sp.id]||sp.sum)+' '+eye()+'</p>'+ritNote+((up||ox)?'<div class="castopts">'+up+ox+'</div>':'')+a+'</div></article>';dockState()}
 
-function traitTag(t){return {"@innate":S.innate+"/2 {inn}","@sp":S.sp+"/"+MAXSP+" {sp}","@burst":S.burstUsed?"Used this turn":"Free, once per turn","@rebuke":"Free "+(S.free.rebuke?1:0)+"/1","@cure":"Free "+(S.free.cure?1:0)+"/1"}[t]||t}
+function traitTag(t){return {"@innate":S.innate+"/2 {inn}","@sp":S.sp+"/"+MAXSP+" {sp}","@burst":S.burstUsed?"Used this turn":"Free, once per turn","@rebuke":"Free "+(S.free.rebuke?1:0)+"/1","@cure":"Free "+(S.free.cure?1:0)+"/1","@dark":"Darkness "+(S.free.dark?1:0)+"/1","@rest5":S.rest5?"Used":"1 per Long Rest"}[t]||t}
 function traitTags(){Array.prototype.forEach.call(document.querySelectorAll("#feats [data-tg]"),function(e){var t=traitTag(e.dataset.tg);if(e.__t!==t){e.__t=t;e.innerHTML=rt(t)}})}
 function renderTraits(){$("#feats").innerHTML=FEATS.map(function(g){return '<section class="tr3" aria-label="'+g.g+'"><h3 class="tr3h"><span>'+g.g+'</span><small>'+g.from+'</small></h3>'+g.list.map(function(f){return '<div class="frow" style="--c:'+COL[f.t]+'"><span class="fic">'+ic(f.i,f.an)+'</span><div class="fn"><b>'+f.n+'</b><span class="tgs">'+f.tg.map(function(t){return '<i class="tg" data-tg="'+t+'"></i>'}).join("")+'</span></div><div class="fd">'+fmtTip(f.d)+'</div></div>'}).join("")+'</section>'}).join("");traitTags()}
 
@@ -7226,7 +7291,7 @@ function renderStatic(){
 
 /* ---------- reaction panel ---------- */
 function rbOpts(){var rb=byId("rebuke"),fo=S.free.rebuke>0,h='<button class="slotc mini" data-rb="free"'+(fo?"":" disabled")+'><b>'+ic("star5")+'Free</b><small>'+(fo?rb.dmg(1)+" fire":"used")+'</small></button>';
-  for(var x=1;x<=2;x++)h+='<button class="slotc mini'+(x>1?" upc":"")+'" data-rb="'+x+'"'+(left(x)>0?"":" disabled")+'><b>'+rico("l"+x)+'Level '+x+'</b><small>'+rb.dmg(x)+' fire</small></button>';return h}
+  for(var x=1;x<=MAXSL;x++)h+='<button class="slotc mini'+(x>1?" upc":"")+'" data-rb="'+x+'"'+(left(x)>0?"":" disabled")+'><b>'+rico("l"+x)+'Level '+x+'</b><small>'+rb.dmg(x)+' fire</small></button>';return h}
 function skOf(n){return SKILLS.filter(function(k){return k[0]===n})[0]}
 function acb(k,icon,name,sub,off,tip){return '<button class="acb" data-do="'+k+'"'+(off?" disabled":"")+(tip?tipAttr(name,tip):"")+'><span class="aci">'+icon+'</span><b>'+name+'</b><small>'+sub+'</small></button>'}
 function panelHead(k){var N={A:"Action",BA:"Bonus Action",R:"Reaction",MV:"Movement"},on=k==="MV"?moveLeft()>0:S.turn[k],st=k==="MV"?moveLeft()+" of "+moveMax()+" ft left":!S.mine&&k!=="R"?"On your next turn":on?"Ready":"Used";
@@ -7234,7 +7299,7 @@ function panelHead(k){var N={A:"Action",BA:"Bonus Action",R:"Reaction",MV:"Movem
 function openReact(k){ui.rk=k||"R";ui.rs=null;drawPanel();FX.burst(document.querySelector("#turn .tok."+ui.rk),{A:"#ff6a2b",BA:"#ffc24a",R:"#a48cff",MV:"#3fd0a2"}[ui.rk],14,3)}
 function drawPanel(keep){var p=$("#rpop"),k=ui.rk,a=document.activeElement,fq=keep&&a&&p.contains(a)&&a.dataset.do?'[data-do="'+a.dataset.do+'"]':null,h=panelHead(k);p.setAttribute("aria-label",{A:"Action",BA:"Bonus Action",R:"Reactions",MV:"Movement"}[k]);
   if(k==="R")h+=reactBody();else if(k==="A")h+=actionBody();else if(k==="BA")h+=bonusBody();else h+=moveBody();
-  p.innerHTML=h;p.hidden=false;placePanel(!keep);if(keep){var f=fq&&p.querySelector(fq);if(!f||f.disabled)f=p.querySelector(".acb:not([disabled]),button:not([disabled])");if(f&&(fq||ui.kbd))f.focus({preventScroll:true})}}
+  p.innerHTML=h;p.hidden=false;placePanel(!keep);if(keep){var f=fq&&p.querySelector(fq);if(!f||f.disabled)f=p.querySelector(".acb:not([disabled])")||p.querySelector("button:not([disabled])");if(f&&(fq||ui.kbd))f.focus({preventScroll:true})}}
 function actionBody(){var rs=ui.rs,h="",used=S.turn.A?"":" used";
   if(rs==="ready"){var L=SPELLS.filter(function(x){return x.time==="A"&&(x.lvl<0||(x.dmg&&canCast(x)))});
     return '<div class="acs"><button class="btn ghost" data-do="back">Back</button><span>Ready what? A spell uses its slot now'+(S.conc?", and ends "+S.conc:" and needs Concentration")+'.</span></div><div class="acg three">'+L.map(function(x){var v=x.lvl>0?selLvl(x):0;return acb("ready:"+x.id,ic(x.id),x.short||x.name,x.lvl<0?"Attack":!x.lvl?"Cantrip":v==="free"?"Free":"Level "+v)}).join("")+acb("ready:move",hi("spd"),"Move","Up to "+speedNow().v+" ft")+acb("ready:other",dic("utilize"),"Other","Anything else")+'</div>'}
@@ -7242,14 +7307,14 @@ function actionBody(){var rs=ui.rs,h="",used=S.turn.A?"":" used";
   var st=skOf("Stealth");
   return '<div class="acg'+used+'">'+acb("filter:A",dic("attack"),"Attack or cast","Your Action spells",0)+acb("dodge",dic("dodge"),"Dodge","Harder to hit",speedNow().v===0,DOTIP.dodge)+acb("dash",dic("dash"),"Dash","+"+speedNow().v+" ft",speedNow().v===0,DOTIP.dash)+acb("disengage",dic("disengage"),"Disengage","Leave safely",0,DOTIP.disengage)+acb("help",dic("help"),"Help","An ally gets Adv",0,DOTIP.help)+acb("hide",dic("hide"),"Hide","Stealth "+sign(st[2])+", DC 15"+rollTag("check","DEX","Stealth"),0,DOTIP.hide)+acb("ready",dic("ready"),"Ready","Act on a trigger",0,DOTIP.ready)+acb("search",dic("search"),"Search","Wisdom check",0,DOTIP.search)+acb("study",dic("study"),"Study","Intelligence check",0,DOTIP.study)+acb("influence",dic("influence"),"Influence","Charisma check",0,DOTIP.influence)+acb("utilize",dic("utilize"),"Utilize","Use an item",0,DOTIP.utilize)+'</div>'}
 function bonusBody(){var pq=itemQty("potion"),dg=itemQty("dagger");
-  return '<div class="acg'+(S.turn.BA?"":" used")+'">'+acb("inn",ic("innate"),"Innate Sorcery",S.innateOn?"On, "+S.innRounds+" rounds left":S.innate+" of 2 left",S.innateOn||S.innate<1,TIPS.inn[1])+SPELLS.filter(function(x){return x.time==="BA"}).map(function(x){return acb("tile:"+x.id,ic(x.id),x.name,x.lvl?(canCast(x)?"Level "+x.lvl:"No slots left"):"Cantrip",!canCast(x))}).join("")+
-    acb("mk1",rico("l1"),"Make a slot","Level 1, "+"2 points",S.sp<2,TIPS.mk1[1])+acb("mk2",rico("l2"),"Make a slot","Level 2, 3 points",S.sp<3,TIPS.mk2[1])+acb("potion",dic("potion"),"Drink a potion",pq?"2d4 + 2 HP, "+pq+" left":"None left",!pq,"* You regain 2d4 + 2 HP\n* A Bonus Action")+acb("offhand",ic("swords"),"Off hand dagger",dg>1?"+3 to hit, 1d4":"Needs two daggers",dg<2,"* After the Attack action with a light weapon\n* +3 to hit, 1d4 piercing")+'</div>'}
+  return '<div class="acg'+(S.turn.BA?"":" used")+'">'+acb("inn",ic("innate"),"Innate Sorcery",S.innateOn?"On, "+S.innRounds+" rounds left":S.innate<1&&innCan()?"2 points":S.innate+" of 2 left",S.innateOn||!innCan(),TIPS.inn[1])+SPELLS.filter(function(x){return x.time==="BA"}).map(function(x){return acb("tile:"+x.id,ic(x.id),x.name,x.lvl?(canCast(x)?"Level "+x.lvl:"No slots left"):"Cantrip",!canCast(x))}).join("")+
+    Object.keys(SLOTS).filter(function(l){return l<6}).map(function(l){return acb("mk"+l,rico("l"+l),"Make a slot","Level "+l+", "+MKCOST[l]+" points",S.sp<MKCOST[l],TIPS["mk"+l][1])}).join("")+acb("potion",dic("potion"),"Drink a potion",pq?"2d4 + 2 HP, "+pq+" left":"None left",!pq,"* You regain 2d4 + 2 HP\n* A Bonus Action")+acb("offhand",ic("swords"),"Off hand dagger",dg>1?sign(WPN.dagO[1])+" to hit, 1d4":"Needs two daggers",dg<2,"* After the Attack action with a light weapon\n* "+sign(WPN.dagO[1])+" to hit, 1d4 piercing")+'</div>'}
 function itemQty(k){return S.inv.reduce(function(a,it){return a+(it.k===k?it.q:0)},0)}
 function moveBody(){var v=speedNow(),half=Math.floor(v.v/2),pr=S.conds.indexOf("Prone")>=0,le=moveLeft();
   return '<div class="mvs"><button class="btn" data-do="mv:-5"'+(S.mv<=0?" disabled":"")+' aria-label="5 ft back">−5</button><span class="mvn"><b>'+le+'</b><small>'+(v.stop.length?"ft, "+andList(v.stop):"ft left")+'</small></span><button class="btn" data-do="mv:5"'+(le<=0?" disabled":"")+' aria-label="Move 5 ft">Move 5 ft</button></div>'+
-    '<div class="acg">'+(pr?acb("stand",dic("stand"),"Stand up",v.v?half+" ft":"Not at Speed 0",!v.v||le<half,"* Costs half your Speed\n* Ends Prone"):acb("drop",dic("drop"),"Drop Prone","0 ft",0,"* Costs no movement\n* Melee attacks against you have Advantage, ranged ones Disadvantage"))+acb("dash",dic("dash"),"Dash","Action, +"+v.v+" ft",v.v===0,DOTIP.dash)+'</div><small class="mvf">Climbing, swimming and crawling cost 1 extra ft per ft. Long jump 13 ft, high jump 4 ft, half of that standing still.</small>'}
+    '<div class="acg">'+(pr?acb("stand",dic("stand"),"Stand up",v.v?half+" ft":"Not at Speed 0",!v.v||le<half,"* Costs half your Speed\n* Ends Prone"):acb("drop",dic("drop"),"Drop Prone","0 ft",0,"* Costs no movement\n* Melee attacks against you have Advantage, ranged ones Disadvantage"))+acb("dash",dic("dash"),"Dash","Action, +"+v.v+" ft",v.v===0,DOTIP.dash)+'</div><small class="mvf">Climbing, swimming and crawling cost 1 extra ft per ft. Long jump '+ABC.STR[2]+' ft, high jump '+(3+ABC.STR[3])+' ft, half of that standing still.</small>'}
 function doAct(k){var a=k.split(":"),f=a[0],x=a[1];
-  if(f==="end"){mut(function(){if(x==="hid"){S.hid=0;S.conds=S.conds.filter(function(c){return c!=="Invisible"})}else if(x==="ready"){if(S.conc==="Readied "+S.ready.name)S.conc=null;S.ready=null}else delete S.act[x]},{dodge:"Stopped dodging",dis:"Disengage ended",help:"Help ended",hid:"No longer hidden",ready:"Let the readied action go"}[x]);return}
+  if(f==="end"){mut(function(){if(x==="hid"){S.hid=0;S.conds=S.conds.filter(function(c){return c!=="Invisible"})}else if(x==="ready"){if(S.conc==="Readied "+S.ready.name)S.conc=null;S.ready=null}else if(x==="mage")S.mage=0;else delete S.act[x]},{shield:"Shield ended",mage:"Mage Armor ended",dodge:"Stopped dodging",dis:"Disengage ended",help:"Help ended",hid:"No longer hidden",ready:"Let the readied action go"}[x]);return}
   if(f==="tok"){mut(function(){if(!S.mine)turnOn();S.turn[x]=S.turn[x]?0:1;ui.flash["tok"+x]=1});drawPanel(1);return}
   if(f==="back"){ui.rs=null;drawPanel(1);return}
   if(f==="search"||f==="study"||f==="influence"||k==="ready"){ui.rs=f;drawPanel(1);return}
@@ -7262,7 +7327,7 @@ function doAct(k){var a=k.split(":"),f=a[0],x=a[1];
   if(f==="stand"){var c=Math.floor(speedNow().v/2);mut(function(){if(!S.mine)turnOn();S.mv+=c;S.conds=S.conds.filter(function(n){return n!=="Prone"})},"Stood up, "+c+" ft");drawPanel(1);return}
   closeReact();
   if(f==="inn")innOn();
-  else if(f==="mk1"||f==="mk2")makeSlot(+f.slice(2),$("#turn"));
+  else if(/^mk\d$/.test(f))makeSlot(+f.slice(2),$("#turn"));
   else if(f==="potion"||f==="offhand"){var it=-1;S.inv.forEach(function(q,i){if(q.k===(f==="potion"?"potion":"dagger")&&q.q>0)it=i});if(it>=0)iuRun(f==="potion"?"p:me":"w:dagO",it)}
   else if(f==="dodge"){mut(function(){useTok("A");S.act.dodge=1},"Dodge")}
   else if(f==="dash"){mut(function(){useTok("A");S.dash++},"Dash, "+speedNow().v+" ft more")}
@@ -7281,7 +7346,8 @@ function reactBody(){var rb=byId("rebuke"),h="",R=S.ready,rs=R&&R.id&&byId(R.id)
   h+='<div class="rcard" style="--c:'+ELEM.fire+'"><div class="rci">'+ART.art("rebuke",1,null,"a-flick")+'</div><div class="rcb"><b>Hellish Rebuke</b><small>When a creature you can see within 60 ft damages you. DEX save DC '+DC+', half on a success.</small><div class="rbtns">';
   h+=rbOpts();
   h+='</div></div></div>';
-  h+='<div class="rcard" style="--c:#9fb2c4"><div class="rci">'+ART.art("spear",1,null,"a-swing")+'</div><div class="rcb"><b>Opportunity attack</b><small>When an enemy you can see leaves your reach.</small><div class="rbtns"><button class="btn" data-oa="spear">'+ic("spear")+'Spear +3</button><button class="btn" data-oa="unarmed">'+ic("unarmed")+'Unarmed +3</button></div></div></div>';
+  var rx=SPELLS.filter(function(x){return x.time==="R"&&x.id!=="rebuke"});if(rx.length)h+='<div class="acg rx">'+rx.map(function(x){return acb("tile:"+x.id,ic(x.id),x.name,canCast(x)?"Level "+x.lvl:"No slots left",!canCast(x),x.sum)}).join("")+'</div>';
+  h+='<div class="rcard" style="--c:#9fb2c4"><div class="rci">'+ART.art("spear",1,null,"a-swing")+'</div><div class="rcb"><b>Opportunity attack</b><small>When an enemy you can see leaves your reach.</small><div class="rbtns"><button class="btn" data-oa="spear">'+ic("spear")+'Spear '+sign(byId("spear").atk)+'</button><button class="btn" data-oa="unarmed">'+ic("unarmed")+'Unarmed '+sign(byId("unarmed").atk)+'</button></div></div></div>';
   return h}
 function placePanel(anim){var p=$("#rpop"),b=(document.querySelector("#turn .tok."+ui.rk)||$("#rtok")).getBoundingClientRect(),w=p.getBoundingClientRect().width;p.style.left=(Math.max(8,Math.min(innerWidth-w-8,b.left))/Z())+"px";p.style.maxHeight="";p.classList.remove("tall");var tr=document.querySelector(".tray"),vt=$("#vitals"),lo=(tr?tr.getBoundingClientRect().top:innerHeight)-10,hi=Math.max(8,vt&&document.body.classList.contains("vit")?vt.getBoundingClientRect().bottom+8:8),ph=p.getBoundingClientRect().height,y=Math.max(hi,Math.min(b.bottom+8,lo-ph));if(ph>lo-hi){p.classList.add("tall");p.style.maxHeight=((lo-hi)/Z())+"px"}
   p.style.top=(y/Z())+"px";if(anim){p.classList.remove("in");void p.offsetWidth;p.classList.add("in")}}
@@ -7367,7 +7433,7 @@ function hud2Build(){var hud=document.querySelector("section.hud");if(!hud)retur
 function whyTip(adv){var w=rollWhy("atk",null,null,adv),o=ui.mode;ui.mode="n";var t=rollMode(w).why;ui.mode=o;return (t?"\n"+t+".":"")+(w.pen?"\nExhaustion "+S.exh+": \u2212"+w.pen+".":"")+w.N.map(function(x){return "\n"+x+"."}).join("")}
 function hud2Sync(){var el=document.getElementById("hud2");if(!el||!H2N)return;var box=el.querySelector("[data-stats]");if(!box)return;
   var dex=ABC.DEX[3],cha=ABC.CHA[3],str=ABC.STR[3],inn=S.innateOn?1:0,sp=30,st=H2N.stats.querySelectorAll(".stat"),V=[].map.call(st,function(x){var b=x.querySelector("b");return b?b.textContent:""});var SN=speedNow();sp=SN.v;
-  var T=[["ac","Armor Class","Armor Class","An attack has to roll this number or higher to hit you.\n* Base | 10\n* Dexterity modifier | "+sign(dex)+"\n* = Armor Class | "+V[0],null],
+  var T=[["ac","Armor Class","Armor Class","An attack has to roll this number or higher to hit you.\n* "+calcAC().from+" | "+calcAC().base+"\n* Dexterity modifier | "+sign(calcAC().dex)+(calcAC().sh?"\n* Shield | +5":"")+"\n* = Armor Class | "+V[0],null],
    ["init","Initiative","Initiative","Rolled when a fight starts to set the turn order. Tap to roll.\n* Dexterity modifier | "+sign(dex)+"\n* = Initiative | "+sign(dex),st[1]&&st[1].dataset.roll],
    ["spd","Speed","Speed","How far you can move on your turn."+(SN.stop.length||S.exh?"\n* Base | 30 ft":"")+(SN.stop.length?SN.stop.map(function(c){return "\n* "+c+" | 0 ft"}).join(""):S.exh?"\n* Exhaustion "+S.exh+" | \u2212"+5*S.exh+" ft":"")+"\n* "+(SN.stop.length||S.exh?"= Speed":"Distance")+" | "+sp+" ft\n* Squares | "+Math.floor(sp/5)+(conds().indexOf("Prone")>=0&&sp?"\nProne: standing up costs "+Math.floor(sp/2)+" ft.":""),null],
    ["dc","Spell save DC","Spell save DC","A creature saving against one of your spells has to roll this number or higher.\n* Base | 8\n* Proficiency | +"+PB+"\n* Charisma modifier | "+sign(cha)+(inn?"\n* Innate Sorcery | +1":"")+"\n* = Spell save DC | "+V[3]+(inn?"\nThe +1 is for Sorcerer spells only. Hellish Rebuke and Sacred Flame stay at DC "+DC+".":""),null],
@@ -7437,7 +7503,7 @@ function setView(v,first){var pi=vIdx(ui.view),ni=vIdx(v);tipHide();clearTimeout
   /* the phone tabs are always in reach, so a tab picked from deep in a page opens at its own top */
   if(!first&&phoneOn()){var tm=document.querySelector(".tome"),ty=tm?tm.getBoundingClientRect().top-50:0;if(ty<0)scrollBy({top:ty,behavior:"instant"})}
   if(!first){var ob=document.querySelector(phoneOn()?".pt.on":".gm.on");if(ob)FX.burst(ob,"#ff8a3a",12,3)}}
-document.addEventListener("keydown",function(e){var tg=e.target;if(tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"))return;if(!$("#overlay").hidden||ui.hpOpen||ui.hit||!$("#rpop").hidden||document.body.classList.contains("decide")||e.ctrlKey||e.metaKey||e.altKey)return;var n=+e.key;if(n>=1&&n<=VIEWS.length){setView(VIEWS[n-1][0]);return}
+document.addEventListener("keydown",function(e){var tg=e.target;if(tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"||tg.tagName==="SELECT"))return;if(!$("#overlay").hidden||ui.hpOpen||ui.hit||!$("#rpop").hidden||document.body.classList.contains("decide")||e.ctrlKey||e.metaKey||e.altKey)return;var n=+e.key;if(n>=1&&n<=VIEWS.length){setView(VIEWS[n-1][0]);return}
   if(e.key==="q"||e.key==="e"){var i=vIdx(ui.view)+(e.key==="e"?1:-1);i=(i+VIEWS.length)%VIEWS.length;setView(VIEWS[i][0])}});
 addEventListener("resize",placeInk);
 
@@ -7449,9 +7515,9 @@ var PROFTBL=[[1,4],[5,8],[9,12],[13,16],[17,20]].map(function(r,i){return "\n* "
 /* a tip stays quiet for the thing whose own card is open, and while an ability or skill popup is up */
 function tipQuiet(el){return ui.abSel||ui.skSel||(ui.hit&&el.matches(".hitb"))||el.getAttribute("aria-expanded")==="true"||el.matches(".tile.sel,.it.sel,.eslot.sel,.qk.sel,.lrow.sel")||(ui.hpOpen&&el.closest(".h2plate"))||(!dockOn()&&(ui.slotSel||ui.invSel!=null)&&el.closest("#inv"))}
 /* the first spot beside el that fits the screen and covers no open card */
-function tipSpot(el,b,tw,th){var vw=innerWidth,vh=innerHeight,A=[$("#dock"),document.querySelector(".hpp")].filter(function(c,i){return c&&!c.contains(el)&&(i||(dockOn()&&c.classList.contains("has-card")))}).map(function(c){return c.getBoundingClientRect()}).filter(function(r){return r.width>0});
+function tipSpot(el,b,tw,th){var vw=innerWidth,vh=innerHeight,A=[$("#dock"),document.querySelector(".hpp"),$("#rpop").hidden?null:$("#rpop")].filter(function(c,i){return c&&!c.contains(el)&&(i||(dockOn()&&c.classList.contains("has-card")))}).map(function(c){return c.getBoundingClientRect()}).filter(function(r){return r.width>0});
   var cx=Math.min(vw-tw-8,Math.max(8,b.left+b.width/2-tw/2)),cy=Math.min(vh-th-8,Math.max(8,b.top+b.height/2-th/2)),up=b.top-th-8,dn=b.bottom+8,P=[[cx,up],[cx,dn]];
-  A.forEach(function(r){[Math.min(cx,r.left-tw-8),Math.max(cx,r.right+8)].forEach(function(x){P.push([x,up],[x,dn])})});P.push([b.right+8,cy],[b.left-tw-8,cy]);var H=el.closest(".hpp");if(H){var q=H.getBoundingClientRect(),sd=[[q.left-tw-8,cy],[q.right+8,cy]];P=(b.left+b.width/2>q.left+q.width/2?sd.reverse():sd).concat(P)}
+  A.forEach(function(r){[Math.min(cx,r.left-tw-8),Math.max(cx,r.right+8)].forEach(function(x){P.push([x,up],[x,dn])})});P.push([b.right+8,cy],[b.left-tw-8,cy]);var H=el.closest(".hpp,#rpop");if(H){var q=H.getBoundingClientRect(),sd=[[q.left-tw-8,cy],[q.right+8,cy]];P=(b.left+b.width/2>q.left+q.width/2?sd.reverse():sd).concat(P)}
   var fit=P.filter(function(p){return p[0]>=8&&p[0]+tw<=vw-7&&p[1]>=8&&p[1]+th<=vh-7});
   return fit.filter(function(p){return !A.some(function(r){return p[0]<r.right&&p[0]+tw>r.left&&p[1]<r.bottom&&p[1]+th>r.top})})[0]||fit[0]||[cx,up<8?dn:up]}
 function tipShow(el){if(tipQuiet(el)){tipEl.hidden=true;return}var ii=el.getAttribute("data-itip");if(ii!=null&&S.inv[+ii]){tipEl.innerHTML=nd(itemTip(+ii));tipEl.classList.add("itip")}else{tipEl.classList.remove("itip");tipEl.innerHTML='<b></b><p></p>';tipEl.querySelector("b").innerHTML=rt(nd(el.getAttribute("data-tt")||""));tipEl.querySelector("p").innerHTML=fmtTip(nd(el.getAttribute("data-tip")))}tipEl.hidden=false;
@@ -7506,7 +7572,7 @@ document.addEventListener("click",function(e){
   if(d.mm){var spm=byId(t.closest(".card").dataset.id),m=mmOf(spm.id);
     if(d.mm==="emp")m.emp=!m.emp;else if(d.mm==="tm"){m.tm=m.tm?null:(TMEL.filter(function(x){return x!==spm.el})[1])}else if(d.mm==="inn"){if(!S.innateOn)innOn();return}
     renderDetail();var on=document.querySelector('.opt[data-mm="'+d.mm+'"].on');if(on)FX.burst(on,"#ffc24a",14,3);return}
-  if(d.el){var spe=byId(t.closest(".card").dataset.id);if(spe.special==="burst"){ui.bel=d.el;try{localStorage.setItem("tlecatl-bel",d.el)}catch(x){}}else mmOf(spe.id).tm=d.el;
+  if(d.el){var spe=byId(t.closest(".card").dataset.id);if(spe.pick)ui.pk[spe.id]=d.el;else if(spe.special==="burst"){ui.bel=d.el;try{localStorage.setItem("tlecatl-bel",d.el)}catch(x){}}else mmOf(spe.id).tm=d.el;
     renderDetail();var ce=center(document.querySelector('.elc[data-el="'+d.el+'"]'));FX.elem(d.el,ce[0],ce[1],.35);return}
   if(d.cast){var sp=byId(t.closest(".card").dataset.id);
     if(d.cast==="open"){ui.casting=sp.id;renderDetail();var cp=document.querySelector(".cpanel");if(cp)FX.burst(cp,ELEM[elOf(sp,mmOf(sp.id))]||COL[sp.t],10,3)}
@@ -7514,6 +7580,7 @@ document.addEventListener("click",function(e){
     else if(d.cast==="go"){ui.casting=null;cast(sp)}
     else if(d.cast==="ritual"){ui.casting=null;cast(sp,false,true)}
     else if(d.cast==="dmg")damage(sp,sp.alt&&ui.grip==="two"?sp.alt:null);
+    else if(d.cast==="x")xRoll(sp);else if(d.cast==="again")again(sp);
     else if(d.cast==="util"){var o=rollExpr(sp.util);show({title:sp.name,total:o.total,brk:o.brk,col:COL[sp.t],dcol:COL[sp.t],el:"radiant"},o.dice)}return}
   if(d.grip){ui.grip=d.grip;renderDetail();return}
   if(d.eq){var pe2=d.eq.split("|");equip(+pe2[0],pe2[1]);return}
@@ -7530,25 +7597,26 @@ document.addEventListener("click",function(e){
   if(a2==="endTurn")endTurn();
   else if(a2==="myTurn")myTurn();
   else if(a2==="round1"){mut(function(){S.round=1;S.mine=true;S.turn={A:1,BA:1,R:1};S.mv=S.dash=0;S.act={};S.slotT="";S.burst=S.burstUsed=false},"Back to round 1")}
-  else if(a2==="burn1"||a2==="burn2"){var l2=+a2.slice(4);mut(function(){S.used[l2]++;S.sp=Math.min(MAXSP,S.sp+l2);ui.flash.sp=1;ui.flash["slot"+l2]=1},"Converted a level "+l2+" slot to Sorcery Points");FX.burst(t,"#ff6a2b",24,5)}
+  else if(/^mm_/.test(a2)){var mx=MMS[+a2.slice(3)];if(spendSP(mx[1],mx[0]))show({title:mx[0],total:"\u2726",brk:mx[2],note:mx[1]+" {sp} spent.",col:"#ffc24a"})}
+  else if(/^burn\d$/.test(a2)){var l2=+a2.slice(4);mut(function(){S.used[l2]++;S.sp=Math.min(MAXSP,S.sp+l2);ui.flash.sp=1;ui.flash["slot"+l2]=1},"Converted a level "+l2+" slot to Sorcery Points");FX.burst(t,"#ff6a2b",24,5)}
   else if(a2==="emp")empower();
   else if(a2==="trans"){var cs=byId(ui.cur);if(cs&&canTM(cs)){var mt=mmOf(cs.id);if(!mt.tm)mt.tm=TMEL.filter(function(x){return x!==cs.el})[1];renderDetail(1)}
     else show({title:"Transmuted Spell",total:"✦",brk:"Select a spell that deals acid, cold, fire, lightning, poison or thunder damage, then turn on Transmute in its options.",note:"Costs 1 {sp} when you cast.",col:"#ffc24a"})}
-  else if(a2==="mk1"||a2==="mk2"){makeSlot(+a2.slice(2),t)}
+  else if(/^mk\d$/.test(a2)){makeSlot(+a2.slice(2),t)}
   else if(a2==="innOn")innOn();
   else if(a2==="innOff"){mut(function(){S.innateOn=false},"Innate Sorcery ended")}
   else if(a2==="insp"){mut(function(){S.insp=!S.insp});if(S.insp)FX.burst(t,"#ffc24a",26,5)}
   else if(a2==="concInfo"){var cs=SPELLS.filter(function(x){return x.name===S.conc})[0];if(cs){ui.casting=null;ui.cur=cs.id;renderHot();renderDetail(1);bringIntoView(document.querySelector("#detail .detail"))}}
   else if(a2==="concEnd"){mut(function(){S.conc=null;S.concLeft=null},"Dropped concentration")}
   else if(a2==="burstSkip"){mut(function(){S.burst=false})}
-  else if(a2==="bolster"){mut(useBurst,"Spellfire Burst: Bolstering Flames");var o1=rollExpr("1d4+4");show({icon:"sburst",kind:"heal",title:"Bolstering Flames temp HP",total:o1.total,brk:o1.brk,note:"For you or a creature within 30 ft.",col:"#3fd0a2",dcol:"#3fd0a2",el:"heal",actions:[{label:"Give it to me",cls:"heal",keep:1,fn:function(){gainTemp(o1.total)}}]},o1.dice)}
-  else if(a2==="radiant"){mut(useBurst,"Spellfire Burst: Radiant Fire");var o2=rollExpr("1d4");show({icon:"sburst",kind:"dmg",title:"Radiant Fire",total:o2.total,brk:o2.brk,note:"Fire or radiant damage to a creature within 30 ft. No attack roll or save.",col:"#ffd35a",dcol:"#ffd35a",el:"radiant"},o2.dice)}
+  else if(a2==="bolster"){mut(useBurst,"Spellfire Burst: Bolstering Flames");var o1=rollExpr(bolD());show({icon:"sburst",kind:"heal",title:"Bolstering Flames temp HP",total:o1.total,brk:o1.brk,note:"For you or a creature within 30 ft.",col:"#3fd0a2",dcol:"#3fd0a2",el:"heal",actions:[{label:"Give it to me",cls:"heal",keep:1,fn:function(){gainTemp(o1.total)}}]},o1.dice)}
+  else if(a2==="radiant"){mut(useBurst,"Spellfire Burst: Radiant Fire");var o2=rollExpr(radD());show({icon:"sburst",kind:"dmg",title:"Radiant Fire",total:o2.total,brk:o2.brk,note:"Fire or radiant damage to a creature within 30 ft. No attack roll or save.",col:"#ffd35a",dcol:"#ffd35a",el:"radiant"},o2.dice)}
 });
 $("#amt").addEventListener("keydown",function(e){if(e.key==="Enter")document.querySelector('[data-hp="dmg"]').click()});
 var modalFrom=null;
 function modal(html){var o=$("#overlay"),sh=$("#sheet");if(o.hidden)modalFrom=document.activeElement;sh.innerHTML=html;o.hidden=false;sh.setAttribute("role","dialog");sh.setAttribute("aria-modal","true");var h=sh.querySelector("h2");if(h)sh.setAttribute("aria-label",h.textContent);var f=sh.querySelector("button:not([disabled])");if(f)f.focus({preventScroll:true})}
 function closeModal(){var o=$("#overlay");if(o.hidden)return;o.hidden=true;if(modalFrom&&modalFrom.isConnected&&modalFrom.focus)modalFrom.focus({preventScroll:true});modalFrom=null}
-document.addEventListener("keydown",function(e){if(e.key!=="Tab"||$("#overlay").hidden)return;var f=$("#sheet").querySelectorAll("button:not([disabled]),input,[tabindex='0']");if(!f.length)return;var a=f[0],z=f[f.length-1],c=document.activeElement;if(!$("#sheet").contains(c)){e.preventDefault();a.focus()}else if(e.shiftKey&&c===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&c===z){e.preventDefault();a.focus()}});
+document.addEventListener("keydown",function(e){if(e.key!=="Tab"||$("#overlay").hidden)return;var f=$("#sheet").querySelectorAll("button:not([disabled]),input,select,textarea,[tabindex='0']");if(!f.length)return;var a=f[0],z=f[f.length-1],c=document.activeElement;if(!$("#sheet").contains(c)){e.preventDefault();a.focus()}else if(e.shiftKey&&c===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&c===z){e.preventDefault();a.focus()}});
 $("#overlay").addEventListener("click",function(e){if(e.target.id==="overlay"||e.target.dataset.close!=null)closeModal()});
 /* Escape closes the top thing only: a window, then a roll, then the card under it. Focus goes back to what opened it. */
 function rollOpen(){var r=$("#result");return !!(r&&!r.classList.contains("idle")&&r.parentNode&&r.parentNode.id==="floatres")}
@@ -7564,7 +7632,7 @@ function autoZoom(){var vw=innerWidth;return vw>=2400?1.4:vw>=1880?1.15:1}
 function setZoom(z){ui.zoomMan=true;try{localStorage.setItem("tlecatl-zoom-man","1")}catch(e){}ui.zoom=Math.round(Math.max(.8,Math.min(1.8,z))*10)/10;applyZoom()}
 (function(){var z=0,man=false;try{man=localStorage.getItem("tlecatl-zoom-man")==="1";z=parseFloat(localStorage.getItem("tlecatl-zoom"))}catch(e){}ui.zoomMan=!!(man&&z);ui.zoom=ui.zoomMan?z:autoZoom()})();
 $("#zDn").onclick=function(){setZoom(ui.zoom-.1)};$("#zUp").onclick=function(){setZoom(ui.zoom+.1)};$("#zV").onclick=function(){ui.zoomMan=false;try{localStorage.removeItem("tlecatl-zoom-man");localStorage.removeItem("tlecatl-zoom")}catch(e){}ui.zoom=autoZoom();applyZoom()};
-document.addEventListener("keydown",function(e){var tg=e.target;if(tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA")||e.ctrlKey||e.metaKey)return;if(e.key==="+"||e.key==="=")setZoom(ui.zoom+.1);else if(e.key==="-"||e.key==="_")setZoom(ui.zoom-.1)});
+document.addEventListener("keydown",function(e){var tg=e.target;if(tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"||tg.tagName==="SELECT")||e.ctrlKey||e.metaKey)return;if(e.key==="+"||e.key==="=")setZoom(ui.zoom+.1);else if(e.key==="-"||e.key==="_")setZoom(ui.zoom-.1)});
 applyZoom();
 $("#d3Btn").onclick=function(){ui.d3=!ui.d3;try{localStorage.setItem("tlecatl-d3",ui.d3?"on":"off")}catch(e){}this.textContent="3D dice "+(ui.d3?"on":"off")};
 var LOGF="all",LKIND={all:["All"],roll:["Rolls",["roll","atk","die"]],spell:["Spells",["cast","dmg"]],hp:["HP",["hurt","heal"]]};
@@ -7588,22 +7656,23 @@ $("#condBtn").onclick=function(){modal('<h2>Conditions</h2><p>Tap to toggle. Act
 function hourPassed(){if(S.conc&&(S.concMax||0)<=600){S.conc=null;S.concLeft=null}S.innateOn=false;S.innRounds=0;S.burst=false;S.burstUsed=false;S.turn={A:1,BA:1,R:1};S.round=1;S.mine=true;S.mv=S.dash=0;S.act={};S.slotT="";S.ready=null}
 function needHP(what){if(S.hp>0)return false;modal('<h2>'+what+'</h2><p>You need at least 1 HP to start a '+what+'.</p><div class="row"><button class="btn" data-close>Close</button></div>');return true}
 function shortRest(out){if(needHP("Short Rest"))return;var ends=[S.innateOn?"Innate Sorcery":"",S.conc||""].filter(Boolean);
-  modal('<h2>Short Rest</h2><p>Spend Hit Dice '+rico("hd")+' to heal. Each one is 1d6 + 2. You have <b>'+S.hd+'</b> left and <b>'+S.hp+' / '+MAXHP+'</b> HP.</p>'+(ends.length?'<p>'+andList(ends)+(ends.length>1?" end":" ends")+' during the hour.</p>':'')+'<div class="row"><button class="btn'+(S.hd<1||S.hp>=MAXHP?"":" hot")+'" id="hdRoll"'+(S.hd<1||S.hp>=MAXHP?" disabled":"")+'>Spend a Hit Die</button><button class="btn'+(S.hd<1||S.hp>=MAXHP?" hot":"")+'" id="srGo">Finish the rest</button></div><p id="hdOut"></p>');
+  modal('<h2>Short Rest</h2><p>Spend Hit Dice '+rico("hd")+' to heal. Each one is 1d6'+pmT(ABC.CON[3])+'. You have <b>'+S.hd+'</b> left and <b>'+S.hp+' / '+MAXHP+'</b> HP.</p>'+(ends.length?'<p>'+andList(ends)+(ends.length>1?" end":" ends")+' during the hour.</p>':'')+'<div class="row"><button class="btn'+(S.hd<1||S.hp>=MAXHP?"":" hot")+'" id="hdRoll"'+(S.hd<1||S.hp>=MAXHP?" disabled":"")+'>Spend a Hit Die</button><button class="btn'+(S.hd<1||S.hp>=MAXHP?" hot":"")+'" id="srGo">Finish the rest</button></div>'+(LV>=5&&!S.rest5&&S.sp<MAXSP?'<div class="row"><button class="btn" id="srSp"'+tipAttr("Sorcerous Restoration","* Regain Sorcery Points up to half your level\n* Once per Long Rest")+'>Regain '+Math.min(Math.floor(LV/2),MAXSP-S.sp)+' '+rico("sp")+'</button></div>':"")+'<p id="hdOut"></p>');
+  var sr=$("#srSp");if(sr)sr.onclick=function(){var g=Math.min(Math.floor(LV/2),MAXSP-S.sp);mut(function(){S.sp+=g;S.rest5=1;ui.flash.sp=1},"Sorcerous Restoration: "+g+" Sorcery Points");shortRest("Regained "+g+" Sorcery "+(g>1?"Points":"Point")+".")};
   if(typeof out==="string")$("#hdOut").textContent=out;
-  $("#hdRoll").onclick=function(){var o=rollExpr("1d6+2");mut(function(){S.hd--;S.hp=Math.min(MAXHP,S.hp+Math.max(1,o.total));S.death={s:0,f:0};ui.flash.hd=1},"Hit Die: healed "+o.total);bump("mend");FX.rise($("#orb"),"#3fd0a2",26);shortRest("Rolled "+o.brk+" and healed "+o.total+".")};
+  $("#hdRoll").onclick=function(){var o=rollExpr("1d6"+pm(ABC.CON[3]));mut(function(){S.hd--;S.hp=Math.min(MAXHP,S.hp+Math.max(1,o.total));S.death={s:0,f:0};ui.flash.hd=1},"Hit Die: healed "+o.total);bump("mend");FX.rise($("#orb"),"#3fd0a2",26);shortRest("Rolled "+o.brk+" and healed "+o.total+".")};
   $("#srGo").onclick=function(){closeModal();mut(hourPassed,{k:"rest",title:"Short Rest",brk:"HP "+S.hp+" / "+MAXHP});idle()}}
 $("#shortRest").onclick=function(){shortRest()};
 /* ---------- D&D Beyond: what to type in there. S.ddb is what his page showed at the last catch up, S.ddbLR a Long Rest since then ---------- */
 var CONAME={pp:"Platinum",gp:"Gold",ep:"Electrum",sp:"Silver",cp:"Copper"};
 function ddbOf(s,rest){var o={lvl:s.charLvl,hp:s.hp,temp:s.temp,death:s.hp>0||rest?"None":s.death.s+" saved, "+s.death.f+" failed",insp:s.insp?"On":"Off",conds:s.conds.filter(function(c){return !(c==="Invisible"&&s.hid)}).slice().sort().join(", ")||"None",exh:s.exh};
-  for(var l in SLOTS)o["s"+l]=Math.max(0,s.used[l]-s.extra[l]);o.sp=MAXSP-s.sp;o.innate=2-s.innate;o.rebuke=1-s.free.rebuke;o.cure=1-s.free.cure;o.hd=s.charLvl-s.hd;for(var c in CONAME)o["c_"+c]=s.coins[c];
+  for(var l in SLOTS)o["s"+l]=Math.max(0,s.used[l]-s.extra[l]);o.sp=3+s.ups.length-s.sp;var me=s===S;o.max=me?MAXHP:20;AB.forEach(function(a){o["a_"+a[0]]=me?a[2]:CHAR.scores[a[0]]});s.learn.forEach(function(x){o["p_"+rowIn(x)[0]]="Add it"});s.drop.forEach(function(x){o["q_"+outName(x.id)]="Take it off"});if(LV>=5)o.dark=1-(s.free.dark==null?1:s.free.dark);o.innate=2-s.innate;o.rebuke=1-s.free.rebuke;o.cure=1-s.free.cure;o.hd=s.charLvl-s.hd;for(var c in CONAME)o["c_"+c]=s.coins[c];
   s.inv.forEach(function(it){o["i_"+it.k]=(o["i_"+it.k]||0)+it.q});return o}
-var DDBN={lvl:"Level",hp:"Hit Points",temp:"Temp HP",death:"Death Saves",insp:"Heroic Inspiration",conds:"Conditions",exh:"Exhaustion",sp:"Sorcery Points used",innate:"Innate Sorcery used",rebuke:"Hellish Rebuke used",cure:"Cure Wounds used",hd:"Hit Dice used"};
-function ddbName(k){return DDBN[k]||(/^s\d$/.test(k)?"Level "+k[1]+" slots used":k.indexOf("c_")===0?CONAME[k.slice(2)]:(ITEMDEF[k.slice(2)]||{n:k}).n)}
+var DDBN={lvl:"Level",max:"Hit Point maximum",dark:"Darkness used",hp:"Hit Points",temp:"Temp HP",death:"Death Saves",insp:"Heroic Inspiration",conds:"Conditions",exh:"Exhaustion",sp:"Sorcery Points used",innate:"Innate Sorcery used",rebuke:"Hellish Rebuke used",cure:"Cure Wounds used",hd:"Hit Dice used"};
+function ddbName(k){return DDBN[k]||(k.indexOf("a_")===0?abName(k.slice(2)):/^[pq]_/.test(k)?k.slice(2):"")||(/^s\d$/.test(k)?"Level "+k[1]+" slots used":k.indexOf("c_")===0?CONAME[k.slice(2)]:(ITEMDEF[k.slice(2)]||{n:k}).n)}
 function ddbBase(){if(!S.ddb){var f=fresh();["pelt","sdoll"].forEach(function(k){if(!f.inv.some(function(i){return i.k===k}))f.inv.push({k:k,q:1})});return ddbOf(f)}
   return S.ddb}
 function ddbRested(b){var o={};for(var k in b)o[k]=b[k];o.hp=MAXHP;o.temp=0;o.death="None";o.exh=Math.max(0,(+b.exh||0)-1);["sp","innate","rebuke","cure","hd"].forEach(function(k){o[k]=0});for(var l in SLOTS)o["s"+l]=0;return o}
-function ddbRows(){var now=ddbOf(S),b=ddbBase(),L=[];if(S.ddbLR){L.push(["LR","Long Rest","","Take it there first"]);b=ddbRested(b)}for(var k in now){var w=b[k]==null?0:b[k];if(String(w)!==String(now[k]))L.push([k,ddbName(k),w,now[k]])}
+function ddbRows(){var now=ddbOf(S),b=ddbBase(),L=[];if(S.ddbLR){L.push(["LR","Long Rest","","Take it there first"]);b=ddbRested(b)}for(var k in now){var w=b[k]!=null?b[k]:k==="max"?20:k.indexOf("a_")===0?CHAR.scores[k.slice(2)]:/^[pq]_/.test(k)?"":0;if(String(w)!==String(now[k]))L.push([k,ddbName(k),w,now[k]])}
   for(var q in b)if(now[q]==null&&q.indexOf("i_")===0&&b[q])L.push([q,ddbName(q),b[q],0]);return L}
 function ddbTick(k){var b=ddbBase();if(k==="LR"){S.ddb=ddbRested(b);S.ddbLR=0}else{var n={},m;for(m in b)n[m]=b[m];n[k]=ddbOf(S)[k]||0;S.ddb=n}save();ddbCount()}
 function ddbModal(){ui.ddbDone={};ui.ddbL=ddbRows();drawDdb()}
@@ -7611,13 +7680,282 @@ function drawDdb(){var L=ui.ddbL,left=L.filter(function(r){return !ui.ddbDone[r[
   modal('<h2>D&D Beyond</h2>'+(L.length?'<p>Type these in there. Tap each one as you go.</p><div class="ddbl">'+L.map(function(r){var d=ui.ddbDone[r[0]];return '<button class="ddbr'+(d?" done":"")+'" data-ddb="'+r[0]+'" aria-pressed="'+!!d+'"><span class="ddbc">'+(d?dic("tick"):"")+'</span><b>'+r[1]+'</b><span class="ddbv">'+(r[2]===""?"":'<small>'+r[2]+'</small>'+dic("to"))+'<em>'+r[3]+'</em></span></button>'}).join("")+'</div>':'<p>Everything there matches this sheet.</p>')+'<div class="row">'+(left?'<button class="btn hot" data-ddb="all">All of it is in</button>':"")+'<button class="btn" data-close>'+(left?"Later":"Done")+'</button></div>')}
 function ddbCount(){var b=$("#ddbBtn"),n=ddbRows().length;if(b)b.innerHTML='D&D Beyond'+(n?' <span class="ddbn">'+n+'</span>':"")}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-ddb]");if(!b)return;var k=b.dataset.ddb;if(k==="all")ui.ddbL.forEach(function(r){if(!ui.ddbDone[r[0]]){ddbTick(r[0]);ui.ddbDone[r[0]]=1}});else if(ui.ddbDone[k])return;else{ddbTick(k);ui.ddbDone[k]=1}drawDdb();var f=document.querySelector('#sheet [data-ddb="'+k+'"]')||document.querySelector("#sheet [data-close]");if(f)f.focus({preventScroll:true})});
+/* ---------- levels: everything that grows. S.ups is one record for each level after 3, S.learn the spells picked, S.drop the ones traded away, S.mms Metamagic learned later.
+   derive() works out every number from those and the CHARACTER block, so nothing else has to know what level this is. ---------- */
+/* Sorcerer spells he can still learn, cantrips to level 3, from the SRD 5.2.1 (CC BY 4.0). Checked against the text on December 26, 2026.
+   name, level, school, time, range, flags (V speaks a Verbal component, C Concentration, R ritual), rounds it lasts, numbers, what it does.
+   numbers: a spell attack, s save, h half on a success, d dice, u dice per slot level above its own, e damage type, pick lets you choose the type, x a second roll, cost a material with a price */
+var BOOK=[
+["Acid Splash",0,"Evocation","A","60 ft","V",0,{s:"DEX",d:"1d6",e:"acid"},"A bubble of acid bursts in a 5 ft radius. Everyone in it makes a DEX save or takes the damage."],
+["Chill Touch",0,"Necromancy","A","Touch","V",0,{a:1,d:"1d10",e:"necrotic"},"A melee spell attack. The target can't regain HP until the end of your next turn."],
+["Dancing Lights",0,"Illusion","A","120 ft","VC",10,{},"Up to four lights, each with 10 ft of dim light. A Bonus Action moves them 60 ft."],
+["Elementalism",0,"Transmutation","A","30 ft","V",0,{},"A small effect with air, earth, fire or water, such as a breeze in a 5 ft cube or a shape that lasts 1 hour."],
+["Light",0,"Evocation","A","Touch","V",0,{},"An object sheds 20 ft of bright light and 20 ft of dim light for 1 hour."],
+["Mage Hand",0,"Conjuration","A","30 ft","V",10,{},"A ghostly hand works for 1 minute. It can carry 10 lb and can't attack."],
+["Mending",0,"Transmutation","1 min","Touch","V",0,{},"Repairs one break or tear up to 1 ft long. It can't bring back an item's magic."],
+["Message",0,"Transmutation","A","120 ft","",1,{},"Whisper to one creature. Only it hears you, and it can whisper back."],
+["Minor Illusion",0,"Illusion","A","30 ft","",10,{},"A sound, or an image that fits in a 5 ft cube, for 1 minute. An Investigation check sees through it."],
+["Poison Spray",0,"Necromancy","A","30 ft","V",0,{a:1,d:"1d12",e:"poison"},"A puff of poison gas at one creature."],
+["Prestidigitation",0,"Transmutation","A","10 ft","V",0,{},"Harmless tricks: sparks, a lit candle, a clean shirt, a mark. Up to three at once, for up to an hour."],
+["Ray of Frost",0,"Evocation","A","60 ft","V",0,{a:1,d:"1d8",e:"cold"},"On a hit the target's Speed drops by 10 ft until the start of your next turn."],
+["Shocking Grasp",0,"Evocation","A","Touch","V",0,{a:1,d:"1d8",e:"lightning"},"A melee spell attack. On a hit the target can't make Opportunity Attacks until its next turn."],
+["True Strike",0,"Divination","A","Self","",0,{a:1,d:"true",e:"radiant"},"Attack with your spear, using Charisma to hit and to damage. You choose radiant or piercing damage."],
+["Charm Person",1,"Enchantment","A","30 ft","V",600,{s:"WIS"},"A Humanoid makes a WIS save, with Advantage if you are fighting it. On a failure it is Charmed for 1 hour. One more target per slot level above 1."],
+["Chromatic Orb",1,"Evocation","A","90 ft","V",0,{a:1,d:"3d8",u:"1d8",pick:["acid","cold","fire","lightning","poison","thunder"],cost:"a diamond worth 50 gp"},"Pick the damage type. If two d8s match, the orb leaps to another target within 30 ft."],
+["Color Spray",1,"Illusion","A","15 ft cone","V",1,{s:"CON"},"Everyone in the cone makes a CON save or is Blinded until the end of your next turn."],
+["Comprehend Languages",1,"Divination","A","Self","VR",600,{},"For 1 hour you understand any language you hear, see signed, or read while touching the page."],
+["Disguise Self",1,"Illusion","A","Self","V",600,{},"You and your gear look different for 1 hour, up to 1 ft taller or shorter. Investigation against your spell save DC sees through it."],
+["Expeditious Retreat",1,"Transmutation","BA","Self","VC",100,{},"Dash right away, and again as a Bonus Action on each turn, for up to 10 minutes."],
+["Feather Fall",1,"Transmutation","R","60 ft","V",10,{},"When you or a creature falls: up to five creatures drift down 60 ft a round and land unhurt."],
+["Fog Cloud",1,"Conjuration","A","120 ft","VC",600,{},"A 20 ft radius of thick fog, Heavily Obscured, for up to 1 hour. 20 ft wider per slot level above 1."],
+["Grease",1,"Conjuration","A","60 ft","V",10,{s:"DEX"},"A 10 ft square turns slick for 1 minute: Difficult Terrain, and a DEX save or fall Prone."],
+["Ice Knife",1,"Conjuration","A","60 ft","",0,{a:1,d:"1d10",e:"cold",dt:"piercing",x:{n:"Ice burst",d:"2d6",u:"1d6",s:"DEX",e:"cold"}},"Hit or miss, the shard bursts: the target and everyone within 5 ft make a DEX save or take cold damage."],
+["Jump",1,"Transmutation","BA","Touch","V",10,{},"For 1 minute a willing creature can jump 30 ft once a turn by spending 10 ft of movement."],
+["Mage Armor",1,"Abjuration","A","Touch","V",0,{},"A willing creature with no armor has a base AC of 13 plus its DEX modifier for 8 hours."],
+["Magic Missile",1,"Evocation","A","120 ft","V",0,{d:"darts",e:"force"},"Three darts that never miss, 1d4 + 1 each. Split them as you like. One more dart per slot level above 1."],
+["Ray of Sickness",1,"Necromancy","A","60 ft","V",0,{a:1,d:"2d8",u:"1d8",e:"poison"},"On a hit the target is also Poisoned until the end of your next turn."],
+["Shield",1,"Abjuration","R","Self","V",1,{},"When you are hit or targeted by Magic Missile: +5 AC until your next turn, counting that attack, and no damage from Magic Missile."],
+["Silent Image",1,"Illusion","A","60 ft","VC",100,{},"An image up to a 15 ft cube, with no sound, for up to 10 minutes. A Magic action moves it."],
+["Sleep",1,"Enchantment","A","60 ft","VC",10,{s:"WIS"},"In a 5 ft radius: a WIS save or Incapacitated until the end of its next turn, then a second failure means Unconscious."],
+["Thunderwave",1,"Evocation","A","15 ft cube","V",0,{s:"CON",h:1,d:"2d8",u:"1d8",e:"thunder"},"A wave of force from you. On a failed CON save the target is also pushed 10 ft away."],
+["Alter Self",2,"Transmutation","A","Self","VC",600,{},"Pick one for up to 1 hour: breathe water, change how you look, or grow natural weapons that deal 1d6."],
+["Blindness/Deafness",2,"Transmutation","A","120 ft","V",10,{s:"CON"},"A CON save or Blinded or Deafened, your pick, for 1 minute. It saves again each turn. One more target per slot level above 2."],
+["Blur",2,"Illusion","A","Self","VC",10,{},"For up to 1 minute, attacks against you have Disadvantage."],
+["Darkness",2,"Evocation","A","60 ft","VC",100,{},"Magical darkness in a 15 ft radius for up to 10 minutes. Darkvision can't see through it."],
+["Darkvision",2,"Transmutation","A","Touch","V",0,{},"A willing creature sees in the dark out to 150 ft for 8 hours."],
+["Detect Thoughts",2,"Divination","A","Self","VC",10,{s:"WIS"},"Sense minds within 30 ft, or read one creature's surface thoughts. Going deeper forces a WIS save."],
+["Dragon's Breath",2,"Transmutation","BA","Touch","VC",10,{s:"DEX",h:1,d:"3d6",u:"1d6",pick:["acid","cold","fire","lightning","poison"]},"A willing creature can breathe a 15 ft cone with a Magic action, for up to 1 minute."],
+["Enhance Ability",2,"Transmutation","A","Touch","VC",600,{},"Pick an ability. The creature has Advantage on checks with it for up to 1 hour. One more creature per slot level above 2."],
+["Enlarge/Reduce",2,"Transmutation","A","30 ft","VC",10,{s:"CON"},"A creature or object grows or shrinks one size for up to 1 minute. An unwilling one makes a CON save."],
+["Flame Blade",2,"Evocation","BA","Self","VC",100,{a:1,d:"3d6",u:"1d6",mod:1,e:"fire"},"A fiery blade in your free hand for up to 10 minutes. A Magic action makes a melee spell attack with it."],
+["Flaming Sphere",2,"Conjuration","A","60 ft","VC",10,{s:"DEX",h:1,d:"2d6",u:"1d6",e:"fire"},"A 5 ft ball of fire for up to 1 minute. It burns whoever ends a turn within 5 ft. A Bonus Action rolls it 30 ft."],
+["Gust of Wind",2,"Evocation","A","60 ft line","VC",10,{s:"STR"},"A strong wind 10 ft wide for up to 1 minute. A failed STR save pushes a creature 15 ft. A Bonus Action turns it."],
+["Hold Person",2,"Enchantment","A","60 ft","VC",10,{s:"WIS"},"A Humanoid makes a WIS save or is Paralyzed for up to 1 minute. It saves again each turn. One more target per slot level above 2."],
+["Invisibility",2,"Illusion","A","Touch","VC",600,{},"A creature is Invisible for up to 1 hour, until it attacks, deals damage or casts a spell. One more creature per slot level above 2."],
+["Knock",2,"Transmutation","A","60 ft","V",0,{},"Opens one lock, bar or stuck object, with a knock heard 300 ft away. It holds back Arcane Lock for 10 minutes."],
+["Levitate",2,"Transmutation","A","60 ft","VC",100,{s:"CON"},"A creature or object up to 500 lb rises up to 20 ft for up to 10 minutes. An unwilling creature makes a CON save."],
+["Magic Weapon",2,"Transmutation","BA","Touch","V",0,{},"A nonmagical weapon gains +1 to attack and damage for 1 hour. +2 with a level 3 to 5 slot, +3 with level 6 or higher."],
+["Mirror Image",2,"Illusion","A","Self","V",10,{},"Three copies of you for 1 minute. When an attack hits you, roll a d6 for each copy: a 3 or higher means a copy is hit instead."],
+["Misty Step",2,"Conjuration","BA","Self","V",0,{},"Teleport up to 30 ft to an empty space you can see."],
+["See Invisibility",2,"Divination","A","Self","V",0,{},"For 1 hour you see Invisible creatures and objects, and into the Ethereal Plane."],
+["Shatter",2,"Evocation","A","60 ft","V",0,{s:"CON",h:1,d:"3d8",u:"1d8",e:"thunder"},"A painful ringing in a 10 ft radius. Constructs have Disadvantage on the save."],
+["Spider Climb",2,"Transmutation","A","Touch","VC",600,{},"A willing creature climbs walls and ceilings at its full Speed, hands free, for up to 1 hour. One more creature per slot level above 2."],
+["Suggestion",2,"Enchantment","A","30 ft","VC",4800,{s:"WIS"},"Suggest something in up to 25 words. A failed WIS save means the creature is Charmed and does it, for up to 8 hours."],
+["Web",2,"Conjuration","A","60 ft","VC",600,{s:"DEX"},"A 20 ft cube of webs for up to 1 hour. Difficult Terrain, and a DEX save or Restrained."],
+["Blink",3,"Transmutation","A","Self","V",10,{},"For 1 minute, roll a d6 at the end of each turn. On 4 to 6 you vanish to the Ethereal Plane until your next turn."],
+["Clairvoyance",3,"Divination","10 min","1 mile","VC",100,{cost:"a focus worth 100 gp"},"An unseen sensor lets you see or hear a place for up to 10 minutes. A Bonus Action switches between the two."],
+["Counterspell",3,"Abjuration","R","60 ft","",0,{s:"CON"},"When a creature within 60 ft casts a spell: it makes a CON save, and on a failure the spell fizzles."],
+["Daylight",3,"Evocation","A","60 ft","V",600,{},"Sunlight in a 60 ft radius, and 60 ft more of dim light, for 1 hour."],
+["Dispel Magic",3,"Abjuration","A","120 ft","V",0,{chk:1},"Ends spells of level 3 or lower on one target. For a stronger one roll 1d20 plus Charisma against DC 10 plus its level. A higher slot ends spells up to that level."],
+["Fear",3,"Illusion","A","30 ft cone","VC",10,{s:"WIS"},"A WIS save or drop what you hold and run, Frightened, for up to 1 minute."],
+["Fireball",3,"Evocation","A","150 ft","V",0,{s:"DEX",h:1,d:"8d6",u:"1d6",e:"fire"},"A 20 ft radius of flame. Loose flammable objects start burning."],
+["Fly",3,"Transmutation","A","Touch","VC",100,{},"A willing creature flies 60 ft a round and can hover, for up to 10 minutes. One more creature per slot level above 3."],
+["Gaseous Form",3,"Transmutation","A","Touch","VC",600,{},"A willing creature turns to mist for up to 1 hour: it flies 10 ft and resists weapon damage, but can't attack or cast."],
+["Haste",3,"Transmutation","A","30 ft","VC",10,{},"For up to 1 minute: double Speed, +2 AC, Advantage on DEX saves and one extra limited action. When it ends the creature loses a turn."],
+["Hypnotic Pattern",3,"Illusion","A","120 ft","C",10,{s:"WIS"},"In a 30 ft cube: a WIS save or Charmed, Incapacitated and Speed 0 for up to 1 minute."],
+["Lightning Bolt",3,"Evocation","A","100 ft line","V",0,{s:"DEX",h:1,d:"8d6",u:"1d6",e:"lightning"},"A stroke of lightning 100 ft long and 5 ft wide, starting at you."],
+["Major Image",3,"Illusion","A","120 ft","VC",100,{},"An image up to a 20 ft cube, with sound and smell, for up to 10 minutes. It can't hurt anyone. With a level 4 slot it stays until dispelled."],
+["Protection from Energy",3,"Abjuration","A","Touch","VC",600,{},"A willing creature resists acid, cold, fire, lightning or thunder, your pick, for up to 1 hour."],
+["Sleet Storm",3,"Conjuration","A","150 ft","VC",10,{s:"DEX"},"A 20 ft radius of sleet for up to 1 minute: Heavily Obscured and Difficult Terrain. A DEX save or fall Prone and lose Concentration."],
+["Slow",3,"Transmutation","A","120 ft","VC",10,{s:"WIS"},"Up to six creatures: a WIS save or half Speed, 2 less AC and DEX saves, and no Reactions, for up to 1 minute."],
+["Stinking Cloud",3,"Conjuration","A","90 ft","VC",10,{s:"CON"},"A 20 ft radius of gas for up to 1 minute. Whoever starts a turn in it makes a CON save or is Poisoned."],
+["Tongues",3,"Divination","A","Touch","V",600,{},"For 1 hour a creature understands every language, and is understood by all who know one."],
+["Vampiric Touch",3,"Necromancy","A","Self","VC",10,{a:1,d:"3d6",u:"1d6",e:"necrotic"},"A melee spell attack. You regain half the damage as HP. Attack again on each turn for up to 1 minute."],
+["Water Breathing",3,"Transmutation","A","30 ft","VR",0,{},"Up to ten willing creatures breathe underwater for 24 hours."],
+["Water Walk",3,"Transmutation","A","30 ft","VR",600,{},"Up to ten willing creatures walk on water as if it were ground, for 1 hour."]
+];
+
+/* always prepared later on, in the same shape as BOOK. Facts from the wiki pages of the 2024 rules, checked December 26, 2026 */
+var GIFTROW=[
+["Aura of Vitality",3,"Abjuration","A","Self, 30 ft","VC",10,{d:"2d6",heal:1},"When you cast it, and at the start of each of your turns, one creature within 30 ft regains 2d6 HP."],
+["Fire Shield",4,"Evocation","A","Self","V",100,{d:"2d8",pick:["fire","cold"],later:1,e:"fire"},"Warm: Resistance to Cold, and a creature within 5 ft that hits you in melee takes 2d8 fire. Chill: Resistance to Fire, and 2d8 cold."],
+["Wall of Fire",4,"Evocation","A","120 ft","VC",10,{s:"DEX",h:1,d:"5d8",u:"1d8",e:"fire"},"A wall 60 ft long and 20 ft high, or a ring 20 ft across. One side burns anyone who ends a turn within 10 ft of it."],
+["Greater Restoration",5,"Abjuration","A","Touch","V",0,{cost:"diamond dust worth 100 gp, which is used up"},"Ends one: an Exhaustion level, Charmed or Petrified, a curse, a lowered ability score or a lowered HP maximum."],
+["Flame Strike",5,"Evocation","A","60 ft","V",0,{s:"DEX",h:1,d:"10d6",u:"2d6",e:"fire",dt:"fire and radiant"},"A column 10 ft in radius and 40 ft high. Half of the damage is fire and half is radiant."]];
+var GIFT={5:["Aura of Vitality","Dispel Magic","Darkness"],6:["Counterspell"],7:["Fire Shield","Wall of Fire"],9:["Greater Restoration","Flame Strike"]};
+/* cantrips known, spells prepared, slots of each level */
+var LVT={3:[4,6,[4,2]],4:[5,7,[4,3]],5:[5,9,[4,3,2]],6:[5,10,[4,3,3]],7:[5,11,[4,3,3,1]],8:[5,12,[4,3,3,2]],9:[5,14,[4,3,3,3,1]],10:[6,15,[4,3,3,3,2]],11:[6,16,[4,3,3,3,2,1]],12:[6,16,[4,3,3,3,2,1]],13:[6,17,[4,3,3,3,2,1,1]],14:[6,17,[4,3,3,3,2,1,1]],15:[6,18,[4,3,3,3,2,1,1,1]],16:[6,18,[4,3,3,3,2,1,1,1]],17:[6,19,[4,3,3,3,2,1,1,1,1]],18:[6,20,[4,3,3,3,3,1,1,1,1]],19:[6,21,[4,3,3,3,3,2,1,1,1]],20:[6,22,[4,3,3,3,3,2,2,1,1]]};
+var ROM=["","I","II","III","IV","V","VI","VII","VIII","IX"],MKCOST=[0,2,3,5,6,7];
+var BASE_C=["sburst","bward","cflames","retrieve"],BASE_P=["bhands","cbolt","flife","dmagic"];
+var ASI=[4,8,12,16,19],MMLV=[10,17];
+var MMS=[["Careful Spell",1,"Up to your Charisma modifier of targets succeed on their save, and take nothing where a success means half."],["Distant Spell",1,"Doubles the range, or makes Touch 30 ft."],["Extended Spell",1,"Doubles a duration of 1 minute or longer, up to 24 hours, with Advantage on saves to keep Concentration."],["Heightened Spell",2,"One target has Disadvantage on its save."],["Quickened Spell",2,"An Action spell becomes a Bonus Action. No other level 1 or higher spell this turn."],["Seeking Spell",1,"Reroll a spell attack that missed, and keep the new roll."],["Subtle Spell",1,"No words, gestures or cheap materials."],["Twinned Spell",1,"A spell that takes one more target from a higher slot counts as one level higher for that."]];
+/* what each level brings, for the Traits tab and the level window. [group, name, icon, color, tag, text] */
+var LVF={5:[[0,"Sorcerous Restoration","font","radiant","@rest5","* Short Rest: regain {sp} up to half your level\n* Once per Long Rest"]],
+  6:[[1,"Absorb Spells","ring","ward","Always prepared","* Counterspell is always prepared\n* When a target fails its save against it, you regain 1d4 {sp}"]],
+  7:[[0,"Sorcery Incarnate","innate","arcane","Costs 2 {sp}","* With no Innate Sorcery uses left, 2 {sp} turns it on\n* While it is on, up to two Metamagic options on each spell"]],
+  14:[[1,"Honed Spellfire","sburst","fire","Always on","* Bolstering Flames adds your level to the temp HP\n* Radiant Fire deals 1d8"]],
+  18:[[1,"Crown of Spellfire","sun","radiant","1 per Long Rest, or 5 {sp}","* Comes on with Innate Sorcery\n* Fly 60 ft, and hover\n* Once per turn when an attack hits you, roll up to CHA Hit Dice {hd} and take that much less\n* A save for half damage means none on a success, half on a failure"]],
+  20:[[0,"Arcane Apotheosis","empower","arcane","Always on","* While Innate Sorcery is on, one Metamagic option each turn costs no {sp}"]]};
+var LV=3,MAXSL=2,lvSig=null,SP0=SPELLS.slice(),FEATS0=JSON.parse(JSON.stringify(FEATS)),BOOKSP={};
+SP0.forEach(function(s){s.sum0=s.sum});
+(function(){ICO.L=DOIC.ready;TIME.L="Longer";
+  var G={Abjuration:["#5aa8ff",DOIC.dodge],Conjuration:["#ffb84d",'<ellipse cx="12" cy="12" rx="9" ry="6"/><ellipse cx="12" cy="12" rx="5" ry="3"/><path d="M12 2v4M12 18v4"/>'],Divination:["#9fd8e8",'<path d="M2 12s3.500-6 10-6 10 6 10 6-3.500 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/>'],Enchantment:["#ff8ac4",'<path d="M12 20S4 15 4 9.500A4 4 0 0 1 12 8a4 4 0 0 1 8 1.500C20 15 12 20 12 20z"/>'],Evocation:["#ff9a5a",'<path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.500 3.500M15.500 15.500L19 19M19 5l-3.500 3.500M8.500 15.500L5 19"/><circle cx="12" cy="12" r="2.500" fill="currentColor"/>'],Illusion:["#b79cff",'<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6" stroke-dasharray="3 2.500"/>'],Necromancy:["#a8c08a",'<path d="M12 3c-5 0-8 3-8 7 0 3 1.500 4.500 3 5.500V19h10v-3.500c1.500-1 3-2.500 3-5.500 0-4-3-7-8-7z"/><circle cx="9" cy="11" r="1.800" fill="currentColor"/><circle cx="15" cy="11" r="1.800" fill="currentColor"/>'],Transmutation:["#5fd0a8",'<path d="M4 9h13l-4-4M20 15H7l4 4"/>']};
+  for(var k in G){COL[k]=G[k][0];ICO["s_"+k]=G[k][1]}
+  ELEM.necrotic="#a8c08a";ICO.e_necrotic=ICO.s_Necromancy;ICO.e_force=ICO.s_Evocation;ICO.e_radiant=ICO.star;
+  for(var e in ELEM)if(!COL[e]&&ELEM[e])COL[e]=ELEM[e]})();
+function addDice(a,b,n){if(!b||n<1)return a;var x=a.split("d"),y=b.split("d");return x[1]===y[1]?(+x[0]+n*y[0])+"d"+x[1]:a+"+"+n*y[0]+"d"+y[1]}
+function pm(n){return n>0?"+"+n:n<0?"-"+(-n):""}
+function pmT(n){return n>0?" + "+n:n<0?" \u2212 "+(-n):""}
+function rowOf(n){for(var i=0;i<BOOK.length;i++)if(BOOK[i][0]===n)return BOOK[i];for(i=0;i<GIFTROW.length;i++)if(GIFTROW[i][0]===n)return GIFTROW[i];return null}
+/* turns a row into the same kind of object as the spells above */
+function mkSpell(row){var q=row[7]||{},n=row[0],lv=row[1],id="b_"+n.toLowerCase().replace(/[^a-z]+/g,""),sig=JSON.stringify(row);if(BOOKSP[id]&&BOOKSP[id].sig===sig)return BOOKSP[id];
+  var s={id:id,row:row,sig:sig,book:1,name:n,lvl:lv,school:row[2],time:TIME[row[3]]?row[3]:"L",tl:row[3],range:row[4],sorc:1,v:row[5].indexOf("V")>=0,an:"a-pulse",t:q.e&&COL[q.e]?q.e:q.heal?"heal":row[2],sum:row[8]+(q.cost?" Needs "+q.cost+".":"")};
+  if(row[5].indexOf("C")>=0)s.conc=1;if(row[5].indexOf("R")>=0)s.ritual=1;if(q.a)s.atk=HIT;if(q.s)s.save=q.s;if(q.h)s.half=1;if(q.heal)s.heal=1;if(q.pick)s.pick=q.pick;if(q.later)s.later=1;if(q.x)s.x=q.x;
+  if(q.u||q.d==="darts"||/slot level|higher slot/.test(row[8]))s.up=1;if(q.chk)Object.defineProperty(s,"util",{enumerable:true,get:function(){return "1d20"+pm(CHA)}});
+  if(q.d){s.el=q.e||(q.heal?"heal":"phys");s.dtype=q.heal?"healing":q.dt||q.e;
+    s.dmg=q.d==="true"?function(){return "1d6"+(cdice()>1?"+"+(cdice()-1)+"d6":"")+pm(CHA)}:q.d==="darts"?function(l){return (2+l)+"d4+"+(2+l)}:lv===0?function(){var x=q.d.split("d");return x[0]*cdice()+"d"+x[1]}:function(l){return addDice(q.d,q.u,l-lv)+(q.mod?pm(CHA):"")}}
+  TL[id]=s.sum;CDUR[id]=row[6]||10;ICO[id]=GLYPH[n]?GLYPH[n]:q.e&&ICO["e_"+q.e]?ICO["e_"+q.e]:q.heal?ICO.cure:ICO["s_"+row[2]]||ICO.star;if((q.d&&!q.heal)||q.s)OFF[id]=1;
+  BOOKSP[id]=s;return s}
+["Flame Blade","Dragon's Breath"].forEach(function(n){rowOf(n)[7].later=1});
+var GLYPH={"Darkness":'<path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z" fill="currentColor"/>',"Mage Armor":'<path d="M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-1 2-7 2-8 0z"/><path d="M12 9v9"/>',"Fly":DOIC.stand,"Haste":DOIC.dash,"Expeditious Retreat":DOIC.dash,"Misty Step":DOIC.disengage,"Mirror Image":ICO.s_Illusion,"Knock":DOIC.utilize,"See Invisibility":ICO.s_Divination,"Magic Missile":'<path d="M3 20L12 11M9 21l8-8M3 14l8-8"/><path d="M12 11l1-4 3 3zM17 13l1-4 3 3zM11 6l1-4 3 3z" fill="currentColor"/>',"Invisibility":DOIC.hide,"Sleep":'<path d="M5 6h7l-7 8h7M14 12h5l-5 6h5"/>'};
+function bookArt(sp,cls){var c=COL[sp.t]||"#cdb07a";return '<svg class="art n2 bka '+(cls||"")+'" viewBox="0 0 64 64" aria-hidden="true" style="color:'+c+'"><circle cx="32" cy="32" r="25" fill="#160a08"/><circle cx="32" cy="32" r="25" fill="'+c+'" opacity=".3"/><circle cx="32" cy="26" r="16" fill="'+c+'" opacity=".22"/><circle cx="32" cy="32" r="25" fill="none" stroke="'+c+'" stroke-width="2"/><circle cx="32" cy="32" r="21.500" fill="none" stroke="'+c+'" stroke-width=".8" stroke-dasharray="1.500 3" opacity=".8"/><g transform="translate(14.500 14.500) scale(1.460)" fill="none" stroke="#fff6e6" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" color="#fff6e6">'+ICO[sp.id]+'</g></svg>'}
+/* long names break only where they need to, and without a hyphen */
+function tlName(sp){return sp.short||(sp.book?sp.name.replace(/[A-Za-z]{10,}/g,function(w){var m=Math.ceil(w.length/2);return w.slice(0,m)+"&shy;"+w.slice(m)}):sp.name)}
+function learned(kind){return S.learn.filter(function(x){return (rowIn(x)[1]===0)===(kind==="c")})}
+function rowIn(x){return x.row||rowOf(x.n)||["?",0,"Evocation","A","","",0,{},""]}
+function dropped(id,lv){return S.drop.some(function(x){return x.id===id&&!(lv>x.lv)})}
+/* how many are chosen now, against how many the class allows */
+function openPicks(kind,L){var base=(kind==="c"?BASE_C:BASE_P).filter(function(i){return !dropped(i)}).length;return Math.max(0,LVT[L||LV][kind==="c"?0:1]-base-learned(kind).filter(function(x){return !dropped(mkSpell(rowIn(x)).id,x.lv)}).length)}
+function derive(){var sig=JSON.stringify([S.ups,S.learn,S.drop,S.mms]);S.charLvl=3+S.ups.length;if(sig===lvSig)return;lvSig=sig;ui.lvDraw=1;
+  LV=S.charLvl;PB=2+(LV>4)+(LV>8)+(LV>12)+(LV>16);var sc={},k;for(k in CHAR.scores)sc[k]=CHAR.scores[k];S.ups.forEach(function(u){(u.ab||[]).forEach(function(a){if(sc[a]!=null)sc[a]++})});
+  AB.forEach(function(a){a[2]=sc[a[0]];a[3]=Math.floor((a[2]-10)/2);a[4]=a[3]+(a[5]?PB:0)});
+  SKILLS.forEach(function(s){s[2]=ABC[s[1]][3]+(s[3]?PB:0)+(CHAR.skillExpert.indexOf(s[0])>=0?PB:0)+(CHAR.skillBonus[s[0]]||0)});
+  var str=ABC.STR[3],dex=ABC.DEX[3],con=ABC.CON[3],fin=Math.max(str,dex);CHA=ABC.CHA[3];HIT=PB+CHA;DC=8+HIT;MAXSP=LV;MAXHP=14+LV*con+S.ups.reduce(function(t,u){return t+(+u.hp||4)},0);
+  var T=LVT[LV][2];MAXSL=T.length;for(k in SLOTS)delete SLOTS[k];T.forEach(function(n,i){SLOTS[i+1]=n});
+  /* the spells */
+  SPELLS.length=0;var seen={};function add(s,lv){if(!seen[s.id]&&!dropped(s.id,lv)){seen[s.id]=1;SPELLS.push(s)}}
+  SP0.forEach(function(s){add(s)});S.learn.forEach(function(x){add(mkSpell(rowIn(x)),x.lv)});for(k in GIFT)if(LV>=+k)GIFT[k].forEach(function(n){var s=mkSpell(rowOf(n));if(n==="Darkness")s.free="dark";if(!seen[s.id]){seen[s.id]=1;SPELLS.push(s)}});
+  SPELLS.sort(function(a,b){return Math.max(0,a.lvl)-Math.max(0,b.lvl)});
+  SPELLS.forEach(function(s){if(s.atk!=null&&s.lvl>=0)s.atk=HIT});
+  var sp=byId("spear"),un=byId("unarmed");sp.atk=un.atk=PB+str;sp.dmg=function(){return "1d6"+pm(str)};sp.alt="1d8"+pm(str);un.dmg=function(){return String(Math.max(0,1+str))};
+  sp.sum="Simple weapon, 1d6"+pmT(str)+" piercing. Pick the Two hands grip to use both hands for 1d8"+pmT(str)+".";un.sum="Deal damage, or grapple or shove instead. The target makes a STR or DEX save against DC "+(8+PB+str)+".";TL.unarmed="A burning fist for "+(1+str)+", or seize and shove instead.";
+  byId("cure").dmg=function(l){return (2*l)+"d8"+pm(CHA)};var sb=SP0.filter(function(x){return x.id==="sburst"})[0];sb.sum=sb.sum0.replace("up to 4","up to "+CHA);
+  /* weapons in the bag */
+  function w(k,hit,d){WPN[k][1]=hit;WPN[k][2]=d}var h=PB+str,hf=PB+fin;w("spear1",h,"1d6"+pm(str));w("spear2",h,"1d8"+pm(str));w("spearT",h,"1d6"+pm(str));w("dag",hf,"1d4"+pm(fin));w("dagT",hf,"1d4"+pm(fin));w("dagO",hf,"1d4");w("torch",h,"1");w("crow",str,"1d4"+pm(str));
+  IST.spear.dmg="1d6"+pm(str);IST.spear.vers="1d8"+pm(str);IST.spear.hit=h;IST.dagger.dmg="1d4"+pm(fin);IST.dagger.hit=hf;IST.torch.hit=h;IST.oil.save="DC "+(8+PB+dex)+" DEX";
+  for(k in IUSE)IUSE[k].forEach(function(u){if(u.d0==null)u.d0=u.d;var a=k==="dagger"?hf:h,m=k==="dagger"?fin:str;u.d=u.d0.replace("+3 to hit",sign(a)+" to hit").replace(/(1d[468]) \+ 1\b/g,"$1"+pmT(m)).replace("(both +1 for you)",str===dex?"(both "+sign(str)+" for you)":"("+sign(fin)+" for you)").replace("DC 11 DEX","DC "+(8+PB+dex)+" DEX").replace("DC 11.","DC "+(8+PB+str)+".")});
+  /* the words that carry numbers */
+  TIPS.sp[1]="* "+MAXSP+" per Long Rest\n* Spend them on Empower, Transmute or new slots\n* Spending one on your turn as part of a Magic action or Bonus Action readies Spellfire Burst, once per turn";
+  TIPS.hd[1]="* Spend them on a Short Rest\n* Each heals 1d6"+pmT(con)+"\n* All back on a Long Rest";
+  TIPS.emp[1]=TIPS.emp[1].replace(/up to \d+/,"up to "+CHA);
+  for(var l=1;l<=MAXSL;l++){TIPS["slot"+l]=["Level "+l+" slots {l"+l+"}","* Spend one to cast a level "+l+" spell"+(l>1?"\n* Or make a lower level spell stronger":"")+"\n* Tap a gem to spend it or bring it back\n* All back on a Long Rest"];
+    TIPS["burn"+l]=["Convert level "+l+" slot","Font of Magic. No action needed. Spend 1 {l"+l+"} to gain "+l+" {sp}."];
+    if(l<6)TIPS["mk"+l]=["Create level "+l+" slot","Font of Magic. Costs your Bonus Action. "+MKCOST[l]+" {sp} become 1 {l"+l+"}. The slot vanishes when you finish a Long Rest."]}
+  /* the Traits tab */
+  FEATS.length=0;FEATS0.forEach(function(g){FEATS.push({g:g.g,from:g.from,list:g.list.map(function(f){var o={};for(var q in f)o[q]=f[q];return o})})});
+  function feat(n,fn){FEATS.forEach(function(g){g.list.forEach(function(f){if(f.n===n)fn(f)})})}
+  var mk=[];for(l=1;l<=Math.min(5,MAXSL);l++)mk.push("* "+MKCOST[l]+" {sp} creates a level "+l+" slot {l"+l+"} (Bonus Action)");
+  feat("Font of Magic",function(f){f.d="* "+MAXSP+" Sorcery Points {sp} per Long Rest\n"+mk.join("\n")+"\n* Convert a slot to {sp} equal to its level (no action)"});
+  feat("Empowered Spell",function(f){f.d=f.d.replace("up to 4","up to "+CHA)});
+  feat("Spellfire Burst",function(f){f.d=f.d.replace("1d4 + 4",bolD().replace(/\+/g," + ")).replace("takes 1d4","takes "+radD())});
+  feat("Spellfire Spells",function(f){[[5,["Aura of Vitality","Dispel Magic"]],[7,["Fire Shield","Wall of Fire"]],[9,["Greater Restoration","Flame Strike"]]].forEach(function(x){if(LV>=x[0])f.d+="\n* "+x[1].join("\n* ")})});
+  if(LV>=5)feat("Fiendish Legacy (Infernal)",function(f){f.tg=["@rebuke","@dark"];f.d+="\n* Darkness free once per Long Rest"});
+  for(k in LVF)if(LV>=+k)LVF[k].forEach(function(f){FEATS[f[0]].list.push({n:f[1],i:f[2],t:f[3],an:"a-pulse",tg:[f[4]],d:f[5].replace("up to CHA","up to "+CHA)})});
+  S.mms.forEach(function(m){var x=MMS.filter(function(q){return q[0]===m.n})[0];if(x)FEATS[0].list.push({n:x[0],i:"transmute",t:"arcane",an:"a-pulse",tg:["Costs "+x[1]+" {sp}"],d:"* "+x[2]})});
+  S.ups.forEach(function(u,i){if(u.feat)FEATS[2].list.push({n:u.feat.n,i:"star5",t:"radiant",an:"a-pulse",tg:["Level "+(i+4)],d:"* "+[(u.ab||[]).length?abName(u.ab[0])+" +1":"",u.feat.d||""].filter(Boolean).join("\n* ")});
+    else if(u.ab&&u.ab.length)FEATS[2].list.push({n:"Ability Score Improvement",i:"star5",t:"radiant",an:"a-pulse",tg:["Level "+(i+4)],d:u.ab[0]===u.ab[1]?"* "+abName(u.ab[0])+" +2":u.ab.map(function(a){return "* "+abName(a)+" +1"}).join("\n")})})}
+function abName(a){return ABC[a]?ABC[a][1]:a}
+function bolD(){return "1d4"+pm(CHA+(LV>=14?LV:0))}
+function radD(){return LV>=14?"1d8":"1d4"}
+function innCan(){return S.innate>0||(LV>=7&&S.sp>=2)}
+/* after a level changes, the parts of the page that are drawn once */
+function lvlRedraw(){if(!ui.lvDraw)return;ui.lvDraw=0;renderAbil();renderSkills();renderTraits();var fx=document.querySelector(".hudfacts")||document.querySelector(".facts");if(fx)fx.innerHTML=factsHTML();lvlUI();var m=document.querySelector("#orb .v span");if(m)m.textContent="/ "+MAXHP+" HP";if(ui.cur&&!byId(ui.cur))ui.cur=null}
+
+/* ---------- the level window, and the guide that walks through one level ---------- */
 function lvlUI(){$("#lvlNum").textContent=S.charLvl}
-function lvlModal(){modal('<h2>Character level</h2><p>Damage cantrips (Fire Bolt, Sorcerous Burst, Sacred Flame) grow on their own at levels 5, 11 and 17. Hit points, spell slots, Sorcery Points and proficiency still show level 3 numbers until the full level up is built.</p><div class="row" style="align-items:center"><button class="btn" id="lvDn">−</button><b class="num" style="font-size:28px;min-width:44px;text-align:center" id="lvV">'+S.charLvl+'</b><button class="btn" id="lvUp">+</button><button class="btn hot" data-close style="margin-left:auto">Done</button></div>');
-  function set(n){n=Math.max(1,Math.min(20,n));mut(function(){S.charLvl=n},"Character level "+n);$("#lvV").textContent=n;lvlUI()}
-  $("#lvDn").onclick=function(){set(S.charLvl-1)};$("#lvUp").onclick=function(){set(S.charLvl+1)}}
-$("#lvlBtn").onclick=lvlModal;lvlUI();
+function luFacts(row){var q=row[7]||{},s=mkSpell(row),l=Math.max(1,row[1]);return [row[1]?"Level "+row[1]:"",row[3]==="A"?"Action":row[3]==="BA"?"Bonus Action":row[3]==="R"?"Reaction":row[3],row[4],s.dmg?fmtD(s.dmg(l))+" "+(s.heal?"heal":s.pick?"your choice":s.dtype):"",s.save?s.save+" save":"",s.conc?"Concentration":"",s.ritual?"Ritual":""].filter(Boolean).join(", ")}
+/* what gets better going from one level to the next */
+function lvGain(L){var a=LVT[L-1],b=LVT[L],o=[["Hit Points","d6 or 4, "+sign(ABC.CON[3]).replace("+","plus ").replace("-","minus ")]];
+  o.push(["Sorcery Points",L]);var pa=2+(L-1>4)+(L-1>8)+(L-1>12)+(L-1>16),pb=2+(L>4)+(L>8)+(L>12)+(L>16);if(pb>pa)o.push(["Proficiency","+"+pb]);
+  b[2].forEach(function(n,i){if(n!==a[2][i])o.push(["Level "+(i+1)+" slots",n])});if(b[0]>a[0])o.push(["Cantrips","+"+(b[0]-a[0])]);if(b[1]>a[1])o.push(["Prepared spells","+"+(b[1]-a[1])]);
+  if(ASI.indexOf(L)>=0)o.push([L===19?"Epic Boon":"Ability scores or a feat",""]);if(MMLV.indexOf(L)>=0)o.push(["Metamagic options","+2"]);(LVF[L]||[]).forEach(function(f){o.push([f[1],""])});if(L===5||L===11||L===17)o.push(["Damage cantrips",(1+(L>=5)+(L>=11)+(L>=17))+" dice"]);return o}
+function lvlModal(){var L=LV+1,op=openPicks("p")+openPicks("c"),d=ui.lu;
+  modal('<h2>Level '+LV+'</h2>'+(L<=20?'<div class="lug"><b class="luh">At level '+L+'</b>'+lvGain(L).map(function(x){return '<span class="lur"><span>'+x[0]+'</span><b>'+x[1]+'</b></span>'}).join("")+'</div><div class="row"><button class="btn hot" data-lu="start">'+(d&&d.L===L?"Keep going, level "+L:"Level up to "+L)+'</button></div>':'<p>The highest level there is.</p>')+
+    '<div class="row lusm">'+(op?'<button class="btn" data-lu="open">Pick '+op+' open '+(op>1?"spells":"spell")+'</button>':"")+(S.ups.length?'<button class="btn" data-lu="edit">Change level '+LV+'</button><button class="btn" data-lu="down">Back to level '+(LV-1)+'</button>':"")+'<button class="btn" data-close>Close</button></div>')}
+function luSteps(){var d=ui.lu;if(d.only)return d.only;var s=["hp"];if(ASI.indexOf(d.L)>=0)s.push("ab");if(LVT[d.L][0]>LVT[d.L-1][0]||d.cant)s.push("cant");s.push("sp");if(MMLV.indexOf(d.L)>=0)s.push("mm");s.push("end");return s}
+/* open: how many can still be taken at the level being built, counting what is already picked in the guide */
+function luRoom(k){var d=ui.lu,L=d.L,kind=k==="cant"?"c":"p",base=(kind==="c"?BASE_C:BASE_P).filter(function(i){return !dropped(i)||d.back[i]}).length,old=S.learn.filter(function(x){return x.lv!==d.lv&&(rowIn(x)[1]===0)===(kind==="c")&&(!dropped(mkSpell(rowIn(x)).id,x.lv)||d.back[mkSpell(rowIn(x)).id])}).length;return LVT[L][kind==="c"?0:1]-base-old+(d.out[kind]?1:0)}
+function luNew(L,edit){var d={L:L,lv:L,i:0,hp:null,how:null,mode:"two",ab:[],feat:{n:"",d:""},c:[],p:[],out:{c:null,p:null},mm:[],back:{},edit:!!edit,f:null,see:null};
+  if(edit){var u=S.ups[L-4];d.hp=u.hp;d.how=u.how;d.ab=(u.ab||[]).slice();d.mode=u.feat?"feat":u.ab&&u.ab[0]===u.ab[1]?"two":"one";if(u.feat)d.feat={n:u.feat.n,d:u.feat.d};S.learn.forEach(function(x){if(x.lv===L)d[rowIn(x)[1]===0?"c":"p"].push(x)});S.drop.forEach(function(x){if(x.lv===L){d.back[x.id]=1;d.out[x.k]=x.id;if(x.k==="c")d.cant=1}});S.mms.forEach(function(x){if(x.lv===L)d.mm.push(x.n)})}
+  return d}
+function luOpen(){ui.lu.see=null;idle();luDraw()}
+function luBtn(k,t,cls,off){return '<button class="btn '+(cls||"")+'" data-lu="'+k+'"'+(off?" disabled":"")+'>'+t+'</button>'}
+function luHead(t,sub){var d=ui.lu,s=luSteps();return '<h2>'+(d.only?t:"Level "+d.L)+'</h2>'+(d.only?"":'<div class="lup" aria-hidden="true">'+s.map(function(x,i){return '<i'+(i<=d.i?' class="on"':"")+'></i>'}).join("")+'</div><h3 class="lut">'+t+'</h3>')+(sub?'<p class="lus">'+sub+'</p>':"")}
+/* scores once this level's picks are in */
+function luScore(a){var d=ui.lu,s=CHAR.scores[a];S.ups.forEach(function(u,i){if(d.edit&&i===d.L-4)return;(u.ab||[]).forEach(function(x){if(x===a)s++})});return s}
+function luDraw(){var d=ui.lu,st=luSteps(),k=st[d.i],h="",ok=true,next="Next",a=document.activeElement,fk=a&&a.dataset&&a.closest("#sheet")?a.dataset.lu||a.dataset.li:null,sc=$("#sheet .lul")?$("#sheet .lul").scrollTop:0,was=d.at;d.at=k;
+  if(k==="hp"){var cm=Math.floor((luScore("CON")-10)/2);ok=d.hp!=null;
+    h=luHead("Hit Points","Roll it or take the average. A roll stays.")+'<div class="lu2">'+luBtn("hp:roll",'<span class="luic">'+dieIco(6)+'</span><b>'+(d.how==="roll"?"Rolled "+d.hp:"Roll a d6")+'</b><small>1 to 6</small>',"lub"+(d.how==="roll"?" on":""),d.how==="roll")+luBtn("hp:avg",'<span class="luic lun">4</span><b>Take 4</b><small>The average</small>',"lub"+(d.how==="avg"?" on":""),d.how==="roll")+'</div>'+
+      '<p class="lueq">'+(ok?'<b>+'+(d.hp+cm)+'</b> Hit Points: '+d.hp+pmT(cm)+' Constitution':"&nbsp;")+'</p>'}
+  else if(k==="ab"){var boon=d.L===19,capS=boon?30:20,m=d.mode;if(boon)m=d.mode="feat";ok=m==="feat"?!!d.feat.n.trim():d.ab.length===2;
+    h=luHead(boon?"Epic Boon":"Ability scores or a feat")+(boon?"":'<div class="lum" role="group">'+[["two","+2 to one"],["one","+1 to two"],["feat","A feat"]].map(function(x){return luBtn("mode:"+x[0],x[1],m===x[0]?"on":"")}).join("")+'</div>')+
+      (m==="feat"?'<label class="luf"><span>'+(boon?"Boon":"Feat")+'</span><input id="luFn" maxlength="40" placeholder="Its name" value="'+esc(d.feat.n)+'"></label><label class="luf"><span>What it does</span><textarea id="luFd" rows="2" maxlength="300">'+esc(d.feat.d)+'</textarea></label><p class="lus">Most feats also raise one score by 1.</p>':"")+
+      '<div class="lua">'+AB.slice().sort(function(x,y){return x.__i-y.__i}).map(function(b){var s=luScore(b[0]),n=d.ab.filter(function(q){return q===b[0]}).length,add=m==="two"?2:1,off=!n&&(s+add>capS||(m==="one"&&d.ab.length>=2)),t=s+n,md=Math.floor((t-10)/2),m0=Math.floor((s-10)/2);return luBtn("ab:"+b[0],'<b>'+b[1]+'</b><span class="luv">'+(n?s+' '+dic("to")+' '+t:s)+'</span><small>'+(n&&md>m0?"Modifier "+sign(m0)+" to "+sign(md):"Modifier "+sign(md))+'</small>',"lub"+(n?" on":""),off)}).join("")+'</div>'}
+  else if(k==="cant"||k==="sp"){var kind=k==="cant"?"c":"p",room=luRoom(k),got=d[kind].length,L=k==="cant"?0:null,top=LVT[d.L][2].length;if(got>room){d[kind]=d[kind].slice(0,Math.max(0,room));got=d[kind].length}
+    if(k==="sp"&&d.f==null)d.f=top;var have={};SPELLS.forEach(function(s){have[s.id]=1});S.learn.forEach(function(x){if(x.lv===d.lv)delete have[mkSpell(rowIn(x)).id]});if(d.L>=5)GIFT[5].forEach(function(n){have[mkSpell(rowOf(n)).id]=1});if(d.L>=6)have[mkSpell(rowOf("Counterspell")).id]=1;
+    var mine=d[kind].filter(function(x){return x.row}).map(function(x){return x.row}),list=mine.concat(BOOK.filter(function(r){return (k==="cant"?r[1]===0:r[1]===d.f)&&!have[mkSpell(r).id]}));if(k==="sp")list=list.filter(function(r){return r[1]===d.f});
+    next=got<room?(got?"Leave "+(room-got)+" open":"Leave open"):"Next";if(d.only&&d.i===st.length-1){var al=d.c.length+d.p.length;next=al?"Learn "+(al>1?"them":"it"):"Close"}
+    h=luHead(k==="cant"?"Cantrips":"Spells",'<b>'+got+' of '+room+'</b> picked')+
+      (k==="sp"?'<div class="lum" role="group">'+Array.apply(null,Array(top)).map(function(_,i){var n=i+1,c=d.p.filter(function(x){return rowIn(x)[1]===n}).length;return luBtn("f:"+n,"Level "+n+(c?" ("+c+")":""),d.f===n?"on":"")}).join("")+'</div>':"")+
+      '<div class="lul">'+(list.length?list.map(function(r){var id=mkSpell(r).id,on=d[kind].some(function(x){return mkSpell(rowIn(x)).id===id}),see=d.see===id;return '<div class="lui'+(on?" on":"")+(see?" see":"")+'"><button class="lut1" data-li="'+id+'" aria-expanded="'+see+'"><span class="luar">'+bookArt(mkSpell(r))+'</span><b>'+r[0]+(on?'<span class="luok">'+dic("tick")+'</span>':"")+'</b><small>'+luFacts(r)+'</small></button>'+(see?'<div class="lud"><p>'+mkSpell(r).sum+'</p>'+luBtn("take:"+id,on?"Take it off":got<room?"Learn it":"Full, take one off first",on?"":"hot",!on&&got>=room)+'</div>':"")+'</div>'}).join(""):'<p class="lus">None here yet. Write one in from your book.</p>')+'</div>'+
+      '<div class="row lusm">'+luBtn("own","Write one in")+(d.only?"":d.out[kind]?luBtn("swap:"+kind,"Keep "+outName(d.out[kind])):luBtn("swap:"+kind,k==="cant"?"Trade a cantrip":"Trade a spell")+(k==="sp"&&st.indexOf("cant")<0?luBtn("cant","Trade a cantrip"):""))+'</div>'}
+  else if(k==="mm"){ok=d.mm.length===2;h=luHead("Metamagic",'<b>'+d.mm.length+' of 2</b> picked')+'<div class="lul">'+MMS.filter(function(x){return !S.mms.some(function(y){return y.n===x[0]&&y.lv!==d.lv})}).map(function(x){var on=d.mm.indexOf(x[0])>=0;return '<div class="lui see'+(on?" on":"")+'"><button class="lut1 pl" data-lu="mm:'+x[0]+'" aria-pressed="'+on+'"'+(!on&&d.mm.length>=2?" disabled":"")+'><b>'+x[0]+(on?'<span class="luok">'+dic("tick")+'</span>':"")+'</b><small>'+x[1]+(x[1]>1?" points. ":" point. ")+x[2]+'</small></button></div>'}).join("")+'</div>'}
+  else{h=luHead(d.edit?"All set":"Ready");h+='<div class="lug">'+luDiff().map(function(x){return '<span class="lur"><span>'+x[0]+'</span><b>'+(x[1]===""?"":'<small>'+x[1]+'</small>'+dic("to"))+x[2]+'</b></span>'}).join("")+'</div>';next=d.edit?"Save":"Level up"}
+  h+='<div class="row lunav">'+(d.i>0?luBtn("prev","Back"):'<button class="btn" data-close>Later</button>')+luBtn("next",next,ok&&next!=="Close"&&!/^Leave/.test(next)?"hot":"",!ok)+'</div>';
+  modal('<div class="lu lu-'+k+'">'+h+'</div>');var nl=$("#sheet .lul");if(nl&&was===k)nl.scrollTop=sc;
+  if(fk){var f=document.querySelector('#sheet [data-lu="'+fk+'"]:not([disabled]),#sheet [data-li="'+fk+'"]')||document.querySelector('#sheet [data-lu="next"]:not([disabled])');if(f)f.focus({preventScroll:true})}}
+function outName(id){var s=SP0.filter(function(x){return x.id===id})[0]||BOOKSP[id];return s?s.name:id}
+/* the state with this level in it, worked out on a copy, so the last step can show before and after */
+function luApply(T){var d=ui.lu;T.learn=T.learn.filter(function(x){return x.lv!==d.lv});if(!d.only){T.drop=T.drop.filter(function(x){return x.lv!==d.lv});T.mms=T.mms.filter(function(x){return x.lv!==d.lv});
+    var u={hp:d.hp,how:d.how};if(ASI.indexOf(d.L)>=0){u.ab=d.ab.slice();if(d.mode==="feat")u.feat={n:d.feat.n.trim(),d:d.feat.d.trim()}}T.ups[d.L-4]=u;["c","p"].forEach(function(k){if(d.out[k])T.drop.push({lv:d.lv,k:k,id:d.out[k]})});d.mm.forEach(function(n){T.mms.push({lv:d.lv,n:n})})}
+  d.c.concat(d.p).forEach(function(x){var y={lv:d.lv};if(x.row)y.row=x.row;else y.n=x.n;T.learn.push(y)})}
+function luNums(){var o={"Hit Point maximum":MAXHP,"Proficiency bonus":"+"+PB,"Sorcery Points":MAXSP,"Spell save DC":DC,"Spell attack":"+"+HIT};AB.forEach(function(a){o[a[1]]=a[2]});for(var l in SLOTS)o["Level "+l+" slots"]=SLOTS[l];return o}
+function luDiff(){var d=ui.lu,was=S,A=luNums(),n0={},n1={};SPELLS.forEach(function(s){n0[s.name]=1});S=JSON.parse(JSON.stringify(was));luApply(S);derive();var B=luNums();SPELLS.forEach(function(s){n1[s.name]=s.lvl});S=was;derive();ui.lvDraw=0;
+  var o=[];for(var k in B)if(String(A[k])!==String(B[k]))o.push([k,A[k]==null?0:A[k],B[k]]);for(k in n1)if(!n0[k])o.push([k,"",n1[k]?"New spell":"New cantrip"]);for(k in n0)if(!(k in n1))o.push([k,"","Traded away"]);if(d.mode==="feat"&&ASI.indexOf(d.L)>=0)o.push([d.feat.n.trim(),"","New feat"]);d.mm.forEach(function(n){o.push([n,"","New Metamagic"])});if(!d.edit)(LVF[d.L]||[]).forEach(function(f){o.push([f[1],"","New trait"])});return o}
+function luDone(){var d=ui.lu,L=d.L;closeModal();ui.lu=null;var h0=MAXHP,s0=MAXSP,l0=LV;
+  ui.lu=d;mut(function(){luApply(S);derive();S.hp=S.hp>0?Math.max(1,S.hp+MAXHP-h0):0;S.sp=Math.max(0,S.sp+MAXSP-s0);S.hd+=LV-l0},d.only?"Learned "+andList(d.c.concat(d.p).map(function(x){return rowIn(x)[0]})):{k:"rest",title:d.edit?"Changed level "+L:"Level "+L,brk:"HP "+S.hp+" / "+MAXHP});ui.lu=null;
+  if(d.only)show({title:"Learned",total:"\u2726",brk:andList(d.c.concat(d.p).map(function(x){return rowIn(x)[0]}))+".",col:"#ffc24a",actions:[{label:"Undo",cls:"ghost",fn:undo}]});
+  else{show({title:d.edit?"Level "+L+" changed":"Level "+L,total:L,nolog:1,brk:"Hit Points "+S.hp+" / "+MAXHP+", Sorcery Points "+S.sp+" / "+MAXSP+".",cls:d.edit?"":"crit",col:"#ffc24a",actions:[{label:"Undo",cls:"ghost",fn:undo}]});if(!d.edit)FX.rain("#ffc24a")}}
+function luDown(){var L=LV,h0=MAXHP;closeModal();mut(function(){var f=function(x){return x.lv!==L};S.ups.pop();S.learn=S.learn.filter(f);S.drop=S.drop.filter(f);S.mms=S.mms.filter(f);derive();S.hp=S.hp>0?Math.max(1,S.hp+MAXHP-h0):0;S.sp=Math.min(MAXSP,S.sp);S.hd=Math.max(0,S.hd-1);for(var l=1;l<=9;l++)S.used[l]=Math.min(S.used[l],(SLOTS[l]||0)+S.extra[l])},"Back to level "+(L-1));ui.cur=null;renderHot();renderDetail();
+  show({title:"Back to level "+(L-1),total:L-1,nolog:1,brk:"Level "+L+" and its picks are off the sheet.",col:"#ffc24a",actions:[{label:"Undo",cls:"ghost",fn:undo}]})}
+function luRoll(){var d=ui.lu,v=r(6);d.hp=v;d.how="roll";show({title:"Hit Points for level "+d.L,total:v,nolog:1,brk:"d6 ["+v+"]",col:"#ff5a63",dcol:"#c22a35",onReveal:function(){if(ui.lu===d&&!$("#overlay").hidden)luDraw()}},[{s:6,v:v}])}
+/* trading: pick the one that goes */
+function luSwap(kind){var d=ui.lu,L=(kind==="c"?BASE_C:BASE_P).filter(function(i){return !dropped(i)||d.back[i]}).map(function(i){return SP0.filter(function(s){return s.id===i})[0]}).concat(S.learn.filter(function(x){return x.lv!==d.lv&&(rowIn(x)[1]===0)===(kind==="c")}).map(function(x){return mkSpell(rowIn(x))}));
+  modal('<div class="lu"><h2>Level '+d.L+'</h2><h3 class="lut">'+(kind==="c"?"Trade which cantrip?":"Trade which spell?")+'</h3><p class="lus">One of each per level.</p><div class="lul">'+L.map(function(s){return '<div class="lui"><button class="lut1" data-lu="out:'+kind+':'+s.id+'"><span class="luar">'+artFor(s,1,"")+'</span><b>'+s.name+'</b><small>'+(TL[s.id]||s.sum)+'</small></button></div>'}).join("")+'</div><div class="row lunav">'+luBtn("back","Back")+'</div></div>')}
+/* a spell from another book, typed in by hand */
+function luOwn(err){var d=ui.lu,k=luSteps()[d.i],top=LVT[d.L][2].length,o=d.own||(d.own={n:"",lv:k==="cant"?0:d.f||1,t:"A",r:"60 ft",roll:"",dice:"",e:"fire",up:"",c:0,txt:""});function sel(id,v,a){return '<select id="'+id+'">'+a.map(function(x){return '<option value="'+x[0]+'"'+(String(x[0])===String(v)?" selected":"")+'>'+x[1]+'</option>'}).join("")+'</select>'}
+  modal('<div class="lu luown"><h2>Write one in</h2><label class="luf"><span>Name</span><input id="loN" maxlength="40" value="'+esc(o.n)+'"></label><div class="lufs">'+(k==="cant"?"":'<label class="luf"><span>Level</span>'+sel("loL",o.lv,Array.apply(null,Array(top)).map(function(_,i){return [i+1,i+1]}))+'</label>')+'<label class="luf"><span>Time</span>'+sel("loT",o.t,[["A","Action"],["BA","Bonus Action"],["R","Reaction"],["1 min","1 minute"],["10 min","10 minutes"]])+'</label><label class="luf"><span>Range</span><input id="loR" maxlength="24" value="'+esc(o.r)+'"></label><label class="luf"><span>Roll</span>'+sel("loA",o.roll,[["","None"],["a","Spell attack"],["STR","STR save"],["DEX","DEX save"],["CON","CON save"],["INT","INT save"],["WIS","WIS save"],["CHA","CHA save"]])+'</label><label class="luf"><span>Damage</span><input id="loD" maxlength="8" placeholder="3d6" value="'+esc(o.dice)+'"></label><label class="luf"><span>Type</span>'+sel("loE",o.e,["acid","cold","fire","force","lightning","necrotic","poison","psychic","radiant","thunder"].map(function(x){return [x,cap(x)]}))+'</label>'+(k==="cant"?"":'<label class="luf"><span>Per higher slot</span><input id="loU" maxlength="8" placeholder="1d6" value="'+esc(o.up)+'"></label>')+'<label class="luf"><span>Concentration</span>'+sel("loC",o.c,[[0,"No"],[1,"Yes"]])+'</label></div><label class="luf"><span>What it does</span><textarea id="loX" rows="3" maxlength="400">'+esc(o.txt)+'</textarea></label><p class="lus luerr" aria-live="polite">'+(err||"")+'</p><div class="row lunav">'+luBtn("back","Back")+luBtn("ownok","Learn it","hot")+'</div></div>')}
+function luOwnRead(){var o=ui.lu.own,g=function(i){var e=$("#"+i);return e?e.value.trim():null};o.n=g("loN");if(g("loL")!=null)o.lv=+g("loL");o.t=g("loT");o.r=g("loR");o.roll=g("loA");o.dice=(g("loD")||"").toLowerCase().replace(/\s/g,"");o.e=g("loE");o.up=(g("loU")||"").toLowerCase().replace(/\s/g,"");o.c=+g("loC");o.txt=g("loX");return o}
+function luOwnOK(){var d=ui.lu,k=luSteps()[d.i],kind=k==="cant"?"c":"p",o=luOwnRead(),re=/^[1-9]\d?d(4|6|8|10|12)$/;if(!o.n)return luOwn("It needs a name.");if(o.dice&&!re.test(o.dice))return luOwn("Damage looks like 3d6.");if(o.up&&!re.test(o.up))return luOwn("Per higher slot looks like 1d6.");
+  if(SPELLS.some(function(s){return s.name.toLowerCase()===o.n.toLowerCase()})||d[kind].some(function(x){return rowIn(x)[0].toLowerCase()===o.n.toLowerCase()}))return luOwn("You already know "+esc(o.n)+".");if(d[kind].length>=luRoom(k))return luOwn("No room left. Take one off first.");
+  var q={};if(o.roll==="a")q.a=1;else if(o.roll)q.s=o.roll;if(o.dice){q.d=o.dice;q.e=o.e;if(o.up)q.u=o.up;if(q.s)q.h=o.lv>0?1:0}
+  var row=[o.n.replace(/[<>"&]/g,""),k==="cant"?0:o.lv,"Evocation",o.t,o.r.replace(/[<>"&]/g,"")||"Self","V"+(o.c?"C":""),o.c?10:0,q,(o.txt||"Written in by hand.").replace(/[<>&]/g,"")];d[kind].push({lv:d.lv,row:row});if(k==="sp")d.f=o.lv;d.own=null;d.see=mkSpell(row).id;luDraw()}
+document.addEventListener("click",function(e){var b=e.target.closest("#sheet [data-lu],#sheet [data-li]");if(!b)return;var d=ui.lu,x=b.dataset.lu,a=x?x.split(":"):[];
+  if(b.dataset.li){d.see=d.see===b.dataset.li?null:b.dataset.li;luDraw();var se=$("#sheet .lui.see");if(se)se.scrollIntoView({block:"nearest"});return}
+  if(x==="start"){if(!d||d.L!==LV+1||d.edit||d.only)ui.lu=luNew(LV+1);luOpen();return}
+  if(x==="open"){d=ui.lu=luNew(LV);d.only=[openPicks("c")?"cant":"",openPicks("p")?"sp":""].filter(Boolean);d.lv="open"+S.learn.length+"_"+Date.now();luOpen();return}
+  if(x==="edit"){ui.lu=luNew(LV,1);luOpen();return}
+  if(x==="down"){ui.lu=null;luDown();return}
+  if(!d)return;
+  if(x==="next"){var st=luSteps();if(d.only&&d.i>=st.length-1){if(d.p.length+d.c.length)luDone();else closeModal();return}if(d.i>=st.length-1){luDone();return}d.i++;luOpen();return}
+  if(x==="prev"){d.i--;luOpen();return}
+  if(x==="back"){luDraw();return}
+  if(a[0]==="hp"){if(a[1]==="roll")luRoll();else{d.hp=4;d.how="avg";luDraw()}return}
+  if(a[0]==="mode"){if(d.mode!==a[1]){d.mode=a[1];d.ab=[]}luDraw();return}
+  if(a[0]==="ab"){var on=d.ab.indexOf(a[1])>=0;if(d.mode==="two")d.ab=on?[]:[a[1],a[1]];else if(d.mode==="feat")d.ab=on?[]:[a[1]];else if(on)d.ab=d.ab.filter(function(q){return q!==a[1]});else if(d.ab.length<2)d.ab.push(a[1]);luDraw();return}
+  if(a[0]==="f"){d.f=+a[1];luOpen();return}
+  if(a[0]==="take"){var k=luSteps()[d.i]==="cant"?"c":"p",had=d[k].filter(function(q){return mkSpell(rowIn(q)).id===a[1]})[0];if(had)d[k].splice(d[k].indexOf(had),1);else{d[k].push({lv:d.lv,n:BOOKSP[a[1]].name});d.see=null}luDraw();return}
+  if(a[0]==="swap"){if(d.out[a[1]]){d.out[a[1]]=null;luDraw()}else luSwap(a[1]);return}
+  if(a[0]==="out"){d.out[a[1]]=a[2];luDraw();return}
+  if(x==="cant"){d.cant=1;luSwap("c");return}
+  if(a[0]==="mm"){var n=a[1],i=d.mm.indexOf(n);if(i>=0)d.mm.splice(i,1);else if(d.mm.length<2)d.mm.push(n);luDraw();return}
+  if(x==="own"){luOwn();return}
+  if(x==="ownok"){luOwnOK();return}});
+document.addEventListener("input",function(e){var d=ui.lu;if(!d)return;if(e.target.id==="luFn"){d.feat.n=e.target.value;var nx=document.querySelector('#sheet [data-lu="next"]');if(nx){nx.disabled=!d.feat.n.trim();nx.classList.toggle("hot",!nx.disabled)}}else if(e.target.id==="luFd")d.feat.d=e.target.value});
+$("#lvlBtn").onclick=lvlModal;
+derive();lvlUI();
 $("#longRest").onclick=function(){if(needHP("Long Rest"))return;modal('<h2>Long Rest</h2><p>Back to full HP with all spell slots, Sorcery Points, Innate Sorcery, free castings and Hit Dice. Temporary HP, made slots and Concentration end.'+(S.exh?" Exhaustion goes down to "+(S.exh-1)+".":"")+'</p><div class="row"><button class="btn hot" id="lrGo">Take the Long Rest</button><button class="btn" data-close>Cancel</button></div>');
-  $("#lrGo").onclick=function(){closeModal();mut(function(){log({k:"rest",title:"Long Rest",brk:"Everything refilled"});var keep={log:S.log,insp:S.insp,conds:S.conds.filter(function(c){return c!=="Unconscious"&&c!=="Prone"}),exh:Math.max(0,S.exh-1),charLvl:S.charLvl,inv:S.inv,coins:S.coins,ddb:S.ddb};S=fresh();S.ddb=keep.ddb;S.ddbLR=1;S.charLvl=keep.charLvl;S.inv=keep.inv;S.eqvDone=1;S.coins=keep.coins;S.temp=0;S.free.cure=1;S.log=keep.log;S.insp=keep.insp;S.conds=keep.conds;S.exh=keep.exh;ui.sel={};ui.mm={};ui.pend=ui.pendAtk=ui.crit=ui.cl=null;ui.flash={slot1:1,slot2:1,sp:1,innate:1,hd:1}});if(hist.length){hist[hist.length-1].n="Long Rest";histSave()}var d=document.createElement("div");d.className="dawn";document.body.appendChild(d);setTimeout(function(){d.remove()},1600);FX.rain("#ffc24a");renderHot(1)}};
+  $("#lrGo").onclick=function(){closeModal();mut(function(){log({k:"rest",title:"Long Rest",brk:"Everything refilled"});var keep={log:S.log,insp:S.insp,conds:S.conds.filter(function(c){return c!=="Unconscious"&&c!=="Prone"}),exh:Math.max(0,S.exh-1),inv:S.inv,coins:S.coins,ddb:S.ddb,ups:S.ups,learn:S.learn,drop:S.drop,mms:S.mms};S=fresh();S.ddb=keep.ddb;S.ddbLR=1;["ups","learn","drop","mms"].forEach(function(k){S[k]=keep[k]});derive();S.hp=MAXHP;S.sp=MAXSP;S.hd=LV;S.inv=keep.inv;S.eqvDone=1;S.coins=keep.coins;S.temp=0;S.free.cure=1;S.log=keep.log;S.insp=keep.insp;S.conds=keep.conds;S.exh=keep.exh;ui.sel={};ui.mm={};ui.pend=ui.pendAtk=ui.crit=ui.cl=null;ui.flash={sp:1,innate:1,hd:1};for(var fl in SLOTS)ui.flash["slot"+fl]=1});if(hist.length){hist[hist.length-1].n="Long Rest";histSave()}var d=document.createElement("div");d.className="dawn";document.body.appendChild(d);setTimeout(function(){d.remove()},1600);FX.rain("#ffc24a");renderHot(1)}};
 
 /* ---------- Version A: right dock, phone sheets, vitals strip, tray drawer ---------- */
 var INVD=document.createElement("div");INVD.id="invd";INVD.className="invd";

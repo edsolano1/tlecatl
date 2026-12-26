@@ -154,7 +154,7 @@ button.stat:hover{border-color:var(--ember);transform:translateY(-2px)}
   <div class="orb" id="orb" aria-label="Hit points"><div class="liq"></div><div class="v"><b id="hpCur">20</b><span>/ 20 HP</span><em id="tempTxt"></em></div></div>
   <div class="hudR">
     <div class="idrow">
-      <div><h1>Tlecatl</h1><div class="sub"><span><u tabindex="0" data-tt="Tiefling" data-tip="Your species, with the Infernal legacy. It gives you Darkvision, Resistance to fire, the Fire Bolt and Thaumaturgy cantrips, and Hellish Rebuke once per Long Rest from level 3.">Tiefling</u></span> <span><u tabindex="0" data-tt="Spellfire Sorcerer" data-tip="Your class and subclass. A sorcerer casts innate magic with Charisma and reshapes spells with Sorcery Points and Metamagic. Spellfire adds its own spells and features, listed on the Traits page.">Spellfire Sorcerer</u> <button class="lvlb" id="lvlBtn" data-tt="Character level" data-tip="Tap to change your level when Tlecatl levels up. Cantrip damage updates on its own."><span id="lvlNum">3</span></button></span> <span><u tabindex="0" data-tt="Acolyte of the Twin Gods" data-tip="Your background: you served in a temple of the Twin Gods. Acolyte gives you proficiency in Insight and Religion, Calligrapher&#39;s Supplies, and the Magic Initiate (Cleric) feat.">Acolyte of the Twin Gods</u></span></div></div>
+      <div><h1>Tlecatl</h1><div class="sub"><span><u tabindex="0" data-tt="Tiefling" data-tip="Your species, with the Infernal legacy. It gives you Darkvision, Resistance to fire, the Fire Bolt and Thaumaturgy cantrips, and Hellish Rebuke once per Long Rest from level 3.">Tiefling</u></span> <span><u tabindex="0" data-tt="Spellfire Sorcerer" data-tip="Your class and subclass. A sorcerer casts innate magic with Charisma and reshapes spells with Sorcery Points and Metamagic. Spellfire adds its own spells and features, listed on the Traits page.">Spellfire Sorcerer</u> <button class="lvlb" id="lvlBtn" data-tt="Character level" data-tip="Tap to see what the next level brings, and to level up."><span id="lvlNum">3</span></button></span> <span><u tabindex="0" data-tt="Acolyte of the Twin Gods" data-tip="Your background: you served in a temple of the Twin Gods. Acolyte gives you proficiency in Insight and Religion, Calligrapher&#39;s Supplies, and the Magic Initiate (Cleric) feat.">Acolyte of the Twin Gods</u></span></div></div>
       <div class="rests"><button class="btn" id="shortRest" data-tt="Short Rest" data-tip="About an hour of downtime. Spend Hit Dice to heal. Nothing else refills for you at level 3."><svg class="ic" viewBox="0 0 24 24"><path d="M12 4c1 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1.5-3 2-5 1 1 1.5 1.5 2 1.5.5-2 .5-3.5 1-5.5z"/><path d="M5 21h14"/></svg>Short Rest</button><button class="btn" id="longRest" data-tt="Long Rest" data-tip="8 hours. Refills HP, spell slots, Sorcery Points, Innate Sorcery, free castings and Hit Dice."><svg class="ic" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></svg>Long Rest</button></div>
     </div>
     <div class="hpctl">
@@ -442,6 +442,7 @@ body:not([data-view="all"]) .mtitle{display:flex}.mtitle{display:none}
 <section class="pan" data-v="traits all">
   <h2 class="sh"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M12 7c.4 1.6 3 2.5 3 5a3 3 0 0 1-6 0c0-1.8 2-3 3-5z" fill="currentColor"/></svg><span class="shT">Features and traits</span> </h2>
   <div id="feats"></div>
+  <p class="credit">Includes material from the System Reference Document 5.2.1 by Wizards of the Coast LLC, available at <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener">dndbeyond.com/srd</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener">CC BY 4.0</a>. Emblems from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</p>
 </section>
 
 </div>
@@ -2345,7 +2346,7 @@ html .tmore{display:none}
   /* cards open as bottom sheets above the tray */
   html body #detail .detail,html body #invd .idc{
     position:fixed;left:0;right:0;bottom:var(--trayhz);z-index:40;margin:0;
-    max-height:min(70dvh,calc(var(--vhz) * .7));overflow-y:auto;overscroll-behavior:contain;
+    max-height:min(80dvh,calc(var(--vhz) * .8));overflow-y:auto;overscroll-behavior:contain;
     border-radius:14px 14px 0 0!important;border-bottom:0!important;padding-top:26px!important;
     box-shadow:0 -18px 40px rgba(0,0,0,.75),0 -1px 0 var(--ui-edge-3)!important;
     animation:sheetup .3s var(--ui-ease);
@@ -3461,7 +3462,7 @@ html body svg.n3.a-flick,html body svg.n3.a-pulse,html body svg.n3.a-bob,html bo
 html body .tile .art3d{animation:none!important}
 html body .tile .art3d svg.n3{--artS:1.5!important;overflow:hidden!important;border-radius:3px}
 html body .tile.tilt .art3d svg.n3{--artS:1.5!important}
-html body .tile .aura{opacity:.35!important;transform:scale(.85)}
+html body .tile .aura{opacity:.35!important;transform:translate(-50%,-50%) scale(.85)}
 /* Sacred Flame: radiant fire drops onto the target, flares, fades, repeats */
 html body svg.sf3 .sfcol,html body svg.sf3 .sfhit,html body svg.sf3 .sflash{transform-box:view-box;transform-origin:32px 60px}
 html body svg.sf3 .sfcol{mix-blend-mode:screen;animation:sfDrop 2.6s cubic-bezier(.5,0,.3,1) infinite}
@@ -5725,7 +5726,7 @@ html :is(#z#z#z#z#z#z#z#z,body){
   .acs .btn{flex:none;min-height:36px}
   .mvs{display:grid;grid-template-columns:56px 1fr 1fr;align-items:center;gap:8px;margin-bottom:12px}
   .mvs .btn{min-height:44px;justify-content:center;padding:0 8px!important}
-  #rpop .mvn{text-align:center;color:var(--ink)}#rpop .mvn b{font:var(--u28)!important;color:var(--ink)!important}#rpop .mvn small{font:var(--r14)!important;margin-left:4px;color:var(--ink-2)}
+  #rpop .mvn{text-align:center;color:var(--ink)}#rpop .mvn b{font:700 28px/1 var(--f-ui)!important;color:var(--ink)!important}#rpop .mvn small{font:var(--r14)!important;margin-left:4px;color:var(--ink-2)}
   .mvf{display:block;margin-top:12px;font:var(--r14);color:var(--ink-2)}
   .slotn{margin:8px 0 0!important;font:var(--r14)!important;color:#8e1912!important}
 
@@ -5763,7 +5764,58 @@ html :is(#z#z#z#z#z#z#z#z,body){
   @media (max-width:359px){#hud2 .hpconds .cond,#hud2 .hpconds .cond:nth-child(n+13){grid-column:span 3}#hud2 .hpconds{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
   @media (hover:none){[data-tip]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
   @media (prefers-reduced-motion:reduce){.hitp.in{animation:none}}
+  /* the level window and its guide */
+  .lu{display:flex;flex-direction:column;gap:12px;min-height:0}
+  .lu h3.lut{margin:0!important;font:var(--h18)!important;color:var(--ink)!important}
+  .lup{display:flex;gap:4px}.lup i{flex:1;height:4px;border-radius:2px;background:rgba(74,42,18,.2)}.lup i.on{background:#a3281c}
+  .lus{margin:0!important;font:var(--r14)!important;color:var(--ink-2)!important}.lus b{color:var(--ink)}
+  .lug{display:grid;gap:0}.luh{font:var(--u14);color:var(--ink-2);padding-bottom:4px}
+  .lur{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;font:var(--r16);color:var(--ink);box-shadow:0 1px 0 rgba(74,42,18,.18)}
+  .lur b{display:flex;align-items:center;gap:8px;font:var(--u16);text-align:right}.lur small{font:var(--r14);color:var(--ink-2)}.lur svg{width:12px!important;height:12px!important;color:var(--ink-2)}
+  .lu2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .lub.btn{display:grid!important;justify-items:center;align-content:center;gap:4px;height:auto!important;min-height:0;padding:12px!important;white-space:normal!important;text-align:center}
+  .lub b,.lut1 b{color:var(--ink)!important}.lub.on.btn:disabled{opacity:1!important;filter:none!important}
+  .lub b{font:var(--u16)}.lub small{font:var(--r14)}
+  .luic{display:grid;place-items:center;width:40px;height:40px}.luic svg{width:40px!important;height:40px!important}.lun{font:700 40px/40px var(--f-ui)!important}
+  .lub.on.btn{background:linear-gradient(180deg,#a3281c,#6b140d)!important;color:#fff4e4!important;box-shadow:inset 0 0 0 2px #e8c26a!important}.lub.on *{color:inherit!important}
+  .lueq{margin:0!important;text-align:center;font:var(--r16)!important;color:var(--ink)!important}.lueq b{font:var(--u22)}
+  .lum{display:flex;flex-wrap:wrap;gap:8px}.lum .btn{flex:1 1 auto;justify-content:center;padding:0 12px!important}.lum .btn.on{background:linear-gradient(180deg,#a3281c,#6b140d)!important;color:#fff4e4!important;box-shadow:inset 0 0 0 2px #e8c26a!important}
+  .lua{display:grid;grid-template-columns:1fr 1fr;gap:8px}.luv{display:flex;align-items:center;gap:8px;font:var(--u22)}.luv svg{width:16px!important;height:16px!important}
+  .luf{display:grid;gap:4px;font:var(--u14);color:var(--ink-2)}
+  .luf :is(input,select,textarea){box-sizing:border-box;width:100%;min-height:40px;padding:8px 12px;border:1px solid rgba(74,42,18,.55);border-radius:6px;background:rgba(255,250,236,.75);color:var(--ink);font:var(--r16);letter-spacing:0}
+  .luf textarea{resize:none}.luf :is(input,select,textarea):focus-visible{outline:2px solid #a3281c;outline-offset:1px}
+  .lufs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .luerr{color:#8f1d12!important}.luerr:empty{display:none}
+  .lul{display:grid;gap:8px;align-content:start;max-height:min(46vh,420px);overflow:auto;overscroll-behavior:contain;padding:4px;margin:0 -4px}
+  .lui{border-radius:8px;background:rgba(255,250,236,.5);box-shadow:inset 0 0 0 1px rgba(74,42,18,.28)}
+  .lui.on{background:rgba(255,236,190,.95);box-shadow:inset 0 0 0 2px #a3281c}
+  .lut1{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;align-items:center;width:100%;min-height:56px;padding:8px 12px}
+  .lut1.pl{grid-template-columns:minmax(0,1fr)}.lut1:disabled{opacity:.5;cursor:default}
+  .lut1:focus-visible{outline:2px solid #a3281c;outline-offset:1px;border-radius:8px}
+  .luar{grid-row:1/3;width:40px;height:40px}.luar svg{width:40px!important;height:40px!important;display:block}
+  .lut1 b{display:flex;align-items:center;gap:8px;font:var(--u16);color:var(--ink)}.lut1 small{font:var(--r14);color:var(--ink-2)}
+  .luok,.luok svg{display:block;width:16px!important;height:16px!important;color:#a3281c}
+  .lud{display:grid;gap:8px;padding:0 12px 12px}.lud p{margin:0!important;font:var(--n16)!important;color:var(--ink)!important}.lud .btn{justify-content:center}
+  .lusm .btn{flex:1 1 auto;justify-content:center;padding:0 12px!important}
+  .lug+.row .btn{flex:1;justify-content:center}
+  .lunav{justify-content:space-between}.lunav .btn{flex:1;justify-content:center;min-height:44px}
+  #sheet .row{margin:0}
+  /* gems for level 3 slots and up, by turning the ruby's hue */
+  .gem3{filter:hue-rotate(-75deg)!important}.gem4{filter:hue-rotate(-120deg)!important}.gem5{filter:hue-rotate(175deg)!important}.gem6{filter:hue-rotate(130deg)!important}.gem7{filter:hue-rotate(60deg) brightness(1.3)!important}.gem8{filter:saturate(.2) brightness(1.5)!important}.gem9{filter:saturate(.3) brightness(.7)!important}
+  #hot .tile[data-tile^=b_] .tl{hyphenate-character:""}
+  .acg.rx{margin:8px 0}
+  @media (max-width:379px){.tray .die{flex:1 1 0!important;width:auto!important;min-width:0!important}}
+  #detail .slotc.mini b{white-space:nowrap}
+  #detail .upcast:has(button:nth-of-type(4)){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+  #detail .upcast:has(button:nth-of-type(4)) .ol{grid-column:1/-1}
+  .credit{font:var(--r12)!important;color:var(--ink-2)!important;margin:24px 0 0!important;text-align:center}.credit a{color:inherit!important;text-decoration:underline;text-underline-offset:2px}
+  /* many levels in: points and Hit Dice wrap instead of running off the side */
+  #res .pips{flex-wrap:wrap!important;row-gap:8px!important;min-width:0}
+  #res .rbox{min-width:0;max-width:100%}
+  @media (max-width:700px){#res .rbox.wide{grid-template-columns:minmax(0,1fr)!important}}
+  @media (max-width:640px){#res .rbox:not(.wide):has(.pip.hd){grid-template-columns:minmax(0,1fr) auto!important}#res .rbox:not(.wide):has(.pip.hd) h2{grid-column:1/-1}}
 }
+html{overflow-x:clip}
 @keyframes hitin{from{opacity:0;transform:translateY(-8px)}}
 </style>
 <script>

@@ -950,9 +950,12 @@ function readSave(raw){var o;try{o=JSON.parse(raw)}catch(e){return null}if(!o||t
 var saved=null;
 try{var raw=localStorage.getItem(KEY),got=raw&&readSave(raw);if(got){S=got;addGear();saved=raw}}catch(e){}
 try{ui.d3=localStorage.getItem("tlecatl-d3")!=="off";ui.invAll=localStorage.getItem("tlecatl-list")==="on";ui.bel=localStorage.getItem("tlecatl-bel")||"fire"}catch(e){}
-function save(){try{localStorage.setItem(KEY,saved=JSON.stringify(S))}catch(e){}}
+function save(){var j=JSON.stringify(S);if(j===saved)return;saved=j;try{localStorage.setItem(KEY,j)}catch(e){}if(SY)sySaved()}
 /* two open tabs share one sheet: a change in one shows in the other. Undo starts over there, because its old steps would erase the new change. */
-function catchUp(){var raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}if(!raw||raw===saved)return;var got=readSave(raw);if(!got)return;S=got;saved=raw;derive();hist=[];histSave();ui.pend=ui.pendAtk=ui.lastDmg=ui.crit=ui.cl=null;idle();lvlUI();render();renderInv()}
+function catchUp(){var raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}if(!raw||raw===saved)return;var got=readSave(raw);if(!got)return;swapSheet(got,"",raw)}
+/* the whole sheet changes at once. With a name it is one Undo step, without one Undo starts over */
+function swapSheet(got,name,raw){if(name)remember(name);S=got;addGear();derive();if(!name){hist=[];histSave()}saved=raw||JSON.stringify(S);if(!raw)try{localStorage.setItem(KEY,saved)}catch(e){}
+  ui.pend=ui.pendAtk=ui.lastDmg=ui.crit=ui.cl=ui.castH=null;idle();render();lvlUI();renderInv()}
 window.addEventListener("storage",function(e){if(e.key===KEY)catchUp()});
 window.addEventListener("pageshow",catchUp);window.addEventListener("focus",catchUp);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)catchUp()});
@@ -1466,7 +1469,7 @@ function renderStatic(){
   renderAbil();
   renderSkills();var fx=document.querySelector(".facts");if(fx){fx.innerHTML=factsHTML();var hud=document.querySelector("section.hud");if(hud&&fx.parentElement!==hud){fx.classList.add("hudfacts");hud.appendChild(fx)}}window.addEventListener("resize",function(){clearTimeout(window.__skT);window.__skT=setTimeout(function(){try{renderSkills()}catch(e){}},200)});
   renderTraits();
-  $("#tray").innerHTML=[4,6,8,10,12,20,100].map(function(n){return '<button class="die" data-die="'+n+'" aria-label="Roll d'+n+'">'+dieIco(n)+'<span>'+n+'</span></button>'}).join("")+'<button class="tmore" id="tmore" aria-label="More dice options" aria-expanded="false" aria-controls="traysp"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg><span class="tmode" id="tmode"></span></button><div class="sp" id="traysp"><div class="seg" id="mode"'+tipAttr("Advantage","Applies to every d20 roll until you switch back. Advantage rolls two and keeps the higher. Disadvantage keeps the lower.")+'><button data-m="n" class="on">Normal</button><button data-m="a">Adv</button><button data-m="d">Dis</button></div><button class="btn ghost" id="d3Btn"'+tipAttr("3D dice","Turn the tumbling dice on or off. Off shows results instantly.")+'>3D dice '+(ui.d3?"on":"off")+'</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="logBtn">Log</button><button class="btn ghost" id="ddbBtn"'+tipAttr("D&D Beyond","* What changed here since you last updated your page there\\n* Type it in after a session\\n* This sheet never changes anything on D&D Beyond")+'>D&D Beyond</button><div class="seg zoomc"'+tipAttr("Size","Make everything bigger or smaller. Keyboard: + and −")+'><button id="zDn" aria-label="Smaller">A−</button><button id="zV" aria-label="Reset size">100%</button><button id="zUp" aria-label="Bigger">A+</button></div></div>'}
+  $("#tray").innerHTML=[4,6,8,10,12,20,100].map(function(n){return '<button class="die" data-die="'+n+'" aria-label="Roll d'+n+'">'+dieIco(n)+'<span>'+n+'</span></button>'}).join("")+'<button class="tmore" id="tmore" aria-label="More dice options" aria-expanded="false" aria-controls="traysp"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg><span class="tmode" id="tmode"></span></button><div class="sp" id="traysp"><div class="seg" id="mode"'+tipAttr("Advantage","Applies to every d20 roll until you switch back. Advantage rolls two and keeps the higher. Disadvantage keeps the lower.")+'><button data-m="n" class="on">Normal</button><button data-m="a">Adv</button><button data-m="d">Dis</button></div><button class="btn ghost" id="d3Btn"'+tipAttr("3D dice","Turn the tumbling dice on or off. Off shows results instantly.")+'>3D dice '+(ui.d3?"on":"off")+'</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="logBtn">Log</button><button class="btn ghost" id="syBtn" data-sy="open" data-st="local"'+tipAttr("Your sheet","* Inside Claude, your phone and computer share this sheet\\n* Anywhere else it saves on this device\\n* Copy it as a backup, or paste one in")+'>Save</button><button class="btn ghost" id="ddbBtn"'+tipAttr("D&D Beyond","* What changed here since you last updated your page there\\n* Type it in after a session\\n* This sheet never changes anything on D&D Beyond")+'>D&D Beyond</button><div class="seg zoomc"'+tipAttr("Size","Make everything bigger or smaller. Keyboard: + and −")+'><button id="zDn" aria-label="Smaller">A−</button><button id="zV" aria-label="Reset size">100%</button><button id="zUp" aria-label="Bigger">A+</button></div></div>'}
 
 /* ---------- reaction panel ---------- */
 function rbOpts(){var rb=byId("rebuke"),fo=S.free.rebuke>0,h='<button class="slotc mini" data-rb="free"'+(fo?"":" disabled")+'><b>'+ic("star5")+'Free</b><small>'+(fo?rb.dmg(1)+" fire":"used")+'</small></button>';
@@ -1696,7 +1699,7 @@ function tipQuiet(el){return ui.abSel||ui.skSel||(ui.hit&&el.matches(".hitb"))||
 /* the first spot beside el that fits the screen and covers no open card */
 function tipSpot(el,b,tw,th){var vw=innerWidth,vh=innerHeight,A=[$("#dock"),document.querySelector(".hpp"),$("#rpop").hidden?null:$("#rpop")].filter(function(c,i){return c&&!c.contains(el)&&(i||(dockOn()&&c.classList.contains("has-card")))}).map(function(c){return c.getBoundingClientRect()}).filter(function(r){return r.width>0});
   var cx=Math.min(vw-tw-8,Math.max(8,b.left+b.width/2-tw/2)),cy=Math.min(vh-th-8,Math.max(8,b.top+b.height/2-th/2)),up=b.top-th-8,dn=b.bottom+8,P=[[cx,up],[cx,dn]];
-  A.forEach(function(r){[Math.min(cx,r.left-tw-8),Math.max(cx,r.right+8)].forEach(function(x){P.push([x,up],[x,dn])})});P.push([b.right+8,cy],[b.left-tw-8,cy]);var H=el.closest(".hpp,#rpop");if(H){var q=H.getBoundingClientRect(),sd=[[q.left-tw-8,cy],[q.right+8,cy]];P=(b.left+b.width/2>q.left+q.width/2?sd.reverse():sd).concat(P)}
+  A.forEach(function(r){[Math.min(cx,r.left-tw-8),Math.max(cx,r.right+8)].forEach(function(x){P.push([x,up],[x,dn])})});P.push([b.right+8,cy],[b.left-tw-8,cy]);var H=el.closest(".hpp,#rpop,.sheet");if(H){var q=H.getBoundingClientRect(),sd=[[q.left-tw-8,cy],[q.right+8,cy]];P=(b.left+b.width/2>q.left+q.width/2?sd.reverse():sd).concat(P)}
   var fit=P.filter(function(p){return p[0]>=8&&p[0]+tw<=vw-7&&p[1]>=8&&p[1]+th<=vh-7});
   return fit.filter(function(p){return !A.some(function(r){return p[0]<r.right&&p[0]+tw>r.left&&p[1]<r.bottom&&p[1]+th>r.top})})[0]||fit[0]||[cx,up<8?dn:up]}
 function tipShow(el){if(tipQuiet(el)){tipEl.hidden=true;return}var ii=el.getAttribute("data-itip");if(ii!=null&&S.inv[+ii]){tipEl.innerHTML=nd(itemTip(+ii));tipEl.classList.add("itip")}else{tipEl.classList.remove("itip");tipEl.innerHTML='<b></b><p></p>';tipEl.querySelector("b").innerHTML=rt(nd(el.getAttribute("data-tt")||""));tipEl.querySelector("p").innerHTML=fmtTip(nd(el.getAttribute("data-tip")))}tipEl.hidden=false;
@@ -2086,7 +2089,7 @@ function modeUI(){var m=$("#tmode"),tr=document.querySelector(".tray");if(m)m.te
 function closeTray(){var tr=document.querySelector(".tray");if(!tr)return;tr.classList.remove("open");var b=$("#tmore");if(b)b.setAttribute("aria-expanded","false")}
 $("#tmore").onclick=function(){var tr=document.querySelector(".tray"),o=!tr.classList.contains("open");tr.classList.toggle("open",o);this.setAttribute("aria-expanded",String(o))};
 document.addEventListener("pointerdown",function(e){var tr=document.querySelector(".tray");if(tr&&tr.classList.contains("open")&&!e.target.closest(".tray"))closeTray()});
-$("#logBtn").addEventListener("click",closeTray);$("#ddbBtn").addEventListener("click",function(){closeTray();ddbModal()});
+$("#logBtn").addEventListener("click",closeTray);$("#syBtn").addEventListener("click",closeTray);$("#ddbBtn").addEventListener("click",function(){closeTray();ddbModal()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeTray()});
 document.addEventListener("click",function(e){var vt=e.target.closest('[data-act="vtop"]');if(vt){scrollTo({top:0,behavior:RM?"auto":"smooth"});if(!phoneOn())setTimeout(function(){$("#amt").focus({preventScroll:true})},350);return}
   if(e.target.closest("#vitals .vconc")&&ui.view!=="combat"&&ui.view!=="all"){setView("combat");bringIntoView(document.querySelector("#detail .detail"))}});
@@ -2114,4 +2117,56 @@ function ragMask(el){var w=el.offsetWidth,h=el.offsetHeight;if(w<20||h<20)return
   scan();new MutationObserver(function(){if(!q)q=requestAnimationFrame(scan)}).observe(document.body,{childList:true,subtree:true})})();
 var sv="combat";try{sv=localStorage.getItem("tlecatl-view")||"combat"}catch(e){}if(["combat","checks","traits","inv"].indexOf(sv)<0)sv="combat";ui.view=sv;renderMenu();setView(sv,true);
 $("#hpCur").textContent=S.hp;idle();render();renderHot(1);placeCards();modeUI();measure();setTimeout(placeInk,300);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeInk);
+/* ---------- one sheet on the phone and the computer. Only inside Claude, where the page has its own private storage.
+   The whole sheet is one document, stamped with a tag. SY.seen is the last tag this device has read or written, SY.dirty says something changed here since.
+   Another tag with nothing changed here: take it. Another tag and changes here too: ask which one to keep. Nothing is written before the storage has answered. ---------- */
+var SYK="tlecatl-sync-v1",SY={st:"local",seen:null,dirty:0,cloud:null,doc:null,busy:0,ready:0,ask:null,past:{},fails:0,t:0,dev:"",at:0,by:""};
+(function(){var o=null;try{o=JSON.parse(localStorage.getItem(SYK)||"null")}catch(e){}if(o&&typeof o==="object"){SY.seen=typeof o.seen==="string"?o.seen:null;SY.dirty=o.dirty?1:0;SY.dev=String(o.dev||"");SY.at=+o.at||0;SY.by=o.by==="phone"?"phone":"computer"}
+  if(!SY.dev)SY.dev=Math.random().toString(36).slice(2,8)})();
+function syKeep(){try{localStorage.setItem(SYK,JSON.stringify({seen:SY.seen,dirty:SY.dirty,dev:SY.dev,at:SY.at,by:SY.by}))}catch(e){}}
+function sySame(a,b){function k(s){var c={},x;Object.keys(s).sort().forEach(function(x){if(x!=="log")c[x]=s[x]});return JSON.stringify(c)}return k(a)===k(b)}
+function syAgo(t){var m=Math.round((Date.now()-t)/6e4);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":new Date(t).toLocaleDateString("en-US",{month:"short",day:"numeric"})}
+function syShow(st){SY.st=st;var b=$("#syBtn");if(!b)return;var t={local:"Save",link:"Syncing",busy:"Syncing",ok:"Synced",wait:"Not synced",ask:"2 versions"}[st];b.innerHTML=(st==="ok"?dic("tick"):"")+"<span>"+t+"</span>";b.dataset.st=st;b.setAttribute("aria-label",t);if($("#sheet .syw")&&!$("#overlay").hidden)syModal()}
+/* every save ends here */
+function sySaved(){SY.dirty=1;SY.at=Date.now();SY.by=phoneOn()?"phone":"computer";syKeep();if(SY.ready&&!SY.ask)syLater(900)}
+function syLater(ms){clearTimeout(SY.t);SY.t=setTimeout(syPush,ms)}
+function syPush(){clearTimeout(SY.t);if(!SY.doc||!SY.ready||SY.busy||SY.ask||!SY.dirty)return;if(SY.cloud&&SY.cloud.tag!==SY.seen){syMeet();return}
+  var j=JSON.stringify(S),tag=Date.now().toString(36)+"-"+SY.dev,at=SY.at||Date.now(),by=phoneOn()?"phone":"computer";SY.busy=1;syShow("busy");
+  SY.doc.set({v:1,tag:tag,at:at,by:by,sheet:j}).then(function(){SY.busy=0;SY.fails=0;if(SY.seen)SY.past[SY.seen]=1;if(SY.cloud)SY.past[SY.cloud.tag]=1;SY.seen=tag;SY.cloud={tag:tag,sheet:j,at:at,by:by};SY.dirty=JSON.stringify(S)===j?0:1;syKeep();syShow(SY.dirty?"busy":"ok");if(SY.next){var n=SY.next;SY.next=null;syGot(n)}else if(SY.dirty)syLater(600)},
+    function(e){var c=e&&e.code;SY.busy=0;if(c==="unavailable"||c==="resource_exhausted"){syShow("wait");SY.fails++;syLater(Math.min(60000,3000*Math.pow(2,SY.fails)))}else syOff()})}
+function syOff(){SY.doc=null;SY.ready=0;clearTimeout(SY.t);syShow(SY.seen?"wait":"local")}
+/* what the storage says now */
+function syGot(sn){if(sn.metadata&&(sn.metadata.fromCache||sn.metadata.hasPendingWrites))return;if(SY.busy){SY.next=sn;return}
+  clearTimeout(SY.slow);SY.ready=1;var mine=saved!=null&&!sySame(S,fresh());
+  if(!sn.exists){SY.cloud=null;SY.seen=null;if(SY.dirty||mine){SY.dirty=1;syPush()}else syShow("ok");return}
+  var d=sn.data();if(!d||typeof d.sheet!=="string"||typeof d.tag!=="string"){syOff();return}
+  if(SY.past[d.tag])return;SY.cloud={tag:d.tag,sheet:d.sheet,at:+d.at||0,by:d.by==="phone"?"phone":"computer"};
+  if(SY.seen===null&&mine)SY.dirty=1;syMeet()}
+function syMeet(){var c=SY.cloud,got;if(!c||SY.busy)return;if(c.tag===SY.seen){if(SY.dirty)syPush();else syShow("ok");return}
+  got=readSave(c.sheet);if(!got){syOff();return}
+  if(sySame(got,S)){sySeen(c);return}
+  if(SY.dirty){SY.ask=c;syShow("ask");syAsk();return}
+  /* not in the middle of a roll or a window */
+  if(document.body.classList.contains("decide")||!$("#overlay").hidden||ui.hit||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")){clearTimeout(SY.m);SY.m=setTimeout(syMeet,1200);return}
+  swapSheet(got);sySeen(c)}
+function sySeen(c){if(SY.seen&&SY.seen!==c.tag)SY.past[SY.seen]=1;SY.seen=c.tag;SY.dirty=0;SY.ask=null;SY.at=c.at;SY.by=c.by;syKeep();syShow("ok")}
+function syCard(k,who,s,at){var slots=0,x;for(x=1;x<=9;x++)slots+=s.used[x]||0;return '<button class="btn lub" data-sy="'+k+'"><b>'+who+'</b><span>Level '+(3+s.ups.length)+', '+s.hp+' HP</span><small>'+s.sp+' Sorcery Point'+(s.sp===1?"":"s")+'</small><small>'+(slots?slots+" slot"+(slots>1?"s":"")+" used":"No slots used")+'</small><small>'+(at?syAgo(at):"")+'</small></button>'}
+function syAsk(){var c=SY.ask,g=c&&readSave(c.sheet);if(!g)return;if(!$("#overlay").hidden&&!$("#sheet .syw"))return;
+  modal('<div class="lu syw"><h2>Two versions</h2><p class="lus">The sheet changed in two places. Which one do you keep?</p><div class="lu2">'+syCard("mine","This "+(phoneOn()?"phone":"computer"),S,SY.at)+syCard("other",c.by===(phoneOn()?"phone":"computer")?"The other one":"Your "+c.by,g,c.at)+'</div><div class="row lunav"><button class="btn" data-close>Later</button></div></div>')}
+function syModal(){if(SY.ask){syAsk();return}var on=SY.st!=="local";
+  modal('<div class="lu syw"><h2>Your sheet</h2><div class="lug"><span class="lur"><span>'+(on?"Phone and computer":"Saved on")+'</span><b>'+{local:"This device",link:"Connecting",busy:"Syncing",ok:"Synced",wait:"Can\u2019t reach it yet"}[SY.st]+'</b></span>'+(on&&SY.at?'<span class="lur"><span>Last change</span><b>'+syAgo(SY.at)+', '+SY.by+'</b></span>':"")+'</div>'+
+    (on?"":'<p class="lus">Open the sheet inside Claude to keep your phone and computer together.</p>')+'<div class="row lusm"><button class="btn" data-sy="copy"'+tipAttr("Copy sheet","Puts the whole sheet on your clipboard, as a backup or to move it to another copy.")+'>Copy sheet</button><button class="btn" data-sy="paste"'+tipAttr("Paste a sheet","Replaces this sheet with one you copied. You can undo it.")+'>Paste sheet</button><button class="btn" data-close>Close</button></div></div>')}
+function syPaste(bad){modal('<div class="lu"><h2>Paste a sheet</h2><label class="luf"><span>The copied sheet</span><textarea id="syT" rows="5" spellcheck="false"></textarea></label>'+(bad?'<p class="lus luerr" role="alert">That isn\u2019t a copied sheet.</p>':"")+'<div class="row lunav"><button class="btn" data-sy="open">Back</button><button class="btn hot" data-sy="use">Use it</button></div></div>');$("#syT").focus({preventScroll:true})}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-sy]");if(!b)return;var k=b.dataset.sy,c=SY.ask;
+  if(k==="open")syModal();
+  else if(k==="mine"&&c){SY.past[c.tag]=1;SY.seen=c.tag;SY.ask=null;SY.dirty=1;syKeep();closeModal();syPush()}
+  else if(k==="other"&&c){var g=readSave(c.sheet);closeModal();if(g){swapSheet(g,"Took the sheet from your "+c.by);sySeen(c);show({title:"Sheet from your "+c.by,total:"\u2713",brk:"The one from here is one Undo away.",col:"#cdb07a",actions:[{label:"Undo",fn:undo}]})}}
+  else if(k==="copy"){var j=JSON.stringify(S),ok=function(){b.textContent="Copied"},no=function(){syPaste();var t=$("#syT");t.value=j;t.readOnly=true;t.select();var u=document.querySelector('[data-sy="use"]');if(u)u.remove();$("#sheet h2").textContent="Copy this"};try{navigator.clipboard.writeText(j).then(ok,no)}catch(x){no()}}
+  else if(k==="paste")syPaste();
+  else if(k==="use"){var v=$("#syT").value.trim(),r=null,p=null;try{r=JSON.parse(v)}catch(x){}if(r&&Array.isArray(r.inv)&&typeof r.hp==="number")p=readSave(v);if(!p){syPaste(1);return}
+    closeModal();swapSheet(p,"Pasted a sheet");sySaved();show({title:"Pasted a sheet",total:"\u2713",brk:"Level "+(3+S.ups.length)+", "+S.hp+" HP.",col:"#cdb07a",actions:[{label:"Undo",fn:undo}]})}});
+/* leaving the page: send what is waiting */
+document.addEventListener("visibilitychange",function(){if(document.hidden)syPush()});
+(function(){var C=window.claude;if(!C||typeof C.use!=="function")return;syShow("link");SY.slow=setTimeout(function(){if(!SY.ready)syShow("wait")},12000);
+  C.use("db").then(function(db){if(!db){clearTimeout(SY.slow);syShow("local");return}SY.doc=db.doc("sheet/tlecatl");SY.doc.onSnapshot(syGot,function(){syOff()})}).catch(function(){clearTimeout(SY.slow);syShow("local")})})();
 })();

@@ -1,4 +1,4 @@
-"""Plays through the sheet and checks how it behaves. BAD must be 0. Twenty parts, each on its own fresh sheet. Name parts to run only those (behavior.py saving rolls), or split them over three windows."""
+"""Plays through the sheet and checks how it behaves. BAD must be 0. Twenty one parts, each on its own fresh sheet. Name parts to run only those (behavior.py saving rolls), or split them over three windows."""
 import re,sys,time,asyncio,json
 from page import URL, OUT
 from playwright.async_api import async_playwright
@@ -370,9 +370,50 @@ async def book(pg,T,st,idle):
     await pg.click('#detail [data-cast=again]');await pg.wait_for_timeout(500);s=await st(pg);T('later turns roll again without a slot',s['used']['2']==1 and '2d6' in await res(),s['used']);await pg.keyboard.press('Escape');await pg.wait_for_timeout(300)
     await load(pg,**L('Flame Blade','Hold Person'));await go('b_flameblade');t=await res();T('Flame Blade is drawn first, then attacks','Attack with it' in t,t);await pg.click('#ract .btn');await pg.wait_for_timeout(500);T('the attack uses +7','7' in await res());await idle(pg)
     await load(pg,**L('Hold Person'));await go('b_holdperson');T('a save spell says its DC','WIS save is against DC 15' in await res(),await res());await idle(pg)
-    await load(pg,**dict(L4,ups=L4['ups']+[{'hp':4,'how':'avg'},{'hp':4,'how':'avg'}],learn=[],free={'rebuke':1,'cure':1,'dark':1},hp=30,sp=2,innate=0));await go('b_darkness');s=await st(pg);T('Darkness is free once per Long Rest',s['free']['dark']==0 and s['used']['2']==0,(s['free'],s['used']));await idle(pg)
-    await pg.click('#rtok');await pg.wait_for_timeout(250);await pg.click('#rpop [data-do="tile:b_counterspell"]');await pg.wait_for_timeout(300);await pg.click('#detail [data-cast=go]');await pg.wait_for_timeout(500);await pg.click('#ract .btn');await pg.wait_for_timeout(300);s=await st(pg);T('Absorb Spells gives points back',3<=s['sp']<=6 and s['used']['3']==1,(s['sp'],s['used']));await idle(pg)
+    await load(pg,**dict(L4,ups=L4['ups']+[{'hp':4,'how':'avg'},{'hp':4,'how':'avg'}],learn=[],free={'rebuke':1,'cure':1,'dark':1},hp=30,sp=1,innate=0));await go('b_darkness');s=await st(pg);T('Darkness is free once per Long Rest',s['free']['dark']==0 and s['used']['2']==0,(s['free'],s['used']));await idle(pg)
+    await pg.click('#rtok');await pg.wait_for_timeout(250);await pg.click('#rpop [data-do="tile:b_counterspell"]');await pg.wait_for_timeout(300);await pg.click('#detail [data-cast=go]');await pg.wait_for_timeout(500);await pg.click('#ract .btn');await pg.wait_for_timeout(300);s=await st(pg);T('Absorb Spells gives points back',2<=s['sp']<=5 and s['used']['3']==1,(s['sp'],s['used']));await idle(pg)
     await pg.click('#shortRest');await pg.wait_for_timeout(200);sp=s['sp'];await pg.click('#srSp');await pg.wait_for_timeout(300);s=await st(pg);T('Sorcerous Restoration gives half your level, once',s['sp']==min(6,sp+3) and s['rest5']==1 and await pg.locator('#srSp').count()==0,(sp,s['sp']));await pg.click('#srGo');await pg.wait_for_timeout(300)
+async def sync(pg,T,st,idle):
+    # two devices, each with its own browser storage, and a stand in for the private storage Claude gives the page
+    B=pg.context.browser;store={'doc':None,'sets':0,'fail':None};pages=[]
+    async def cset(d):
+        await asyncio.sleep(.05)
+        if store['fail']: return store['fail']
+        store['doc']=json.loads(d);store['sets']+=1
+        for g in pages: await g.evaluate("d=>window.__hear&&window.__hear(d)",store['doc'])
+        return None
+    async def cget(): return store['doc']
+    FAKE="""window.claude={use:n=>new Promise(r=>setTimeout(()=>r(n!=='db'?null:{doc:p=>({set:d=>window.cset(JSON.stringify(d)).then(e=>{if(e)throw {code:e}}),
+        onSnapshot:(f,bad)=>{const s=(d,c)=>f({exists:!!d,data:()=>d||undefined,metadata:{fromCache:!!c,hasPendingWrites:false}});window.__bad=bad;window.__hear=d=>s(d);s(null,true);window.cget().then(d=>s(d))}})}),window.__slow||120))}"""
+    async def dev(w,save=None,slow=0):
+        c=await B.new_context(viewport={'width':w,'height':844});g=await c.new_page();await g.expose_function('cset',cset);await g.expose_function('cget',cget)
+        await g.add_init_script(f"window.__slow={slow};"+FAKE)
+        if save: await g.add_init_script("if(!localStorage.getItem('tlecatl-sheet-v1'))localStorage.setItem('tlecatl-sheet-v1',"+json.dumps(json.dumps(save))+")")
+        await g.goto(URL);pages.append(g);await g.wait_for_timeout(1000+slow);return g
+    async def lab(g): return (await g.evaluate("document.querySelector('#syBtn').textContent")).strip()
+    hp=lambda g:g.evaluate("JSON.parse(localStorage.getItem('tlecatl-sheet-v1')||'{}').hp")
+    async def hit(g,n):
+        await g.evaluate("()=>document.querySelector('[data-act=hit]').click()");await g.wait_for_timeout(150);await g.keyboard.type(str(n));await g.keyboard.press('Enter');await g.wait_for_timeout(250);await g.keyboard.press('Escape');await g.wait_for_timeout(150);await g.keyboard.press('Escape')
+    T('outside Claude the button says Save',(await pg.inner_text('#syBtn')).strip()=='Save')
+    a=await dev(1200);T('a fresh sheet writes nothing by itself',store['doc'] is None and await lab(a)=='Synced',(store['sets'],await lab(a)))
+    await hit(a,5);await a.wait_for_timeout(1500);n=store['doc'] and json.loads(store['doc']['sheet'])['hp'];T('a change is sent once you pause',n==15 and await lab(a)=='Synced',(n,await lab(a)));k=store['sets'];await a.wait_for_timeout(1500);T('and only once',store['sets']==k,store['sets'])
+    b=await dev(390);T('the phone opens on the same sheet',await hp(b)==15 and await lab(b)=='Synced' and store['sets']==k,(await hp(b),store['sets']))
+    await hit(b,4);await b.wait_for_timeout(1600);T('a hit on the phone shows on the computer',await hp(a)==11 and '11' in await a.inner_text('#hpCur') and store['doc']['by']=='phone',(await hp(a),store['doc']['by']))
+    await a.evaluate("document.querySelector('#undo').click()");await a.wait_for_timeout(400);T('Undo there does not erase the phone',await hp(a)==11,await hp(a));await a.keyboard.press('Escape')
+    store['fail']='unavailable';await hit(a,1);await a.wait_for_timeout(1500);T('no connection: it says so and keeps the change here',await lab(a)=='Not synced' and await hp(a)==10,(await lab(a),await hp(a)));store['fail']=None;await a.wait_for_timeout(6500);T('and sends it when it can',json.loads(store['doc']['sheet'])['hp']==10 and await lab(a)=='Synced' and await hp(b)==10,(await lab(a),await hp(b)))
+    # both changed while apart
+    old=store['doc'];pages.remove(b);await b.evaluate("()=>{window.__h=window.__hear;window.cset=()=>new Promise((r,j)=>r('unavailable'))}");await hit(b,3);await hit(a,6);await a.wait_for_timeout(1500);await b.evaluate("d=>window.__h(d)",store['doc']);await b.wait_for_timeout(500)
+    t=await b.inner_text('#sheet');T('changed on both: it asks',await b.locator('#sheet [data-sy=mine]').count()==1 and 'Two versions' in t and '7 HP' in t and '4 HP' in t,t);await b.keyboard.press('Escape');T('later is fine',await lab(b)=='2 versions' and await hp(b)==7,(await lab(b),await hp(b)))
+    await b.evaluate("document.querySelector('#syBtn').click()");await b.click('#sheet [data-sy=other]');await b.wait_for_timeout(500);T('the other one is taken',await hp(b)==4 and await lab(b)=='Synced',(await hp(b),await lab(b)));await b.click('#ract .btn');await b.wait_for_timeout(300);T('with the first one an Undo away',await hp(b)==7,await hp(b))
+    # a sheet from before the shared save existed
+    c=await dev(1200,save={'hp':2,'sp':1});t=await c.inner_text('#sheet');T('an older sheet on a new device asks too','Two versions' in t and '2 HP' in t,t);await c.click('#sheet [data-sy=mine]');await c.wait_for_timeout(600);T('keeping this one sends it',json.loads(store['doc']['sheet'])['hp']==2 and await hp(a)==2,(await hp(a),))
+    # a change made before the storage answered
+    d=await dev(1200,slow=1500);await d.wait_for_timeout(300);T('a slow start catches up',await hp(d)==2,await hp(d))
+    await d.evaluate("()=>window.__bad({code:'revoked'})");await hit(d,1);T('losing the storage keeps the sheet here',await lab(d)=='Not synced' and await hp(d)==1,(await lab(d),await hp(d)))
+    # copy and paste
+    await pg.click('#syBtn');t=await pg.inner_text('#sheet');T('outside Claude it says this device only','This device' in t,t);await pg.click('#sheet [data-sy=paste]');await pg.fill('#syT','hello');await pg.click('#sheet [data-sy=use]');T('nonsense is refused','isn' in await pg.inner_text('#sheet .luerr'))
+    await pg.fill('#syT',store['doc']['sheet']);await pg.click('#sheet [data-sy=use]');await pg.wait_for_timeout(400);s=await st(pg);T('a pasted sheet opens',s['hp']==2,s['hp']);await pg.click('#ract .btn');await pg.wait_for_timeout(300);s=await st(pg);T('and Undo brings yours back',s['hp']!=2,s['hp'])
+    for g in(a,b,c,d): await g.context.close()
 async def touch(pg,T,st,idle):
     # press and hold on a phone shows the tip and does nothing else. A tap does its job and leaves no tip behind.
     ctx=await pg.context.browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True);g=await ctx.new_page();await g.goto(URL);await g.wait_for_timeout(1300);cdp=await ctx.new_cdp_session(g)
@@ -406,6 +447,6 @@ async def main():
             except Exception as e: bad.append('STOPPED in '+f.__name__+': '+str(e)[:400])
             took[f.__name__]=round(time.time()-t0)
         # two waves, so the timing checks are not starved. Name parts to run only those: behavior.py saving rolls
-        for wave in ((cards,tips,items,battle,gear,widths),(rolls,fits,strips,picks,saving,hints),(hits,states,keys,touch),(turn,ddb),(level,book)):await asyncio.gather(*[part(f) for f in wave if not sys.argv[1:] or f.__name__ in sys.argv[1:]])
+        for wave in ((cards,tips,items,battle,gear,widths),(rolls,fits,strips,picks,saving,hints),(hits,states,keys,touch),(turn,ddb),(level,book),(sync,)):await asyncio.gather(*[part(f) for f in wave if not sys.argv[1:] or f.__name__ in sys.argv[1:]])
         print('seconds',took);print('OK',len(ok));print('BAD',len(bad));[print('  x',x) for x in bad];print('errors',errs[:5]);await b.close()
 asyncio.run(main())

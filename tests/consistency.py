@@ -65,6 +65,7 @@ async def main():
             if state=='grown':
                 await tap('[data-tile=b_flamingsphere]');await look('new spell card');await esc();await tap('#lvlBtn');await look('level, grown');await esc();await tap('#turn .tok.R');await look('Reaction, grown');await esc()
             if state:return
+            await tap('#syBtn');await look('your sheet');await tap('[data-sy=paste]');await look('paste a sheet');await esc()
             await tap('#lvlBtn');await tap('[data-lu=start]');await look('level up HP');await tap('[data-lu="hp:avg"]');await tap('[data-lu=next]');await tap('[data-lu="ab:CHA"]');await look('level up scores');await tap('[data-lu="mode:feat"]');await look('level up feat');await tap('[data-lu="mode:two"]');await tap('[data-lu="ab:CHA"]');await tap('[data-lu=next]');await tap('#sheet [data-li]');await look('level up cantrip');await tap('[data-lu=next]');await look('level up spells');await tap('[data-lu=own]');await look('write one in');await tap('[data-lu=back]');await tap('[data-lu="swap:p"]');await look('trade');await tap('[data-lu=back]');await tap('[data-lu=next]');await look('level up end');await esc()
             for q,x in(('#shortRest','Short Rest'),('#longRest','Long Rest'),('#lvlBtn','level'),('#logBtn','log'),('#ddbBtn','D&D Beyond')):
                 await tap(q);await look(x);await esc()

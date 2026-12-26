@@ -5995,14 +5995,14 @@ function renderInv(){var box=$("#inv");if(!box)return;var tot=Math.round((invWei
   h+='<div class="iv2"><div class="iv2L"><div class="bagh ivh"><b'+tipAttr("Equipped","Drag gear from your bags onto a slot, or tap a slot to see what fits.")+'>'+ic("shield")+'Equipped</b></div>'+renderDoll()+'</div><div class="iv2R">';
   h+='<div class="ivcarry"><div class="bagh ivh"><b>'+bagIcon()+'Carried</b></div><div class="wbar'+(tot>cap?" over":"")+'"'+tipAttr("Carrying weight","How much you can carry is 15 × your Strength score.\n* On your person | "+invWeight("eq")+" lb\n* In the backpack | "+invWeight("bp")+" lb\n* The backpack itself | 5 lb\n* = Carried | "+tot+" lb\n* Limit (15 × "+ABC.STR[2]+") | "+cap+" lb\nCoins are not counted.")+'><span>'+ic("str")+'<b>'+tot+'</b> / '+cap+' lb</span><div class="bar"><i style="width:'+Math.min(100,tot/cap*100)+'%"></i></div><small>'+(tot>cap?(Math.round((tot-cap)*10)/10)+' lb too heavy':(Math.round((cap-tot)*10)/10)+' lb to spare')+'</small></div></div>';
   var qk=[];S.inv.forEach(function(it,i){var U=IUSE[it.k]||[];if(it.q>0&&U.some(function(u){return u.c===1&&u.b})&&!qk.some(function(j){return S.inv[j].k===it.k}))qk.push(i)});
-  if(qk.length)h+='<div class="ivq"><div class="bagh ivh sub"><b'+tipAttr("Ready in a fight","Everything you are carrying that has a use in combat. Pick one to see what it does.")+'>'+ic("spear")+'Ready in a fight</b></div><div class="ivqr">'+qk.map(function(i){var it=S.inv[i],D=ITEMDEF[it.k];return '<button class="qk'+(ui.invSel===i?" sel":"")+'" data-pick="'+i+'" aria-pressed="'+(ui.invSel===i)+'"><span class="qki">'+IART(it.k)+(it.q>1?'<b class="iq">'+it.q+'</b>':'')+'</span><span class="qkn">'+esc(D.sn||D.n)+'</span></button>'}).join("")+'</div></div>';
+  if(qk.length)h+='<div class="ivq"><div class="bagh ivh sub"><b'+tipAttr("Ready in a fight","Everything you are carrying that has a use in combat. Pick one to see what it does.")+'>'+ic("spear")+'Ready in a fight</b></div><div class="ivqr">'+qk.map(function(i){var it=S.inv[i],D=ITEMDEF[it.k];return '<button class="qk'+(ui.invSel===i?" sel":"")+'" data-pick="'+i+'" data-itip="'+i+'" data-tip="1" aria-pressed="'+(ui.invSel===i)+'"><span class="qki">'+IART(it.k)+(it.q>1?'<b class="iq">'+it.q+'</b>':'')+'</span><span class="qkn">'+esc(D.sn||D.n)+'</span></button>'}).join("")+'</div></div>';
   h+='<div class="bags">';["eq","bp"].forEach(function(g){var G=GRIDS[g],w=invWeight(g),over=G.cap&&w>G.cap;
     h+='<div class="bag"><div class="bagh"><b>'+(g==="bp"?bagIcon():ic("shield"))+G.name+'</b><em class="'+(over?"over":"")+'"'+(over?tipAttr("Over capacity","A backpack holds 30 lb and you have "+w+" lb inside. Move something to your person or ask your DM. This limit is separate from how much you can carry."):"")+'>'+w+(G.cap?" / "+G.cap:"")+' lb'+(over?' · '+(Math.round((w-G.cap)*10)/10)+' over':'')+'</em></div>'+(G.cap?'<div class="bcap'+(over?" over":"")+'"><i style="width:'+Math.min(100,w/G.cap*100)+'%"></i></div>':'<div class="bcap none"></div>')+'<div class="igrid" data-grid="'+g+'" data-cols="'+G.cols+'" style="--cols:'+G.cols+';--rows:'+G.rows+'">';
     S.inv.forEach(function(it,i){if(it.g!==g)return;var d=ITEMDEF[it.k];h+='<div class="it'+(ui.invSel===i?" sel":"")+(d.use&&it.q>0?" usable":"")+(it.q<1?" none":"")+'" tabindex="0" role="button" aria-label="'+esc(d.n)+(it.q!==1?", "+it.q:"")+'" data-it="'+i+'" data-itip="'+i+'" style="grid-column:'+(it.x+1)+' / span '+d.w+';grid-row:'+(it.y+1)+' / span '+d.h+'"'+tipAttr(d.n,d.t+(it.q>1?", ×"+it.q:"")+"\n"+d.d)+'>'+IART(it.k)+(it.q!==1?'<b class="iq">'+it.q+'</b>':'')+'</div>'});
     h+='</div></div>'});h+='</div>';
   var LG=[["worn","Equipped"],["eq","On your person"],["bp","Backpack"]],n=S.inv.filter(function(it){return it.q>0}).length;
   h+='<div class="ivl"><div class="bagh ivh sub"><b'+tipAttr("Everything you carry","Every item by name, sorted by where it is. Pick one to open it.")+'>'+ic("book")+'Everything you carry</b><em>'+n+' items</em></div>'+(!ui.invAll?"":'<div class="ivlc" id="ivlc">'+LG.map(function(g){var R=[];S.inv.forEach(function(it,i){if(it.g===g[0])R.push(i)});if(!R.length)return "";R.sort(function(x,y){return ITEMDEF[S.inv[x].k].n<ITEMDEF[S.inv[y].k].n?-1:1});
-    return '<div class="ivlg"><h4>'+g[1]+'</h4>'+R.map(function(i){var it=S.inv[i],D=ITEMDEF[it.k],w=Math.round(D.wt*it.q*10)/10;return '<button class="lrow'+(ui.invSel===i?" sel":"")+(it.q<1?" none":"")+'" data-pick="'+i+'" aria-pressed="'+(ui.invSel===i)+'"><span class="lmi">'+IART(it.k)+'</span><span class="ln">'+esc(D.sn||D.n)+(g[0]==="worn"?' <i>'+SLOTN[it.s][1]+'</i>':'')+'</span>'+(it.q<1?'<span class="lq">None left</span>':it.q>1?'<span class="lq">×'+it.q+'</span>':'')+'<span class="lw">'+w+' lb</span></button>'}).join("")+'</div>'}).join("")+'</div>')+'<button class="btn ivall" data-act="invAll" aria-expanded="'+!!ui.invAll+'">'+(ui.invAll?"Close the list":"Show all "+n+" items")+'</button></div>';
+    return '<div class="ivlg"><h4>'+g[1]+'</h4>'+R.map(function(i){var it=S.inv[i],D=ITEMDEF[it.k],w=Math.round(D.wt*it.q*10)/10;return '<button class="lrow'+(ui.invSel===i?" sel":"")+(it.q<1?" none":"")+'" data-pick="'+i+'" data-itip="'+i+'" data-tip="1" aria-pressed="'+(ui.invSel===i)+'"><span class="lmi">'+IART(it.k)+'</span><span class="ln">'+esc(D.sn||D.n)+(g[0]==="worn"?' <i>'+SLOTN[it.s][1]+'</i>':'')+'</span>'+(it.q<1?'<span class="lq">None left</span>':it.q>1?'<span class="lq">×'+it.q+'</span>':'')+'<span class="lw">'+w+' lb</span></button>'}).join("")+'</div>'}).join("")+'</div>')+'<button class="btn ivall" data-act="invAll" aria-expanded="'+!!ui.invAll+'">'+(ui.invAll?"Close the list":"Show all "+n+" items")+'</button></div>';
   h+='</div></div>';
   box.innerHTML=h;if(!dockOn())box.appendChild(INVD);renderInvDetail();invFocusBack(fk)}
 function bagIcon(){return '<svg class="ic" viewBox="0 0 24 24"><path d="M8 8a4 4 0 0 1 8 0"/><rect x="4" y="8" width="16" height="13" rx="3"/><path d="M4 13h16M10 13v3h4v-3"/></svg>'}
@@ -6886,21 +6886,21 @@ function tweenHP(){var el=$("#hpCur"),from=shownHP,to=S.hp;shownHP=to;if(from===
 function pips(key,res,total,used,extra){var h="",f=ui.flash[key];for(var i=0;i<total;i++){var u=i>=total-used;h+='<button class="pip '+res+(u?" used":"")+(extra&&i<extra?" extra":"")+(f&&(i===total-used||i===total-used-1)?" just":"")+'" data-pip="'+key+'" data-u="'+(u?1:0)+'" aria-label="'+(u?"Restore one":"Spend one")+'">'+rico(res)+'</button>'}return '<div class="pips">'+h+'</div>'}
 function tipAttr(t,tip){return ' data-tt="'+esc(t)+'" data-tip="'+esc(tip)+'"'}
 var TIPS={
-slot1:["Level 1 slots {l1}","Refills on a Long Rest."],
-slot2:["Level 2 slots {l2}","Also upcasts level 1 spells. Refills on a Long Rest."],
-sp:["Sorcery Points {sp}","3 per Long Rest. Spending one on your turn readies Spellfire Burst, once per turn."],
-inn:["Innate Sorcery {inn}","For 10 rounds: +1 spell save DC and Advantage on attacks with your Sorcerer spells."],
-hd:["Hit Dice {hd}","Each heals 1d6 + 2 on a Short Rest."],
-insp:["Heroic Inspiration","Reroll any one die."],
-emp:["Empower {sp}","Empowered Spell. No action. Right after you roll damage for a spell, spend 1 point to reroll up to 4 of that spell's damage dice (your Charisma modifier). You choose which dice, and you must keep the new rolls. The sheet rerolls your lowest dice for you."],
+slot1:["Level 1 slots {l1}","* Spend one to cast a level 1 spell\n* Tap a gem to spend it or bring it back\n* All back on a Long Rest"],
+slot2:["Level 2 slots {l2}","* Spend one to cast a level 2 spell\n* Or make a level 1 spell stronger\n* All back on a Long Rest"],
+sp:["Sorcery Points {sp}","* 3 per Long Rest\n* Spend them on Empower, Transmute or new slots\n* Spending one on your turn as part of a Magic action or Bonus Action readies Spellfire Burst, once per turn"],
+inn:["Innate Sorcery {inn}","* Bonus Action, 2 per Long Rest\n* Lasts 10 rounds\n* +1 spell save DC for Sorcerer spells\n* Advantage on Sorcerer spell attacks"],
+hd:["Hit Dice {hd}","* Spend them on a Short Rest\n* Each heals 1d6 + 2\n* All back on a Long Rest"],
+insp:["Heroic Inspiration","* Your DM gives this out, one at a time\n* Spend it to reroll any die right after you roll it\n* You keep the new roll"],
+emp:["Empower {sp}","Empowered Spell. No action. Right after you roll damage for a spell, spend 1 point to reroll up to 4 of that spell's damage dice (your Charisma modifier). You choose which dice, and you must keep the new rolls. Dice below average start picked."],
 trans:["Transmute {sp}","Transmuted Spell. No action. When you cast a spell that deals acid, cold, fire, lightning, poison or thunder damage, spend 1 point to change it to another type from that list."],
 mk1:["Create level 1 slot","Font of Magic. Costs your Bonus Action. 2 {sp} become 1 {l1}. The slot vanishes when you finish a Long Rest."],
 mk2:["Create level 2 slot","Font of Magic. Costs your Bonus Action. 3 {sp} become 1 {l2}. The slot vanishes when you finish a Long Rest."],
 burn1:["Convert level 1 slot","Font of Magic. No action needed. Spend 1 {l1} to gain 1 {sp}."],
 burn2:["Convert level 2 slot","Font of Magic. No action needed. Spend 1 {l2} to gain 2 {sp}."],
-A:["Action","Casting a spell spends it for you."],
-BA:["Bonus Action","Retrieve, Lesser Restoration, Innate Sorcery, creating a slot, drinking a potion."],
-R:["Reaction","Hellish Rebuke and opportunity attacks."]};
+A:["Action","* Attack, Dash, Disengage, Dodge, Help, Hide, Influence, Magic, Ready, Search, Study or Utilize\n* Casting a spell is the Magic action and spends this for you"],
+BA:["Bonus Action","* Only for things that say Bonus Action\n* Retrieve, Lesser Restoration, Innate Sorcery, creating a slot, drinking a potion"],
+R:["Reaction","* Works on other turns too\n* Back at the start of your turn\n* Tap for Hellish Rebuke and opportunity attacks"]};
 function tp(k){return tipAttr(TIPS[k][0],TIPS[k][1])}
 function rhead(k,res,label,count){return '<h2'+tp(k)+'>'+rico(res)+label+' '+eye()+'<em class="num">'+count+'</em></h2>'}
 function render(){
@@ -6916,7 +6916,7 @@ function render(){
   $("#cchips").innerHTML=S.conds.map(condChip).join("");
   var T={A:"Action",BA:"Bonus Action",R:"Reaction"},h="";
   ["A","BA","R"].forEach(function(k){h+='<button class="tok '+k+(S.turn[k]?"":" spent")+(ui.flash["tok"+k]?" just":"")+'" '+(k==="R"?'data-react="open" id="rtok" aria-haspopup="dialog"':'data-tok="'+k+'" aria-pressed="'+!S.turn[k]+'"')+' aria-label="'+T[k]+(S.turn[k]?", ready":", used")+'"'+tp(k)+'>'+ic(k)+(k==="BA"?'<span class="lgl">Bonus Action</span><span class="shl">Bonus</span>':T[k])+'</button>'});
-  h+='<div class="round"><button class="btn ghost" data-act="round1"'+tipAttr("Round counter","Reset to round 1.")+'>Round '+S.round+'</button><button class="btn hot" data-act="endTurn"'+tipAttr("End Turn","Refreshes your Action, Bonus Action and Reaction, and counts down anything with a duration.")+'>End Turn</button></div>';
+  h+='<div class="round"><button class="btn ghost" data-act="round1"'+tipAttr("Round counter","Tap to go back to round 1 when a new fight starts.")+'>Round '+S.round+'</button><button class="btn hot" data-act="endTurn"'+tipAttr("End Turn","Refreshes your Action, Bonus Action and Reaction, and counts down anything with a duration.")+'>End Turn</button></div>';
   $("#turn").innerHTML=h;h="";
   h+='<div class="rbox'+(S.innateOn?" on":"")+'">'+rhead("inn","inn","Innate",S.innate+"/2")+'<div class="rbody">'+pips("innate","inn",2,2-S.innate)+'<div class="mini">'+(S.innateOn?'<button class="btn" data-act="innOff">End <b class="num">'+S.innRounds+'</b></button>':'<button class="btn hot" data-act="innOn"'+(S.innate<1?" disabled":"")+'>Activate</button>')+'</div></div></div>';
   h+='<div class="rbox">'+rhead("hd","hd","Hit Dice",S.hd+"/3")+'<div class="rbody">'+pips("hd","hd",3,3-S.hd)+'<div class="mini"><button class="btn icon'+(S.insp?" hot":"")+'" data-act="insp" aria-label="Heroic Inspiration"'+tp("insp")+'>'+ic("star5")+'Inspiration</button></div></div></div>';
@@ -7130,24 +7130,32 @@ function fmtTip(t){var lines=String(t).split("\n"),h="",inList=false;lines.forEa
 var tipEl=$("#tip"),tipCur=null,tipTimer=0,tipPin=null;
 function Z(){return ui.zoom||1}
 var PROFTBL=[[1,4],[5,8],[9,12],[13,16],[17,20]].map(function(r,i){return "\n* "+(i+2===PB?"> ":"")+"Levels "+r[0]+" to "+r[1]+" | +"+(i+2)}).join("");
-function tipShow(el){if(dockOn()&&$("#dock").classList.contains("has-card")&&!el.closest("#dock,#floatres,#hud2,footer,.tray"))return;if(ui.hpOpen&&!el.closest(".hpp"))return;if(!dockOn()&&(ui.slotSel||ui.invSel!=null)&&el.closest("#inv"))return;if(ui.abSel||ui.skSel||el.getAttribute("aria-expanded")==="true")return;var ii=el.getAttribute("data-itip");if(ii!=null&&S.inv[+ii]){tipEl.innerHTML=nd(itemTip(+ii));tipEl.classList.add("itip")}else{tipEl.classList.remove("itip");tipEl.innerHTML='<b></b><p></p>';tipEl.querySelector("b").innerHTML=rt(nd(el.getAttribute("data-tt")||""));tipEl.querySelector("p").innerHTML=fmtTip(nd(el.getAttribute("data-tip")))}tipEl.hidden=false;
-  var b=el.getBoundingClientRect(),tr=tipEl.getBoundingClientRect(),tw=tr.width,th=tr.height,x=Math.min(innerWidth-tw-8,Math.max(8,b.left+b.width/2-tw/2)),y=b.top-th-8;if(y<8)y=b.bottom+8;
+/* a tip stays quiet for the thing whose own card is open, and while an ability or skill popup is up */
+function tipQuiet(el){return ui.abSel||ui.skSel||el.getAttribute("aria-expanded")==="true"||el.matches(".tile.sel,.it.sel,.eslot.sel,.qk.sel,.lrow.sel")||(ui.hpOpen&&el.closest(".h2plate"))||(!dockOn()&&(ui.slotSel||ui.invSel!=null)&&el.closest("#inv"))}
+/* the first spot beside el that fits the screen and covers no open card */
+function tipSpot(el,b,tw,th){var vw=innerWidth,vh=innerHeight,A=[$("#dock"),document.querySelector(".hpp")].filter(function(c,i){return c&&!c.contains(el)&&(i||(dockOn()&&c.classList.contains("has-card")))}).map(function(c){return c.getBoundingClientRect()}).filter(function(r){return r.width>0});
+  var cx=Math.min(vw-tw-8,Math.max(8,b.left+b.width/2-tw/2)),cy=Math.min(vh-th-8,Math.max(8,b.top+b.height/2-th/2)),up=b.top-th-8,dn=b.bottom+8,P=[[cx,up],[cx,dn]];
+  A.forEach(function(r){[Math.min(cx,r.left-tw-8),Math.max(cx,r.right+8)].forEach(function(x){P.push([x,up],[x,dn])})});P.push([b.right+8,cy],[b.left-tw-8,cy]);var H=el.closest(".hpp");if(H){var q=H.getBoundingClientRect(),sd=[[q.left-tw-8,cy],[q.right+8,cy]];P=(b.left+b.width/2>q.left+q.width/2?sd.reverse():sd).concat(P)}
+  var fit=P.filter(function(p){return p[0]>=8&&p[0]+tw<=vw-7&&p[1]>=8&&p[1]+th<=vh-7});
+  return fit.filter(function(p){return !A.some(function(r){return p[0]<r.right&&p[0]+tw>r.left&&p[1]<r.bottom&&p[1]+th>r.top})})[0]||fit[0]||[cx,up<8?dn:up]}
+function tipShow(el){if(tipQuiet(el)){tipEl.hidden=true;return}var ii=el.getAttribute("data-itip");if(ii!=null&&S.inv[+ii]){tipEl.innerHTML=nd(itemTip(+ii));tipEl.classList.add("itip")}else{tipEl.classList.remove("itip");tipEl.innerHTML='<b></b><p></p>';tipEl.querySelector("b").innerHTML=rt(nd(el.getAttribute("data-tt")||""));tipEl.querySelector("p").innerHTML=fmtTip(nd(el.getAttribute("data-tip")))}tipEl.hidden=false;
+  var b=el.getBoundingClientRect(),tr=tipEl.getBoundingClientRect(),tw=tr.width,th=tr.height,sp=tipSpot(el,b,tw,th),x=sp[0],y=sp[1];
   tipEl.style.left=(x/Z())+"px";tipEl.style.top=(y/Z())+"px";tipEl.classList.remove("in");void tipEl.offsetWidth;tipEl.classList.add("in")}
 function tipHide(){tipEl.hidden=true;tipCur=null;if(tipPin){tipPin.classList.remove("on");tipPin=null}}
-document.addEventListener("mouseover",function(e){if(tipPin)return;var el=e.target.closest("[data-tip]");if(el===tipCur)return;tipCur=el;clearTimeout(tipTimer);if(!el){tipEl.hidden=true;return}tipTimer=setTimeout(function(){if(tipCur===el)tipShow(el)},220)});
+document.addEventListener("mouseover",function(e){var el=e.target.closest("[data-tip]");if(tipPin){if(!el||el.contains(tipPin))return;tipHide()}if(el===tipCur)return;tipCur=el;clearTimeout(tipTimer);if(!el){tipEl.hidden=true;return}tipTimer=setTimeout(function(){if(tipCur===el)tipShow(el)},220)});
 document.addEventListener("focusin",function(e){var t=e.target;if(!t.matches)return;var eye=t.classList.contains("eye"),el=eye?t.closest("[data-tip]"):t.hasAttribute("data-tip")?t:null;if(!el||(!eye&&!t.matches(":focus-visible")))return;tipShow(el);if(!tipEl.hidden)t.setAttribute("aria-describedby","tip")});
 document.addEventListener("focusout",function(e){var t=e.target;if(t.getAttribute&&t.getAttribute("aria-describedby")==="tip")t.removeAttribute("aria-describedby");if(!tipPin&&t.closest&&t.closest("[data-tip]"))tipEl.hidden=true});
 tipEl.setAttribute("role","tooltip");
 
 /* ---------- events ---------- */
 document.addEventListener("click",function(e){
-  var ey=e.target.closest(".eye");if(ey){e.stopPropagation();var host=ey.closest("[data-tip]");if(tipPin===ey){tipHide();return}tipHide();if(host){tipShow(host);tipPin=ey;ey.classList.add("on")}return}
+  var ey=e.target.closest(".eye");if(ey){e.stopPropagation();var host=ey.closest("[data-tip]");if(tipPin===ey){tipHide();return}tipHide();if(host){tipShow(host);if(!tipEl.hidden){tipPin=ey;ey.classList.add("on")}}return}
   if(tipPin)tipHide();
   if((ui.abSel||ui.skSel)&&!e.target.closest(".pop,.skinfo,[data-absel],[data-sk]")){ui.abSel=ui.skSel=null;renderAbil();renderSkills()}
   if((ui.invSel!=null||ui.slotSel)&&!e.target.closest(".idc,.it,.eslot,.igrid,[data-pick],#invd,#floatres,#result,#overlay,.tray,footer,#tip")){ui.invSel=null;ui.slotSel=null;ui.invUse=null;renderInv()}
   var rp0=document.querySelector("#rpop");if(rp0&&!rp0.hidden&&!e.target.closest("#rpop,[data-react]")){try{closeReact()}catch(_){}}
   var es0=e.target.closest(".eslot");if(es0&&!e.target.closest(".it")){invFrom=null;var sl0=es0.dataset.slot;ui.slotSel=ui.slotSel===sl0&&ui.invSel==null?null:sl0;ui.invSel=null;ui.invUse=null;renderInv();bringIntoView(document.querySelector("#invd .idc"));return}
-  var tq=e.target.closest("[data-tip]");if(tq&&!e.target.closest("button,input,label,a,.it,.eslot,#tip")){if(tipPin===tq){tipHide();return}tipHide();tipShow(tq);tipPin=tq;tq.classList.add("on");return}
+  var tq=e.target.closest("[data-tip]");if(tq&&!e.target.closest("button,input,label,a,.it,.eslot,.h2plate,#tip")){if(tipPin===tq){tipHide();return}tipHide();tipShow(tq);if(!tipEl.hidden){tipPin=tq;tq.classList.add("on")}return}
   var t=e.target.closest("button");if(!t)return;var d=t.dataset;tipEl.hidden=true;clearTimeout(tipTimer);
   if(d.pick!=null&&d.pick!==""&&t.closest("#inv")){var pk=+d.pick;if(ui.invSel!==pk)ui.invUse=null;ui.invSel=pk;ui.slotSel=null;invFrom=t.classList.contains("lrow")?"lrow":"qk";renderInv();bringIntoView(document.querySelector("#invd .idc"));if(e.detail===0)focusCard();return}
   if(d.view){setView(d.view);return}

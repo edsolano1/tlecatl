@@ -1,4 +1,4 @@
-"""Plays through the sheet and checks how it behaves. BAD must be 0. Eleven parts, each on its own fresh sheet. Name parts to run only those (behavior.py saving rolls), or split them over two windows."""
+"""Plays through the sheet and checks how it behaves. BAD must be 0. Twelve parts, each on its own fresh sheet. Name parts to run only those (behavior.py saving rolls), or split them over two windows."""
 import sys,time,asyncio,json
 from page import URL, OUT
 from playwright.async_api import async_playwright
@@ -226,6 +226,25 @@ async def saving(pg,T,st,idle):
     T('each page is only as tall as it needs',H['3']-H['1']>80,H);T('rest buttons have words',await pg.evaluate("['shortRest','longRest'].every(i=>{const e=document.getElementById(i);return parseFloat(getComputedStyle(e).fontSize)>=12&&/Rest/.test(e.innerText)})"))
     await pg.keyboard.press('2');await pg.wait_for_timeout(400);T('Heroic Inspiration has its name','Inspiration' in await pg.inner_text('[data-act=insp]'));T('full spell name on the tile',await pg.inner_text('[data-tile=lresto] .tl')=='Lesser Restoration')
     await pg.keyboard.press('3');await pg.wait_for_timeout(500);T('hand notes are short',await pg.evaluate("[...document.querySelectorAll('.pnotes li')].every(e=>e.innerText.length<20&&e.dataset.tip)"));T('bags end at the page edge',await pg.evaluate("Math.abs(document.querySelector('[data-grid=bp]').getBoundingClientRect().right-document.querySelector('.ivall').getBoundingClientRect().right)<2"))
+async def hints(pg,T,st,idle):
+    # tooltips keep working while a card or the Hit Points window is open, and never cover it (Eddie missed them on December 26)
+    await pg.set_viewport_size({'width':1500,'height':950});await pg.keyboard.press('2');await pg.wait_for_timeout(500)
+    SEE="""q=>{const t=document.querySelector('#tip'),c=q&&document.querySelector(q),a=t.getBoundingClientRect(),b=c&&c.getBoundingClientRect();return {on:!t.hidden,text:t.innerText,clear:!b||a.right<=b.left+1||a.left>=b.right-1||a.bottom<=b.top+1||a.top>=b.bottom-1,inside:a.left>=0&&a.top>=0&&a.right<=innerWidth&&a.bottom<=innerHeight}}"""
+    async def over(q,card=None):
+        await pg.mouse.move(2,940);await pg.wait_for_timeout(120);await pg.locator(q).first.hover();await pg.wait_for_timeout(330);return await pg.evaluate(SEE,card)
+    async def many(L,card):
+        bad=[]
+        for q in L:
+            v=await over(q,card)
+            if not (v['on'] and v['clear'] and v['inside']): bad.append((q,v['on'],v['clear'],v['inside']))
+        return bad
+    a=await over('.tok.A');T('the Action tip names the actions','Disengage' in a['text'] and 'Utilize' in a['text'],a['text'][:80])
+    await pg.click('[data-tile=bward]');await pg.wait_for_timeout(500);bad=await many(['.tok.A','#rtok','.tok.BA','[data-tile=firebolt]','[data-tile=cure]','[data-act=insp]','.h2t'],'#dock');T('tips work beside an open spell card and never cover it',not bad,bad)
+    T('the open spell itself stays quiet',not (await over('[data-tile=bward]'))['on']);await pg.keyboard.press('Escape')
+    await pg.click('#hud2 .h2plate');await pg.wait_for_timeout(500);bad=await many(['.hpp .cond >> nth=0','.hpp .cond >> nth=7','.hpp .cond >> nth=11'],'.hpp')+await many(['#shortRest','#longRest'],'.hpp');T('conditions explain themselves in the Hit Points window',not bad,bad)
+    await pg.keyboard.press('Escape');await pg.wait_for_timeout(200)
+    await pg.click('.h2facts [data-tip]');await pg.wait_for_timeout(200);v=await over('.tok.A');T('a pinned tip gives way to the next one',v['on'] and 'Action' in v['text'],v['text'][:40])
+    await pg.keyboard.press('3');await pg.wait_for_timeout(500);await pg.click('.qk >> nth=2');await pg.wait_for_timeout(500);bad=await many(['.qk >> nth=0','#shortRest','.h2t'],'#dock');T('tips work beside an open item card',not bad,bad)
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=["--use-gl=swiftshader"]);errs=[];ok=[];bad=[]
@@ -247,6 +266,6 @@ async def main():
             except Exception as e: bad.append('STOPPED in '+f.__name__+': '+str(e)[:400])
             took[f.__name__]=round(time.time()-t0)
         # two waves, so the timing checks are not starved. Name parts to run only those: behavior.py saving rolls
-        for wave in ((cards,tips,items,battle,gear,widths),(rolls,fits,strips,picks,saving)):await asyncio.gather(*[part(f) for f in wave if not sys.argv[1:] or f.__name__ in sys.argv[1:]])
+        for wave in ((cards,tips,items,battle,gear,widths),(rolls,fits,strips,picks,saving,hints)):await asyncio.gather(*[part(f) for f in wave if not sys.argv[1:] or f.__name__ in sys.argv[1:]])
         print('seconds',took);print('OK',len(ok));print('BAD',len(bad));[print('  x',x) for x in bad];print('errors',errs[:5]);await b.close()
 asyncio.run(main())

@@ -71,6 +71,14 @@ He asked for the small cleanups, the saving fixes and a consistency pass: "I not
 * **Looks from the fresh review:** action colors stay the same on spell cards, trait tags say Costs, the bags end at the page edge, Lesser Restoration is spelled out, the Free ribbon no longer hides the level, tile names sit centered, no page shows above the stuck banners, the empty slot tip goes away on a phone.
 * **Saving:** two open tabs share changes (Undo starts over in the tab that catches up), the free Cure Wounds stays used, an empty or minus coin entry changes nothing, a damaged save opens with what can be read.
 
+## Tooltips, December 26, 2026
+
+He noticed tooltips missing against the old version (the root `index.html`, his first artifact). Every one was still in the sheet, but they went quiet on the whole page while a spell card or the Hit Points window was open. Fixed: they work beside open cards and never cover them, conditions explain themselves in the Hit Points window, a pinned tip gives way to the next one, and the ready items and the item list have tips.
+
+Facts that had been cut came back, checked against the D&D Beyond free rules glossary: Action, Bonus Action, Reaction, slots, Sorcery Points, Innate Sorcery, Hit Dice and Heroic Inspiration.
+
+On a phone a button does its job when tapped, so its tooltip can't show. That was also true in the old version. Press and hold was offered.
+
 ## Pinned emblem work
 
 These only show while a skill is open now, since every emblem rests on a clean still pose.

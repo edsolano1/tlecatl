@@ -24,7 +24,7 @@ Only `grimoire/` is being worked on. `a/`, `b/`, `forge/` and the root `index.ht
 ```
 python3 tools/build.py            # source/ to grimoire/index.html, stops on a syntax error
 npm install                       # once: local fonts and three.js for the tests
-python3 tests/behavior.py         # 64 checks, BAD must be 0
+python3 tests/behavior.py         # 66 checks, BAD must be 0
 python3 tests/cards.py            # every spell card fits, no BAD lines
 python3 tests/popups.py           # ability and skill popups stay on screen
 python3 tests/reduced_motion.py   # nothing loops with reduced motion on
@@ -88,4 +88,4 @@ Widths: 1400px and up has floating cards beside the pick, 1181px and up has side
 * `calcAC()` is the only place Armor Class is worked out.
 * `gearSk()` reads skill bonuses from worn items (`skb` in `ITEMDEF`), so the pelt's +1 comes and goes with the pelt.
 * `addGear()` gives new items to a sheet that was saved before they existed. It never resets anything.
-* `?traits=new` shows Traits in three columns. It is on trial beside the original until Eddie picks one; then remove the other.
+* `FEATS` holds the Traits tab, in three groups by where each trait comes from. A tag that starts with `@` is a live count from `traitTag()`.

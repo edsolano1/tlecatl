@@ -4,8 +4,7 @@ Updated December 25, 2026.
 
 ## Do first
 
-1. Ask Eddie which Traits he wants: the original, or three columns (`?traits=new`). Then remove the one he didn't pick.
-2. A fresh review of the whole sheet, by reviewers who did not build it: one for behavior and rules, one for design and consistency. Check at 1920, 1500, 1180 and 390 wide. Every finding needs steps or a screenshot. Show him the findings before changing anything.
+1. A fresh review of the whole sheet, by reviewers who did not build it: one for behavior and rules, one for design and consistency. Check at 1920, 1500, 1180 and 390 wide. Every finding needs steps or a screenshot. Show him the findings before changing anything.
 
 ## Checked on D&D Beyond, December 25, 2026
 
@@ -24,7 +23,7 @@ Read from his own character there. These are settled, so don't ask him again.
 
 * **2 free spells:** leave them open for now.
 * **Abilities as six panels:** yes. Built.
-* **Traits in three columns:** he wants to compare it with the original first.
+* **Traits in three columns:** yes, he compared both and kept it. The original is gone.
 
 ## Pinned emblem work
 
@@ -52,3 +51,4 @@ Read from his own character there. These are settled, so don't ask him again.
 * Coyote Pelt of Survival (worn as a cloak, +1 Survival while it is on) and the Straw doll, with art. Coins match D&D Beyond.
 * The Survival tooltip says why he is proficient, and the sum shows the pelt.
 * Abilities as six panels at every width.
+* Traits in three columns by where each trait comes from, with live counts.

@@ -107,6 +107,14 @@ async def widths(pg,T,st,idle):
         await pg.set_viewport_size({'width':w,'height':950});await pg.wait_for_timeout(350);g,s=await pg.evaluate(js)
         if g<5 or s>0: bad.append((w,round(g),s))
     T('skill names clear their numbers at 12 widths',not bad,bad)
+    # Traits: three groups, headings inside their column, and the counts follow Battle
+    await pg.keyboard.press('4');bad=[]
+    for w,n in ((390,1),(768,1),(861,3),(948,3),(1041,3),(1181,3),(1500,3),(1920,3)):
+        await pg.set_viewport_size({'width':w,'height':950});await pg.wait_for_timeout(350);c,o=await pg.evaluate("()=>[new Set([...document.querySelectorAll('#feats .tr3')].map(e=>Math.round(e.getBoundingClientRect().left))).size,Math.max(...[...document.querySelectorAll('#feats .tr3h>*,#feats .tg,#feats .fn b')].map(e=>e.getBoundingClientRect().right-e.closest('.tr3').getBoundingClientRect().right))]")
+        if c!=n or o>1: bad.append((w,c,round(o)))
+    T('Traits columns fit at 8 widths',not bad and await pg.locator('#feats .frow').count()==10,bad)
+    tg=lambda:pg.evaluate("document.querySelector('#feats [data-tg=\"@sp\"]').textContent.trim()")
+    a=await tg();await pg.keyboard.press('2');await pg.wait_for_timeout(700);await pg.locator('[data-pip="sp"]').first.click();await pg.wait_for_timeout(300);T('Traits counts follow Battle',(a,await tg())==('3/3','2/3'),(a,await tg()))
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=["--use-gl=swiftshader"]);errs=[];ok=[];bad=[]

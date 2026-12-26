@@ -157,17 +157,21 @@ var SPELLS=[
 {id:"lresto",name:"Lesser Restoration",short:"Lesser Restore",lvl:2,time:"BA",range:"Touch",sorc:1,t:"heal",an:"a-bob",sum:"End one condition on a creature: Blinded, Deafened, Paralyzed or Poisoned."}
 ];
 var GROUPS=[[-1,"Weapons"],[0,"Cantrips"],[1,"Level 1"],[2,"Level 2"]];
+/* Traits, in three columns by where they come from. tg are the small tags: an @ name is a live count from traitTag(). */
 var FEATS=[
-{n:"Innate Sorcery",src:"Sorcerer",i:"innate",t:"arcane",an:"a-spin",d:"* Bonus Action, 2 per Long Rest {inn}\n* Lasts 10 rounds\n* +1 spell save DC for Sorcerer spells\n* Advantage on Sorcerer spell attacks"},
-{n:"Font of Magic",src:"Sorcerer",i:"font",t:"radiant",an:"a-bob",d:"* 3 Sorcery Points {sp} per Long Rest\n* 2 {sp} creates a level 1 slot {l1} (Bonus Action)\n* 3 {sp} creates a level 2 slot {l2} (Bonus Action)\n* Convert a slot to {sp} equal to its level (no action)"},
-{n:"Empowered Spell",src:"Metamagic",i:"empower",t:"arcane",an:"a-zap",d:"* Costs 1 {sp}\n* Reroll up to 4 damage dice\n* Offered right after a damage roll, once per roll"},
-{n:"Transmuted Spell",src:"Metamagic",i:"transmute",t:"arcane",an:"a-pulse",d:"* Costs 1 {sp}\n* Swap damage to acid, cold, fire, lightning, poison or thunder\n* Great when an enemy resists fire"},
-{n:"Spellfire Burst",src:"Spellfire Sorcery",i:"sburst",t:"fire",an:"a-spin",d:"* Free, once per turn, when you spend {sp} on your turn as part of a Magic action or Bonus Action\n* Bolstering Flames: you or an ally gains 1d4 + 4 temp HP\n* Radiant Fire: one creature takes 1d4 fire or radiant"},
-{n:"Spellfire Spells",src:"Spellfire Sorcery",i:"book",t:"fire",an:"a-bob",d:"Always prepared:\n* Cure Wounds\n* Guiding Bolt\n* Lesser Restoration\n* Scorching Ray"},
-{n:"Infernal Legacy",src:"Tiefling",i:"rebuke",t:"fire",an:"a-flick",d:"* Fire damage to you is halved\n* Fire Bolt at will\n* Hellish Rebuke free once per Long Rest"},
-{n:"Darkvision",src:"Tiefling",i:"darkv",t:"ward",an:"a-pulse",d:"* See in darkness out to 60 ft\n* Darkness looks like dim light, in shades of gray"},
-{n:"Otherworldly Presence",src:"Tiefling",i:"thaum",t:"arcane",an:"a-pulse",d:"* You know Thaumaturgy\n* It uses Charisma"},
-{n:"Magic Initiate (Cleric)",src:"Acolyte feat",i:"sun",t:"radiant",an:"a-spin",d:"* Guidance and Sacred Flame at will\n* Cure Wounds free once per Long Rest\n* All use Charisma"}
+{g:"Sorcerer",from:"class",list:[
+{n:"Innate Sorcery",i:"innate",t:"arcane",an:"a-spin",tg:["Bonus Action","@innate"],d:"* 2 per Long Rest {inn}\n* Lasts 10 rounds\n* +1 spell save DC for Sorcerer spells\n* Advantage on Sorcerer spell attacks"},
+{n:"Font of Magic",i:"font",t:"radiant",an:"a-bob",tg:["@sp"],d:"* 3 Sorcery Points {sp} per Long Rest\n* 2 {sp} creates a level 1 slot {l1} (Bonus Action)\n* 3 {sp} creates a level 2 slot {l2} (Bonus Action)\n* Convert a slot to {sp} equal to its level (no action)"},
+{n:"Empowered Spell",i:"empower",t:"arcane",an:"a-zap",tg:["1 {sp}"],d:"* Reroll up to 4 damage dice\n* Offered right after a damage roll, once per roll"},
+{n:"Transmuted Spell",i:"transmute",t:"arcane",an:"a-pulse",tg:["1 {sp}"],d:"* Swap damage to acid, cold, fire, lightning, poison or thunder\n* Great when an enemy resists fire"}]},
+{g:"Spellfire",from:"subclass",list:[
+{n:"Spellfire Burst",i:"sburst",t:"fire",an:"a-spin",tg:["@burst"],d:"* When you spend {sp} on your turn as part of a Magic action or Bonus Action, choose one:\n* Bolstering Flames: you or an ally gains 1d4 + 4 temp HP\n* Radiant Fire: one creature takes 1d4 fire or radiant"},
+{n:"Spellfire Spells",i:"book",t:"fire",an:"a-bob",tg:["Always prepared"],d:"* Cure Wounds\n* Guiding Bolt\n* Lesser Restoration\n* Scorching Ray"}]},
+{g:"Tiefling and feats",from:"species, origin",list:[
+{n:"Infernal Legacy",i:"rebuke",t:"fire",an:"a-flick",tg:["@rebuke"],d:"* Fire damage to you is halved\n* Fire Bolt at will\n* Hellish Rebuke free once per Long Rest"},
+{n:"Otherworldly Presence",i:"thaum",t:"arcane",an:"a-pulse",tg:["At will"],d:"* You know Thaumaturgy\n* It uses Charisma"},
+{n:"Darkvision",i:"darkv",t:"ward",an:"a-pulse",tg:["60 ft"],d:"* Darkness looks like dim light, in shades of gray"},
+{n:"Magic Initiate (Cleric)",i:"sun",t:"radiant",an:"a-spin",tg:["@cure"],d:"* Guidance and Sacred Flame at will\n* Cure Wounds free once per Long Rest\n* All use Charisma"}]}
 ];
 
 /* ---------- spell art (48x48, tiered) ---------- */
@@ -1254,7 +1258,7 @@ R:["Reaction","Hellish Rebuke and opportunity attacks."]};
 function tp(k){return tipAttr(TIPS[k][0],TIPS[k][1])}
 function rhead(k,res,label,count){return '<h2'+tp(k)+'>'+rico(res)+label+' '+eye()+'<em class="num">'+count+'</em></h2>'}
 function render(){
-  if(ui.gearSig!=null&&ui.gearSig!==gearSig())renderSkills();if(TRAITS_NEW)traitTags();
+  if(ui.gearSig!=null&&ui.gearSig!==gearSig())renderSkills();traitTags();
   tweenHP();var orb=$("#orb");orb.style.setProperty("--p",(S.hp/MAXHP*100)+"%");orb.classList.toggle("low",S.hp>0&&S.hp<=5);orb.classList.toggle("temp",S.temp>0);
   $("#tempTxt").textContent=S.temp?"+"+S.temp:"";(function(){var o=$("#orb");if(o){o.style.setProperty("--tp",Math.min(100,S.temp/MAXHP*100)+"%");o.classList.toggle("hastemp",S.temp>0);var tt=$("#tempTxt");if(tt)tt.setAttribute("title",S.temp+" temporary HP")}})();
   var de=$("#death");de.hidden=S.hp>0;if(S.hp===0){var over_=S.death.s>=3||S.death.f>=3;de.innerHTML=(over_?'':'<button class="btn hot" id="dsave">Roll death save</button>')+'<span>Successes '+S.death.s+' of 3</span><span>Failures '+S.death.f+' of 3</span>'+(S.death.s>=3?'<b>Stable</b>':S.death.f>=3?'<b>Dead. Talk to your DM.</b>':'');if(!over_)$("#dsave").onclick=deathSave}
@@ -1345,32 +1349,15 @@ function renderDetail(swap){if(!ui.cur||!byId(ui.cur)){$("#detail").innerHTML=""
     up='<div class="upcast"><span class="ol">Cast at</span>'+cc+'</div>'}
   var ox=optRows(sp);$("#detail").innerHTML='<article class="detail card'+(swap?" swap":"")+'" data-id="'+sp.id+'" style="--c:'+c+'"><span class="grab" aria-hidden="true"></span><button class="dx" data-act="closeDetail" aria-label="Close spell">'+ic("x")+'</button><div class="cbody"><div class="dico t'+tier+'">'+artFor(sp,sp.lvl===0?cdice():tier,sp.an)+(tier>1?'<span class="tierb">'+(tier===2?"II":tier===3?"III":"IV")+'</span>':'')+'</div><h3>'+sp.name+' <span class="tag l">'+tags+'</span>'+(tier>1?' <span class="tag up">Upcast to level '+l+'</span>':'')+(sp.sorc&&S.innateOn&&(sp.atk!=null||sp.save)?' <span class="tag s">Innate boosted</span>':'')+'</h3><div class="dchips">'+ch.join("")+'</div><p class="sum"'+tipAttr(sp.name,sp.sum)+'>'+TL[sp.id]+' '+eye()+'</p>'+ritNote+((up||ox)?'<div class="castopts">'+up+ox+'</div>':'')+a+'</div></article>';dockState()}
 
-/* Traits in three columns, on trial beside the original. Open the sheet with ?traits=new to see it. */
-var TRAITS_NEW=/[?&]traits=new\b/.test(location.search);
-var TR3=[
-["Sorcerer","class",[
- ["Innate Sorcery",["Bonus Action","@innate"],"* 2 per Long Rest {inn}\n* Lasts 10 rounds\n* +1 spell save DC for Sorcerer spells\n* Advantage on Sorcerer spell attacks"],
- ["Font of Magic",["@sp"],"* 3 Sorcery Points {sp} per Long Rest\n* 2 {sp} creates a level 1 slot {l1} (Bonus Action)\n* 3 {sp} creates a level 2 slot {l2} (Bonus Action)\n* Convert a slot to {sp} equal to its level (no action)"],
- ["Empowered Spell",["1 {sp}"],"* Reroll up to 4 damage dice\n* Offered right after a damage roll, once per roll"],
- ["Transmuted Spell",["1 {sp}"],"* Swap damage to acid, cold, fire, lightning, poison or thunder\n* Great when an enemy resists fire"]]],
-["Spellfire","subclass",[
- ["Spellfire Burst",["@burst"],"* When you spend {sp} on your turn as part of a Magic action or Bonus Action, choose one:\n* Bolstering Flames: you or an ally gains 1d4 + 4 temp HP\n* Radiant Fire: one creature takes 1d4 fire or radiant"],
- ["Spellfire Spells",["Always prepared"],"* Cure Wounds\n* Guiding Bolt\n* Lesser Restoration\n* Scorching Ray"]]],
-["Tiefling and feats","species, origin",[
- ["Infernal Legacy",["@rebuke"],"* Fire damage to you is halved\n* Fire Bolt at will\n* Hellish Rebuke free once per Long Rest"],
- ["Otherworldly Presence",["At will"],"* You know Thaumaturgy\n* It uses Charisma"],
- ["Darkvision",["60 ft"],"* Darkness looks like dim light, in shades of gray"],
- ["Magic Initiate (Cleric)",["@cure"],"* Guidance and Sacred Flame at will\n* Cure Wounds free once per Long Rest\n* All use Charisma"]]]];
 function traitTag(t){return {"@innate":S.innate+"/2 {inn}","@sp":S.sp+"/"+MAXSP+" {sp}","@burst":S.burstUsed?"Used this turn":"Free, once per turn","@rebuke":"Free "+(S.free.rebuke?1:0)+"/1","@cure":"Free "+(S.free.cure?1:0)+"/1"}[t]||t}
 function traitTags(){Array.prototype.forEach.call(document.querySelectorAll("#feats [data-tg]"),function(e){var t=traitTag(e.dataset.tg);if(e.__t!==t){e.__t=t;e.innerHTML=rt(t)}})}
-function renderTraits3(){document.body.classList.add("traits3");var by={};FEATS.forEach(function(f){by[f.n]=f});var r=document.querySelector(".pan[data-v~='traits'] .forref");if(r)r.textContent="(for reference, counts follow Battle)";
-  $("#feats").innerHTML=TR3.map(function(g){return '<section class="tr3" aria-label="'+g[0]+'"><h3 class="tr3h"><span>'+g[0]+'</span><small>'+g[1]+'</small></h3>'+g[2].map(function(x){var f=by[x[0]];return '<div class="frow" style="--c:'+COL[f.t]+'"><span class="fic">'+ic(f.i,f.an)+'</span><div class="fn"><b>'+f.n+'</b><span class="tgs">'+x[1].map(function(t){return '<i class="tg" data-tg="'+t+'"></i>'}).join("")+'</span></div><div class="fd">'+fmtTip(x[2])+'</div></div>'}).join("")+'</section>'}).join("");traitTags()}
+function renderTraits(){$("#feats").innerHTML=FEATS.map(function(g){return '<section class="tr3" aria-label="'+g.g+'"><h3 class="tr3h"><span>'+g.g+'</span><small>'+g.from+'</small></h3>'+g.list.map(function(f){return '<div class="frow" style="--c:'+COL[f.t]+'"><span class="fic">'+ic(f.i,f.an)+'</span><div class="fn"><b>'+f.n+'</b><span class="tgs">'+f.tg.map(function(t){return '<i class="tg" data-tg="'+t+'"></i>'}).join("")+'</span></div><div class="fd">'+fmtTip(f.d)+'</div></div>'}).join("")+'</section>'}).join("");traitTags()}
 
 function renderStatic(){
   $("#filters").innerHTML='<button class="chip on" data-f="all">All</button><button class="chip" data-f="A">'+ic("A","A")+'Action</button><button class="chip" data-f="BA">'+ic("BA","BA")+'Bonus</button><button class="chip" data-f="R">'+ic("R","R")+'Reaction</button>';
   renderAbil();
   renderSkills();var fx=document.querySelector(".facts");if(fx){fx.innerHTML=factsHTML();var hud=document.querySelector("section.hud");if(hud&&fx.parentElement!==hud){fx.classList.add("hudfacts");hud.appendChild(fx)}}window.addEventListener("resize",function(){clearTimeout(window.__skT);window.__skT=setTimeout(function(){try{renderSkills()}catch(e){}},200)});
-  if(TRAITS_NEW)renderTraits3();else $("#feats").innerHTML=FEATS.map(function(f){return '<div class="frow" style="--c:'+COL[f.t]+'"><span class="fic">'+ic(f.i,f.an)+'</span><span class="fn"><b>'+f.n+'</b><small>'+f.src+'</small></span><div class="fd">'+fmtTip(f.d)+'</div></div>'}).join("");
+  renderTraits();
   $("#tray").innerHTML=[4,6,8,10,12,20,100].map(function(n){return '<button class="die" data-die="'+n+'" aria-label="Roll d'+n+'">'+dieIco(n)+'<span>'+n+'</span></button>'}).join("")+'<button class="tmore" id="tmore" aria-label="More dice options" aria-expanded="false" aria-controls="traysp"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg><span class="tmode" id="tmode"></span></button><div class="sp" id="traysp"><div class="seg" id="mode"'+tipAttr("Advantage","Applies to every d20 roll until you switch back. Advantage rolls two and keeps the higher. Disadvantage keeps the lower.")+'><button data-m="n" class="on">Normal</button><button data-m="a">Adv</button><button data-m="d">Dis</button></div><button class="btn ghost" id="d3Btn"'+tipAttr("3D dice","Turn the tumbling dice on or off. Off shows results instantly.")+'>3D dice '+(ui.d3?"on":"off")+'</button><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="logBtn">Log</button><div class="seg zoomc"'+tipAttr("Size","Make everything bigger or smaller. Keyboard: + and −")+'><button id="zDn" aria-label="Smaller">A−</button><button id="zV" aria-label="Reset size">100%</button><button id="zUp" aria-label="Bigger">A+</button></div></div>'}
 
 /* ---------- reaction panel ---------- */

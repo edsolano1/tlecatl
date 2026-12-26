@@ -32,12 +32,34 @@ python3 tests/shots.py TAG        # screenshots of every tab at three widths, sa
 
 Always build before testing. Look at the screenshots, not only the numbers.
 
+## Running on Eddie's computer (Windows)
+
+This project is worked on in a local chat on his home desktop, not in a cloud session. A cloud session can't see his browser or anything he is signed in to.
+
+First time setup:
+
+1. If the project isn't there yet: `git clone https://github.com/edsolano1/tlecatl`, then work inside the `tlecatl` folder.
+2. Check for `git`, `node` and Python 3. On Windows, Python is usually `python` or `py`, not `python3`. Install what is missing, and tell him in plain words first.
+3. For the tests: `npm install`, `python -m pip install playwright`, `python -m playwright install chromium`.
+4. Run `python tools/build.py`, then `git status`. A clean status means the setup is right, because the build should match what is already live.
+
+Every update:
+
+1. Edit in `source/`, build, test, look at the screenshots.
+2. Commit straight to `main` and push. The site only changes from `main`, so work left on another branch never reaches it.
+3. Commits must use his GitHub private address, or GitHub refuses the push: `git config user.name "Eddie Solano"` and `git config user.email "313591051+edsolano1@users.noreply.github.com"`.
+4. Wait about 80 seconds, then show him in Chrome with the red box, and give him the link.
+
+Line endings are set in `.gitattributes`. Always read and write files as UTF-8.
+
 ## Working with Eddie
 
 * He is not a coder. Explain in plain words, lead with the result, and give the best option instead of a menu.
 * After every update give him the live link with a fresh `?v=` number.
 * Show each change in his browser: scroll to it and draw a red box around it. Use only the browser he has confirmed as his home desktop. If you can't tell which one that is, ask before opening anything.
 * He learns by seeing. Show finished looking work, then tweak.
+* His character lives on D&D Beyond (My Characters, Tlecatl). Look it up there in his browser, where he is signed in, before asking him about it. Look only. Never change anything there, and stay clear of the delete buttons in the item panels.
+* He usually talks by voice, so odd words are transcription slips. Read for what he meant.
 * Say plainly when something can't be done well, before trying it.
 
 ## Rules for the sheet

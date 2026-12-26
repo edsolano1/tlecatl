@@ -8,11 +8,11 @@ Persuasion, Sleight of Hand and Athletics come ready traced from emblems/out.
 import re,json,glob,os,pathlib
 R_=pathlib.Path(__file__).resolve().parent.parent
 GI=os.environ.get('GAME_ICONS',str(R_/'emblems'/'game-icons'))
-HS=json.load(open(R_/'emblems/out/persuasion.json'))
-SO=json.load(open(R_/'emblems/out/sleight_of_hand.json'))
-AT=json.load(open(R_/'emblems/out/athletics.json'))
+HS=json.load(open(R_/'emblems/out/persuasion.json',encoding='utf-8'))
+SO=json.load(open(R_/'emblems/out/sleight_of_hand.json',encoding='utf-8'))
+AT=json.load(open(R_/'emblems/out/athletics.json',encoding='utf-8'))
 def D(n):
-    f=glob.glob(GI+'/*/%s.svg'%n)[0];t=open(f).read()
+    f=glob.glob(GI+'/*/%s.svg'%n)[0];t=open(f,encoding='utf-8').read()
     ds=re.findall(r'<path[^>]*?fill="#fff"[^>]*?d="([^"]+)"|<path[^>]*?d="([^"]+)"[^>]*?fill="#fff"',t);d=' '.join(a or b for a,b in ds);assert d,n;return d
 def V(n,c=''): return '<svg%s viewBox="0 0 512 512" aria-hidden="true"><path d="%s"/></svg>'%(c and ' class="%s"'%c,D(n))
 def VH(a): return '<svg viewBox="0 0 512 512" aria-hidden="true"><g transform="rotate(%d 256 256)"><path d="%s"/></g></svg>'%(a,D('hand'))
@@ -241,7 +241,7 @@ html body:not(#z):not(#y) .skico.skg2.ab-CHA{--m:#6e5216}
 html body:not(#z):not(#y) .skico.skg2::before,html body:not(#z):not(#y) .skico.skg2::after{display:none!important}
 </style>
 '''
-(R_/'source/data/skill_emblems.js').write_text('var SK_G2='+json.dumps(T)+';')
-p=R_/'source/page.html';t=p.read_text()
+(R_/'source/data/skill_emblems.js').write_text('var SK_G2='+json.dumps(T)+';',encoding='utf-8',newline='\n')
+p=R_/'source/page.html';t=p.read_text('utf-8')
 t,n=re.subn(r'<style id="round32">.*?</style>\n',lambda m:css,t,flags=re.S);assert n==1,n
-p.write_text(t);print('emblems written')
+p.write_text(t,encoding='utf-8',newline='\n');print('emblems written')

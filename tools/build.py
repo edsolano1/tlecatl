@@ -8,12 +8,12 @@ source/data/*.js  one huge line each (embedded art), kept apart so app.js can be
 import pathlib, re, subprocess, sys, tempfile
 R = pathlib.Path(__file__).resolve().parent.parent
 S = R / "source"
-app = re.sub(r"^//@data (\w+)$", lambda m: (S / "data" / (m.group(1) + ".js")).read_text(), (S / "app.js").read_text(), flags=re.M)
-with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
+app = re.sub(r"^//@data (\w+)$", lambda m: (S / "data" / (m.group(1) + ".js")).read_text("utf-8"), (S / "app.js").read_text("utf-8"), flags=re.M)
+with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
     f.write(app)
 if subprocess.run(["node", "--check", f.name]).returncode:
     sys.exit("syntax error, nothing written")
-page = (S / "page.html").read_text()
+page = (S / "page.html").read_text("utf-8")
 assert page.count("//@app\n") == 1
-(R / "grimoire" / "index.html").write_text(page.replace("//@app\n", app))
+(R / "grimoire" / "index.html").write_text(page.replace("//@app\n", app), encoding="utf-8", newline="\n")
 print("built grimoire/index.html,", len(app), "characters of script")

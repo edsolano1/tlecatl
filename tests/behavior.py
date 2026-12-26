@@ -197,6 +197,11 @@ async def picks(pg,T,st,idle):
     T('Undo leaves no free damage roll',await g.locator('#detail button',has_text='Roll damage').count()==0);await g.click('#rx')
     await g.click('[data-die="20"]');await g.wait_for_timeout(500);T('a plain die has no Undo',await g.locator('.cundo').count()==0);await g.close()
     T('Sorcery Points fit on a 1500x950 screen',await pg.evaluate("(()=>{scrollTo(0,0);return document.querySelector('.rbox.wide').getBoundingClientRect().bottom<=document.querySelector('.tray').getBoundingClientRect().top})()"))
+    hid=[]
+    for w in (390,820,1024,1181,1500):
+        await pg.set_viewport_size({'width':w,'height':950});await pg.wait_for_timeout(300);q=await pg.evaluate("""()=>{const R=e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()},o=[];for(const f of document.querySelectorAll('#hot .freet')){const b=f.getBoundingClientRect();for(const e of document.querySelectorAll('#hot .tile .tl')){const a=R(e);if(a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom+2)o.push(e.innerText)}}return o}""")
+        if q: hid.append((w,q))
+    T('the Free ribbon never covers a spell name at 5 widths',not hid,hid);await pg.set_viewport_size({'width':1500,'height':950})
     T('points are numbers, no sentences',await pg.locator('.spa small').count()==0 and await pg.locator('.speq').count()==6)
 async def saving(pg,T,st,idle):
     # two tabs, damaged saves, odd coin entries, and the small cleanups of December 26

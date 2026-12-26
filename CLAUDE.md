@@ -24,7 +24,7 @@ Only `grimoire/` is being worked on. `a/`, `b/`, `forge/` and the root `index.ht
 ```
 python3 tools/build.py            # source/ to grimoire/index.html, stops on a syntax error
 npm install                       # once: local fonts and three.js for the tests
-python3 tests/behavior.py         # 111 checks, BAD must be 0. Name parts to run only those
+python3 tests/behavior.py         # 112 checks, BAD must be 0. Name parts to run only those
 python3 tests/consistency.py      # every word and icon follows the one look, BAD must be 0
 python3 tests/cards.py            # every spell card fits, no BAD lines
 python3 tests/popups.py           # ability and skill popups stay on screen

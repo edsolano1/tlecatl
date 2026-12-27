@@ -51,7 +51,7 @@ Every update:
 1. Edit in `source/`, build, test, look at the screenshots.
 2. Commit straight to `main` and push. The site only changes from `main`, so work left on another branch never reaches it.
 3. Commits must use his GitHub private address, or GitHub refuses the push: `git config user.name "Eddie Solano"` and `git config user.email "313591051+edsolano1@users.noreply.github.com"`.
-4. Update his artifact with `grimoire/index.html` ("Tlecatl · The Spellfire Grimoire", keep its link out of this public repo). It declares a private database, so leave its declaration alone. His real sheet is saved there: never write to it.
+4. Give him one sheet link only: the live page. He uses the sheet outside Claude (December 27, 2026). The older copy inside Claude ("Tlecatl · The Spellfire Grimoire") is not updated or linked anymore. Leave it alone, and never write to its saved data.
 5. Wait about 80 seconds, then show him in the browser pane inside Claude with the red box, and give him the link.
 
 Line endings are set in `.gitattributes`. Always read and write files as UTF-8.
@@ -62,7 +62,7 @@ Line endings are set in `.gitattributes`. Always read and write files as UTF-8.
 * After every update give him the live link with a fresh `?v=` number.
 * Show each change in the browser pane inside Claude: scroll to it and draw a red box around it. Don't open his Chrome for this (he asked on December 26, 2026). Chrome is only for D&D Beyond, where he is signed in.
 * He learns by seeing. Show finished looking work, then tweak.
-* Only the copy inside Claude shares one sheet between his phone and computer. The public page saves on each device. His group rolls on Roll20.
+* He uses the live page, not the copy inside Claude. It saves on each device, so his phone and computer do not match by themselves. Copy sheet and Paste sheet move it. His group rolls on Roll20. A review page is only for trying changes, so call it that and never "a sheet".
 * His character lives on D&D Beyond (My Characters, Tlecatl). Look it up there in his home desktop Chrome, where he is signed in, before asking him about it. Look only. Never change anything there, and stay clear of the delete buttons in the item panels.
 * He usually talks by voice, so odd words are transcription slips. Read for what he meant.
 * Say plainly when something can't be done well, before trying it.

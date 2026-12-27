@@ -1,4 +1,4 @@
-"""Plays through the sheet and checks how it behaves. BAD must be 0. Twenty three parts, each on its own fresh sheet. Name parts to run only those (behavior.py saving rolls), or split them over three windows."""
+"""Plays through the sheet and checks how it behaves. BAD must be 0. Twenty four parts, each on its own fresh sheet. Name parts to run only those (behavior.py saving rolls), or split them over three windows."""
 import re,sys,time,asyncio,json
 from page import URL, OUT
 from playwright.async_api import async_playwright
@@ -252,26 +252,48 @@ async def load(pg,**k):
 async def hits(pg,T,st,idle):
     # Got hit: one window for the damage, the Concentration save and Hellish Rebuke
     FULL={'s':0,'f':0};H=lambda:pg.inner_text('#hitp')
+    async def land(k):
+        # the hit plays on its own, and a tap skips it
+        await pg.click('[data-hit="%s"]'%k);await pg.wait_for_timeout(120);seen=await pg.locator('#hitfx').count()
+        if seen: await pg.click('#hitfx');await pg.wait_for_timeout(250)
+        return seen
     async def hit(n,k):
         await idle(pg)
         if not await pg.is_visible('#hitp'): await pg.click('#hud2 .hitb')
         for c in str(n): await pg.keyboard.press(c)
-        await pg.wait_for_timeout(80);await pg.click('[data-hit="%s"]'%k);await pg.wait_for_timeout(350)
+        await pg.wait_for_timeout(80);return await land(k)
     await load(pg,hp=20,temp=3,conc='Guidance',concLeft=7,concMax=10)
-    await pg.click('#hud2 .hitb');await pg.wait_for_timeout(250);T('Fire waits for a number',await pg.is_disabled('[data-hit="r:Fire"]'));await pg.keyboard.press('9');await pg.wait_for_timeout(80);tx=await H();T('every answer shows before you choose','Take 4, HP 19' in tx and 'Other type' in tx and 'Take 9, HP 14' in tx and 'Resistance from magic, take 4' in tx,tx)
-    await pg.click('[data-hit="r:Fire"]');await pg.wait_for_timeout(350);s=await st(pg);T('Fire 9 is halved to 4 and temporary HP goes first',s['hp']==19 and s['temp']==0,(s['hp'],s['temp']));tx=await H();T('the Concentration save and Hellish Rebuke are offered','DC 10' in tx and 'Hellish Rebuke' in tx and await pg.locator('#hitp [data-rb]').count()==4,tx)
+    await pg.click('#hud2 .hitb');await pg.wait_for_timeout(250);T('it waits for a number',await pg.is_disabled('[data-hit=half]') and await pg.is_disabled('[data-hit=dmg]'));await pg.keyboard.press('9');await pg.wait_for_timeout(80);tx=await H();T('two answers, and Fire is part of half','Take 9' in tx and 'HP 14' in tx and 'Take half, 4' in tx and 'Fire or resisted, HP 19' in tx and await pg.locator('.hitgo .hgo').count()==2,tx)
+    await pg.click('[data-hit=half]');await pg.wait_for_timeout(300);tx=await pg.inner_text('#hitfx');s=await st(pg);T('the hit plays alone before any question','4' in tx and '9 halved' in tx and not await pg.is_visible('#hitp') and s['hp']==19 and s['temp']==0,(tx,s['hp'],s['temp']));await pg.wait_for_timeout(1900);tx=await H();T('then the Concentration save, and nothing else yet','DC 10' in tx and 'Hold Guidance' in tx and 'react' not in tx,tx)
     await pg.click('#hitp [data-hit=undo]');await pg.wait_for_timeout(300);s=await st(pg);T('Undo puts the hit back and keeps the number',s['hp']==20 and s['temp']==3 and '9' in await pg.inner_text('.hitn'),(s['hp'],s['temp']))
-    await pg.click('[data-hit=half]');await pg.wait_for_timeout(300);s=await st(pg);T('Half works for any other type',s['hp']==19 and s['temp']==0,(s['hp'],s['temp']));await pg.click('#hitp [data-hit=undo]');await pg.wait_for_timeout(300)
-    await pg.keyboard.press('Backspace');await hit(8,'dmg');s=await st(pg);T('other damage is not halved',s['hp']==15,s['hp'])
-    await pg.click('#hitp [data-hit=save]');await pg.wait_for_timeout(1600);s=await st(pg);tx=await H();T('the save result matches the spell',('holds' in tx)==(s['conc']=='Guidance') and ('ends' in tx)==(s['conc'] is None),(s['conc'],tx));await idle(pg)
+    await pg.keyboard.press('Backspace');await hit(8,'dmg');s=await st(pg);T('full damage is not halved',s['hp']==15,s['hp'])
+    await pg.keyboard.press('Escape');await pg.wait_for_timeout(300);T('closing it leaves the save on a card','Roll CON save' in await pg.inner_text('#result'),await pg.inner_text('#result'));await idle(pg)
+    await load(pg,hp=20,temp=0,conc='Guidance',concLeft=7,concMax=10);await hit(8,'dmg');await pg.click('#hitp [data-hit=save]');await pg.wait_for_timeout(3600);s=await st(pg);tx=await H();T('the save result matches the spell',('holds' in tx)==(s['conc']=='Guidance') and ('ends' in tx)==(s['conc'] is None),(s['conc'],tx));T('then it asks if you want to react','Do you want to react?' in tx and "Don't react" in tx and await pg.locator('#hitp [data-rb]').count()==4,tx);await idle(pg)
     await pg.click('#hitp [data-rb="1"]');await pg.wait_for_timeout(300);await pg.click('#hitp [data-rb=free]');await pg.wait_for_timeout(300);s=await st(pg);T('picking a slot casts nothing',s['free']['rebuke']==1 and s['turn']['R']==1 and s['used']['1']==0,(s['free'],s['turn']))
     await pg.click('#hitp [data-rb=go]');await pg.wait_for_timeout(1200);s=await st(pg);T('Rebuke from the window uses the free cast and the Reaction',s['free']['rebuke']==0 and s['turn']['R']==0,(s['free'],s['turn']));T('the window makes room for the roll',not await pg.is_visible('#hitp'))
     if await pg.locator('body.decide').count(): await pg.keyboard.press('Escape');await pg.wait_for_timeout(300)
-    await load(pg,hp=20,temp=0,conc=None,turn={'A':1,'BA':1,'R':0});await hit(2,'dmg');T('a used Reaction is explained','already used' in await H(),await H());await pg.click('#hitp .hitend [data-hit=x]')
-    await load(pg,hp=6,temp=0,conc='Guidance',concLeft=5,conds=[]);await hit(9,'dmg');s=await st(pg);T('dropping to 0 ends Concentration and leaves you Prone',s['hp']==0 and s['conc'] is None and 'Prone' in s['conds'] and s['death']==FULL,(s['hp'],s['conc'],s['conds']))
-    await pg.click('#hitp [data-hit=again]');await pg.wait_for_timeout(200);await pg.click('#hitp [data-hit=f2]');await pg.wait_for_timeout(300);s=await st(pg);T('a critical while down is 2 failures',s['death']['f']==2,s['death']);await pg.click('#hitp .hitend [data-hit=x]')
+    await load(pg,hp=20,temp=0,conc=None,turn={'A':1,'BA':1,'R':1});await hit(5,'dmg');await pg.click('#hitp .hitend [data-hit=x]');await pg.wait_for_timeout(200);s=await st(pg);T("Don't react keeps the Reaction",s['turn']['R']==1 and s['hp']==15 and not await pg.is_visible('#hitp'),s['turn'])
+    await load(pg,hp=20,temp=0,conc=None,turn={'A':1,'BA':1,'R':0});await hit(2,'dmg');tx=await pg.inner_text('#result');T('no Reaction left: no question, just the result','18' in tx and not await pg.is_visible('#hitp'),tx);await pg.click('#ract .cundo');await pg.wait_for_timeout(300);T('with Undo on it',(await st(pg))['hp']==20);await idle(pg)
+    await load(pg,hp=6,temp=0,conc='Guidance',concLeft=5,conds=[]);await hit(9,'dmg');s=await st(pg);T('dropping to 0 ends Concentration and leaves you Prone',s['hp']==0 and s['conc'] is None and 'Prone' in s['conds'] and s['death']==FULL and 'Down at 0' in await H(),(s['hp'],s['conc'],s['conds']))
+    await pg.click('#hitp [data-hit=again]');await pg.wait_for_timeout(200);await land('f2');s=await st(pg);T('a critical while down is 2 failures',s['death']['f']==2,s['death']);await pg.click('#hitp .hitend [data-hit=x]')
     await load(pg,hp=20,temp=0,conds=['Petrified'],death=FULL);await hit(9,'all');s=await st(pg);T('Petrified halves everything',s['hp']==16,s['hp']);await pg.keyboard.press('Escape');await pg.wait_for_timeout(200)
     await load(pg,hp=20,temp=0,conds=[]);await pg.click('#hud2 .hitb');await pg.wait_for_timeout(200);await pg.mouse.click(300,700);await pg.wait_for_timeout(300);T('clicking outside closes Got hit',not await pg.is_visible('#hitp'))
+async def calm(pg,T,st,idle):
+    # one thing at a time: the rest fades behind whatever is open
+    V=lambda:pg.evaluate("(()=>{const v=document.querySelector('#veil'),p=v.style.clipPath;return [v.classList.contains('on'),+v.style.zIndex,(p.match(/M/g)||[]).length-1]})()")
+    await load(pg,hp=20,conds=[],turn={'A':1,'BA':1,'R':1});T('nothing is faded at rest',not (await V())[0],await V())
+    await pg.click('#turn .tok.A');await pg.wait_for_timeout(300);v=await V();T('the page fades behind the Action list',v[0] and v[1]==57,v);T('six actions first, five behind one button',await pg.locator('#rpop .acb').count()==7);await pg.click('#rpop [data-do=more]');await pg.wait_for_timeout(200);T('and they open in place',await pg.locator('#rpop .acb').count()==11);await pg.keyboard.press('Escape')
+    await pg.evaluate("(()=>{const e=document.querySelector('.tile[data-tile=sray]'),r=e.getBoundingClientRect();e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerType:'touch',isPrimary:true,clientX:r.left+9,clientY:r.top+9}))})()");await pg.wait_for_timeout(900);v=await V();T('holding one leaves only it and its words',v==[True,69,1] and await pg.is_visible('#tip'),v);await pg.evaluate("document.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerType:'touch'}))");await pg.keyboard.press('Escape');await pg.mouse.click(740,8);await pg.wait_for_timeout(300)
+    await pg.click('[data-tile=firebolt]');await pg.wait_for_timeout(600);v=await V();T('an open spell stays lit with its tile',v[0] and v[2] in (1,2),v);await pg.keyboard.press('Escape');await pg.wait_for_timeout(400);T('and the page comes back',not (await V())[0],await V())
+    await pg.click('#dtBtn');T('the dice tray turns off',not await pg.is_visible('.tray .die'));await pg.reload();await pg.wait_for_timeout(1000);T('and stays off',not await pg.is_visible('.tray .die') and await pg.is_visible('#undo'));await pg.evaluate("localStorage.removeItem('tlecatl-tray')");await pg.reload();await pg.wait_for_timeout(1000);T('off is how it starts',not await pg.is_visible('.tray .die'));await pg.click('#dtBtn');T('one button brings it back',await pg.is_visible('.tray .die'))
+    # every picture is there, and a name finds the right one
+    await pg.keyboard.press('3');await pg.wait_for_timeout(500);await pg.click('.addit');bad=[]
+    for n,w in {'Longsword +1':'Sword','Boots of Speed':'Boots','Potion of Fire Resistance':'Potion','Ring of Embers':'Ring','Shortbow':'Bow','Light Crossbow':'Crossbow','Spell Scroll':'Scroll','Cloak of Protection':'Cloak','Bag of Holding':'Bag or pouch','Studded Leather Armor':'Armor','Gauntlets of Ogre Power':'Gloves or bracers','Wand of Magic Missiles':'Wand or rod','Thieves\' Tools':'Tools','Old brass key':'Key','Amulet of Health':'Amulet','Headband of Intellect':'Helmet','Bracers of Defense':'Gloves or bracers','Holy Water':'Bottle or vial','Greataxe':'Axe','Warhammer':'Hammer or mace','Figurine of Wondrous Power':'Trinket or statue','Iron Rations':'Bag or pouch','Dagger of Venom':'Dagger','Pearl of Power':'Gem','Treasure map':'Map','Something odd':'Bag or pouch'}.items():
+        await pg.fill('#ownN',n);a=await pg.evaluate("document.querySelector('#ownP svg').innerHTML")
+        await pg.click('#ownP');x=await pg.evaluate("a=>{const b=[...document.querySelectorAll('#ownG button')].find(b=>b.querySelector('svg').innerHTML===a);return b?b.getAttribute('aria-label'):'none'}",a);await pg.click('#ownP')
+        if x!=w: bad.append((n,x))
+    T('a name finds its picture, 26 names',bad==[],bad)
+    await pg.click('#ownP');await pg.click('#ownG [aria-label="Chest or box"]');await pg.fill('#ownN','Mystery');await pg.click('[data-own=save]');await pg.wait_for_timeout(400);s=await st(pg);T('a picture he picks is kept',s['own'][-1]['ic']=='chest' and await pg.locator('#invd svg.iart').count()>=1,s['own'][-1:])
 async def states(pg,T,st,idle):
     # conditions reach the rolls, the Speed and the turn
     R=lambda:pg.inner_text('#result')
@@ -297,7 +319,7 @@ async def keys(pg,T,st,idle):
     await pg.click('[data-tile=spear]') if await pg.locator('[data-tile=spear]').count() else await pg.click('[data-tile=firebolt]');await pg.wait_for_timeout(300);await pg.click('[data-cast=go]');await pg.wait_for_timeout(1000);await pg.keyboard.press('Escape');await pg.wait_for_timeout(300);T('Escape closes the roll and leaves the card',await pg.is_visible('#detail .detail') and not await pg.is_visible('#rx'));await pg.keyboard.press('Escape');await pg.wait_for_timeout(300);T('then Escape closes the card',await pg.locator('#detail .detail').count()==0 or not await pg.is_visible('#detail .detail'))
     await pg.focus('#rtok');await pg.keyboard.press('Enter');await pg.wait_for_timeout(300);T('the Reaction card takes focus',await A('#rpop'));await pg.keyboard.press('3');await pg.wait_for_timeout(300);T('number keys wait while it is open',await pg.evaluate("document.body.dataset.view||document.querySelector('.view.on,[data-view].on')?.dataset.view||''")!='inv');await pg.keyboard.press('Escape');await pg.wait_for_timeout(200);T('and gives it back',await pg.evaluate("document.activeElement.id")=='rtok')
     await pg.focus('#hud2 .h2plate');await pg.keyboard.press('Enter');await pg.wait_for_timeout(400);await pg.focus('.hpwheel');await pg.keyboard.press('Escape');await pg.wait_for_timeout(300);T('the Hit Points window gives focus back',await A('.h2plate'))
-    await load(pg,sp=3,turn={'A':1,'BA':1,'R':1},free={'rebuke':1,'cure':1});await pg.click('#hud2 .hitb');await pg.wait_for_timeout(200);await pg.keyboard.press('3');await pg.wait_for_timeout(100);await pg.keyboard.press('Enter');await pg.wait_for_timeout(300);T('Enter takes the hit',(await st(pg))['hp']==17,(await st(pg))['hp']);await pg.click('#hitp [data-rb=go]');await pg.wait_for_timeout(1500)
+    await load(pg,sp=3,turn={'A':1,'BA':1,'R':1},free={'rebuke':1,'cure':1});await pg.click('#hud2 .hitb');await pg.wait_for_timeout(200);await pg.keyboard.press('3');await pg.wait_for_timeout(100);await pg.keyboard.press('Enter');await pg.wait_for_timeout(300);await pg.keyboard.press('Enter');await pg.wait_for_timeout(400);T('Enter takes the hit',(await st(pg))['hp']==17,(await st(pg))['hp']);await pg.click('#hitp [data-rb=go]');await pg.wait_for_timeout(1500)
     if await pg.locator('body.decide').count():
         for _ in range(6): await pg.keyboard.press('Tab')
         T('the Empower choice holds the keyboard',await A('#result'));await pg.keyboard.press('Escape');await pg.wait_for_timeout(300);T('Escape keeps the roll',await pg.locator('body.decide').count()==0)
@@ -307,11 +329,12 @@ async def turn(pg,T,st,idle):
     FRESH=dict(hp=20,conds=[],exh=0,conc=None,turn={'A':1,'BA':1,'R':1},round=1,mine=True,act={},ready=None,hid=0,mv=0,dash=0,slotT='')
     tok=lambda k:pg.click('#turn .tok.'+k)
     async def do(k):
+        if k in ('ready','search','study','influence','utilize') and await pg.locator('#rpop [data-do=more]').count(): await pg.click('#rpop [data-do=more]')
         await pg.click('#rpop [data-do="%s"]'%k)
         if await pg.locator('#rpop .ask').count(): await pg.wait_for_timeout(330);await pg.click('#rpop [data-do=go]')
     async def act(k): await idle(pg);await tok('A');await pg.wait_for_timeout(200);await do(k);await pg.wait_for_timeout(400)
     await load(pg,**FRESH);await tok('A');await pg.wait_for_timeout(250);n=await pg.inner_text('#rpop');T('the Action panel lists what an Action can do',all(x in n for x in ('Dodge','Dash','Disengage','Help','Hide','Ready','Search','Study','Influence','Utilize')),n)
-    await pg.click('#rpop [data-do=dodge]');await pg.click('#rpop [data-do=go]');await pg.wait_for_timeout(200);s=await st(pg);n=await pg.inner_text('#rpop');T('the first tap only explains, and a double tap does nothing',s['turn']['A']==1 and not s['act'].get('dodge') and 'Disadvantage' in n and 'Action' in n,n);await pg.click('#rpop [data-do=back]');await pg.wait_for_timeout(150);T('Back returns to the list',await pg.locator('#rpop .acb').count()==11)
+    await pg.click('#rpop [data-do=dodge]');await pg.click('#rpop [data-do=go]');await pg.wait_for_timeout(200);s=await st(pg);n=await pg.inner_text('#rpop');T('the first tap only explains, and a double tap does nothing',s['turn']['A']==1 and not s['act'].get('dodge') and 'Disadvantage' in n and 'Action' in n,n);await pg.click('#rpop [data-do=back]');await pg.wait_for_timeout(150);T('Back returns to the list',await pg.locator('#rpop .acb').count()==7)
     await do('dodge');await pg.wait_for_timeout(300);s=await st(pg);T('Dodge uses the Action and shows',s['turn']['A']==0 and s['act'].get('dodge')==1 and 'Dodging' in await pg.inner_text('#turn'))
     await pg.keyboard.press('1');await pg.wait_for_timeout(700);await pg.click('[data-absel="DEX:save"]');await pg.wait_for_timeout(300);T('Dodge gives DEX saves Advantage','Adv' in await pg.inner_text('#abil .poproll'));await pg.keyboard.press('Escape');await pg.keyboard.press('2');await pg.wait_for_timeout(700)
     await pg.click('[data-act=endTurn]');await pg.wait_for_timeout(300);s=await st(pg);T('End Turn waits for the others, and Dodge lasts',not s['mine'] and s['round']==1 and s['act'].get('dodge')==1 and await pg.locator('[data-act=myTurn]').count()==1,(s['mine'],s['round'],s['act']))
@@ -336,11 +359,14 @@ async def tray(pg,T,st,idle):
     # nothing rolls until a button that says so: the dice tray, the Reaction card and every tile
     N=lambda:pg.evaluate("S0=>JSON.parse(localStorage.getItem(S0)||'{}').log?.length||0",KEY);P=lambda:pg.inner_text('#pool');R=lambda:pg.inner_text('#result')
     await load(pg,hp=20,log=[],conds=[],exh=0,turn={'A':1,'BA':1,'R':1});a=await N()
-    await pg.click('[data-die="6"]');await pg.click('[data-die="6"]');await pg.click('[data-die="20"]');await pg.click('[data-pool=up]');await pg.click('[data-pool=up]');await pg.click('[data-pool=dn]');await pg.wait_for_timeout(300)
+    await pg.click('[data-die="6"]');await pg.click('[data-die="6"]');await pg.click('[data-die="20"]');T('no bonus until he adds one',await pg.locator('#pool [data-pool=dn]').count()==0);await pg.click('[data-pool=bon]');await pg.click('[data-pool=up]');await pg.click('[data-pool=dn]');await pg.wait_for_timeout(300)
     T('tapping dice only collects them',await N()==a and not await pg.is_visible('#rx') and 'Roll 2d6 + d20 + 1' in await P(),await P());T('each die shows its count',await pg.evaluate("[...document.querySelectorAll('.dcnt:not([hidden])')].map(e=>e.textContent).join()")=='2,1')
-    await pg.click('.pchip[data-pool="6"]');T('a chip takes one away','Roll d6 + d20 + 1' in await P(),await P());await pg.click('[data-pool=go]');await pg.wait_for_timeout(1500);tx=await R();v=[int(x) for x in re.findall(r'\[(\d+)\]',tx)];tot=int(await pg.inner_text('#tot'));T('Roll throws exactly those dice',len(v)==2 and sum(v)+1==tot and not await pg.is_visible('#pool'),(tx,tot))
+    await pg.click('#pool [data-pool="6"]');T('minus on a die takes one away','Roll d6 + d20 + 1' in await P(),await P());await pg.click('[data-pool=go]');await pg.wait_for_timeout(1500);tx=await R();v=[int(x) for x in re.findall(r'\[(\d+)\]',tx)];tot=int(await pg.inner_text('#tot'));T('Roll throws exactly those dice',len(v)==2 and sum(v)+1==tot and not await pg.is_visible('#pool'),(tx,tot))
     await pg.click('.pagain');await pg.wait_for_timeout(1500);T('Roll again throws the same dice',len(re.findall(r'\[(\d+)\]',await R()))==2 and await N()==a+2,await R());await idle(pg)
     await pg.click('[data-m=a]');await pg.click('[data-die="20"]');T('Advantage shows on the button','Adv' in await P(),await P());await pg.click('[data-pool=go]');await pg.wait_for_timeout(1500);tx=await R();v=re.search(r'\[(\d+), (\d+)\] keep (\d+)',tx);T('one d20 with Advantage keeps the higher',bool(v) and max(int(v[1]),int(v[2]))==int(v[3]),tx);await pg.click('[data-m=n]');await idle(pg)
+    for _ in range(3): await pg.click('[data-die="8"]')
+    for _ in range(3): await pg.click('#pool [data-pool="8"]')
+    T('three in and three out leaves nothing, not a minus 3',not await pg.is_visible('#pool'))
     for _ in range(14): await pg.click('[data-die="8"]')
     T('twelve dice at most','12d8' in await P() and '12 dice at most' in await P(),await P());await pg.keyboard.press('Escape');await pg.wait_for_timeout(200);T('Escape clears the dice',not await pg.is_visible('#pool') and await pg.locator('.dcnt:not([hidden])').count()==0)
     await pg.click('[data-die="100"]');await pg.click('[data-pool=go]');await pg.wait_for_timeout(1500);T('a d100 lands from 1 to 100',1<=int(await pg.inner_text('#tot'))<=100);await idle(pg)
@@ -363,7 +389,7 @@ async def finds(pg,T,st,idle):
     await pg.keyboard.press('3');await pg.wait_for_timeout(500);await pg.click('.addit');await pg.fill('#ownN','potion of healing');await pg.fill('#ownQ','3');await pg.click('[data-own=save]');await pg.wait_for_timeout(400);s=await st(pg);T('a known item joins its stack',[i['q'] for i in s['inv'] if i['k']=='potion']==[5],[i for i in s['inv'] if i['k']=='potion'])
     await pg.keyboard.press('Escape');await pg.locator('#inv .lrow',has_text='Rope').click();await pg.wait_for_timeout(300);await pg.click('#invd [data-own^=del]');await pg.wait_for_timeout(400);T('Remove takes an item off',not [i for i in (await st(pg))['inv'] if i['k']=='rope']);await pg.click('#ract .btn');await pg.wait_for_timeout(400);T('and Undo brings it back',len([i for i in (await st(pg))['inv'] if i['k']=='rope'])==1);await idle(pg)
     await pg.keyboard.press('Escape');await pg.keyboard.press('2');await pg.wait_for_timeout(500);await pg.click('#ddbBtn');await pg.wait_for_timeout(200);r=await rows();T('the list has the new things',[x[0] for x in r]==['Potion of Healing','Ring of iEmbers/i'],r);await pg.click('.ddbr >> nth=0');await pg.click('.ddbr >> nth=0');T('a wrong tick comes off again',not any(x[1] for x in await rows()));await pg.click('.ddbr >> nth=0');await pg.keyboard.press('Escape')
-    await pg.click('#hud2 .hitb');await pg.keyboard.press('5');await pg.click('[data-hit=dmg]');await pg.keyboard.press('Escape');await pg.click('#ddbBtn');await pg.wait_for_timeout(200);r=await rows();T('a line done during play still shows at the end',['Potion of Healing',True] in r and ['Hit Points',False] in r and '1 of 3 in' in await SH(),r);await pg.click('[data-ddb=all]');await pg.wait_for_timeout(150);T('then the session can end',await pg.locator('[data-ddb=end]').count()==1);await pg.click('[data-ddb=end]');await pg.wait_for_timeout(300);await idle(pg);await pg.click('#ddbBtn');await pg.wait_for_timeout(200);T('and the next list starts empty','matches this sheet' in await SH(),await SH());await pg.keyboard.press('Escape')
+    await pg.click('#hud2 .hitb');await pg.keyboard.press('5');await pg.click('[data-hit=dmg]');await pg.click('#hitfx');await pg.wait_for_timeout(200);await pg.keyboard.press('Escape');await idle(pg);await pg.click('#ddbBtn');await pg.wait_for_timeout(200);r=await rows();T('a line done during play still shows at the end',['Potion of Healing',True] in r and ['Hit Points',False] in r and '1 of 3 in' in await SH(),r);await pg.click('[data-ddb=all]');await pg.wait_for_timeout(150);T('then the session can end',await pg.locator('[data-ddb=end]').count()==1);await pg.click('[data-ddb=end]');await pg.wait_for_timeout(300);await idle(pg);await pg.click('#ddbBtn');await pg.wait_for_timeout(200);T('and the next list starts empty','matches this sheet' in await SH(),await SH());await pg.keyboard.press('Escape')
 async def ddb(pg,T,st,idle):
     # what to type in on D&D Beyond
     R=lambda:pg.evaluate("[...document.querySelectorAll('.ddbr')].map(e=>[e.dataset.ddb,e.querySelector('.ddbv').innerText.replace(/\\s+/g,' ').trim()])")
@@ -470,7 +496,7 @@ async def main():
         def T(n,c,x=''): (ok if c else bad).append(n+('' if c else '  -> '+str(x)))
         async def new(w=1500,h=950,**k):
             ctx=await b.new_context(viewport={'width':w,'height':h},**k);pg=await ctx.new_page();pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append('C:'+m.text) if m.type=='error' and 'net::' not in m.text else None)
-            await pg.goto(URL);await pg.wait_for_timeout(1200);await pg.evaluate("localStorage.setItem('tlecatl-d3','off');localStorage.setItem('tlecatl-list','on')");await pg.reload();await pg.wait_for_timeout(1200);return pg
+            await pg.goto(URL);await pg.wait_for_timeout(1200);await pg.evaluate("localStorage.setItem('tlecatl-d3','off');localStorage.setItem('tlecatl-list','on');localStorage.setItem('tlecatl-tray','on')");await pg.reload();await pg.wait_for_timeout(1200);return pg
         async def st(pg): return json.loads(await pg.evaluate("localStorage.getItem('%s')||'null'"%KEY) or 'null')
         async def idle(pg):
             for _ in range(3):
@@ -485,6 +511,6 @@ async def main():
             except Exception as e: bad.append('STOPPED in '+f.__name__+': '+str(e)[:400])
             took[f.__name__]=round(time.time()-t0)
         # two waves, so the timing checks are not starved. Name parts to run only those: behavior.py saving rolls
-        for wave in ((cards,tips,items,battle,gear,widths),(rolls,fits,strips,picks,saving,hints),(hits,states,keys,touch),(turn,ddb,tray),(level,book,finds),(sync,)):await asyncio.gather(*[part(f) for f in wave if not sys.argv[1:] or f.__name__ in sys.argv[1:]])
+        for wave in ((cards,tips,items,battle,gear,widths),(rolls,fits,strips,picks,saving,hints),(hits,states,keys,touch),(turn,ddb,tray),(level,book,finds,calm),(sync,)):await asyncio.gather(*[part(f) for f in wave if not sys.argv[1:] or f.__name__ in sys.argv[1:]])
         print('seconds',took);print('OK',len(ok));print('BAD',len(bad));[print('  x',x) for x in bad];print('errors',errs[:5]);await b.close()
 asyncio.run(main())

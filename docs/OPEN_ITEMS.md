@@ -1,6 +1,6 @@
 # Open items
 
-Updated December 26, 2026.
+Updated December 27, 2026.
 
 ## Next
 
@@ -45,6 +45,16 @@ Known limits:
 
 * A new item's bonuses (such as +1 AC) don't change the numbers by themselves. Only the built in gear does that.
 * Damage that is reduced in another way (Vulnerability, Heavy Armor Master) is typed in as the final number.
+
+## His second notes, December 27, 2026
+
+* **"Way too much on screen."** He was right. A phone screen of Battle had 50 things to tap and 93 words. Now whatever is open or held stays lit and the rest fades, and the Action list starts with six.
+* **Got hit goes like Baldur's Gate:** the hit plays, it resolves, then "Do you want to react?" with Don't react. Fire no longer has its own button, it is part of Take half.
+* **Dice tray:** a switch, off by default. He almost always rolls from a spell or a trait. The minus takes dice away now, it used to lower a bonus.
+* **Item pictures:** 44 to pick from. The name finds one, and he can change it.
+* **Textures:** the grain behind words is about half as strong.
+* **Session check in** "isn't super important right now". Leave it as it is.
+* **Waiting on him:** the top card on a phone, folded or as it is (round 3 of the review page).
 
 ## D&D Beyond
 

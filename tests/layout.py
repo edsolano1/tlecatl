@@ -13,17 +13,20 @@ async def main():
         await pg.keyboard.press('Escape');await pg.click('#skl [data-sk="Insight"]');await pg.wait_for_timeout(500);await pg.screenshot(path=OUT_+'pp2.png')
         await pg.keyboard.press('Escape');await pg.keyboard.press('2');await pg.wait_for_timeout(900)
         # every spell card and every item card fits
-        bad=[];n=0
-        for w,h in ((1500,950),(1440,780),(1920,1080)):
-            await pg.set_viewport_size({'width':w,'height':h});await pg.wait_for_timeout(300)
+        bad=[];n=[0]
+        async def size(w,h):
+            pg=await mk(w,h);await pg.wait_for_timeout(300)
             for v,sel in (('2','#hot [data-tile]'),('3','#inv .lrow')):
                 await pg.keyboard.press(v);await pg.wait_for_timeout(700);c=await pg.locator(sel).count()
                 for i in range(c):
-                    await pg.evaluate("([s,i])=>{const e=document.querySelectorAll(s)[i];e.scrollIntoView({block:'center',behavior:'instant'});e.click()}",[sel,i]);await pg.wait_for_timeout(230)
-                    r=await pg.evaluate("(()=>{const e=document.querySelector('#dock .idc')||document.querySelector('#dock .detail');if(!e)return null;const c=e.getBoundingClientRect(),t=document.querySelector('.tray').getBoundingClientRect(),y=e.querySelector('.ibody,.cbody'),v=document.querySelector('#vitals').getBoundingClientRect();return [Math.round(c.top),Math.round(c.bottom),Math.round(t.top),Math.round(c.right),innerWidth,y.scrollWidth>y.clientWidth+1,document.body.classList.contains('vit')?Math.round(v.bottom):0]})()");n+=1
+                    await pg.evaluate("([s,i])=>{const e=document.querySelectorAll(s)[i];e.scrollIntoView({block:'center',behavior:'instant'});e.click()}",[sel,i]);await pg.wait_for_timeout(120);await pg.evaluate("(async()=>{const q=()=>{const e=document.querySelector('#dock .idc')||document.querySelector('#dock .detail');return e?JSON.stringify(e.getBoundingClientRect()):''};let a='',same=0;for(let i=0;i<60&&same<4;i++){await new Promise(r=>setTimeout(r,40));const b=q();same=b&&b===a?same+1:0;a=b}})()")
+                    r=await pg.evaluate("(()=>{const e=document.querySelector('#dock .idc')||document.querySelector('#dock .detail');if(!e)return null;const c=e.getBoundingClientRect(),t=document.querySelector('.tray').getBoundingClientRect(),y=e.querySelector('.ibody,.cbody'),v=document.querySelector('#vitals').getBoundingClientRect();return [Math.round(c.top),Math.round(c.bottom),Math.round(t.top),Math.round(c.right),innerWidth,y.scrollWidth>y.clientWidth+1,document.body.classList.contains('vit')?Math.round(v.bottom):0]})()");n[0]+=1
                     if not r or r[0]<0 or r[1]>r[2]+1 or r[3]>r[4] or r[5] : bad.append((w,v,i,r))
                     await pg.keyboard.press('Escape')
-        print('cards',n,'bad',bad[:12])
+            await pg.context.close()
+        # the three sizes run side by side
+        await asyncio.gather(*[size(w,h) for w,h in ((1500,950),(1440,780),(1920,1080))])
+        print('cards',n[0],'bad',bad[:12])
         await pg.set_viewport_size({'width':1500,'height':950});await pg.keyboard.press('2');await pg.wait_for_timeout(800);await pg.evaluate("scrollTo(0,0)");await pg.click('[data-tile="burning"], [data-tile="burn"] >> nth=0') if await pg.locator('[data-tile="burning"], [data-tile="burn"]').count() else await pg.click('#hot [data-tile] >> nth=10')
         await pg.wait_for_timeout(700);await pg.screenshot(path=OUT_+'pp3.png')
         ph=await mk(390,844,device_scale_factor=2,is_mobile=True,has_touch=True)

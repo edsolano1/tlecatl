@@ -5828,7 +5828,7 @@ html :is(#z#z#z#z#z#z#z#z,body){
   .luf :is(input,select,textarea){box-sizing:border-box;width:100%;min-height:40px;padding:8px 12px;border:1px solid rgba(74,42,18,.55);border-radius:6px;background:rgba(255,250,236,.75);color:var(--ink);font:var(--r16);letter-spacing:0}
   .luf textarea{resize:none}.luf :is(input,select,textarea):focus-visible{outline:2px solid #a3281c;outline-offset:1px}
   .lufs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media (max-width:379px){.lufs select{padding-left:8px!important;padding-right:4px!important;font:var(--u14)!important}}
+  @media (max-width:479px){.lufs .luf:has(select){grid-column:1/-1}}
   .luerr{color:#8f1d12!important}.luerr:empty{display:none}
   .lul{display:grid;gap:8px;align-content:start;max-height:min(46vh,420px);overflow:auto;overscroll-behavior:contain;padding:4px;margin:0 -4px}
   .lui{border-radius:8px;background:rgba(255,250,236,.5);box-shadow:inset 0 0 0 1px rgba(74,42,18,.28)}

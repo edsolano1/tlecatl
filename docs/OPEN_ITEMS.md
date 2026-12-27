@@ -54,7 +54,14 @@ Known limits:
 * **Item pictures:** 44 to pick from. The name finds one, and he can change it.
 * **Textures:** the grain behind words is about half as strong.
 * **Session check in** "isn't super important right now". Leave it as it is.
-* **Waiting on him:** the top card on a phone, folded or as it is (round 3 of the review page).
+
+## His third notes, December 27, 2026
+
+* **Top card on a phone:** folded, his pick. The button names what is inside: Senses, languages, tools.
+* **"The whole thing overall seems big."** He was right. The top card went from 402 to about 215 pixels high and Battle from 2,306 to about 1,500, so the first two rows of spells show without scrolling. Abilities, Inventory and Traits are a quarter to a third shorter. The sizes live in `<style id="phone">`.
+* **Round 1 stuck out of its box:** the turn bar is five even tiles and End Turn, all inside the frame. `tests/behavior.py phone` checks 15 widths.
+* **Video game wording:** things are named, nothing asks. "Your call" is Empowered Spell, "Do you want to react?" is Reaction, "Don't react" is Skip.
+* **Open question:** does he play on the phone, the computer or both? If both, matching them on the live page needs a free storage account he makes himself.
 
 ## D&D Beyond
 
@@ -104,7 +111,7 @@ He played ten ideas on a review page and picked these. All are built.
 * **Battle on a computer:** weapons and cantrips share a row, so the points fit on a 1500 by 950 screen.
 * **Inventory:** the bags stay, and the full list opens from a button. The sheet remembers which way he left it.
 
-He chose to keep these as they are, so do not suggest them again: **the top card on a phone** and **Traits with everything open**.
+He chose to keep this as it is, so do not suggest it again: **Traits with everything open**.
 
 The seven small cleanups got a yes later that day and are built, see below.
 

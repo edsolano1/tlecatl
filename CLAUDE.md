@@ -11,7 +11,7 @@ Only `grimoire/` is being worked on. `a/`, `b/`, `forge/` and the root `index.ht
 | --- | --- |
 | `source/app.js` | All behavior and character data. Readable. Edit this. |
 | `source/page.html` | Markup and CSS. Edit this. |
-| `source/data/*.js` | Embedded art, one huge line per file. Never print these, they are up to 4 MB. `spellbook.js` is the one readable file: the spells he can learn. |
+| `source/data/*.js` | Embedded art, one huge line per file. Never print these, they are up to 4 MB. Two files there are readable: `spellbook.js`, the spells he can learn, and `hit_art.js`, what each damage type does to the heart. |
 | `grimoire/index.html` | Built output, 6.8 MB. Never edit or print it. |
 | `emblems/generate.py` | Rebuilds the 18 skill emblems into `source/`. |
 | `emblems/items/` | Draws the pelt and the straw doll into `source/data/item_art.js`. |
@@ -33,7 +33,7 @@ python3 tests/reduced_motion.py   # nothing loops with reduced motion on
 python3 tests/shots.py TAG        # screenshots of every tab at three widths, saved in .test/
 ```
 
-Always build before testing. Look at the screenshots, not only the numbers. `behavior.py` is best run in groups of three windows, each under a minute: `cards tips items gear widths`, `rolls picks saving hints` and `states fits`, then `turn`, `ddb battle strips` and `hits keys touch`, then `level`, `book` and `sync`, then `tray finds calm`, `phone` and `outside`. Run it apart from the other suites, since a busy computer makes its timing checks miss.
+Always build before testing. Look at the screenshots, not only the numbers. `behavior.py` is best run in groups of three windows, each under a minute: `cards tips items gear widths`, `rolls picks saving hints` and `states fits`, then `turn`, `ddb battle strips` and `hits keys touch`, then `level`, `book` and `sync`, then `tray finds calm`, `phone`, `outside` and `strikes`. Run it apart from the other suites, since a busy computer makes its timing checks miss.
 
 ## Running on Eddie's computer (Windows)
 
@@ -91,7 +91,7 @@ Line endings are set in `.gitattributes`. Always read and write files as UTF-8.
 
 ## How the CSS works
 
-`page.html` has about 40 stacked `<style>` blocks, and later ones win. The newest are `round40` (Got hit, turn guide, levels, shared save) and `phone`, which only holds the phone sizes. `round39` holds the one look as a list of roles (`--h18` title, `--u14` label, `--r14` fact, `--n16` note). Change a role there, not in the older layers. New work goes in `round40`, inside its braces, or its rules lose to the older ones. Most older rules use `!important`, so selectors look like `html body:not(#z) #thing`. Collapsing these layers into one clean stylesheet is on the roadmap.
+`page.html` has about 40 stacked `<style>` blocks, and later ones win. The newest are `round40` (Damage, turn guide, levels, shared save) and `phone`, which only holds the phone sizes. `round39` holds the one look as a list of roles (`--h18` title, `--u14` label, `--r14` fact, `--n16` note). Change a role there, not in the older layers. New work goes in `round40`, inside its braces, or its rules lose to the older ones. Most older rules use `!important`, so selectors look like `html body:not(#z) #thing`. Collapsing these layers into one clean stylesheet is on the roadmap.
 
 Widths: 641px and up has floating cards beside the pick, 1181px and up has side tabs, 1180px and down is one column with banners, 640px and down is the phone. The Abilities panels are 3 across from 1181px, 2 across from 901px and 1 across below that. Inventory uses container queries on `#invsec`.
 
@@ -107,7 +107,8 @@ Widths: 641px and up has floating cards beside the pick, 1181px and up has side 
 * `readSave()` opens every save: it fills what is missing, drops what can't be read and keeps the rest. `catchUp()` brings in changes made in another tab.
 * `derive()` works out every number from the level: `S.ups` (one record per level after 3), `S.learn`, `S.drop` and `S.mms` go in, `LV`, `PB`, `CHA`, `DC`, `HIT`, `MAXHP`, `SLOTS`, `SPELLS`, tips and traits come out. Never write a level number anywhere else. The guide is `lvlModal()` and the `lu…` functions, its draft is `ui.lu`.
 * `mkSpell(row)` turns a row from `spellbook.js`, or one he wrote in, into a spell. The row format is explained at the top of that file.
-* `takeHit()` and the `#hitp` window are Got hit. It goes one step at a time, as in Baldur's Gate 3 (`ui.hit.st`): the number, the damage type (`DTYPES`, 13 of them), the hit by itself (`playHit()`), the Concentration save, then the Reaction (`hitNext()`), each with its own Continue. `resists(t)` halves what he resists, he can switch that by hand, and the log keeps the type and why it was half. `CONDS`, `CONDTIP`, `which()` and `speedNow()` hold what conditions change.
+* `takeHit()` and the `#hitp` window are Damage (it was called Got hit until December 28, 2026, he found that too casual). It goes one step at a time, as in Baldur's Gate 3 (`ui.hit.st`): the number, the damage type (`DTYPES`, 13 of them), the hit by itself (`playHit()`), the Concentration save, then the Reaction (`hitNext()`), each with its own Continue. `resists(t)` halves what he resists, he can switch that by hand, and the log keeps the type and why it was half. `CONDS`, `CONDTIP`, `which()` and `speedNow()` hold what conditions change.
+* `HITART()` in `hit_art.js` draws the hit on a canvas, 13 types and a plain one. The same second always gives the same picture, so it plays once, stops on its last picture and holds still. Reduced motion shows only that last one. No more than three flashes in a second.
 * `drawPanel()` and `doAct()` run the turn guide in `#rpop`. A tap on a tile sets `ui.rq` and shows `askBody()`, what it does and what it costs. Its button calls `runAct()`.
 * The dice tray is off until he turns it on (`trayOn()`, saved as `tlecatl-tray`). It fills `ui.pool`, `drawPool()` shows it and `poolRoll()` throws it. Each die has its own minus and plus, and a bonus is separate.
 * `GEN` holds 35 simple item pictures and `GENA` nine from the older art. `genPick()` finds one from the name, then where it is worn, then its kind. `ic` on an item is a picture he picked himself.

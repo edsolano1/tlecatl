@@ -1,4 +1,4 @@
-"""Plays through the sheet and checks how it behaves. BAD must be 0. Twenty six parts, each on its own fresh sheet. Name parts to run only those (behavior.py saving rolls), or split them over three windows."""
+"""Plays through the sheet and checks how it behaves. BAD must be 0. Twenty seven parts, each on its own fresh sheet. Name parts to run only those (behavior.py saving rolls), or split them over three windows."""
 import re,sys,time,asyncio,json
 from page import URL, OUT
 from playwright.async_api import async_playwright
@@ -251,7 +251,7 @@ async def hints(pg,T,st,idle):
 async def load(pg,**k):
     await pg.evaluate("p=>{const s=JSON.parse(localStorage.getItem('%s'))||{};Object.assign(s,p);localStorage.setItem('%s',JSON.stringify(s))}"%(KEY,KEY),k);await pg.reload();await pg.wait_for_timeout(1200)
 async def hits(pg,T,st,idle):
-    # Got hit: the number, the type, then one screen at a time, and he presses Continue on each
+    # Damage: the number, the type, then one screen at a time, and he presses Continue on each
     FULL={'s':0,'f':0};H=lambda:pg.inner_text('#hitp')
     async def land(k):
         await pg.click('[data-hit="%s"]'%k);await pg.wait_for_timeout(120);seen=await pg.locator('#hitfx').count()
@@ -266,7 +266,7 @@ async def hits(pg,T,st,idle):
     await pg.click('#hud2 .hitb');await pg.wait_for_timeout(250);T('it waits for a number',await pg.is_disabled('[data-hit=type]'));await pg.keyboard.press('9');await pg.keyboard.press('Enter');await pg.wait_for_timeout(120);tx=await H();T('then the type, all 13 and none picked',await pg.locator('.hty').count()==14 and await pg.locator('.hty.on').count()==0 and 'Necrotic' in tx and await pg.is_disabled('[data-hit=dmg]'),tx)
     await pg.click('[data-ht=cold]');await pg.wait_for_timeout(80);tx=await H();T('Cold is full damage','Take 9 cold' in tx and 'HP 14' in tx and await pg.get_attribute('.hres','aria-pressed')=='false',tx);await pg.click('.hres');await pg.wait_for_timeout(80);T('Resistance can be turned on by hand','Take 4 cold' in await H() and (await st(pg))['hp']==20)
     await pg.click('[data-ht=fire]');await pg.wait_for_timeout(80);tx=await H();T('Fire is halved by itself','Take 4 fire' in tx and '9 halved, HP 19' in tx and await pg.get_attribute('.hres','aria-pressed')=='true',tx)
-    await pg.click('[data-hit=dmg]');await pg.wait_for_timeout(3500);tx=await pg.inner_text('#hitfx');s=await st(pg);T('the hit stays until he presses Continue','4' in tx and 'Fire, 9 halved' in tx and 'Continue' in tx and not await pg.is_visible('#hitp') and s['hp']==19 and s['temp']==0,(tx,s['hp'],s['temp']))
+    await pg.click('[data-hit=dmg]');await pg.wait_for_timeout(3500);tx=await pg.inner_text('#hitfx');s=await st(pg);T('the hit stays until he presses Continue','4' in tx and 'Fire' in tx and '9 halved' in tx and 'Continue' in tx and not await pg.is_visible('#hitp') and s['hp']==19 and s['temp']==0,(tx,s['hp'],s['temp']))
     await pg.mouse.click(60,60);await pg.wait_for_timeout(200);T('a tap beside it changes nothing',await pg.is_visible('#hitfx'));e=s['log'][0];T('the log keeps the type and why it was half',e['title']=='Took 4 fire damage' and '9 halved by Resistance' in e['brk'] and e['total']==-4,e)
     await pg.keyboard.press('Enter');await pg.wait_for_timeout(300);tx=await H();T('then the Concentration save, and nothing else yet','DC 10' in tx and 'Concentration' in tx and 'Guidance' in tx and 'Reaction' not in tx,tx)
     await pg.click('#hitp [data-hit=undo]');await pg.wait_for_timeout(300);s=await st(pg);T('Undo puts the hit back and keeps the number and the type',s['hp']==20 and s['temp']==3 and '9 damage' in await H() and await pg.get_attribute('[data-ht=fire]','aria-pressed')=='true',(s['hp'],s['temp']))
@@ -284,6 +284,25 @@ async def hits(pg,T,st,idle):
     await load(pg,hp=20,temp=0,conds=[]);await pg.click('.h2plate');await pg.wait_for_timeout(300);await pg.focus('.hpwheel')
     for _ in range(6): await pg.keyboard.press('ArrowDown')
     await pg.keyboard.press('Enter');await pg.wait_for_timeout(300);T('the wheel asks for the type too','6 damage' in await H() and (await st(pg))['hp']==20 and not await pg.is_visible('.hpp'),await H());await pg.keyboard.press('Escape')
+async def strikes(pg,T,st,idle):
+    # each damage type hits in its own way, plays once, and holds still on its last picture
+    TY='bludgeoning piercing slashing acid cold fire force lightning necrotic poison psychic radiant thunder'.split()+['']
+    PIC="(()=>{const c=document.querySelector('#hitfx canvas'),s=document.createElement('canvas');s.width=s.height=32;const x=s.getContext('2d'),r=document.querySelector('.hxh').getBoundingClientRect(),k=c.width/c.clientWidth;x.drawImage(c,r.left*k,r.top*k,r.width*k,r.height*k,0,0,32,32);return [...x.getImageData(0,0,32,32).data]})()"
+    B=pg.context.browser;shots={}
+    async def some(ts,rm):
+        c=await B.new_context(viewport={'width':390,'height':780},is_mobile=True,has_touch=True,reduced_motion='reduce' if rm else 'no-preference');g=await c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)));await g.goto(URL);await g.wait_for_timeout(900)
+        for t in ts:
+            await g.click('#hud2 .hitb');await g.click('[data-hk="6"]');await g.click('[data-hit=type]');await g.click('[data-ht="%s"]'%t);await g.click('[data-hit=dmg]')
+            if rm: T('reduced motion shows only the last picture of '+(t or 'no type'),await g.evaluate("document.querySelector('#hitfx').dataset.done")=='1')
+            else: await g.wait_for_selector('#hitfx[data-done]',timeout=9000)
+            await g.wait_for_timeout(60);a=await g.evaluate(PIC);await g.wait_for_timeout(250);b=await g.evaluate(PIC);T((t or 'no type')+' ends and holds still',a==b and max(a)>120)
+            if not rm:
+                shots[t]=a;o=await g.evaluate("(()=>{const e=document.querySelector('.hxa').getBoundingClientRect();return e.bottom<=innerHeight&&e.left>=0&&e.right<=innerWidth})()");T((t or 'no type')+' leaves the buttons on screen',o);T((t or 'no type')+' is named',(t.capitalize() if t else '6') in await g.inner_text('#hitfx'))
+            await g.click('[data-hx=undo]');await g.click('#hitp .popx');await g.wait_for_timeout(80)
+        T('no errors while it plays',er==[],er);await c.close()
+    await asyncio.gather(some(TY[:5],0),some(TY[5:10],0),some(TY[10:],0),some(['fire','cold','force'],1))
+    near=[(a,b) for i,a in enumerate(TY) for b in TY[i+1:] if sum(abs(x-y) for x,y in zip(shots[a],shots[b]))/len(shots[a])<4];T('no two types look the same',near==[],near)
+    T('nothing is called Got hit any more',not await pg.evaluate("/got hit/i.test(document.body.innerText)||!![...document.querySelectorAll('[aria-label],[data-tt]')].find(e=>/got hit/i.test((e.getAttribute('aria-label')||'')+(e.dataset.tt||'')))"))
 async def outside(pg,T,st,idle):
     # a tap outside a window closes it and does nothing else, December 27. The point tapped always has something live under it
     async def at(q):
@@ -303,7 +322,7 @@ async def outside(pg,T,st,idle):
     await case('a spell card','2',['[data-tile=cbolt]'],'#detail .detail','#turn .endturn,#turn [data-act=endTurn]')
     await case('the Action list','2',['#turn .tok.A'],'#rpop','#turn [data-act=endTurn]')
     await case('the Action list','2',['#turn .tok.A'],'#rpop','.bm:not(.on)')
-    await case('Got hit','2',['#hud2 .hitb'],'#hitp','.tile')
+    await case('Damage','2',['#hud2 .hitb'],'#hitp','.tile')
     await case('Hit Points','2',['.h2plate'],'.hpp','.tile')
     await case('the log','2',['#logBtn'],'#logd','.tile')
     await case('an ability','1',['[data-absel="WIS:check"]'],'#abil .pop','#skl [data-sk]')
@@ -558,7 +577,7 @@ async def touch(pg,T,st,idle):
     await press('.tok.A',650);s=await st(g);T('holding Action shows its tip',await g.is_visible('#tip') and 'Action' in await g.inner_text('#tip'));T('and does not use it',(s or {'turn':{'A':1}})['turn']['A']==1)
     await g.touchscreen.tap(4,300);await g.wait_for_timeout(200);T('the next touch only puts the tip away',not await g.is_visible('#tip'));await press('[data-tile=firebolt]',650);T('holding a spell shows its tip, not its card',await g.is_visible('#tip') and not await g.is_visible('#detail .detail'),await g.inner_text('#tip'))
     await g.touchscreen.tap(4,300);await g.wait_for_timeout(200);await press('[data-tile=firebolt]',60);T('a tap opens the card and leaves no tip',await g.is_visible('#detail .detail') and not await g.is_visible('#tip'));await g.evaluate("document.querySelector('#detail .dx').click()")
-    await g.evaluate('scrollTo(0,400)');await g.wait_for_timeout(500);await press('#vitals .hitb',60);await g.wait_for_timeout(900);T('Got hit opens from the strip on top',await g.is_visible('#hitp'));r=await g.evaluate("(()=>{const h=document.querySelector('#hitp').getBoundingClientRect();return [h.left,h.right,h.top,h.bottom,innerHeight]})()");T('and is a full width sheet on screen',r[0]==0 and r[1]==390 and r[2]>=0 and r[3]<=r[4],r);await ctx.close()
+    await g.evaluate('scrollTo(0,400)');await g.wait_for_timeout(500);await press('#vitals .hitb',60);await g.wait_for_timeout(900);T('Damage opens from the strip on top',await g.is_visible('#hitp'));r=await g.evaluate("(()=>{const h=document.querySelector('#hitp').getBoundingClientRect();return [h.left,h.right,h.top,h.bottom,innerHeight]})()");T('and is a full width sheet on screen',r[0]==0 and r[1]==390 and r[2]>=0 and r[3]<=r[4],r);await ctx.close()
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=["--use-gl=swiftshader"]);errs=[];ok=[];bad=[]
@@ -580,6 +599,6 @@ async def main():
             except Exception as e: bad.append('STOPPED in '+f.__name__+': '+str(e)[:400])
             took[f.__name__]=round(time.time()-t0)
         # two waves, so the timing checks are not starved. Name parts to run only those: behavior.py saving rolls
-        for wave in ((cards,tips,items,battle,gear,widths),(rolls,fits,strips,picks,saving,hints),(hits,states,keys,touch),(turn,ddb,tray),(level,book,finds,calm,phone,outside),(sync,)):await asyncio.gather(*[part(f) for f in wave if not sys.argv[1:] or f.__name__ in sys.argv[1:]])
+        for wave in ((cards,tips,items,battle,gear,widths),(rolls,fits,strips,picks,saving,hints),(hits,states,keys,touch),(turn,ddb,tray),(level,book,finds,calm,phone,outside,strikes),(sync,)):await asyncio.gather(*[part(f) for f in wave if not sys.argv[1:] or f.__name__ in sys.argv[1:]])
         print('seconds',took);print('OK',len(ok));print('BAD',len(bad));[print('  x',x) for x in bad];print('errors',errs[:5]);await b.close()
 asyncio.run(main())

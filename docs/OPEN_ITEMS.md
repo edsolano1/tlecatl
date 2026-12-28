@@ -71,6 +71,12 @@ Known limits:
 * **Icons out of their squares:** ability emblems, spell pictures and worn gear all fit now, on a touch phone too.
 * **Known limit:** Vulnerability has no switch. Type the doubled number.
 
+## His fifth notes, December 28, 2026
+
+* **"Got hit" sounded too casual.** The button and the window are now Damage, the word D&D Beyond uses beside Heal, and the second step is Damage Type.
+* **A hit for each damage type:** the heart is cut, shot with an arrow, melted, frozen, burned and so on, 13 in all and a plain one for no type.
+* **Waiting on him:** a free Firebase project, so the phone and the computer show the same sheet. Asked twice, not answered yet.
+
 ## D&D Beyond
 
 There is no official way in, and its terms ban bots and scripts. He read them and decided on December 26, 2026: **reading is fine, never write there.** The list above is how the two stay in line.

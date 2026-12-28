@@ -39,7 +39,7 @@ Known limits:
 * **Other elements:** Fire has its own button because a Tiefling resists it. "Other type" is full damage. "Half" is for Resistance from a spell or potion.
 * **Check in at the end of a session:** the D&D Beyond window lists what changed since the last End session, in two groups, and what he already ticked during play. A wrong tick comes off again. The best way for him: tick during play when it is handy, finish the rest at the end.
 * **New items:** Add item in Inventory (name, what it does, kind, where it goes, how many, weight). Edit and Remove on the card, with Undo. A name the sheet knows joins that stack.
-* **Sync:** GitHub keeps the code and shows the page, and has no place to save his numbers. The same page inside Claude saves to his private storage, so that is the one that matches on every device. A public page that syncs would need a storage account he makes himself. Not planned.
+* **Sync:** GitHub keeps the code and shows the page, and has no place to save his numbers. The same page inside Claude saves to his private storage, so that is the one that matches on every device. A public page that syncs would need a storage account he makes himself. He plays on both, so this is next if he says yes.
 
 Known limits:
 
@@ -61,7 +61,15 @@ Known limits:
 * **"The whole thing overall seems big."** He was right. The top card went from 402 to about 215 pixels high and Battle from 2,306 to about 1,500, so the first two rows of spells show without scrolling. Abilities, Inventory and Traits are a quarter to a third shorter. The sizes live in `<style id="phone">`.
 * **Round 1 stuck out of its box:** the turn bar is five even tiles and End Turn, all inside the frame. `tests/behavior.py phone` checks 15 widths.
 * **Video game wording:** things are named, nothing asks. "Your call" is Empowered Spell, "Do you want to react?" is Reaction, "Don't react" is Skip.
-* **Open question:** does he play on the phone, the computer or both? If both, matching them on the live page needs a free storage account he makes himself.
+* **Where he plays:** both, phone and computer. Matching them on the live page needs a free storage account he makes himself, so it waits for his yes.
+
+## His fourth notes, December 28, 2026
+
+* **A tap outside a window just closes it.** Nothing under that tap goes off, on every window.
+* **Got hit moved too fast.** Every screen now waits for Continue, and roll results stay until he closes them.
+* **Damage types:** he types the number, picks one of the 13 types, and Resistance is worked out. The log keeps both, like "Took 4 fire damage, 9 halved by Resistance".
+* **Icons out of their squares:** ability emblems, spell pictures and worn gear all fit now, on a touch phone too.
+* **Known limit:** Vulnerability has no switch. Type the doubled number.
 
 ## D&D Beyond
 

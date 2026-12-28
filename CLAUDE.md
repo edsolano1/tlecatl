@@ -33,7 +33,7 @@ python3 tests/reduced_motion.py   # nothing loops with reduced motion on
 python3 tests/shots.py TAG        # screenshots of every tab at three widths, saved in .test/
 ```
 
-Always build before testing. Look at the screenshots, not only the numbers. `behavior.py` is best run in groups of three windows, each under a minute: `cards tips items gear widths`, `rolls picks saving hints` and `states fits`, then `turn`, `ddb battle strips` and `hits keys touch`, then `level`, `book` and `sync`, then `tray finds calm` and `phone`. Run it apart from the other suites, since a busy computer makes its timing checks miss.
+Always build before testing. Look at the screenshots, not only the numbers. `behavior.py` is best run in groups of three windows, each under a minute: `cards tips items gear widths`, `rolls picks saving hints` and `states fits`, then `turn`, `ddb battle strips` and `hits keys touch`, then `level`, `book` and `sync`, then `tray finds calm`, `phone` and `outside`. Run it apart from the other suites, since a busy computer makes its timing checks miss.
 
 ## Running on Eddie's computer (Windows)
 
@@ -82,7 +82,9 @@ Line endings are set in `.gitattributes`. Always read and write files as UTF-8.
 * **The phone is compact** (he asked on December 27, 2026). `<style id="phone">`, the last block, holds every size at 640px and down: top card folded to about 215 high with `#fold` naming what is inside, turn tiles and Round inside the frame, controls 36 to 44 high, section titles 18. Text never goes under 12.
 * Words sit on calm paper. `<style id="calm">` holds the faint grain. Don't bring the strong textures back behind text.
 * Tooltips stay on while a card or the Hit Points window is open, and never cover it (`tipQuiet()` and `tipSpot()`). When a feature is redone, carry its tooltip over with all of its facts.
-* Clicking outside any popup closes it, and so does Escape. Everything works from the keyboard.
+* **A tap outside a window only closes it** (he asked on December 28, 2026). Whatever is under that tap does not go off. `popTop()` names the window on top and how it closes, so anything new that opens has to be in it. Escape closes too, and everything works from the keyboard.
+* **He turns the page** (same day). Nothing he has to read moves on or closes by a timer. It waits for Continue, a tap outside or the X.
+* Art stays inside its square, on a real touch phone too, since touch has its own sizes. `tests/behavior.py outside` measures it.
 * Keep the saved data keys and shape (`tlecatl-sheet-v1`), so his own sheet keeps loading.
 * Everything sits still at rest. A spell plays only while its card is open, and a skill emblem only while that skill is open. One time effects (a cast, a roll, a card opening) are fine. `round36` does this, and any new loop has to follow it.
 * Respect reduced motion.
@@ -105,7 +107,7 @@ Widths: 641px and up has floating cards beside the pick, 1181px and up has side 
 * `readSave()` opens every save: it fills what is missing, drops what can't be read and keeps the rest. `catchUp()` brings in changes made in another tab.
 * `derive()` works out every number from the level: `S.ups` (one record per level after 3), `S.learn`, `S.drop` and `S.mms` go in, `LV`, `PB`, `CHA`, `DC`, `HIT`, `MAXHP`, `SLOTS`, `SPELLS`, tips and traits come out. Never write a level number anywhere else. The guide is `lvlModal()` and the `lu…` functions, its draft is `ui.lu`.
 * `mkSpell(row)` turns a row from `spellbook.js`, or one he wrote in, into a spell. The row format is explained at the top of that file.
-* `takeHit()` and the `#hitp` window are Got hit. It goes one step at a time, as in Baldur's Gate 3 (`ui.hit.st`): the number, the hit by itself (`playHit()`), the Concentration save, then the Reaction (`hitNext()`). `CONDS`, `CONDTIP`, `which()` and `speedNow()` hold what conditions change.
+* `takeHit()` and the `#hitp` window are Got hit. It goes one step at a time, as in Baldur's Gate 3 (`ui.hit.st`): the number, the damage type (`DTYPES`, 13 of them), the hit by itself (`playHit()`), the Concentration save, then the Reaction (`hitNext()`), each with its own Continue. `resists(t)` halves what he resists, he can switch that by hand, and the log keeps the type and why it was half. `CONDS`, `CONDTIP`, `which()` and `speedNow()` hold what conditions change.
 * `drawPanel()` and `doAct()` run the turn guide in `#rpop`. A tap on a tile sets `ui.rq` and shows `askBody()`, what it does and what it costs. Its button calls `runAct()`.
 * The dice tray is off until he turns it on (`trayOn()`, saved as `tlecatl-tray`). It fills `ui.pool`, `drawPool()` shows it and `poolRoll()` throws it. Each die has its own minus and plus, and a bonus is separate.
 * `GEN` holds 35 simple item pictures and `GENA` nine from the older art. `genPick()` finds one from the name, then where it is worn, then its kind. `ic` on an item is a picture he picked himself.
